@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 240" width="760" height="240" role="img" aria-label="커브 민감도 3종 구분">
+  <title>커브 민감도 3종 구분</title>
+  <desc>커브 민감도 3종 구분</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111D2E"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4E89"/>
+    </marker>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13px; font-weight:700; fill:#111D2E; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:8.8px; font-weight:700; fill:#111D2E; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; font-weight:600; fill:#111D2E; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.1px; font-weight:700; fill:#FFFFFF !important; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="760" height="240" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="22" y="25" class="t-title">그림 4.3 · Projection Bump vs Discount Bump vs Market Quote Bump 구분</text><text x="22" y="40" class="t-sub">동일한 &#x27;1bp 민감도&#x27;라도 커브 재구축(Bootstrapping) 포함 여부에 따라 결과가 달라짐</text><line x1="20" y1="48" x2="740" y2="48" stroke="#DCE4EC" stroke-width="1"/><rect x="26" y="68" width="224" height="118" rx="6" fill="#F8FAFC" stroke="#1D4E89" stroke-width="1.4"/><rect x="26" y="68" width="224" height="27" rx="5" fill="#1D4E89"/><text x="138.0" y="86" text-anchor="middle" class="t-inv">Projection Bump</text><text x="138" y="122" text-anchor="middle" class="t-val">+9,650원 (DF 고정)</text><text x="138" y="148" text-anchor="middle" class="t-ax">변동금리 전망만 +1bp</text><rect x="266" y="68" width="224" height="118" rx="6" fill="#F8FAFC" stroke="#0D7377" stroke-width="1.4"/><rect x="266" y="68" width="224" height="27" rx="5" fill="#0D7377"/><text x="378.0" y="86" text-anchor="middle" class="t-inv">Discount DF Bump</text><text x="378" y="122" text-anchor="middle" class="t-val">순현금 부호별 상이</text><text x="378" y="148" text-anchor="middle" class="t-ax">할인계수 독립 충격</text><rect x="506" y="68" width="224" height="118" rx="6" fill="#F8FAFC" stroke="#B45309" stroke-width="1.4"/><rect x="506" y="68" width="224" height="27" rx="5" fill="#B45309"/><text x="618.0" y="86" text-anchor="middle" class="t-inv">Market Quote Bump</text><text x="618" y="122" text-anchor="middle" class="t-val">커브 재구축 수반</text><text x="618" y="148" text-anchor="middle" class="t-ax">Jacobian 효과 포함</text><text x="22" y="230" class="t-ax">출처: practical-supplement S03 · 실제 CSA·OIS bootstrapping·시장 Quote 검증은 미수행(NOT_VERIFIED)</text>
+</svg>

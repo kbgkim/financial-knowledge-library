@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 262" width="760" height="262" font-family="Noto Sans KR, Malgun Gothic, sans-serif">
+<rect width="760" height="262" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="380" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#0F2B46">그림 2.1 · 현금흐름 현재가치(PV)의 균형점 = Macaulay Duration (4.6203년)</text>
+<text x="380" y="46" text-anchor="middle" font-size="11" fill="#475569">교육 참고자료 기준채 (액면 1억 · 연 4% · 5년 · YTM 5%) — 만기(5.0년)보다 0.3797년 앞당겨진 무게중심</text>
+<line x1="90" y1="168" x2="670" y2="168" stroke="#0F2B46" stroke-width="5" stroke-linecap="round"/>
+<rect x="184.0" y="150.2" width="44" height="15.8" rx="4" fill="#0D7377"/>
+<text x="206.0" y="143.2" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0D7377">3.98%</text>
+<text x="206.0" y="190" text-anchor="middle" font-size="11" font-weight="600" fill="#0F2B46">t=1년</text>
+<text x="206.0" y="206" text-anchor="middle" font-size="9.5" fill="#475569">3.81M</text>
+<rect x="300.0" y="150.4" width="44" height="15.6" rx="4" fill="#0D7377"/>
+<text x="322.0" y="143.4" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0D7377">3.79%</text>
+<text x="322.0" y="190" text-anchor="middle" font-size="11" font-weight="600" fill="#0F2B46">t=2년</text>
+<text x="322.0" y="206" text-anchor="middle" font-size="9.5" fill="#475569">3.63M</text>
+<rect x="416.0" y="150.6" width="44" height="15.4" rx="4" fill="#0D7377"/>
+<text x="438.0" y="143.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0D7377">3.61%</text>
+<text x="438.0" y="190" text-anchor="middle" font-size="11" font-weight="600" fill="#0F2B46">t=3년</text>
+<text x="438.0" y="206" text-anchor="middle" font-size="9.5" fill="#475569">3.46M</text>
+<rect x="532.0" y="150.7" width="44" height="15.3" rx="4" fill="#0D7377"/>
+<text x="554.0" y="143.7" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0D7377">3.44%</text>
+<text x="554.0" y="190" text-anchor="middle" font-size="11" font-weight="600" fill="#0F2B46">t=4년</text>
+<text x="554.0" y="206" text-anchor="middle" font-size="9.5" fill="#475569">3.29M</text>
+<rect x="648.0" y="73.1" width="44" height="92.9" rx="4" fill="#B45309"/>
+<text x="670.0" y="66.1" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B45309">85.17%</text>
+<text x="670.0" y="190" text-anchor="middle" font-size="11" font-weight="600" fill="#0F2B46">t=5년</text>
+<text x="670.0" y="206" text-anchor="middle" font-size="9.5" fill="#475569">81.49M</text>
+<polygon points="626.0,170 610.0,202 642.0,202" fill="#B91C1C"/>
+<rect x="552.0" y="214" width="148" height="32" rx="6" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.2"/>
+<text x="626.0" y="229" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B91C1C">균형점 D_Mac = 4.6203년</text>
+<text x="626.0" y="242" text-anchor="middle" font-size="9.2" fill="#475569">(원금 회수 완료 시점 아님)</text>
+</svg>

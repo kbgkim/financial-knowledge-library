@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:;">
+<title>Financial Knowledge Academy · C02 채권 평가와 금리 위험 (V02 v0.3.1)</title>
+<style>
+  :root { --navy:#0F2B46; --teal:#0D7377; --amber:#B45309; --bg:#F8FAFC; --card:#FFFFFF; --line:#CBD5E1; --text:#1E293B; --muted:#475569; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Noto Sans KR", "Malgun Gothic", -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+  header { background: linear-gradient(135deg, #0F2B46 0%, #164E63 100%); color: #fff; padding: 28px 24px 24px; }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .badge { font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28); }
+  h1 { font-size: 28px; margin-bottom: 6px; }
+  .sub { font-size: 14.5px; color: #E2E8F0; max-width: 780px; }
+  main { padding: 24px 24px 56px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 20px; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .stat-k { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+  .stat-v { font-size: 22px; font-weight: 800; color: var(--navy); margin-top: 2px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+  .lesson { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; transition: .15s; }
+  .lesson:hover, .lesson:focus-within { border-color: var(--teal); box-shadow: 0 4px 14px rgba(15,43,70,0.08); }
+  .l-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .l-id { font-size: 11px; font-weight: 800; color: var(--teal); background: #E0F2FE; padding: 2px 8px; border-radius: 999px; }
+  .l-ver { font-size: 11px; color: var(--muted); font-weight: 700; }
+  .lesson h2 { font-size: 16px; color: var(--navy); }
+  .lesson p { font-size: 12.8px; color: var(--muted); }
+  .l-meta { font-size: 11.5px; color: #334155; background: #F1F5F9; padding: 5px 9px; border-radius: 6px; }
+  .l-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  a.btn { text-decoration: none; font-size: 12px; font-weight: 700; padding: 7px 12px; border-radius: 7px; border: 1px solid var(--line); color: var(--navy); background: #fff; }
+  a.btn.primary { background: var(--navy); color: #fff; border-color: var(--navy); }
+  a.btn.teal { background: var(--teal); color: #fff; border-color: var(--teal); }
+  a.btn:focus-visible { outline: 3px solid #F59E0B; outline-offset: 2px; }
+  .notice { margin-top: 22px; background: #FFFBEB; border-left: 4px solid var(--amber); padding: 12px 16px; border-radius: 6px; font-size: 12.8px; color: #78350F; }
+  footer { text-align: center; font-size: 11.5px; color: var(--muted); padding: 16px; border-top: 1px solid var(--line); background: #fff; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="badges">
+      <span class="badge">Financial Knowledge Academy · Course C02</span>
+      <span class="badge">V02 v0.3.1 · 교재 편집 기준</span>
+      <span class="badge">오프라인 file:// 독립 실행 · 교재 편집 기준 L0–L3 × D1–D3</span>
+    </div>
+    <h1>C02 · 채권 평가와 금리 위험</h1>
+    <p class="sub">금리 상승 평가손실 사례부터 Macaulay/Modified Duration, DV01, Convexity, 커브 민감도(KRD·Jacobian), 수치 미분·AD/AAD, 다중 요인 헤지 및 보유기간 손익 분해까지 8개 Lesson · 30개 Financial Lab으로 이어지는 통합 학습 포털입니다.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="stats">
+    <div class="stat"><div class="stat-k">Academy Lesson</div><div class="stat-v">8개 (C02-L01~L08)</div></div>
+    <div class="stat"><div class="stat-k">Financial Lab</div><div class="stat-v">30개</div></div>
+    <div class="stat"><div class="stat-k">오개념 교정형 퀴즈</div><div class="stat-v">51문항 · 153피드백</div></div>
+    <div class="stat"><div class="stat-k">통합 출판 PDF</div><div class="stat-v"><a href="../volume/V02-book.pdf" style="color:var(--teal);text-decoration:none;">V02-book.pdf ↗</a></div></div>
+  </div>
+
+  <div class="grid" id="lessonGrid"></div>
+
+  <div class="notice">
+    <strong>실행 및 보호 안내:</strong> 모든 Lesson HTML은 <code>file://</code> 오프라인 환경에서 외부 서버·네트워크 없이 독립 실행됩니다. 이 포털은 V02 v0.3.1의 Academy 강의를 제공합니다.
+  </div>
+</main>
+
+<footer>
+  Financial Knowledge Library · V02 채권 평가와 금리 위험 Academy 통합 포털 v0.3.1 (교재 편집 기준 · 교육용 공개판)
+</footer>
+
+<script>
+const LESSONS = [
+  { id: 'C02-L01', ch: 'CH01', ver: 'v0.3.1', title: '금리 위험의 기초', labs: 4, q: 7, desc: '+100bp → −4,095,250.90원 평가손실 사례, 7대 위험요인, EVE/ΔEVE vs NII, 단위·부호, 1·2차 근사', href: '../chapters/CH01/learning.html' },
+  { id: 'C02-L02', ch: 'CH02', ver: 'v0.3', title: 'Macaulay Duration과 면역화', labs: 4, q: 7, desc: 'D_Mac=4.6203년, PV 가중치 합계, 쿠폰·YTM·상환구조, Redington 국소 vs 투자기간 면역화', href: '../chapters/CH02/learning.html' },
+  { id: 'C02-L03', ch: 'CH03', ver: 'v0.3.1', title: 'Modified & Effective Duration', labs: 4, q: 7, desc: 'D_mod=4.4003, 복리 좌표 변환(m=1,2,4,12,z), Dirty/Clean, 중앙차분 O(h²) 수렴, 비미분 상한 반례', href: '../chapters/CH03/learning.html' },
+  { id: 'C02-L04', ch: 'CH04', ver: 'v0.3.1', title: 'DV01 및 PVBP', labs: 4, q: 7, desc: '해석적 양수 DV01(42,097.97원/bp), 실제 ±1bp, Net vs Gross 집계, 2년 할인채 헤지', href: '../chapters/CH04/learning.html' },
+  { id: 'C02-L05', ch: 'CH05', ver: 'v0.3.1', title: 'Convexity 및 고차 민감도', labs: 4, q: 6, desc: 'C_y=24.4724, 1/2 계수 규율, 1·2·3차 근사, 헤지 잔여 손익, 음의 Convexity 반례', href: '../chapters/CH05/learning.html' },
+  { id: 'C02-L06', ch: 'CH06', ver: 'v0.3.1', title: '금리 커브 위험', labs: 4, q: 6, desc: 'Spot 평행(42,211.48) vs Par Quote(43,036.26), KRD, 보간 3종, Jacobian, 멀티커브 스왑', href: '../chapters/CH06/learning.html' },
+  { id: 'C02-L07', ch: 'CH07', ver: 'v0.3', title: '금리 위험 측정 방법', labs: 3, q: 6, desc: '전진·후진·중앙·Richardson, float64 상쇄오차 U곡선, Complex-Step, AD/AAD, 4점 혼합 미분', href: '../chapters/CH07/learning.html' },
+  { id: 'C02-L08', ch: 'CH08', ver: 'v0.3.1', title: '금리 위험 종합 실무', labs: 3, q: 5, desc: '5대 커브 시나리오, Level-only vs Level+Slope 다중 헤지, 1년 보유기간 P&L 분해', href: '../chapters/CH08/learning.html' }
+];
+const grid = document.getElementById('lessonGrid');
+LESSONS.forEach((l, i) => {
+  const prev = i > 0 ? LESSONS[i - 1].href : null;
+  const next = i < LESSONS.length - 1 ? LESSONS[i + 1].href : null;
+  const card = document.createElement('article');
+  card.className = 'lesson';
+  card.innerHTML =
+    `<div><div class="l-top"><span class="l-id">${l.id} · ${l.ch}</span><span class="l-ver">${l.ver}</span></div>` +
+    `<h2 style="margin-top:8px;">${l.title}</h2><p style="margin-top:4px;">${l.desc}</p>` +
+    `<div class="l-meta" style="margin-top:8px;">Financial Lab <strong>${l.labs}종</strong> · 퀴즈 <strong>${l.q}문항</strong> (${l.q*3}개 선택지 피드백)</div></div>` +
+    `<div class="l-actions">` +
+    `<a class="btn primary" href="${l.href}">학습 시작 →</a>` +
+    `<a class="btn teal" href="${l.href}#track-lab">Lab 보기</a>` +
+    (prev ? `<a class="btn" href="${prev}">← 이전</a>` : '') +
+    (next ? `<a class="btn" href="${next}">다음 →</a>` : '') +
+    `</div>`;
+  grid.appendChild(card);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 230" width="720" height="230" role="img" aria-label="FRTB SA 통합 예시">
+  <title>FRTB SA 통합 예시</title>
+  <desc>FRTB SA 통합 예시</desc>
+  <defs>
+    <pattern id="hatchTeal" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#0E6B6E" stroke-width="1.4" stroke-opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchAmber" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B56A1C" stroke-width="1.4" stroke-opacity="0.5"/>
+    </pattern>
+    <pattern id="hatchRed" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#A62626" stroke-width="1.5" stroke-opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchNavy" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#162A45" stroke-width="1.3" stroke-opacity="0.35"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#162A45"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0E6B6E"/>
+    </marker>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13.5px; font-weight:700; fill:#162A45; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.8px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.3px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:9.1px; font-weight:700; fill:#162A45; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.8px; font-weight:600; fill:#162A45; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.6px; font-weight:700; fill:#FFFFFF !important; }
+      .halo { paint-order:stroke fill; stroke:#FFFFFF; stroke-width:3px; stroke-linejoin:round; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="720" height="230" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="22" y="26" class="t-title">그림 12.3 · FRTB SA 독립 산술 통합 예시 (SBM + DRC + RRAO)</text><text x="22" y="42" class="t-sub">K_SA = 271.576690 → RWA = 3,394.708624 (교육용 독립 입력 결합)</text><line x1="20" y1="50" x2="700" y2="50" stroke="#DCE4EC" stroke-width="1"/><rect x="50" y="94" width="399.13536939787815" height="44" fill="#162A45" stroke="#FFFFFF" stroke-width="1"/><text x="249.56768469893908" y="120" text-anchor="middle" class="t-inv">SBM: 257.51</text><rect x="449.13536939787815" y="94" width="14" height="44" fill="#0E6B6E" stroke="#FFFFFF" stroke-width="1"/><text x="456.13536939787815" y="84" text-anchor="middle" class="t-val halo">DRC: 3.57</text><rect x="463.13536939787815" y="94" width="16.275000000000002" height="44" fill="#B56A1C" stroke="#FFFFFF" stroke-width="1"/><text x="471.27286939787814" y="156" text-anchor="middle" class="t-val halo">RRAO: 10.50</text><line x1="487.4103693978781" y1="116" x2="529.4103693978782" y2="116" stroke="#162A45" stroke-width="1.8" marker-end="url(#arr)"/><rect x="533.4103693978782" y="84" width="168" height="64" rx="6" fill="#E8EEF5" stroke="#162A45" stroke-width="1.8"/><text x="617.4103693978782" y="111.0" text-anchor="middle" class="t-lbl">RWA = 3,394.71</text><text x="617.4103693978782" y="127.0" text-anchor="middle" class="t-ax">271.576690 × 12.5</text><text x="22" y="219" class="t-ax">Exotic 1,000×1% = 10.0 + Other 500×0.1% = 0.5 → RRAO = 10.5</text>
+</svg>

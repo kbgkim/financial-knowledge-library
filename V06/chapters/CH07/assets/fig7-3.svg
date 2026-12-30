@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 275" width="760" height="275" role="img" aria-label="내부 Explain vs FRTB PLA 및 대사">
+  <title>내부 Explain vs FRTB PLA 및 대사</title>
+  <desc>내부 Explain vs FRTB PLA 및 대사</desc>
+  <defs>
+    <pattern id="hatchTeal" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#0F766E" stroke-width="1.4" stroke-opacity="0.42"/>
+    </pattern>
+    <pattern id="hatchAmber" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B45309" stroke-width="1.4" stroke-opacity="0.48"/>
+    </pattern>
+    <pattern id="hatchRed" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B91C1C" stroke-width="1.5" stroke-opacity="0.42"/>
+    </pattern>
+    <pattern id="hatchNavy" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#13294B" stroke-width="1.3" stroke-opacity="0.34"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#13294B"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+    </marker>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13.2px; font-weight:700; fill:#13294B; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.6px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.1px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:8.9px; font-weight:700; fill:#13294B; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.6px; font-weight:600; fill:#13294B; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.3px; font-weight:700; fill:#FFFFFF !important; }
+      .halo { paint-order:stroke fill; stroke:#FFFFFF; stroke-width:3px; stroke-linejoin:round; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="760" height="275" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="22" y="25" class="t-title">그림 7.3 · 내부 P&amp;L Explain vs FRTB 규제 PLA(APL·HPL·RTPL) 및 6단계 대사</text><text x="22" y="41" class="t-sub">내부 Greeks 잔여가 작아도 감독상 HPL–RTPL 적격성이나 독립 가격 검증(IPV)이 자동 보장되지 않음</text><line x1="20" y1="49" x2="740" y2="49" stroke="#DCE4EC" stroke-width="1"/><rect x="24" y="64" width="344" height="92" rx="6" fill="#E6F4F4" stroke="#0F766E" stroke-width="1.4"/><text x="196.0" y="105.0" text-anchor="middle" class="t-lbl">내부 P&amp;L Explain (경영·리스크)</text><text x="196.0" y="121.0" text-anchor="middle" class="t-ax">Greeks 근사 vs 전체 재평가 잔여 분석</text><text x="196" y="138" text-anchor="middle" class="t-ax">모형 변경(m₀→m₁)·신규 거래 분리 필수</text><rect x="392" y="64" width="344" height="92" rx="6" fill="#EEF2FF" stroke="#3730A3" stroke-width="1.4"/><text x="564.0" y="105.0" text-anchor="middle" class="t-lbl">FRTB 규제 PLA (BIS MAR10)</text><text x="564.0" y="121.0" text-anchor="middle" class="t-ax">고정 포지션 HPL vs 리스크 모형 RTPL 통계 비교</text><text x="564" y="138" text-anchor="middle" class="t-ax">APL(실제·시간효과)·HPL·RTPL 목적별 구분</text><rect x="24" y="178" width="106" height="44" rx="5" fill="#F8FAFC" stroke="#13294B" stroke-width="1.2"/><text x="77" y="198" text-anchor="middle" class="t-lbl" style="font-size:8.7px;">1. 거래→포지션</text><text x="77" y="213" text-anchor="middle" class="t-ax" style="font-size:7.8px;">원천 키 대사</text><line x1="130" y1="200" x2="144" y2="200" stroke="#13294B" stroke-width="1.2" marker-end="url(#arr)"/><rect x="144" y="178" width="106" height="44" rx="5" fill="#F8FAFC" stroke="#13294B" stroke-width="1.2"/><text x="197" y="198" text-anchor="middle" class="t-lbl" style="font-size:8.7px;">2. 포지션→평가</text><text x="197" y="213" text-anchor="middle" class="t-ax" style="font-size:7.8px;">원천 키 대사</text><line x1="250" y1="200" x2="264" y2="200" stroke="#13294B" stroke-width="1.2" marker-end="url(#arr)"/><rect x="264" y="178" width="106" height="44" rx="5" fill="#F8FAFC" stroke="#13294B" stroke-width="1.2"/><text x="317" y="198" text-anchor="middle" class="t-lbl" style="font-size:8.7px;">3. 평가→손익</text><text x="317" y="213" text-anchor="middle" class="t-ax" style="font-size:7.8px;">원천 키 대사</text><line x1="370" y1="200" x2="384" y2="200" stroke="#13294B" stroke-width="1.2" marker-end="url(#arr)"/><rect x="384" y="178" width="106" height="44" rx="5" fill="#F8FAFC" stroke="#13294B" stroke-width="1.2"/><text x="437" y="198" text-anchor="middle" class="t-lbl" style="font-size:8.7px;">4. 평가→리스크</text><text x="437" y="213" text-anchor="middle" class="t-ax" style="font-size:7.8px;">원천 키 대사</text><line x1="490" y1="200" x2="504" y2="200" stroke="#13294B" stroke-width="1.2" marker-end="url(#arr)"/><rect x="504" y="178" width="106" height="44" rx="5" fill="#F8FAFC" stroke="#13294B" stroke-width="1.2"/><text x="557" y="198" text-anchor="middle" class="t-lbl" style="font-size:8.7px;">5. Explain→총손익</text><text x="557" y="213" text-anchor="middle" class="t-ax" style="font-size:7.8px;">원천 키 대사</text><line x1="610" y1="200" x2="624" y2="200" stroke="#13294B" stroke-width="1.2" marker-end="url(#arr)"/><rect x="624" y="178" width="106" height="44" rx="5" fill="#F8FAFC" stroke="#13294B" stroke-width="1.2"/><text x="677" y="198" text-anchor="middle" class="t-lbl" style="font-size:8.7px;">6. 손익→회계</text><text x="677" y="213" text-anchor="middle" class="t-ax" style="font-size:7.8px;">원천 키 대사</text><text x="22" y="265" class="t-ax">출처: 교육 참고자료 M07 §6~7 · BIS MAR10(2022-01-01 표시판 참조, 최신 국내 적용 NOT_VERIFIED) · 원인 불명 잔여 임의조정 금지</text>
+</svg>

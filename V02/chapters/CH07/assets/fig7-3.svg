@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 262" width="760" height="262" font-family="Noto Sans KR, Malgun Gothic, sans-serif">
+<rect width="760" height="262" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="380" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#0F2B46">그림 7.3 · 자동 미분(AD): Forward Mode vs Reverse Mode (AAD)</text>
+<rect x="44" y="60" width="320" height="148" rx="10" fill="#F0F9FF" stroke="#0D7377" stroke-width="1.5"/>
+<text x="204" y="84" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0D7377">Forward Mode (입력 → 출력)</text>
+<text x="204" y="108" text-anchor="middle" font-size="10.5" fill="#0F2B46">ẋ (tangent)를 순방향 전파</text>
+<rect x="74" y="122" width="260" height="44" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+<text x="204" y="142" text-anchor="middle" font-size="10" font-weight="600" fill="#0F2B46">소수 입력 · 다수 출력에 유리</text>
+<text x="204" y="158" text-anchor="middle" font-size="9.5" fill="#475569">예: Horner z=1/(1+y)로 P, P′, P″ 동시 계산</text>
+<text x="204" y="190" text-anchor="middle" font-size="9.5" fill="#0D7377">메모리 부담 적음 · 테이프 불필요</text>
+<rect x="396" y="60" width="320" height="148" rx="10" fill="#FFFBEB" stroke="#B45309" stroke-width="1.5"/>
+<text x="556" y="84" text-anchor="middle" font-size="12.5" font-weight="700" fill="#B45309">Reverse Mode / AAD (출력 → 입력)</text>
+<text x="556" y="108" text-anchor="middle" font-size="10.5" fill="#0F2B46">v̄ = ∂V/∂v (adjoint)를 역방향 전파</text>
+<rect x="426" y="122" width="260" height="44" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+<text x="556" y="142" text-anchor="middle" font-size="10" font-weight="600" fill="#0F2B46">다수 입력 · 단일 스칼라 PV에 유리</text>
+<text x="556" y="158" text-anchor="middle" font-size="9.5" fill="#475569">예: Aᵀλ = g_θ → g_q = −B_qᵀλ (전체 J 생략)</text>
+<text x="556" y="190" text-anchor="middle" font-size="9.5" fill="#B45309">계산 그래프(tape) 메모리·체크포인팅 고려</text>
+<text x="380" y="236" text-anchor="middle" font-size="10.2" fill="#475569">주의: AD는 금융 모형의 정확성이나 비미분 경계의 미분 가능성을 자동으로 보장하지 않는다.</text>
+</svg>

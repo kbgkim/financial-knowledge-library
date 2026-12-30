@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" width="760" height="250" role="img" aria-label="주식 원장 대사 브리지">
+  <title>주식 원장 대사 브리지</title>
+  <desc>주식 원장 대사 브리지</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111D2E"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4E89"/>
+    </marker>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13px; font-weight:700; fill:#111D2E; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:8.8px; font-weight:700; fill:#111D2E; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; font-weight:600; fill:#111D2E; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.1px; font-weight:700; fill:#FFFFFF !important; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="760" height="250" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="22" y="25" class="t-title">그림 8.2 · 가상 주식 원장 대사: 수량 90주 · 경제손익 +500원 · 설명합 +500원</text><text x="22" y="40" class="t-sub">기초 100×50 → 매수 20×52, 매도 30×53, 배당 +100, 수수료 −10, 종가 54</text><line x1="20" y1="48" x2="740" y2="48" stroke="#DCE4EC" stroke-width="1"/><rect x="24" y="68" width="344" height="138" rx="6" fill="#F8FAFC" stroke="#111D2E" stroke-width="1.4"/><rect x="24" y="68" width="344" height="27" rx="5" fill="#111D2E"/><text x="196.0" y="86" text-anchor="middle" class="t-inv">경계 현금흐름 경제손익</text><text x="44" y="114" class="t-val">기말 평가 (90×54)    :  +4,860</text><text x="44" y="132" class="t-val">기초 평가 (100×50)   :  −5,000</text><text x="44" y="150" class="t-val">순매매 (−1040+1590)  :    +550</text><text x="44" y="168" class="t-val">배당(+100)−수수료(10):     +90</text><text x="44" y="186" class="t-val">총 경제손익 (Π)      :    +500 ✓</text><rect x="392" y="68" width="344" height="138" rx="6" fill="#E6F4F4" stroke="#0D7377" stroke-width="1.4"/><rect x="392" y="68" width="344" height="27" rx="5" fill="#0D7377"/><text x="564.0" y="86" text-anchor="middle" class="t-inv">요인별 설명 손익 (Explain)</text><text x="412" y="114" class="t-val">기초 보유 (100×4)    :    +400</text><text x="412" y="132" class="t-val">당일 매수 (20×2)     :     +40</text><text x="412" y="150" class="t-val">당일 매도 (30×(53−54)):    −30</text><text x="412" y="168" class="t-val">배당(+100)−수수료(10):     +90</text><text x="412" y="186" class="t-val">설명 합계 (잔여 0)   :    +500 ✓</text><text x="22" y="240" class="t-ax">출처: v07_data.py (S06) · 실현/미실현 회계 분류를 바꿔도 동일 경계 총손익은 +500원으로 일치</text>
+</svg>

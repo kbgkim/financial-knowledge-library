@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 262" width="760" height="262" font-family="Noto Sans KR, Malgun Gothic, sans-serif">
+<rect width="760" height="262" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="380" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#0F2B46">그림 5.2 · 동일 가격·현금흐름에서 복리 좌표별 Convexity 비교</text>
+<text x="380" y="46" text-anchor="middle" font-size="10.6" fill="#475569">C_j = Σ wᵢ tᵢ(tᵢ + 1/m) / (1 + j/m)²  ·  연속복리 C_z = Σ wᵢ tᵢ² = 22.3605</text>
+<text x="206" y="86" text-anchor="end" font-size="11" font-weight="600" fill="#0F2B46">명목 m=1 (5.0000%)</text>
+<rect x="218" y="72" width="350" height="20" rx="4" fill="#F1F5F9"/>
+<rect x="218" y="72" width="313.1" height="20" rx="4" fill="#0F2B46"/>
+<text x="580" y="86" font-size="11" font-weight="700" fill="#0F2B46">C = 24.4724</text>
+<text x="206" y="118" text-anchor="end" font-size="11" font-weight="600" fill="#0F2B46">명목 m=2 (4.9390%)</text>
+<rect x="218" y="104" width="350" height="20" rx="4" fill="#F1F5F9"/>
+<rect x="218" y="104" width="244.7" height="20" rx="4" fill="#0D7377"/>
+<text x="580" y="118" font-size="11" font-weight="700" fill="#0D7377">C = 23.4959</text>
+<text x="206" y="150" text-anchor="end" font-size="11" font-weight="600" fill="#0F2B46">명목 m=4 (4.9089%)</text>
+<rect x="218" y="136" width="350" height="20" rx="4" fill="#F1F5F9"/>
+<rect x="218" y="136" width="206.4" height="20" rx="4" fill="#0284C7"/>
+<text x="580" y="150" font-size="11" font-weight="700" fill="#0284C7">C = 22.9489</text>
+<text x="206" y="182" text-anchor="end" font-size="11" font-weight="600" fill="#0F2B46">명목 m=12 (4.8889%)</text>
+<rect x="218" y="168" width="350" height="20" rx="4" fill="#F1F5F9"/>
+<rect x="218" y="168" width="179.3" height="20" rx="4" fill="#B45309"/>
+<text x="580" y="182" font-size="11" font-weight="700" fill="#B45309">C = 22.5613</text>
+<text x="206" y="214" text-anchor="end" font-size="11" font-weight="600" fill="#0F2B46">연속복리 z (4.8790%)</text>
+<rect x="218" y="200" width="350" height="20" rx="4" fill="#F1F5F9"/>
+<rect x="218" y="200" width="165.2" height="20" rx="4" fill="#B91C1C"/>
+<text x="580" y="214" font-size="11" font-weight="700" fill="#B91C1C">C = 22.3605</text>
+<text x="380" y="246" text-anchor="middle" font-size="10.2" fill="#475569">D_mod와 반대로 복리 빈도가 늘수록 Convexity 수치는 작아진다. 좌표 명시 없이 비교하지 않는다.</text>
+</svg>

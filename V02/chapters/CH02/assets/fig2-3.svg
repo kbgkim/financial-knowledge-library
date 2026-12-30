@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 278" width="760" height="278" font-family="Noto Sans KR, Malgun Gothic, sans-serif">
+<rect width="760" height="278" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="380" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#0F2B46">그림 2.3 · 쿠폰율 및 상환 구조별 Macaulay Duration 비교 (액면 1억 · 유효 연 YTM 5%)</text>
+<text x="152" y="70" text-anchor="end" font-size="11" font-weight="600" fill="#0F2B46">0% 무이표채</text>
+<rect x="164" y="56" width="440" height="20" rx="4" fill="#F1F5F9"/>
+<rect x="164" y="56" width="423.1" height="20" rx="4" fill="#0F2B46"/>
+<text x="595.1" y="70" font-size="11" font-weight="700" fill="#0F2B46">5.0000년</text>
+<text x="152" y="98" text-anchor="end" font-size="11" font-weight="600" fill="#0F2B46">2% 연 이표채</text>
+<rect x="164" y="84" width="440" height="20" rx="4" fill="#F1F5F9"/>
+<rect x="164" y="84" width="405.4" height="20" rx="4" fill="#0D7377"/>
+<text x="577.4" y="98" font-size="11" font-weight="700" fill="#0D7377">4.7913년</text>
+<text x="152" y="126" text-anchor="end" font-size="11" font-weight="600" fill="#0F2B46">4% 기준채(연)</text>
+<rect x="164" y="112" width="440" height="20" rx="4" fill="#F1F5F9"/>
+<rect x="164" y="112" width="390.9" height="20" rx="4" fill="#B45309"/>
+<text x="562.9" y="126" font-size="11" font-weight="700" fill="#B45309">4.6203년</text>
+<text x="152" y="154" text-anchor="end" font-size="11" font-weight="600" fill="#0F2B46">4% 반기 이표채</text>
+<rect x="164" y="140" width="440" height="20" rx="4" fill="#F1F5F9"/>
+<rect x="164" y="140" width="386.7" height="20" rx="4" fill="#0284C7"/>
+<text x="558.7" y="154" font-size="11" font-weight="700" fill="#0284C7">4.5702년</text>
+<text x="152" y="182" text-anchor="end" font-size="11" font-weight="600" fill="#0F2B46">6% 연 이표채</text>
+<rect x="164" y="168" width="440" height="20" rx="4" fill="#F1F5F9"/>
+<rect x="164" y="168" width="378.9" height="20" rx="4" fill="#0D7377"/>
+<text x="550.9" y="182" font-size="11" font-weight="700" fill="#0D7377">4.4778년</text>
+<text x="152" y="210" text-anchor="end" font-size="11" font-weight="600" fill="#0F2B46">8% 연 이표채</text>
+<rect x="164" y="196" width="440" height="20" rx="4" fill="#F1F5F9"/>
+<rect x="164" y="196" width="368.7" height="20" rx="4" fill="#0D7377"/>
+<text x="540.7" y="210" font-size="11" font-weight="700" fill="#0D7377">4.3570년</text>
+<text x="152" y="238" text-anchor="end" font-size="11" font-weight="600" fill="#0F2B46">4% 분할상환채</text>
+<rect x="164" y="224" width="440" height="20" rx="4" fill="#F1F5F9"/>
+<rect x="164" y="224" width="239.6" height="20" rx="4" fill="#15803D"/>
+<text x="411.6" y="238" font-size="11" font-weight="700" fill="#15803D">2.8316년</text>
+<text x="380" y="264" text-anchor="middle" font-size="10.2" fill="#475569">동일 만기·금리에서 쿠폰율이 높거나 분할상환으로 원금을 빨리 돌려받을수록 D_Mac이 짧아진다.</text>
+</svg>

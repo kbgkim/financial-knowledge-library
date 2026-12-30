@@ -1,0 +1,914 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>CH03 위험요인과 위험 매핑 (Risk Factors and Risk Mapping) — 금융 전문 교재</title>
+  <style>
+/* Editorial Design System v0.2 — Financial Professional Textbook (Financial Knowledge Library) */
+@page {
+  size: A4;
+  margin: 21mm 19mm 21mm 19mm;
+  @top-left {
+    content: "V01 금융상품 평가의 기초";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8pt;
+    color: #5A6B7B;
+    border-bottom: 0.5pt solid #CBD6E2;
+    padding-bottom: 4pt;
+    margin-bottom: 8pt;
+    vertical-align: bottom;
+  }
+  @top-right {
+    content: "제1장 · 금융의 시간가치 (Time Value of Money)";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8pt;
+    color: #5A6B7B;
+    border-bottom: 0.5pt solid #CBD6E2;
+    padding-bottom: 4pt;
+    margin-bottom: 8pt;
+    vertical-align: bottom;
+  }
+  @bottom-left {
+    content: "V01 CH01 주 제작 기준선 v0.2 (내부 검토용)";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 7.8pt;
+    color: #708090;
+    border-top: 0.5pt solid #DCE4EC;
+    padding-top: 5pt;
+    vertical-align: top;
+  }
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8.6pt;
+    font-weight: 700;
+    color: #162A45;
+    border-top: 0.5pt solid #DCE4EC;
+    padding-top: 5pt;
+    vertical-align: top;
+  }
+}
+
+@page :first {
+  margin: 17mm 19mm 19mm 19mm;
+  @top-left { content: none; border: none; }
+  @top-right { content: none; border: none; }
+  @bottom-left {
+    content: "Financial Knowledge Library · 교재 시리즈 금융상품 평가 및 리스크 지식 체계";
+    font-size: 7.8pt; color: #708090; border-top: 0.5pt solid #DCE4EC; padding-top: 5pt;
+  }
+  @bottom-right {
+    content: "1 / " counter(pages);
+    font-size: 8.6pt; font-weight: 700; color: #162A45; border-top: 0.5pt solid #DCE4EC; padding-top: 5pt;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  color: #182532;
+  background: #FFFFFF;
+  font-family: "Noto Serif KR", "Batang", serif;
+  font-size: 10.3pt;
+  line-height: 1.72;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ==================== CHAPTER OPENER ==================== */
+.chapter-opener {
+  page-break-after: always;
+}
+
+.series-bar {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 8.2pt;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  color: #0E6B6E;
+  text-transform: uppercase;
+  border-bottom: 1.5pt solid #162A45;
+  padding-bottom: 4pt;
+  margin-bottom: 10pt;
+  display: flex;
+  justify-content: space-between;
+}
+
+.opener-hero {
+  background: linear-gradient(135deg, #162A45 0%, #23436B 100%);
+  color: #FFFFFF;
+  padding: 17pt 21pt 15pt 21pt;
+  border-radius: 6pt;
+  margin-bottom: 11pt;
+}
+
+.opener-num {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 10.5pt;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #9ED8D6;
+  margin-bottom: 4pt;
+}
+
+.opener-title {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 24pt;
+  font-weight: 800;
+  line-height: 1.18;
+  margin: 0 0 4pt 0;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+
+.opener-en {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 11.5pt;
+  font-weight: 400;
+  color: #D2E1EE;
+  margin: 0 0 10pt 0;
+}
+
+.opener-meta {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.2pt;
+  color: #C7D8E8;
+  border-top: 0.6pt solid rgba(255,255,255,0.25);
+  padding-top: 7pt;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5pt;
+}
+
+.key-question {
+  background: #F4F7FA;
+  border-left: 3.5pt solid #0E6B6E;
+  padding: 9pt 13pt;
+  margin-bottom: 9.5pt;
+  border-radius: 0 4pt 4pt 0;
+}
+
+.key-question .kq-label {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  letter-spacing: 0.06em;
+  margin-bottom: 2.5pt;
+}
+
+.key-question p {
+  margin: 0;
+  font-size: 9.8pt;
+  font-weight: 600;
+  color: #162A45;
+  line-height: 1.54;
+  text-align: left;
+}
+
+.reader-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9pt;
+  margin-bottom: 9.5pt;
+}
+
+.reader-card {
+  border: 0.7pt solid #D4DEE8;
+  border-radius: 4pt;
+  padding: 7.5pt 10pt;
+  background: #FAFBFD;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.3pt;
+  line-height: 1.48;
+}
+
+.reader-card h4 {
+  margin: 0 0 3pt 0;
+  font-size: 8.7pt;
+  color: #162A45;
+  font-weight: 700;
+}
+
+.objectives-box {
+  border: 0.8pt solid #C8D6E3;
+  border-top: 2.5pt solid #162A45;
+  border-radius: 0 0 4pt 4pt;
+  padding: 8.5pt 12pt 8pt 12pt;
+  margin-bottom: 9.5pt;
+}
+
+.objectives-box h3 {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.6pt;
+  font-weight: 700;
+  color: #162A45;
+  margin: 0 0 5.5pt 0;
+}
+
+.objectives-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5pt 12pt;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.1pt;
+  line-height: 1.42;
+}
+
+.objectives-grid li {
+  padding-left: 15pt;
+  position: relative;
+}
+
+.objectives-grid li .obj-n {
+  position: absolute;
+  left: 0;
+  top: 0.5pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 7.8pt;
+}
+
+.toc-strip {
+  background: #F8FAFC;
+  border: 0.6pt solid #DCE4EC;
+  border-radius: 4pt;
+  padding: 7.5pt 10pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 7.9pt;
+  color: #3A5A78;
+  break-inside: avoid;
+}
+
+.toc-strip strong {
+  color: #162A45;
+  display: block;
+  margin-bottom: 3.5pt;
+  font-size: 8.3pt;
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2pt 9pt;
+}
+
+/* ==================== HEADINGS & BODY ==================== */
+h2 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 14.5pt;
+  font-weight: 800;
+  color: #162A45;
+  margin: 18pt 0 8.5pt 0;
+  padding-bottom: 4pt;
+  border-bottom: 1.5pt solid #162A45;
+  break-after: avoid;
+  page-break-after: avoid;
+  letter-spacing: -0.015em;
+}
+
+h2 .sec-num {
+  color: #0E6B6E;
+  margin-right: 5pt;
+}
+
+h3 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 11.3pt;
+  font-weight: 700;
+  color: #1E3A5F;
+  margin: 12pt 0 5pt 0;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+h4 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 10.2pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  margin: 9pt 0 4pt 0;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+p {
+  margin: 0 0 7pt 0;
+  orphans: 3;
+  widows: 3;
+  text-align: justify;
+}
+
+ul, ol {
+  margin: 3.5pt 0 8pt 0;
+  padding-left: 16pt;
+}
+
+li {
+  margin-bottom: 3.5pt;
+  orphans: 2;
+  widows: 2;
+}
+
+code {
+  font-family: "DejaVu Sans Mono", Consolas, monospace;
+  font-size: 8.8pt;
+  background: #F0F4F8;
+  color: #162A45;
+  padding: 0.8pt 3.2pt;
+  border-radius: 2.5pt;
+}
+
+/* ==================== EQUATIONS ==================== */
+.eq-group {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.eq-block {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #F6F9FC;
+  border: 0.7pt solid #D4E0EA;
+  border-left: 3pt solid #162A45;
+  border-radius: 0 4pt 4pt 0;
+  padding: 8.5pt 14pt;
+  margin: 8pt 0 9pt 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.eq-content {
+  flex: 1;
+  text-align: center;
+  font-size: 11.6pt;
+  color: #112233;
+}
+
+.eq-content math {
+  font-size: 12pt;
+}
+
+.eq-num {
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 8.8pt;
+  color: #5A6B7B;
+  margin-left: 12pt;
+  white-space: nowrap;
+}
+
+.eq-notes {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.8pt;
+  color: #36495B;
+  margin: -4pt 0 9pt 0;
+  padding: 5.5pt 10pt;
+  background: #FAFBFD;
+  border-left: 2.2pt solid #CBD6E2;
+  line-height: 1.56;
+  break-inside: avoid;
+}
+
+/* ==================== CALLOUTS & EXAMPLES ==================== */
+.callout {
+  border-radius: 4pt;
+  padding: 9pt 12pt;
+  margin: 9.5pt 0;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.1pt;
+  line-height: 1.62;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.callout p { text-align: left; margin-bottom: 4.5pt; }
+.callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+.callout ul { margin: 4pt 0; padding-left: 15pt; }
+
+.callout-title {
+  font-weight: 700;
+  font-size: 9.4pt;
+  margin-bottom: 4pt;
+  display: block;
+}
+
+.callout.core {
+  background: #EDF6F6;
+  border: 0.7pt solid #B5D9D9;
+  border-left: 3.2pt solid #0E6B6E;
+}
+.callout.core .callout-title { color: #0B5558; }
+
+.callout.warn {
+  background: #FDF5EC;
+  border: 0.7pt solid #E7C7A3;
+  border-left: 3.2pt solid #B56A1C;
+}
+.callout.warn .callout-title { color: #8F4F0F; }
+
+.callout.pro {
+  background: #F3F5F9;
+  border: 0.7pt solid #C5D2E0;
+  border-left: 3.2pt solid #162A45;
+}
+.callout.pro .callout-title { color: #162A45; }
+
+.example-box {
+  border: 0.8pt solid #B8D4D5;
+  border-radius: 5pt;
+  margin: 10pt 0;
+  overflow: hidden;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.1pt;
+  line-height: 1.62;
+}
+
+.example-header {
+  background: #0E6B6E;
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 9.5pt;
+  padding: 6pt 12pt;
+}
+
+.example-body {
+  padding: 9pt 12pt;
+  background: #F9FCFC;
+}
+
+.example-body p {
+  text-align: left;
+  margin-bottom: 5pt;
+}
+.example-body p:last-child { margin-bottom: 0; }
+
+/* ==================== TABLES (Natural Flow, Larger Text) ==================== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8.5pt 0 10pt 0;
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 8.8pt;
+  line-height: 1.48;
+  font-variant-numeric: tabular-nums;
+}
+
+thead {
+  display: table-header-group;
+}
+
+tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+table.compact-table {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+th {
+  background: #162A45;
+  color: #FFFFFF;
+  font-weight: 600;
+  padding: 5.5pt 7pt;
+  text-align: left;
+  border: 0.5pt solid #162A45;
+}
+
+th code {
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+}
+
+th.num, td.num {
+  text-align: right;
+  font-family: "DejaVu Sans Mono", "Noto Sans KR", monospace;
+  font-size: 8.4pt;
+}
+
+td {
+  padding: 5pt 7pt;
+  border-bottom: 0.5pt solid #D4DEE8;
+  vertical-align: top;
+}
+
+tbody tr:nth-child(even) {
+  background: #F7F9FB;
+}
+
+tr.total-row td {
+  background: #EBF2F7;
+  font-weight: 700;
+  border-top: 1pt solid #162A45;
+  border-bottom: 1.2pt solid #162A45;
+}
+
+tr.highlight-row td {
+  background: #EDF6F6;
+  font-weight: 600;
+}
+
+.table-note {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.2pt;
+  color: #506273;
+  margin: -6pt 0 9.5pt 0;
+  line-height: 1.48;
+  text-align: left;
+}
+
+/* ==================== FIGURES ==================== */
+figure {
+  margin: 10pt 0 11pt 0;
+  padding: 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  text-align: center;
+}
+
+figure svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+figcaption {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.4pt;
+  color: #46596C;
+  margin-top: 5pt;
+  text-align: left;
+  line-height: 1.48;
+}
+
+figcaption strong {
+  color: #162A45;
+}
+
+/* ==================== EXERCISES & SUMMARY ==================== */
+.exercise-item {
+  border-left: 2.3pt solid #3A5A78;
+  padding: 3.5pt 0 3.5pt 10pt;
+  margin-bottom: 7pt;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  font-size: 9.7pt;
+  line-height: 1.62;
+}
+
+.ex-badge {
+  display: inline-block;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 7.8pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  background: #E9F4F4;
+  border: 0.5pt solid #B5D9D9;
+  border-radius: 3pt;
+  padding: 0.5pt 5pt;
+  margin-right: 5pt;
+}
+
+.solution-item {
+  background: #F8FAFC;
+  border: 0.6pt solid #DCE4EC;
+  border-radius: 4pt;
+  padding: 6.5pt 10pt;
+  margin-bottom: 6pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.9pt;
+  line-height: 1.56;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.solution-item strong { color: #162A45; }
+
+.summary-box {
+  background: #162A45;
+  color: #FFFFFF;
+  border-radius: 5pt;
+  padding: 13pt 15pt;
+  margin: 11pt 0;
+  break-inside: avoid;
+}
+
+.summary-box h3 {
+  color: #9ED8D6;
+  margin: 0 0 7pt 0;
+  font-size: 10.8pt;
+}
+
+.summary-box ul {
+  margin: 0;
+  padding-left: 15pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9pt;
+  line-height: 1.62;
+  color: #EEF4F9;
+}
+
+.summary-box li strong { color: #FFFFFF; }
+.summary-box code { background: rgba(255, 255, 255, 0.16); color: #FFFFFF; }
+
+
+@page {
+  @top-left { content: "V04 포트폴리오 리스크 관리"; }
+  @top-right { content: "제3장 · 위험요인과 위험 매핑 (Risk Factors and Risk Mapping)"; }
+  @bottom-left { content: "V04 CH03 제작본 v0.2.1 (전문 편집본)"; }
+}
+@page :first {
+  @bottom-left { content: "Financial Knowledge Library · V04 포트폴리오 리스크 관리"; }
+}
+/* V04 small polish for wide math / matrices / code tables */
+.eq-box math { font-size: 10.6pt; }
+mtable mtd { padding: 1.5pt 5pt; text-align: center; }
+th code, .summary-box code { color: #E2F1F1 !important; background: rgba(255,255,255,0.16) !important; }
+.svg-wrap svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+.eq-box { overflow-x: visible; }
+table { table-layout: auto; word-break: normal; }
+td { word-break: keep-all; }
+td.num { text-align: right; font-family: "DejaVu Sans Mono", Consolas, monospace; font-size: 8.3pt; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  </style>
+</head>
+<body>
+<!-- AUTO-GENERATED FROM chapter.md BY md_to_book.py — DO NOT EDIT MANUALLY -->
+<section class="chapter-opener">
+  <div class="series-bar">
+    <span>금융상품 평가와 리스크 관리 실무 시리즈 · VOLUME V04</span>
+    <span>V04 포트폴리오 리스크 관리</span>
+  </div>
+  <div class="opener-hero">
+    <div class="opener-num">CHAPTER 03</div>
+    <h1 class="opener-title">위험요인과 위험 매핑</h1>
+    <p class="opener-en">Risk Factors and Risk Mapping</p>
+    <div class="opener-meta">
+      <span>도서: V04 포트폴리오 리스크 관리 — 공분산·위험요인 매핑에서 VaR·ES·배분·백테스팅과 통합 리스크까지</span>
+      <span>연계 Academy: C04-L03 (V04 연계 후보) · 판본 v0.2.1 · 기준일 2026-12-29</span>
+    </div>
+  </div>
+  <div class="key-question">
+    <div class="kq-label">핵심 질문 · OPENING QUESTION</div>
+    <p>“서로 다른 만기·통화·평가 입력을 가진 채권·주식·옵션을 어떻게 하나의 공통 위험요인 좌표로 매핑하며, 좌표 변환 시 Chain Rule의 2차 항(<code>Delta</code> 항)과 PCA 잔여 위험·데이터 매핑 오류는 어떻게 통제하는가?”</p>
+  </div>
+  <div class="reader-box">
+    <div class="reader-card">
+      <h4>주요 대상 독자</h4>
+      파생·채권 리스크 관리 실무자, 금융 IT 엔진 개발자
+    </div>
+    <div class="reader-card">
+      <h4>선수 지식 및 범위</h4>
+      제1~2장, V02 DV01/Convexity, V03 1차·고차 Greeks 및 다변수 미적분 기초(편미분, 야코비안)를 전제한다.
+    </div>
+  </div>
+  <div class="objectives-box">
+    <h3>이 장의 학습 목표 (Learning Objectives)</h3>
+    <ol class="objectives-grid">
+      <li><span class="obj-n">01</span>평가 엔진 입력변수(<code>u</code>), 시장 호가(<code>x</code>), 공통 위험요인 좌표의 차이와 Chain Rule 변환식(<code>g_x</code>, <code>H_x</code>)을 유도한다.</li>
+      <li><span class="obj-n">02</span>채권 DV01과 손익 gradient(<code>g_y = −DV01</code>), 주식 로그수익률 <code>%</code> 좌표의 <code>Delta</code> Hessian 항, 옵션 Vega와 <code>1 vol pt</code> 스케일을 정확히 변환한다.</li>
+      <li><span class="obj-n">03</span>선형 위험(1차 Gradient)과 비선형 위험(2차 Hessian: 볼록성·Gamma·Vanna·Volga)의 역할을 수치로 구분한다.</li>
+      <li><span class="obj-n">04</span>공분산 PCA vs 상관 PCA의 차이와 데이터 설명 분산이 높아도 손익 누락 분산(<code>σ²_omitted</code>)이 커지는 조건을 설명한다.</li>
+      <li><span class="obj-n">05</span>위험요인 Dictionary, Proxy 매핑, sticky strike vs sticky delta 규약, 정의역 위반(음의 변동성) 통제 절차를 적용한다.</li>
+    </ol>
+  </div>
+  <div class="toc-strip">
+    <strong>이 장의 구성 (Contents)</strong>
+    <div class="toc-grid">
+      <span>3.1 왜 평가변수와 위험요인을 분리해 매핑해야 하는가?</span>
+      <span>3.2 좌표 변환과 Chain Rule (1차·2차 민감도 유도)</span>
+      <span>3.3 민감도 단위·부호 규약과 선형·비선형 위험 매핑</span>
+      <span>3.4 PCA 차원 축소와 누락 위험(`σ²_omitted`)</span>
+      <span>3.5 데이터 매핑 오류, 운영 통제 및 예외 처리</span>
+      <span>3.6 연습문제 및 해설</span>
+      <span>3.7 원천 및 검증 경계</span>
+    </div>
+  </div>
+</section>
+<h2><span class="sec-num">3.1</span>왜 평가변수와 위험요인을 분리해 매핑해야 하는가?</h2>
+<p>금융기관의 전사 리스크 엔진에는 수만 건의 채권, 주식, 스왑, 옵션이 들어 있다. 각 상품의 개별 가격 계산기(Pricing Engine)는 할인계수(Discount Factor), 제로금리(Zero Rate), 내재변동성 격자 노드(Implied Volatility Node) 같은 <strong>내부 평가 입력 <code>u</code></strong>를 받아 공정가치를 반환한다. 반면 시장에서 실제로 호가가 형성되고 시계열 공분산을 추정하며 충격을 부여하는 변수는 스왑 파 금리(Par Rate), 주가 로그수익률, ATM 변동성 포인트 같은 <strong>시장 원시 위험요인 <code>x</code></strong>이다.</p>
+<p><strong>위험 매핑(Risk Mapping)</strong>이란 이처럼 서로 다른 상품의 평가 함수와 민감도를 하나의 공통 위험요인 좌표 <code>x</code> 위로 투영·변환하는 과정이다. 매핑 설계가 부실하면 아무리 정교한 VaR·Monte Carlo 엔진을 써도 엉뚱한 위험을 측정하게 된다. 예컨대 2년·5년·10년 만기 채권이 뒤섞인 포트폴리오를 단일 평균 YTM 좌표 하나에만 매핑하면 커브 기울기(Steepening/Flattening)와 곡률(Butterfly) 위험이 완전히 사라지며, 외가격(OTM) 옵션이 많은 북을 단일 ATM 변동성으로만 표현하면 변동성 스큐(Skew)와 기간구조 위험을 놓치게 된다.</p>
+<h2><span class="sec-num">3.2</span>좌표 변환과 Chain Rule (1차·2차 민감도 유도)</h2>
+<p>시장 위험요인 <code>x</code>가 매핑 함수 <code>u = f(x)</code>를 거쳐 평가 입력 <code>u</code>로 전달될 때, 포트폴리오 가치 <code>V(u(x))</code>의 1차 민감도(Gradient <code>g_x</code>)와 2차 민감도(Hessian <code>H_x</code>)는 다변수 연쇄법칙(Chain Rule)으로 변환된다.</p>
+<ol><li><strong>1차 미분</strong>: <code>∂V/∂x_j = Σ_i (∂V/∂u_i)(∂u_i/∂x_j)</code>이므로 야코비안 행렬 <code>J_ij = ∂u_i/∂x_j</code>를 쓰면 <strong><code>g_x = Jᵀ g_u</code></strong>가 된다.</li><li><strong>2차 미분</strong>: 이를 다시 <code>x_k</code>로 미분하면 곱의 미분법에 의해 평가 함수 자체의 곡률 항 <code>Jᵀ H_u J</code>뿐 아니라 <strong>매핑 함수 <code>f_i</code>의 곡률 항 <code>Σ_i (g_u)_i (∂²f_i / ∂x_j ∂x_k)</code></strong>가 추가로 등장한다.</li></ol>
+<div class="eq-group"><div class="eq-block"><div class="eq-content"><math display="block"><mrow><mi>u</mi><mo>=</mo><mi>f</mi><mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><mo>,</mo><mspace width="1.8em"/><msub><mi>g</mi><mi>x</mi></msub><mo>=</mo><msup><mi>J</mi><mo>⊤</mo></msup><msub><mi>g</mi><mi>u</mi></msub><mo>,</mo><mspace width="1.8em"/><msub><mi>H</mi><mi>x</mi></msub><mo>=</mo><msup><mi>J</mi><mo>⊤</mo></msup><msub><mi>H</mi><mi>u</mi></msub><mi>J</mi><mo>+</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mrow><mo stretchy="false">(</mo><msub><mi>g</mi><mi>u</mi></msub><mo stretchy="false">)</mo></mrow><mi>i</mi></msub><msup><mo>∇</mo><mn>2</mn></msup><msub><mi>f</mi><mi>i</mi></msub></mrow></math></div><div class="eq-num">(3.1)</div></div><div class="eq-notes">- <code>J</code>: 야코비안(Jacobian) 행렬, 원소 <code>J_ij = ∂u_i / ∂x_j</code>.<br>- <code>g_u</code>, <code>H_u</code>: 평가변수 <code>u</code> 기준의 1차·2차 민감도.<br>- <strong>비선형 좌표의 핵심 주의</strong>: <code>H_x</code>의 두 번째 항 <code>Σ (g_u)_i ∇²f_i</code>는 <strong>좌표 변환 <code>f</code>가 선형(<code>∇²f_i = 0</code>)일 때만 사라진다.</strong> 주가 로그수익률 변환 <code>S = S_0 e^{0.01 x}</code>처럼 비선형 변환에서는 1차 민감도(<code>Delta</code>)가 2차 Hessian으로 흘러들어 오므로 절대 생략할 수 없다.<br>- <strong>음함수 커브 보정</strong>: 커브 부트스트래핑처럼 시장 호가 <code>x</code>와 평가 노드 <code>u</code>가 음함수 잔차 <code>F(u, x) = 0</code>으로 연결된 경우, 전미분 <code>F_u du + F_x dx = 0</code>에서 <code>J = −F_u⁻¹ F_x</code>로 시장 호가 민감도를 구한다(V02 참조). 보정 행렬 <code>F_u</code>의 조건수가 나쁘면 민감도가 크게 증폭될 수 있다.</div></div>
+<h2><span class="sec-num">3.3</span>민감도 단위·부호 규약과 선형·비선형 위험 매핑</h2>
+<p>V02(<code>TA-04</code>)와 V03(<code>TA-05</code>)에서 산출한 개별 상품 민감도를 <code>TA-06</code> 공통 3요인 좌표 <code>x = (x_1: YTM bp, x_2: 주식 log %, x_3: vol pt)</code>로 변환할 때는 <strong>단위 스케일, 부호 규약, 그리고 비선형 2차 항</strong>을 정확히 맞춰야 한다.</p>
+<table class="compact-table">
+  <thead><tr><th>위험요인 좌표</th><th>충격 <code>x_j = +1</code>의 의미</th><th>평가변수 변환 <code>u = f(x)</code></th><th>1차 변환 (<code>g_x</code>)</th><th>2차 변환 (<code>H_x</code>) 핵심</th></tr></thead>
+  <tbody>
+    <tr><td><code>x_1</code> (금리)</td><td>YTM <code>+1bp</code> (<code>+0.0001</code>)</td><td><code>y&#x27; = y + 10⁻⁴ x_1</code> (선형)</td><td><code>g_1 = −DV01</code> (부호 반전)</td><td>채권 볼록성 <code>H_11 = 10⁻⁸ ∂²P/∂y²</code></td></tr>
+    <tr><td><code>x_2</code> (주가)</td><td>로그수익률 <code>+1%</code> (<code>+0.01</code>)</td><td><code>S&#x27; = S e^{0.01 x_2}</code> (비선형)</td><td><code>g_2 = 0.01 S Δ</code></td><td><code>10⁻⁴(S²Γ + SΔ)</code> (<strong><code>Delta</code> 항 필수</strong>)</td></tr>
+    <tr><td><code>x_3</code> (변동성)</td><td>변동성 <code>+1 vol pt</code> (<code>+0.01</code>)</td><td><code>σ&#x27; = σ + 0.01 x_3</code> (선형)</td><td><code>g_3 = 0.01 ν</code> (<code>Vega × 0.01</code>)</td><td><code>H_33 = 10⁻⁴ Volga</code>, <code>H_23 = 10⁻⁴ S · Vanna</code></td></tr>
+  </tbody>
+</table>
+<p>주가 로그수익률 좌표 <code>S(x_2) = S_0 e^{0.01 x_2}</code>에서 2차 항이 유도되는 과정은 명확하다. <code>∂S/∂x_2 = 0.01 S</code>이므로 이를 한 번 더 <code>x_2</code>로 미분하면 <code>∂²S/∂x_2² = 0.01 (∂S/∂x_2) = 10⁻⁴ S</code>가 된다. 따라서 선형 현물 주식(<code>Γ = 0, Δ = 1</code>)조차도 로그수익률 좌표에서는 <code>H_22 = 10⁻⁴ S &gt; 0</code>의 양의 곡률(지수함수 <code>e^{0.01x}</code>의 볼록성)을 가지며, 옵션에서는 <code>S²Γ</code>에 <strong><code>SΔ</code> 항이 반드시 더해져야</strong> 한다.</p>
+<div class="eq-block"><div class="eq-content"><math display="block"><mrow><msub><mi>V</mi><msub><mi>x</mi><mn>2</mn></msub></msub><mo>=</mo><mn>0.01</mn><mi>S</mi><mi>Δ</mi><mo>,</mo><mspace width="1.8em"/><msub><mi>V</mi><mrow><msub><mi>x</mi><mn>2</mn></msub><msub><mi>x</mi><mn>2</mn></msub></mrow></msub><mo>=</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>4</mn></mrow></msup><mrow><mo stretchy="false">(</mo><mrow><msup><mi>S</mi><mn>2</mn></msup><mi>Γ</mi><mo>+</mo><mi>S</mi><mi>Δ</mi></mrow><mo stretchy="false">)</mo></mrow><mo>,</mo><mspace width="1.8em"/><msub><mi>V</mi><mrow><msub><mi>x</mi><mn>2</mn></msub><msub><mi>x</mi><mn>3</mn></msub></mrow></msub><mo>=</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>4</mn></mrow></msup><mi>S</mi><mi mathvariant="normal">Vanna</mi></mrow></math></div><div class="eq-num">(3.2)</div></div>
+<figure>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 225" width="680" height="225" role="img" aria-label="그림 3.1 위험요인 매핑 흐름">
+  <title>그림 3.1 위험요인 매핑 흐름</title>
+  <desc>그림 3.1 위험요인 매핑 흐름</desc>
+  <defs>
+    <pattern id="hatchTeal" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#0E6B6E" stroke-width="1.4" stroke-opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchAmber" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B56A1C" stroke-width="1.4" stroke-opacity="0.5"/>
+    </pattern>
+    <pattern id="hatchRed" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#A62626" stroke-width="1.5" stroke-opacity="0.45"/>
+    </pattern>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13.5px; font-weight:700; fill:#162A45; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:10px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:9.3px; font-weight:700; fill:#162A45; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:10px; font-weight:600; fill:#162A45; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.8px; font-weight:700; fill:#FFFFFF !important; }
+      .halo { paint-order:stroke fill; stroke:#FFFFFF; stroke-width:3px; stroke-linejoin:round; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="680" height="225" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="20" y="24" class="t-title">그림 3.1 · 평가변수(u) → 공통 위험요인(x) 매핑과 Chain Rule 변환</text>
+<text x="20" y="40" class="t-sub">g_x = Jᵀ g_u · H_x = Jᵀ H_u J + Σ (g_u)_i ∇²f_i · 비선형 변환(S=S₀e^{0.01x})에서는 Delta 2차 항 필수</text>
+<rect x="20" y="62" width="195" height="112" rx="6" fill="#FAFBFD" stroke="#162A45" stroke-width="1.6"/>
+<rect x="20" y="62" width="195" height="28" rx="5" fill="#162A45"/>
+<text x="117.5" y="80" text-anchor="middle" class="t-inv">원시 위험요인 x</text>
+<text x="117.5" y="114" text-anchor="middle" class="t-val">x₁: YTM bp (+1bp)</text>
+<text x="117.5" y="135" text-anchor="middle" class="t-val">x₂: 주식 log % (+1%)</text>
+<text x="117.5" y="156" text-anchor="middle" class="t-val">x₃: 변동성 vol pt (+1pt)</text>
+<line x1="219" y1="118.0" x2="236" y2="118.0" stroke="#475569" stroke-width="1.8"/>
+<polygon points="233,114.0 240,118.0 233,122.0" fill="#475569"/>
+<rect x="242" y="62" width="195" height="112" rx="6" fill="#FAFBFD" stroke="#0E6B6E" stroke-width="1.6"/>
+<rect x="242" y="62" width="195" height="28" rx="5" fill="#0E6B6E"/>
+<text x="339.5" y="80" text-anchor="middle" class="t-inv">좌표 매핑 u = f(x)</text>
+<text x="339.5" y="114" text-anchor="middle" class="t-val">y = 0.05 + 10⁻⁴ x₁</text>
+<text x="339.5" y="135" text-anchor="middle" class="t-val">S = 100·exp(0.01 x₂)</text>
+<text x="339.5" y="156" text-anchor="middle" class="t-val">σ = 0.20 + 0.01 x₃</text>
+<line x1="441" y1="118.0" x2="458" y2="118.0" stroke="#475569" stroke-width="1.8"/>
+<polygon points="455,114.0 462,118.0 455,122.0" fill="#475569"/>
+<rect x="464" y="62" width="195" height="112" rx="6" fill="#FAFBFD" stroke="#B56A1C" stroke-width="1.6"/>
+<rect x="464" y="62" width="195" height="28" rx="5" fill="#B56A1C"/>
+<text x="561.5" y="80" text-anchor="middle" class="t-inv">포트폴리오 민감도 (g, H)</text>
+<text x="561.5" y="114" text-anchor="middle" class="t-val">g_y = −DV01 = −42,098</text>
+<text x="561.5" y="135" text-anchor="middle" class="t-val">g_x2 = +205,869</text>
+<text x="561.5" y="156" text-anchor="middle" class="t-val">g_x3 = +3,790</text>
+<rect x="20" y="190" width="639" height="24" rx="4" fill="#E8EEF5" stroke="#CBD5E1"/>
+<text x="340" y="206" text-anchor="middle" class="t-ax">주의: 옵션 연속금리 r=5%와 배당 q=2%는 교육 참고자료 사례에서 고정 · 채권 YTM과 동일 금리 커브로 자동 결합하지 않음</text>
+</svg>
+<figcaption>위험요인 좌표 매핑 파이프라인 및 단위·부호 변환</figcaption>
+</figure>
+<div class="example-box"><div class="example-header"></div><div class="example-body"><p><strong>예제 3.1 — 교육 참고자료 공통 포트폴리오 Gradient &amp; Hessian 전수 검산</strong></p><p>- <strong>입력 포지션</strong>: 5년 4% 고정금리채 1단위(<code>YTM=5%</code>), 주식 200,000주(<code>S=100</code>), 유럽형 콜옵션 10,000개(<code>S=K=100, T=1, r=5%, q=2%, σ=20%</code>).</p><p>- <strong>단위당 옵션 Greeks</strong>: <code>d₁=0.25, d₂=0.05</code>, <code>Δ=0.586851</code>, <code>Γ=0.018951</code>, <code>ν=37.901158</code>, <code>Vanna=−0.094753</code>, <code>Volga=2.368822</code>.</p><p>- <strong>1차 선형 민감도 <code>g</code> (손익 기준, 원/좌표단위)</strong>:</p><p>  - <code>g_1 (YTM +1bp)</code> = <strong><code>−42,097.97원</code></strong> (<code>DV01 = +42,097.97원</code>의 부호 반전)</p><p>  - <code>g_2 (주식 +1 log %)</code> = 주식 <code>200,000×100×0.01</code> + 옵션 <code>10,000×0.586851×100×0.01</code> = <code>200,000.00 + 5,868.51</code> = <strong><code>+205,868.51원</code></strong></p><p>  - <code>g_3 (변동성 +1 vol pt)</code> = <code>10,000×37.901158×0.01</code> = <strong><code>+3,790.12원</code></strong></p><p>- <strong>2차 비선형 민감도 <code>H</code> (원/좌표단위²)</strong>:</p><p>  - <code>H_11</code> (채권 볼록성) = <strong><code>+23.4129원</code></strong></p><p>  - <code>H_22</code> (주가 2차) = 주식 <code>2,000.00</code> + 옵션 <code>(189.51 + 58.69)</code> = <strong><code>+2,248.19원</code></strong> (<code>Delta</code> 항 <code>58.69원</code> 누락 시 옵션 곡률의 <code>23.6%</code>가 증발!)</p><p>  - <code>H_23 = H_32</code> (주가–변동성 교차 Vanna) = <code>10,000×(−0.094753)×100×10⁻⁴</code> = <strong><code>−9.4753원</code></strong></p><p>  - <code>H_33</code> (변동성 볼록성 Volga) = <code>10,000×2.368822×10⁻⁴</code> = <strong><code>+2.3688원</code></strong></p><p>- <strong>독립 중앙차분 검산</strong>: <code>h = 0.01</code> 유한차분(<code>gradient_fd</code>, <code>hessian_fd</code>)과 해석적 값의 상대 오차가 <code>10⁻⁵</code> 이하로 완전 일치한다.</p></div></div>
+<figure>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 260" width="680" height="260" role="img" aria-label="그림 3.2 Gradient 및 Hessian 분해">
+  <title>그림 3.2 Gradient 및 Hessian 분해</title>
+  <desc>그림 3.2 Gradient 및 Hessian 분해</desc>
+  <defs>
+    <pattern id="hatchTeal" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#0E6B6E" stroke-width="1.4" stroke-opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchAmber" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B56A1C" stroke-width="1.4" stroke-opacity="0.5"/>
+    </pattern>
+    <pattern id="hatchRed" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#A62626" stroke-width="1.5" stroke-opacity="0.45"/>
+    </pattern>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13.5px; font-weight:700; fill:#162A45; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:10px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:9.3px; font-weight:700; fill:#162A45; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:10px; font-weight:600; fill:#162A45; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.8px; font-weight:700; fill:#FFFFFF !important; }
+      .halo { paint-order:stroke fill; stroke:#FFFFFF; stroke-width:3px; stroke-linejoin:round; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="680" height="260" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="24" y="24" class="t-title">그림 3.2 · Gradient(1차) 및 로그수익률 좌표 Hessian H₂₂(2차) 분해</text>
+<text x="24" y="40" class="t-sub">주식 200,000주 + 유럽형 콜 10,000개 (S=K=100, T=1, r=5%, q=2%, σ=20%) · 단위: 원/좌표단위</text>
+<text x="24" y="68" class="t-lbl">1차 민감도 Gradient (g_i)</text>
+<text x="155" y="92" text-anchor="end" class="t-ax">채권 YTM (+1bp)</text>
+<rect x="227.6" y="80" width="57.4" height="16" rx="2" fill="#A62626"/>
+<text x="221.6" y="92" text-anchor="end" class="t-val halo">-42,097.97</text>
+<text x="155" y="116" text-anchor="end" class="t-ax">주식 현물 (+1 log%)</text>
+<rect x="285.0" y="104" width="272.7" height="16" rx="2" fill="#162A45"/>
+<text x="563.7" y="116" text-anchor="start" class="t-val halo">+200,000.00</text>
+<text x="155" y="140" text-anchor="end" class="t-ax">옵션 Delta (+1 log%)</text>
+<rect x="285.0" y="128" width="8.0" height="16" rx="2" fill="#0E6B6E"/>
+<text x="299.0" y="140" text-anchor="start" class="t-val halo">+5,868.51</text>
+<text x="155" y="164" text-anchor="end" class="t-ax">옵션 Vega (+1 vol pt)</text>
+<rect x="285.0" y="152" width="5.2" height="16" rx="2" fill="#B56A1C"/>
+<text x="296.2" y="164" text-anchor="start" class="t-val halo">+3,790.12</text>
+<line x1="285" y1="74" x2="285" y2="178" stroke="#162A45" stroke-width="1.2"/>
+<text x="24" y="202" class="t-lbl">옵션 10,000개 H₂₂ 항별 분해 (합계 248.19원/log%² · Chain Rule 2차 항 검증)</text>
+<rect x="24" y="212" width="473.4" height="28" rx="3" fill="#0E6B6E"/>
+<rect x="497.4" y="212" width="146.6" height="28" rx="3" fill="#B56A1C"/>
+<text x="260.7" y="230" text-anchor="middle" class="t-inv">Gamma 항: 189.51원 (76.4%)</text>
+<text x="570.7" y="230" text-anchor="middle" class="t-inv">Delta 항: 58.69원 (23.6%)</text>
+</svg>
+<figcaption>Gradient 구성요소 및 Hessian 항별(Gamma vs Delta) 분해</figcaption>
+</figure>
+<div class="callout warn"><span class="callout-title"></span><p><strong>금리 위험요인 분리 명시</strong>: <code>TA-06</code> 공통 사례에서 옵션의 연속무위험금리(<code>r=5%</code>)와 배당수익률(<code>q=2%</code>)은 <strong>고정</strong>되어 있으며, 채권 YTM(<code>5%</code>) 충격과 자동 결합되지 않는다. 실제 통합 금리 커브 위험을 측정하려면 채권 현금흐름과 옵션 할인 커브를 모두 동일한 시장 금리 호가에 매핑해야 한다.</p></div>
+<h2><span class="sec-num">3.4</span>PCA 차원 축소와 누락 위험(<code>σ²_omitted</code>)</h2>
+<p>금리 커브가 15~20개 만기 노드를 가질 때 고차원 공분산을 그대로 다루는 대신, 고유분해 <code>Σ = QΛQᵀ</code>의 상위 <code>k</code>개 직교 주성분만 유지하면 차원을 줄일 수 있다. 금리 시장에서는 흔히 첫 3개 주성분이 <strong>Level(평행이동)·Slope(기울기)·Curvature(곡률)</strong>와 유사하게 나타나지만, 모든 표본과 자산군에서 항상 그렇게 해석되는 것은 아니다. 고유벡터의 부호는 임의이며 두 고유값이 근접하면 방향 자체가 표본에 따라 불안정하게 회전한다.</p>
+<div class="eq-group"><div class="eq-block"><div class="eq-content"><math display="block"><mrow><mi>f</mi><mo>=</mo><msubsup><mi>Q</mi><mi>k</mi><mo>⊤</mo></msubsup><mi>x</mi><mo>,</mo><mspace width="1.8em"/><msub><mi>g</mi><mi>f</mi></msub><mo>=</mo><msubsup><mi>Q</mi><mi>k</mi><mo>⊤</mo></msubsup><msub><mi>g</mi><mi>x</mi></msub><mo>,</mo><mspace width="1.8em"/><msubsup><mi>σ</mi><mtext>omitted</mtext><mn>2</mn></msubsup><mo>=</mo><munder><mo>∑</mo><mrow><mi>i</mi><mo>&gt;</mo><mi>k</mi></mrow></munder><msub><mi>λ</mi><mi>i</mi></msub><msup><mrow><mo stretchy="false">(</mo><mrow><msubsup><mi>q</mi><mi>i</mi><mo>⊤</mo></msubsup><msub><mi>g</mi><mi>x</mi></msub></mrow><mo stretchy="false">)</mo></mrow><mn>2</mn></msup></mrow></math></div><div class="eq-num">(3.3)</div></div><div class="eq-notes">- <code>Q_k</code>: 상위 <code>k</code>개 고유벡터 열행렬(<code>d × k</code>).<br>- <strong>공분산 PCA vs 상관 PCA</strong>: 서로 다른 단위(<code>bp</code>, <code>%</code>, <code>vol pt</code>)가 섞인 공분산 행렬에 PCA를 그대로 적용하면 분산 숫자가 큰 좌표(<code>YTM bp</code>, <code>36.0</code>)가 제1주성분을 독점한다(<code>TA-06</code>에서 PC1 데이터 설명률 <code>94.82%</code>, <code>λ₁ = 36.1092</code>). 반면 단위와 무관하게 동조 구조를 보려면 표준화된 상관행렬 <code>R</code>로 PCA를 수행해야 한다.<br>- <strong>손익 설명력 함정</strong>: 데이터 설명 분산 비중 <code>(λ_1+…+λ_k) / Σλ_i</code>가 <code>95%</code>에 육박하더라도, 포트폴리오가 버려진 작은 고유값 방향(<code>q<sub>i</sub></code>)에 큰 노출을 걸고 있으면 <strong>실제 손익 분산의 상당 부분을 놓친다.</strong> 실제로 <code>TA-06</code> 공통 포트폴리오에서 PC1은 위험요인 데이터 분산의 <code>94.82%</code>를 설명하지만, 포트폴리오 손익 분산 비중은 PC1 <code>64.68%</code>·PC2 <code>33.08%</code>·PC3 <code>2.24%</code>로 분포한다. 즉, PC1만 유지하면 <strong>PC2+PC3 합산 손익 분산의 <code>35.32%</code>(<code>33.08% + 2.24%</code>)가 누락</strong>된다! 따라서 PCA 유지 차원은 <em>데이터 설명력</em>과 <em>포트폴리오 손익 누락률(<code>σ²_omitted / σ²_total</code>)</em>을 반드시 동시에 점검해야 한다.</div></div>
+<figure>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 255" width="680" height="255" role="img" aria-label="그림 3.3 PCA 설명 분산 vs 손익 분산">
+  <title>그림 3.3 PCA 설명 분산 vs 손익 분산</title>
+  <desc>그림 3.3 PCA 설명 분산 vs 손익 분산</desc>
+  <defs>
+    <pattern id="hatchTeal" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#0E6B6E" stroke-width="1.4" stroke-opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchAmber" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B56A1C" stroke-width="1.4" stroke-opacity="0.5"/>
+    </pattern>
+    <pattern id="hatchRed" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#A62626" stroke-width="1.5" stroke-opacity="0.45"/>
+    </pattern>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13.5px; font-weight:700; fill:#162A45; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:10px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:9.3px; font-weight:700; fill:#162A45; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:10px; font-weight:600; fill:#162A45; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.8px; font-weight:700; fill:#FFFFFF !important; }
+      .halo { paint-order:stroke fill; stroke:#FFFFFF; stroke-width:3px; stroke-linejoin:round; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="680" height="255" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="64" y="22" class="t-title">그림 3.3 · PCA 데이터 설명 분산 vs 포트폴리오 손익 분산 비중 (교육 참고자료 Σ)</text>
+<text x="64" y="37" class="t-sub">PC1은 데이터 분산의 94.82%를 설명하나, PC1만 유지 시 손익 분산 35.32%(PC2 33.08% + PC3 2.24%)가 누락됨</text>
+<line x1="64" y1="207.0" x2="650" y2="207.0" stroke="#DCE4EC"/>
+<text x="56" y="210.0" text-anchor="end" class="t-ax">0%</text>
+<line x1="64" y1="169.1" x2="650" y2="169.1" stroke="#DCE4EC"/>
+<text x="56" y="172.1" text-anchor="end" class="t-ax">25%</text>
+<line x1="64" y1="131.3" x2="650" y2="131.3" stroke="#DCE4EC"/>
+<text x="56" y="134.3" text-anchor="end" class="t-ax">50%</text>
+<line x1="64" y1="93.4" x2="650" y2="93.4" stroke="#DCE4EC"/>
+<text x="56" y="96.4" text-anchor="end" class="t-ax">75%</text>
+<line x1="64" y1="55.6" x2="650" y2="55.6" stroke="#DCE4EC"/>
+<text x="56" y="58.6" text-anchor="end" class="t-ax">100%</text>
+<rect x="111.7" y="63.4" width="46" height="143.6" rx="2" fill="#162A45"/>
+<text x="134.7" y="58.4" text-anchor="middle" class="t-val halo">94.8%</text>
+<rect x="165.7" y="109.1" width="46" height="97.9" rx="2" fill="#B56A1C"/>
+<text x="188.7" y="104.1" text-anchor="middle" class="t-val halo">64.7%</text>
+<text x="161.7" y="223" text-anchor="middle" class="t-lbl">PC1 (λ=36.11)</text>
+<rect x="307.0" y="200.7" width="46" height="6.3" rx="2" fill="#162A45"/>
+<text x="330.0" y="195.7" text-anchor="middle" class="t-val halo">4.2%</text>
+<rect x="361.0" y="156.9" width="46" height="50.1" rx="2" fill="#B56A1C"/>
+<text x="384.0" y="151.9" text-anchor="middle" class="t-val halo">33.1%</text>
+<text x="357.0" y="223" text-anchor="middle" class="t-lbl">PC2 (λ=1.59)</text>
+<rect x="502.3" y="205.5" width="46" height="1.5" rx="2" fill="#162A45"/>
+<text x="525.3" y="200.5" text-anchor="middle" class="t-val halo">1.0%</text>
+<rect x="556.3" y="203.6" width="46" height="3.4" rx="2" fill="#B56A1C"/>
+<text x="579.3" y="198.6" text-anchor="middle" class="t-val halo">2.2%</text>
+<text x="552.3" y="223" text-anchor="middle" class="t-lbl">PC3 (λ=0.38)</text>
+<line x1="64" y1="207" x2="650" y2="207" stroke="#162A45" stroke-width="1.2"/>
+<rect x="78" y="233" width="11" height="11" rx="2" fill="#162A45"/><text x="94" y="242" class="t-ax">데이터 설명 분산 (%)</text>
+<rect x="248" y="233" width="11" height="11" rx="2" fill="#B56A1C"/><text x="264" y="242" class="t-ax">포트폴리오 손익 분산 (%)</text>
+</svg>
+<figcaption>교육 참고자료 3요인 PCA 데이터 설명 분산 vs 포트폴리오 손익 분산 기여 비교</figcaption>
+</figure>
+<h2><span class="sec-num">3.5</span>데이터 매핑 오류, 운영 통제 및 예외 처리</h2>
+<p>실제 금융 전산에서 리스크 산출 오차의 상당 부분은 수학 공식이 아니라 <strong>데이터 매핑 단계</strong>에서 발생한다. 다음 네 가지 통제 절차를 표준 운영 규칙으로 둔다.</p>
+<ul><li><strong>위험요인 Dictionary 관리</strong>: 모든 위험요인에 대해 통화, 만기 노드(tenors), 호가 유형(quote type), 충격 유형(가법/승법/로그), 단위, 시계열 출처, Proxy fallback 규칙을 중앙 메타데이터로 관리한다.</li><li><strong>Proxy Mapping과 베이시스 위험</strong>: 직접 시계열이 없는 신흥국·비유동 종목에 유사 지수나 섹터 Proxy를 연결할 때는 반드시 <strong>잔여 베이시스 위험(residual basis risk)</strong>을 별도로 기록·모니터링한다.</li><li><strong>옵션 변동성 표면 규약</strong>: 기초자산이 움직일 때 내재변동성을 행사가 고정으로 읽을지(<code>sticky strike</code>) 머니니스 고정으로 읽을지(<code>sticky delta</code>) 사전에 결정하고, 시나리오 재평가와 헤지 민감도 산출 전반에 일관 적용한다.</li><li><strong>정의역 위반 은폐 금지</strong>: 가법 변동성 충격으로 <code>σ ≤ 0</code>이 발생하거나 금리 충격으로 <code>y ≤ −1</code>이 될 때 조용히 하한값으로 잘라내는(<code>clamp</code>) 방식은 분포의 꼬리를 인위적으로 찌그러뜨린다. <code>TA-06</code> 코드는 <code>assert</code>/예외로 위반을 즉시 노출해 무효 시나리오가 은폐되지 않게 한다.</li></ul>
+<h3>금융 IT 실전 장애 진단표</h3>
+<table class="compact-table">
+  <thead><tr><th>장애 유형</th><th>잘못된 구현 패턴</th><th>발생 영향 (기준 사례)</th><th>통제 기준</th></tr></thead>
+  <tbody>
+    <tr><td>DV01 부호 혼동</td><td><code>g_1 = +DV01</code> 대입</td><td>채권 손실 방향 반전·헤지 역전</td><td><code>g_y = −DV01</code> 명시 검증</td></tr>
+    <tr><td>Vega 스케일 오류</td><td><code>1 vol pt</code>에 Vega 그대로 곱함</td><td>변동성 위험 <strong>100배</strong> 과대계상</td><td>단위당(<code>×0.01</code>) 변환 강제</td></tr>
+    <tr><td>로그좌표 Delta 누락</td><td><code>H_xx = 10⁻⁴ S² Γ</code>만 계산</td><td>옵션 <code>H_22</code>에서 <code>248.19→189.51</code> 누락</td><td>Chain Rule <code>10⁻⁴ SΔ</code> 포함</td></tr>
+    <tr><td>PCA 맹신</td><td>데이터 설명력 95%만으로 절단</td><td>PC1 절단 시 손익 분산 <code>35.32%</code> 누락</td><td>손익 분산 누락률 동시 점검</td></tr>
+    <tr><td>무음 clamp</td><td><code>σ = max(σ, 0.001)</code> 은폐</td><td>변동성 급락 꼬리 분포 왜곡</td><td>위반 건수 로그·오류 노출</td></tr>
+  </tbody>
+</table>
+<h2><span class="sec-num">3.6</span>연습문제 및 해설</h2>
+<p><strong>문제 1 (단위 변환)</strong> — 옵션 10,000개의 단위당 Vega가 <code>37.901158</code>(소수 1.0 기준)일 때, 변동성 <code>1 vol pt</code>(+1%p) 상승에 대한 손익 1차 민감도 <code>g_3</code>를 구하라.</p>
+<ul><li><strong>해설</strong>: <code>1 vol pt = 0.01</code>이므로 <code>g_3 = 10,000 × 37.901158 × 0.01 = 3,790.12원/vol pt</code>이다.</li></ul>
+<p><strong>문제 2 (Chain Rule)</strong> — 주가 로그수익률 <code>%</code> 좌표 <code>S(x) = S_0 e^{0.01 x}</code>에서 <code>V(S(x))</code>의 2차 미분 <code>∂²V/∂x²</code>에 <code>SΔ</code> 항이 등장하는 이유를 설명하고, <code>S=100, Δ=0.586851, Γ=0.018951</code>일 때 옵션 10,000개의 <code>H_22</code>를 구하라.</p>
+<ul><li><strong>해설</strong>: <code>∂S/∂x = 0.01 S</code>가 상수가 아니라 <code>x</code>의 함수이므로 <code>∂²S/∂x² = 0.0001 S ≠ 0</code>이다. 따라서 <code>H_22 = 10,000 × 10⁻⁴ × (100² × 0.018951 + 100 × 0.586851) = 189.51 + 58.69 = 248.19원</code>이다(주식 200,000주 <code>2,000.00원</code> 합산 시 <code>2,248.19원</code>).</li></ul>
+<p><strong>문제 3 (PCA 함정)</strong> — 어떤 커브 공분산에서 제3주성분(곡률)의 데이터 설명 분산 비중이 <code>1%</code>뿐이다. 만약 포트폴리오가 2년/10년 매도, 5년 매수(버터플라이)로 곡률 방향에만 노출되어 있다면 PCA 2요인 축소 시 어떤 문제가 생기는가?</p>
+<ul><li><strong>해설</strong>: 상위 2요인(Level, Slope)에 대한 노출은 <code>0</code>에 가깝고 제3요인에 노출이 집중되어 있어, 데이터 설명 분산이 99%라도 <strong>포트폴리오 손익 분산의 대부분이 <code>σ²_omitted</code>로 누락</strong>된다.</li></ul>
+<div class="summary-box"><h3></h3><ul><li><strong>제3장 요약</strong>: 정확한 위험 매핑은 <strong>단위·부호 통일(<code>g_y=−DV01</code>, <code>Vega×0.01</code>)</strong>, <strong>비선형 좌표의 Chain Rule 2차 항 보존</strong>, <strong>PCA 손익 설명력 검증</strong>, 그리고 <strong>정의역 위반 무음 은폐 금지</strong>에서 완성된다. 제4장에서는 공통 좌표 위에서 산출한 손실 분포의 대표 지표인 Value at Risk(VaR)의 수학적 정의를 배운다.</li></ul></div>
+<h2><span class="sec-num">3.7</span>원천 및 검증 경계</h2>
+<ul><li><strong>주 원천</strong>: <code>교육 참고자료-deep/M03-risk-factor-mapping.md</code> (<code>v1.0-deep</code>, <code>dedc9e5f...</code>).</li><li><strong>연계</strong>: <code>TA-04</code>(채권 커브/DV01), <code>TA-05</code>(옵션 Greeks), <code>교육 참고자료 M11</code>(통합 좌표).</li><li><strong>한계</strong>: 옵션 <code>r, q</code>와 채권 YTM은 별도 좌표로 분리되어 있으며, 실제 통합 커브 부트스트래핑·변동성 표면 보정은 본 장 예시 범위 밖이다.</li></ul>
+</body>
+</html>

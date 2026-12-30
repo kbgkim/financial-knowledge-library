@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 294" width="760" height="294" role="img" aria-labelledby="t d">
+  <title id="t">만기 수렴과 전산 수익률 대사</title><desc id="d">일정 YTM -1%, 3%, 4%, 5% 채권의 만기 수렴 궤적 및 전산 수익률 수렴 검증 기준</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", sans-serif; fill: #1D2B3A; }
+    .mono { font-family: "DejaVu Sans Mono", "Cascadia Mono", Consolas, monospace; }
+    .title { font-size: 13.5px; font-weight: 700; fill: #162A45; }
+    .sub { font-size: 10.5px; fill: #556575; }
+    .label { font-size: 11px; font-weight: 600; }
+    .small { font-size: 10px; fill: #556575; }
+    .axis { font-size: 10.5px; fill: #556575; }
+    .inv { fill: #FFFFFF !important; }
+    .c-teal { fill: #0E6B6E !important; }
+    .c-amber { fill: #A65E14 !important; }
+    .c-crimson { fill: #9E2A2B !important; }
+    .c-slate { fill: #3A5A78 !important; }
+    .c-navy { fill: #162A45 !important; }
+    .halo { paint-order: stroke; stroke: #FAFBFD; stroke-width: 4.5px; stroke-linejoin: round; }
+  </style>
+  <rect x="0.5" y="0.5" width="759" height="293" rx="6" fill="#FAFBFD" stroke="#DCE4EC"/>
+  <text x="24" y="27" class="title">그림 5.6 일정 YTM 조건의 만기 수렴(Pull-to-Par) 궤적 및 전산 수익률 검증 기준</text>
+  <text x="24" y="44" class="sub">YTM이 불변이고 부도가 없다는 가정 하에 할증·할인·음금리 채권의 Clean Price는 만기 접근 시 모두 액면(1억 원)으로 수렴한다</text>
+  <line x1="72" y1="203.3" x2="722" y2="203.3" stroke="#DCE4EC"/>
+  <text x="64" y="207.3" text-anchor="end" class="axis mono">95</text>
+  <line x1="72" y1="182.2" x2="722" y2="182.2" stroke="#3A5A78" stroke-dasharray="4 3"/>
+  <text x="64" y="186.2" text-anchor="end" class="axis mono">100</text>
+  <line x1="72" y1="140.0" x2="722" y2="140.0" stroke="#DCE4EC"/>
+  <text x="64" y="144.0" text-anchor="end" class="axis mono">110</text>
+  <line x1="72" y1="97.8" x2="722" y2="97.8" stroke="#DCE4EC"/>
+  <text x="64" y="101.8" text-anchor="end" class="axis mono">120</text>
+  <text x="72.0" y="232" text-anchor="middle" class="axis">잔존 5년</text>
+  <text x="202.0" y="232" text-anchor="middle" class="axis">잔존 4년</text>
+  <text x="332.0" y="232" text-anchor="middle" class="axis">잔존 3년</text>
+  <text x="462.0" y="232" text-anchor="middle" class="axis">잔존 2년</text>
+  <text x="592.0" y="232" text-anchor="middle" class="axis">잔존 1년</text>
+  <text x="722.0" y="232" text-anchor="middle" class="axis">잔존 0년</text>
+  <line x1="72" y1="216" x2="722" y2="216" stroke="#162A45"/><line x1="72" y1="64" x2="72" y2="216" stroke="#162A45"/>
+  <polyline points="72.0,73.4 202.0,95.6 332.0,117.6 462.0,139.4 592.0,160.9 722.0,182.2" fill="none" stroke="#9E2A2B" stroke-width="2.4"/>
+  <text x="82" y="66.4" class="small mono halo" style="fill:#9E2A2B;font-weight:700">YTM −1% (125.77→100M)</text>
+  <polyline points="72.0,162.9 202.0,166.5 332.0,170.3 462.0,174.1 592.0,178.1 722.0,182.2" fill="none" stroke="#0E6B6E" stroke-width="2.4"/>
+  <text x="82" y="155.9" class="small mono halo" style="fill:#0E6B6E;font-weight:700">YTM 3% (104.58→100M)</text>
+  <polyline points="72.0,182.2 202.0,182.2 332.0,182.2 462.0,182.2 592.0,182.2 722.0,182.2" fill="none" stroke="#3A5A78" stroke-width="2.4"/>
+  <text x="82" y="176.2" class="small mono halo" style="fill:#3A5A78;font-weight:700">YTM 4% (액면 100M)</text>
+  <polyline points="72.0,200.5 202.0,197.2 332.0,193.7 462.0,190.1 592.0,186.2 722.0,182.2" fill="none" stroke="#A65E14" stroke-width="2.4"/>
+  <text x="82" y="213.5" class="small mono halo" style="fill:#A65E14;font-weight:700">YTM 5% (95.67→100M)</text>
+  <rect x="24" y="244" width="712" height="38" rx="4" fill="#FFFFFF" stroke="#162A45"/>
+  <text x="380" y="260" text-anchor="middle" class="small mono c-navy" font-weight="700">대사 기준: ① |P(ŷ)−P*| ≤ 1e-5원 &amp; Δy ≤ 1e-13   ② Newton+이분법 하이브리드   ③ 미포착·수치실패·부존재 분리</text>
+  <text x="380" y="275" text-anchor="middle" class="small">※ Pull-to-Par는 시장 금리 변동·신용 이벤트 발생 시 성립하지 않으며, 가격 민감도(Modified Duration = −P'/P, DV01, Convexity) 상세는 V02 범위</text>
+</svg>

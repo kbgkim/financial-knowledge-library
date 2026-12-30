@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" width="760" height="310">
+
+<style>
+  text { font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #0F172A; }
+  .title { font-size: 13.5px; font-weight: 700; fill: #13294B; }
+  .sub { font-size: 10.2px; fill: #64748B; }
+  .lbl { font-size: 10.5px; font-weight: 600; fill: #13294B; }
+  .sm { font-size: 9.5px; fill: #334E68; }
+  .xs { font-size: 8.6px; fill: #64748B; }
+  .mono { font-family: 'DejaVu Sans Mono', Consolas, monospace; font-size: 9.2px; fill: #13294B; }
+  .inv { fill: #FFFFFF !important; }
+  .halo { paint-order: stroke; stroke: #FFFFFF; stroke-width: 3.5px; stroke-linejoin: round; }
+</style>
+
+<rect x="0" y="0" width="760" height="310" fill="#FFFFFF" rx="4"/>
+
+    <text x="20" y="24" class="title">동일 기준채 조건별(Case A/B/C/D) 평가가격 비교 및 평가가–시장가 차이 원인</text>
+    <text x="20" y="40" class="sub">좌: 할인 체계·평가일·지급주기에 따른 6가지 평가가격 비교 · 우: 모형 평가가와 시장 체결가 괴리 5대 분석 축</text>
+
+    <rect x="20" y="48" width="408" height="218" fill="#F8FAFC" stroke="#CBD5E1" rx="4"/>
+    <text x="32" y="70" class="xs" style="fill:#13294B;font-weight:700;">Case A: 단일 YTM 5% (1/15)</text><text x="415" y="70" text-anchor="end" class="xs">기준 (0원)</text><rect x="32" y="74" width="95.0" height="16" fill="#13294B" rx="3"/><text x="38" y="85.5" class="xs inv" style="font-weight:700;">95,670,523.33원</text><text x="32" y="102" class="xs" style="fill:#334E68;font-weight:700;">Case C Clean (4/15, 30E/360)</text><text x="415" y="102" text-anchor="end" class="xs">+174,091.09원</text><rect x="32" y="106" width="118.2" height="16" fill="#334E68" rx="3"/><text x="38" y="117.5" class="xs inv" style="font-weight:700;">95,844,614.42원</text><text x="32" y="134" class="xs" style="fill:#6D28D9;font-weight:700;">Case D: 반기채 YTM 5% 유효</text><text x="415" y="134" text-anchor="end" class="xs">+213,833.52원</text><rect x="32" y="138" width="123.8" height="16" fill="#6D28D9" rx="3"/><text x="38" y="149.5" class="xs inv" style="font-weight:700;">95,884,356.85원</text><text x="32" y="166" class="xs" style="fill:#0E7490;font-weight:700;">Case B: Spot 3~5% (1/15)</text><text x="415" y="166" text-anchor="end" class="xs">+343,966.74원</text><rect x="32" y="170" width="142.0" height="16" fill="#0E7490" rx="3"/><text x="38" y="181.5" class="xs inv" style="font-weight:700;">96,014,490.07원</text><text x="32" y="198" class="xs" style="fill:#15803D;font-weight:700;">Case D: 반기채 Spot Log-DF</text><text x="415" y="198" text-anchor="end" class="xs">+557,644.81원</text><rect x="32" y="202" width="171.9" height="16" fill="#15803D" rx="3"/><text x="38" y="213.5" class="xs inv" style="font-weight:700;">96,228,168.14원</text><text x="32" y="230" class="xs" style="fill:#B45309;font-weight:700;">Case C Dirty (4/15, AI 포함)</text><text x="415" y="230" text-anchor="end" class="xs">+1,174,091.09원</text><rect x="32" y="234" width="258.2" height="16" fill="#B45309" rx="3"/><text x="38" y="245.5" class="xs inv" style="font-weight:700;">96,844,614.42원</text>
+
+    <rect x="440" y="48" width="300" height="218" fill="#F8FAFC" stroke="#CBD5E1" rx="4"/>
+    <text x="590" y="68" text-anchor="middle" class="lbl">평가가격 vs 시장가격 차이 5대 원인</text>
+    <line x1="452" y1="76" x2="728" y2="76" stroke="#CBD5E1"/>
+    <text x="454" y="96" class="sm" style="fill:#13294B;font-weight:700;">1. 할인 커브 · 신용/유동성 스프레드</text>
+    <text x="462" y="110" class="xs">국채 커브 적용 vs 시장 신용스프레드·유동성 할인 반영</text>
+    <text x="454" y="130" class="sm" style="fill:#0E7490;font-weight:700;">2. 규약 차이 (Day Count · 복리 · 보간)</text>
+    <text x="462" y="144" class="xs">30E/360 vs ACT/365F, Spot 선형 vs Log-DF 보간 차이</text>
+    <text x="454" y="164" class="sm" style="fill:#B45309;font-weight:700;">3. 가격 표시 기준 (Clean vs Dirty)</text>
+    <text x="462" y="178" class="xs">경과이자(100만 원) 포함 여부 및 액면 100 vs 10,000 호가</text>
+    <text x="454" y="198" class="sm" style="fill:#6D28D9;font-weight:700;">4. 시장 스냅샷 시점 · 비유동 호가</text>
+    <text x="462" y="212" class="xs">장 마감 시각 불일치, 매수/매도(Bid-Ask) 호가 스프레드</text>
+    <text x="454" y="232" class="sm" style="fill:#B91C1C;font-weight:700;">5. 계약 조건·옵션 미반영 (Model Gap)</text>
+    <text x="462" y="246" class="xs">콜/풋 옵션·세제·특수 조항 누락 시 구조적 괴리 발생</text>
+
+    <rect x="20" y="274" width="720" height="26" fill="#13294B" rx="4"/>
+    <text x="380" y="291" text-anchor="middle" class="sm inv">해석 주의: 사례 A/B/C/D 간 가격 차이는 평가 조건·기준일·지급주기 차이의 비교이며, 동일 시점의 투자 우열이 아니다(교육 참고자료 M07).</text>
+    
+</svg>

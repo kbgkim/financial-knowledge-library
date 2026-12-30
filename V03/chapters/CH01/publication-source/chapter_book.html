@@ -1,0 +1,1030 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>CH01 파생상품의 기초 및 금융 업무 (Derivatives Fundamentals and Financial Operations) — 금융 전문 교재</title>
+  <style>
+/* Editorial Design System v0.2 — Financial Professional Textbook (Financial Knowledge Library) */
+@page {
+  size: A4;
+  margin: 21mm 19mm 21mm 19mm;
+  @top-left {
+    content: "V01 금융상품 평가의 기초";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8pt;
+    color: #5A6B7B;
+    border-bottom: 0.5pt solid #CBD6E2;
+    padding-bottom: 4pt;
+    margin-bottom: 8pt;
+    vertical-align: bottom;
+  }
+  @top-right {
+    content: "제1장 · 금융의 시간가치 (Time Value of Money)";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8pt;
+    color: #5A6B7B;
+    border-bottom: 0.5pt solid #CBD6E2;
+    padding-bottom: 4pt;
+    margin-bottom: 8pt;
+    vertical-align: bottom;
+  }
+  @bottom-left {
+    content: "V01 CH01 주 제작 기준선 v0.2 (내부 검토용)";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 7.8pt;
+    color: #708090;
+    border-top: 0.5pt solid #DCE4EC;
+    padding-top: 5pt;
+    vertical-align: top;
+  }
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8.6pt;
+    font-weight: 700;
+    color: #162A45;
+    border-top: 0.5pt solid #DCE4EC;
+    padding-top: 5pt;
+    vertical-align: top;
+  }
+}
+
+@page :first {
+  margin: 17mm 19mm 19mm 19mm;
+  @top-left { content: none; border: none; }
+  @top-right { content: none; border: none; }
+  @bottom-left {
+    content: "Financial Knowledge Library · 교재 시리즈 금융상품 평가 및 리스크 지식 체계";
+    font-size: 7.8pt; color: #708090; border-top: 0.5pt solid #DCE4EC; padding-top: 5pt;
+  }
+  @bottom-right {
+    content: "1 / " counter(pages);
+    font-size: 8.6pt; font-weight: 700; color: #162A45; border-top: 0.5pt solid #DCE4EC; padding-top: 5pt;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  color: #182532;
+  background: #FFFFFF;
+  font-family: "Noto Serif KR", "Batang", serif;
+  font-size: 10.3pt;
+  line-height: 1.72;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ==================== CHAPTER OPENER ==================== */
+.chapter-opener {
+  page-break-after: always;
+}
+
+.series-bar {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 8.2pt;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  color: #0E6B6E;
+  text-transform: uppercase;
+  border-bottom: 1.5pt solid #162A45;
+  padding-bottom: 4pt;
+  margin-bottom: 10pt;
+  display: flex;
+  justify-content: space-between;
+}
+
+.opener-hero {
+  background: linear-gradient(135deg, #162A45 0%, #23436B 100%);
+  color: #FFFFFF;
+  padding: 17pt 21pt 15pt 21pt;
+  border-radius: 6pt;
+  margin-bottom: 11pt;
+}
+
+.opener-num {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 10.5pt;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #9ED8D6;
+  margin-bottom: 4pt;
+}
+
+.opener-title {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 24pt;
+  font-weight: 800;
+  line-height: 1.18;
+  margin: 0 0 4pt 0;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+
+.opener-en {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 11.5pt;
+  font-weight: 400;
+  color: #D2E1EE;
+  margin: 0 0 10pt 0;
+}
+
+.opener-meta {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.2pt;
+  color: #C7D8E8;
+  border-top: 0.6pt solid rgba(255,255,255,0.25);
+  padding-top: 7pt;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5pt;
+}
+
+.key-question {
+  background: #F4F7FA;
+  border-left: 3.5pt solid #0E6B6E;
+  padding: 9pt 13pt;
+  margin-bottom: 9.5pt;
+  border-radius: 0 4pt 4pt 0;
+}
+
+.key-question .kq-label {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  letter-spacing: 0.06em;
+  margin-bottom: 2.5pt;
+}
+
+.key-question p {
+  margin: 0;
+  font-size: 9.8pt;
+  font-weight: 600;
+  color: #162A45;
+  line-height: 1.54;
+  text-align: left;
+}
+
+.reader-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9pt;
+  margin-bottom: 9.5pt;
+}
+
+.reader-card {
+  border: 0.7pt solid #D4DEE8;
+  border-radius: 4pt;
+  padding: 7.5pt 10pt;
+  background: #FAFBFD;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.3pt;
+  line-height: 1.48;
+}
+
+.reader-card h4 {
+  margin: 0 0 3pt 0;
+  font-size: 8.7pt;
+  color: #162A45;
+  font-weight: 700;
+}
+
+.objectives-box {
+  border: 0.8pt solid #C8D6E3;
+  border-top: 2.5pt solid #162A45;
+  border-radius: 0 0 4pt 4pt;
+  padding: 8.5pt 12pt 8pt 12pt;
+  margin-bottom: 9.5pt;
+}
+
+.objectives-box h3 {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.6pt;
+  font-weight: 700;
+  color: #162A45;
+  margin: 0 0 5.5pt 0;
+}
+
+.objectives-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5pt 12pt;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.1pt;
+  line-height: 1.42;
+}
+
+.objectives-grid li {
+  padding-left: 15pt;
+  position: relative;
+}
+
+.objectives-grid li .obj-n {
+  position: absolute;
+  left: 0;
+  top: 0.5pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 7.8pt;
+}
+
+.toc-strip {
+  background: #F8FAFC;
+  border: 0.6pt solid #DCE4EC;
+  border-radius: 4pt;
+  padding: 7.5pt 10pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 7.9pt;
+  color: #3A5A78;
+  break-inside: avoid;
+}
+
+.toc-strip strong {
+  color: #162A45;
+  display: block;
+  margin-bottom: 3.5pt;
+  font-size: 8.3pt;
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2pt 9pt;
+}
+
+/* ==================== HEADINGS & BODY ==================== */
+h2 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 14.5pt;
+  font-weight: 800;
+  color: #162A45;
+  margin: 18pt 0 8.5pt 0;
+  padding-bottom: 4pt;
+  border-bottom: 1.5pt solid #162A45;
+  break-after: avoid;
+  page-break-after: avoid;
+  letter-spacing: -0.015em;
+}
+
+h2 .sec-num {
+  color: #0E6B6E;
+  margin-right: 5pt;
+}
+
+h3 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 11.3pt;
+  font-weight: 700;
+  color: #1E3A5F;
+  margin: 12pt 0 5pt 0;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+h4 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 10.2pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  margin: 9pt 0 4pt 0;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+p {
+  margin: 0 0 7pt 0;
+  orphans: 3;
+  widows: 3;
+  text-align: justify;
+}
+
+ul, ol {
+  margin: 3.5pt 0 8pt 0;
+  padding-left: 16pt;
+}
+
+li {
+  margin-bottom: 3.5pt;
+  orphans: 2;
+  widows: 2;
+}
+
+code {
+  font-family: "DejaVu Sans Mono", Consolas, monospace;
+  font-size: 8.8pt;
+  background: #F0F4F8;
+  color: #162A45;
+  padding: 0.8pt 3.2pt;
+  border-radius: 2.5pt;
+}
+
+/* ==================== EQUATIONS ==================== */
+.eq-group {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.eq-block {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #F6F9FC;
+  border: 0.7pt solid #D4E0EA;
+  border-left: 3pt solid #162A45;
+  border-radius: 0 4pt 4pt 0;
+  padding: 8.5pt 14pt;
+  margin: 8pt 0 9pt 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.eq-content {
+  flex: 1;
+  text-align: center;
+  font-size: 11.6pt;
+  color: #112233;
+}
+
+.eq-content math {
+  font-size: 12pt;
+}
+
+.eq-num {
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 8.8pt;
+  color: #5A6B7B;
+  margin-left: 12pt;
+  white-space: nowrap;
+}
+
+.eq-notes {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.8pt;
+  color: #36495B;
+  margin: -4pt 0 9pt 0;
+  padding: 5.5pt 10pt;
+  background: #FAFBFD;
+  border-left: 2.2pt solid #CBD6E2;
+  line-height: 1.56;
+  break-inside: avoid;
+}
+
+/* ==================== CALLOUTS & EXAMPLES ==================== */
+.callout {
+  border-radius: 4pt;
+  padding: 9pt 12pt;
+  margin: 9.5pt 0;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.1pt;
+  line-height: 1.62;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.callout p { text-align: left; margin-bottom: 4.5pt; }
+.callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+.callout ul { margin: 4pt 0; padding-left: 15pt; }
+
+.callout-title {
+  font-weight: 700;
+  font-size: 9.4pt;
+  margin-bottom: 4pt;
+  display: block;
+}
+
+.callout.core {
+  background: #EDF6F6;
+  border: 0.7pt solid #B5D9D9;
+  border-left: 3.2pt solid #0E6B6E;
+}
+.callout.core .callout-title { color: #0B5558; }
+
+.callout.warn {
+  background: #FDF5EC;
+  border: 0.7pt solid #E7C7A3;
+  border-left: 3.2pt solid #B56A1C;
+}
+.callout.warn .callout-title { color: #8F4F0F; }
+
+.callout.pro {
+  background: #F3F5F9;
+  border: 0.7pt solid #C5D2E0;
+  border-left: 3.2pt solid #162A45;
+}
+.callout.pro .callout-title { color: #162A45; }
+
+.example-box {
+  border: 0.8pt solid #B8D4D5;
+  border-radius: 5pt;
+  margin: 10pt 0;
+  overflow: hidden;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.1pt;
+  line-height: 1.62;
+}
+
+.example-header {
+  background: #0E6B6E;
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 9.5pt;
+  padding: 6pt 12pt;
+}
+
+.example-body {
+  padding: 9pt 12pt;
+  background: #F9FCFC;
+}
+
+.example-body p {
+  text-align: left;
+  margin-bottom: 5pt;
+}
+.example-body p:last-child { margin-bottom: 0; }
+
+/* ==================== TABLES (Natural Flow, Larger Text) ==================== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8.5pt 0 10pt 0;
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 8.8pt;
+  line-height: 1.48;
+  font-variant-numeric: tabular-nums;
+}
+
+thead {
+  display: table-header-group;
+}
+
+tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+table.compact-table {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+th {
+  background: #162A45;
+  color: #FFFFFF;
+  font-weight: 600;
+  padding: 5.5pt 7pt;
+  text-align: left;
+  border: 0.5pt solid #162A45;
+}
+
+th code {
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+}
+
+th.num, td.num {
+  text-align: right;
+  font-family: "DejaVu Sans Mono", "Noto Sans KR", monospace;
+  font-size: 8.4pt;
+}
+
+td {
+  padding: 5pt 7pt;
+  border-bottom: 0.5pt solid #D4DEE8;
+  vertical-align: top;
+}
+
+tbody tr:nth-child(even) {
+  background: #F7F9FB;
+}
+
+tr.total-row td {
+  background: #EBF2F7;
+  font-weight: 700;
+  border-top: 1pt solid #162A45;
+  border-bottom: 1.2pt solid #162A45;
+}
+
+tr.highlight-row td {
+  background: #EDF6F6;
+  font-weight: 600;
+}
+
+.table-note {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.2pt;
+  color: #506273;
+  margin: -6pt 0 9.5pt 0;
+  line-height: 1.48;
+  text-align: left;
+}
+
+/* ==================== FIGURES ==================== */
+figure {
+  margin: 10pt 0 11pt 0;
+  padding: 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  text-align: center;
+}
+
+figure svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+figcaption {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.4pt;
+  color: #46596C;
+  margin-top: 5pt;
+  text-align: left;
+  line-height: 1.48;
+}
+
+figcaption strong {
+  color: #162A45;
+}
+
+/* ==================== EXERCISES & SUMMARY ==================== */
+.exercise-item {
+  border-left: 2.3pt solid #3A5A78;
+  padding: 3.5pt 0 3.5pt 10pt;
+  margin-bottom: 7pt;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  font-size: 9.7pt;
+  line-height: 1.62;
+}
+
+.ex-badge {
+  display: inline-block;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 7.8pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  background: #E9F4F4;
+  border: 0.5pt solid #B5D9D9;
+  border-radius: 3pt;
+  padding: 0.5pt 5pt;
+  margin-right: 5pt;
+}
+
+.solution-item {
+  background: #F8FAFC;
+  border: 0.6pt solid #DCE4EC;
+  border-radius: 4pt;
+  padding: 6.5pt 10pt;
+  margin-bottom: 6pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.9pt;
+  line-height: 1.56;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.solution-item strong { color: #162A45; }
+
+.summary-box {
+  background: #162A45;
+  color: #FFFFFF;
+  border-radius: 5pt;
+  padding: 13pt 15pt;
+  margin: 11pt 0;
+  break-inside: avoid;
+}
+
+.summary-box h3 {
+  color: #9ED8D6;
+  margin: 0 0 7pt 0;
+  font-size: 10.8pt;
+}
+
+.summary-box ul {
+  margin: 0;
+  padding-left: 15pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9pt;
+  line-height: 1.62;
+  color: #EEF4F9;
+}
+
+.summary-box li strong { color: #FFFFFF; }
+.summary-box code { background: rgba(255, 255, 255, 0.16); color: #FFFFFF; }
+
+
+@page {
+  @top-left { content: "V03 파생상품 평가와 위험관리"; }
+  @top-right { content: "제1장 · 파생상품의 기초 및 금융 업무 (Derivatives Fundamentals and Financial Operations)"; }
+  @bottom-left { content: "V03 CH01 제작본 v0.3.1 (내부 검토용)"; }
+}
+@page :first {
+  @bottom-left { content: "Financial Knowledge Library · V03 파생상품 평가와 위험관리"; }
+}
+
+  </style>
+</head>
+<body>
+<!-- AUTO-GENERATED FROM chapter.md BY md_to_book.py — DO NOT EDIT MANUALLY -->
+<section class="chapter-opener">
+  <div class="series-bar">
+    <span>금융상품 평가와 리스크 관리 실무 시리즈 · VOLUME V03</span>
+    <span>V03 파생상품 평가와 위험관리</span>
+  </div>
+  <div class="opener-hero">
+    <div class="opener-num">CHAPTER 01</div>
+    <h1 class="opener-title">파생상품의 기초 및 금융 업무</h1>
+    <p class="opener-en">Derivatives Fundamentals and Financial Operations</p>
+    <div class="opener-meta">
+      <span>도서: V03 파생상품 평가와 위험관리 — 선도·스왑에서 옵션 평가·변동성·Greeks까지</span>
+      <span>연계 Academy: C03-L01 (V03 연계 후보) · 판본 v0.3.1 · 기준일 2026-12-28</span>
+    </div>
+  </div>
+  <div class="key-question">
+    <div class="kq-label">핵심 질문 · OPENING QUESTION</div>
+    <p>“명목금액이 1억 원인 파생상품의 현재가치가 왜 체결 시점에는 0원이며, 선도가격 103.05와 기존 선도계약의 가치 +2.90은 경제적으로 그리고 금융 전산 원장에서 어떻게 구분·도출·검증해야 하는가?”</p>
+  </div>
+  <div class="reader-box">
+    <div class="reader-card">
+      <h4>주요 대상 독자</h4>
+      증권회사 및 금융기관 IT 개발·운영 담당자, 파생상품 평가·리스크 실무자, V01~V02를 마친 학습자
+    </div>
+    <div class="reader-card">
+      <h4>선수 지식 및 범위</h4>
+      V01의 현재가치·할인계수(DF)·금리 커브 개념과 기초 지수·로그 산술을 전제한다. 연속시간 확률미적분은 요구하지 않으며, 경제적 직관에서 무차익 복제와 전산 검증까지 단계적으로 연결한다.
+    </div>
+  </div>
+  <div class="objectives-box">
+    <h3>이 장의 학습 목표 (Learning Objectives)</h3>
+    <ol class="objectives-grid">
+      <li><span class="obj-n">01</span>파생상품이 등장한 경제적 배경과 헤지·투기·차익거래의 시장 기능을 설명한다.</li>
+      <li><span class="obj-n">02</span>선도·선물·스왑·옵션 4대 계약 구조의 권리·의무 대칭성, 정산 방식, 위험 특성을 구분한다.</li>
+      <li><span class="obj-n">03</span>명목금액, 계약 체결가격(K), 공정 선도가격(F), 현재가치(PV), 위험 민감도·노출액을 엄격히 구분한다.</li>
+      <li><span class="obj-n">04</span>현물·채권 복제와 차익거래 소거 논리로 공정 선도가격 및 기존 선도계약 가치를 도출하고 교육 참고자료 기준 사례로 검산한다.</li>
+      <li><span class="obj-n">05</span>확정 현금배당, FX 커버드 금리평형(CIP), 원자재 선도 확장과 현실 시장 제약(무차익 구간)을 해석한다.</li>
+      <li><span class="obj-n">06</span>선물의 일일 정산(VM) 증거금 흐름과 확률적 금리에서의 선도·선물 가격 차이(Cov)를 설명한다.</li>
+      <li><span class="obj-n">07</span>3년 금리스왑의 연도별 현금흐름 표를 통해 단일커브 망원합과 다중커브 분리의 평가 차이를 검증한다.</li>
+      <li><span class="obj-n">08</span>금융기관 파생상품 전산 원장의 데이터 분리, 4대 실무 장애 진단, 8단계 평가·대사 파이프라인을 적용한다.</li>
+    </ol>
+  </div>
+  <div class="toc-strip">
+    <strong>이 장의 구성 (Contents)</strong>
+    <div class="toc-grid">
+      <span>1.1 왜 파생상품은 태어났으며, 체결 시점 가치는 왜 0원일까?</span>
+      <span>1.2 거래 참여자의 경제적 목적과 4대 핵심 계약 구조</span>
+      <span>1.3 명목금액 · 계약가격 · 공정가격 · 현재가치 · 위험액의 구분</span>
+      <span>1.4 선도가격과 기존 선도계약의 복제 평가</span>
+      <span>1.5 선물의 일일 정산(Variation Margin)과 선도·선물 가격 차이</span>
+      <span>1.6 금리스왑의 현금흐름과 단일커브·다중커브 평가 기초</span>
+      <span>1.7 실무 위험 체계와 금융 전산 평가·위험 처리 파이프라인</span>
+      <span>1.8 연습문제와 상세 해설</span>
+    </div>
+  </div>
+</section>
+<h2><span class="sec-num">1.1</span>왜 파생상품은 태어났으며, 체결 시점 가치는 왜 0원일까?</h2>
+<h3>직관적 실무 시나리오에서 출발하기</h3>
+<p>자산운용사 IT팀의 신입 개발자 박 대리는 일별 평가 배치가 끝난 파생상품 원장 화면을 점검하다가 뜻밖의 숫자 앞에서 멈춰 섰다. 방금 트레이딩 데스크가 신규로 체결한 <strong>1년 만기 주가 선도(Equity Forward) 계약</strong>의 명목금액(Notional)은 분명 <code>1억 원</code>이라고 적혀 있는데, 평가 엔진이 계산한 현재가치(Present Value, PV) 컬럼에는 <strong><code>0원</code></strong>이 표시되어 있었기 때문이다. 현물 주식이나 채권이라면 <code>1억 원</code>짜리 계약을 사 왔을 때 평가액도 <code>1억 원</code> 안팎이어야 자연스럽다. 박 대리는 혹시 신규 거래 배치나 할인 커브가 누락된 것은 아닌지 의심했다.</p>
+<p>그런데 같은 기초자산(<code>S = 100</code>, 연 연속 배당수익률 <code>q = 2%</code>, 무위험금리 <code>r = 5%</code>, 변동성 <code>σ = 20%</code>)을 가리키는 바로 아래 줄을 보니 의문은 더 커졌다. 시장 참조 컬럼에는 <strong>공정 선도가격 <code>103.05</code></strong>가 떠 있고, 몇 달 전 <code>K = 100</code>으로 미리 체결해 둔 기존 매수 계약의 현재가치 컬럼에는 <strong><code>+2.8969</code></strong>가 적혀 있었다.</p>
+<p>박 대리가 팀장에게 던진 세 가지 질문은 파생상품 평가와 리스크 관리를 배우는 모든 독자가 반드시 정확히 통과해야 할 첫 관문이다.</p>
+<ol><li><em>명목금액이 1억 원이나 되는 계약의 현재가치가 왜 체결 순간에는 <code>0원</code>이며, 이는 곧 위험이 없다는 뜻인가?</em></li><li><em>선도가격 <code>103.05</code>와 기존 선도계약의 가치 <code>+2.8969</code>는 둘 다 “선도의 가격”이라 불리는데 무엇이 다른가?</em></li><li><em>어차피 만기에 기초자산과 현금을 정산한다면 장외의 선도(Forward)와 거래소의 선물(Futures)은 사실상 같은 상품 아닌가?</em></li></ol>
+<h3>파생상품이 등장한 경제적 배경: 미래 가격 불확실성의 분리와 이전</h3>
+<p>이 질문에 답하려면 먼저 금융시장에서 파생상품이 왜 필요해졌는지부터 짚어야 한다. 실물 경제의 거의 모든 거래에는 <strong>시점 차이에서 오는 가격 불확실성</strong>이 따라붙는다. 가을에 밀을 수확할 농부는 수확기 밀 가격이 폭락할까 걱정하고, 반대로 빵을 굽는 제빵사는 밀 가격이 폭등해 원가가 치솟을까 걱정한다. 두 사람은 같은 위험(가을 밀 가격 변동)에 대해 정확히 반대 방향의 이해관계를 갖고 있다. 만약 두 사람이 봄에 만나 “가을에 밀 100가마를 가마당 정해진 가격에 사고판다”고 미리 약속해 두면, 실제 가을 밀 가격이 얼마가 되든 두 사람 모두 본업의 현금흐름을 안정적으로 계획할 수 있다.</p>
+<p>현대 금융시장에서는 이 문제가 훨씬 거대하고 정교한 형태로 나타난다. 1970년대 브레턴우즈 체제(고정환율제)가 막을 내린 이후 환율·금리·원자재·주가의 변동폭이 크게 확대되면서, 기업과 금융기관은 본업과 무관한 시장 가격 변동 때문에 큰 손실을 입는 환경에 놓였다. 6개월 뒤 수출 대금을 달러로 받을 제조기업은 원/달러 환율 하락 위험에 노출되고, 변동금리 대출로 자금을 조달한 은행과 기업은 시중 금리 급등 위험을 안고 있다. <strong>파생상품(Derivative)</strong>은 바로 이처럼 <strong>기존 자산·부채나 영업 현금흐름에 섞여 있던 가격 위험만 따로 떼어 내어, 그 위험을 감당하거나 상쇄할 수 있는 상대방에게 이전·교환하기 위해 발전한 계약</strong>이다.</p>
+<p>이 본질을 이해하면 박 대리의 첫 번째 의문이 곧바로 풀린다. 파생상품은 오늘 현금을 내고 실물 자산이나 채권 증서 자체를 사 오는 거래가 아니라, <strong>미래의 시장 상태에 따라 누가 누구에게 얼마를 지급할지 정해 둔 권리와 의무의 약속</strong>이다. 서로에게 공정한 조건으로 맺은 약속이라면 체결하는 그 순간에는 어느 쪽도 공짜 이익을 얻지 않으므로 계약의 현재가치가 <code>0원</code>인 것이 지극히 정상이다.</p>
+<h2><span class="sec-num">1.2</span>거래 참여자의 경제적 목적과 4대 핵심 계약 구조</h2>
+<h3>거래 당사자는 왜 파생상품 시장에 참여하는가</h3>
+<p>현실 시장의 파생상품 거래는 크게 <strong>헤지(Hedge)</strong>, <strong>투기 또는 방향성 거래(Speculation)</strong>, <strong>차익거래(Arbitrage)</strong>라는 세 가지 경제적 동기로 나뉜다.</p>
+<p><strong>헤지</strong>는 기존 포지션이 노출된 가격·금리·환율 불확실성을 줄이거나 상쇄하려는 거래이다. 수출기업이 6개월 만기 달러 매도 선물환(FX Forward)을 체결하면 원/달러 환율이 급락해도 원화 수취액이 방어된다. 여기서 흔히 빠지는 오해는 “헤지를 하면 항상 더 큰 이익을 본다”는 생각이다. 만약 예상과 달리 환율이 급등했다면 헤지 덕분에 얻은 안정성의 대가로 추가 환차익을 포기하게 된다. 헤지의 목표는 수익 극대화가 아니라 <strong>예상치 못한 손실 변동성을 통제 가능한 범위로 축소하는 것</strong>이다.</p>
+<p><strong>투기(방향성 거래)</strong>는 기초자산 가격·금리·변동성의 방향에 대한 전망에 자본을 배분하는 거래이다. 파생상품은 현물을 전액 매수하지 않고도 증거금이나 프리미엄만으로 동일한 가격 노출을 만들 수 있어 <strong>레버리지(Leverage)</strong> 효과가 크다. 방향이 맞으면 높은 수익률을 얻지만, 반대로 움직이면 초기 투입 자금을 크게 초과하는 손실이 발생할 수 있다. 시장 전체로 보면 이러한 위험 인수 주체가 존재하기 때문에 헤저가 넘기고자 하는 위험을 받아 줄 유동성이 공급된다.</p>
+<p><strong>차익거래</strong>는 동일한 미래 현금흐름을 만들어 내는 두 금융상품이나 포트폴리오 사이에 가격 괴리가 생겼을 때, 비싼 쪽을 매도하고 싼 쪽을 매수해 무위험 초과수익을 확보하려는 거래이다. 실제 시장에서는 거래 비용, 차입 제약, 호가 스프레드 때문에 완전한 무위험 차익 기회가 오래 남지 않는다. 그러나 수많은 기관이 이 괴리를 감시하고 즉시 거래하기 때문에 파생상품의 시장가격이 복제 포트폴리오의 가격으로 강하게 끌려가며, 이것이 뒤에서 다룰 <strong>무차익 평가 원리(No-Arbitrage Valuation)</strong>의 현실적 토대가 된다.</p>
+<h3>4대 핵심 계약 구조의 경제적 차이</h3>
+<p>파생상품 시장은 구조적으로 <strong>선도(Forward), 선물(Futures), 스왑(Swap), 옵션(Option)</strong>이라는 네 가지 기본 계약 위에 세워진다. 네 계약을 가르는 가장 중요한 축은 <strong>권리·의무의 대칭성</strong>과 <strong>정산·시장 구조</strong>이다.</p>
+<table class="compact-table">
+  <thead><tr><th>계약 유형</th><th>거래 시장</th><th>권리·의무 구조</th><th>정산 방식</th><th>핵심 위험 특징</th></tr></thead>
+  <tbody>
+    <tr><td><strong>선도 (Forward)</strong></td><td>장외(OTC) · 맞춤형</td><td><strong>양방향 의무</strong></td><td>만기 일시 정산</td><td>거래상대방 신용위험 집중</td></tr>
+    <tr><td><strong>선물 (Futures)</strong></td><td>거래소 · 표준화</td><td><strong>양방향 의무</strong></td><td><strong>일일 정산(VM)</strong></td><td>청산소(CCP)·증거금·마진콜 관리</td></tr>
+    <tr><td><strong>스왑 (Swap)</strong></td><td>장외(OTC) · 복수 기간</td><td><strong>양방향 교환 의무</strong></td><td>주기적 현금흐름 교환</td><td>할인·전망 커브 분리 필요</td></tr>
+    <tr><td><strong>옵션 (Option)</strong></td><td>거래소 / 장외(OTC)</td><td><strong>매수자 선택권(비대칭)</strong></td><td>프리미엄·행사 정산</td><td>비선형·변동성(Vega) 노출</td></tr>
+  </tbody>
+</table>
+<p><strong>선도(Forward)</strong>는 두 당사자가 장외(OTC)에서 거래 수량, 만기, 결제 방식을 자유롭게 합의하여 미래 시점에 고정 가격으로 기초자산을 교환하기로 약속하는 계약이다. 양쪽 모두 이행 의무를 지므로 손익이 대칭적 선형 구조를 띤다. 다만 정산이 만기에 한꺼번에 집중되기 때문에, 만기 전 상대방이 파산해 이익을 회수하지 못할 <strong>거래상대방 신용위험(Counterparty Credit Risk)</strong>이 누적된다.</p>
+<p><strong>선물(Futures)</strong>은 경제적 약속 자체는 선도와 닮았지만, 거래소가 만기·수량·품질·증거금을 표준화하고 중앙청산소(CCP)가 모든 거래의 중앙 상대방으로 개입한다는 점이 결정적으로 다르다. 매일 종가(정산가)를 기준으로 손익을 현금 정산하는 <strong>일일 정산(Variation Margin, VM)</strong> 덕분에 미정산 손실이 만기까지 쌓이지 않는다.</p>
+<p><strong>스왑(Swap)</strong>은 단 한 번의 교환이 아니라 <strong>복수 기간에 걸쳐 두 당사자가 현금흐름을 주기적으로 교환</strong>하는 계약이다. 대표 상품인 금리스왑(Interest Rate Swap, IRS)에서는 한쪽이 고정금리 이자를, 다른 쪽이 변동금리 이자를 지급한다. 사실상 만기가 다른 여러 개의 선도금리계약(FRA)을 하나의 장외 계약으로 묶어 둔 구조이므로, 단일 금리가 아니라 만기별 할인 커브와 전망 커브를 구분해 평가해야 한다.</p>
+<p><strong>옵션(Option)</strong>은 앞의 세 계약과 본질적으로 결이 다르다. 매수자는 미리 프리미엄을 지급하는 대가로 유리할 때만 행사하고 불리할 때는 포기할 수 있는 <strong>선택권(Right)</strong>을 갖는다. 반대로 매도자는 프리미엄을 받는 대신 매수자의 행사 요구에 응해야 하는 <strong>의무(Obligation)</strong>만 진다. 이 <strong>비대칭 구조</strong> 때문에 옵션의 손익은 꺾인 선(비선형)을 그리며, 기초자산 방향뿐 아니라 <strong>가격이 얼마나 크게 출렁일지(변동성)</strong> 자체가 핵심 위험요인이 된다. 옵션의 지급함수와 가치 분해는 제2장(CH02)부터 본격적으로 다룬다.</p>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 268" width="760" height="268" font-family="Noto Sans KR, Malgun Gothic, sans-serif">
+<rect width="760" height="268" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="380" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#0F2B46">그림 1.1 · 파생상품 4대 계약 구조 및 결제·위험 특성 비교</text>
+<text x="380" y="46" text-anchor="middle" font-size="10.2" fill="#475569">계약의 법적 명칭이 아닌 지급 통화 · 지급일 · 지급함수 · 정산 규약으로 경제적 위험을 판단한다.</text>
+<rect x="24" y="66" width="169" height="162" rx="8" fill="#F0F9FF" stroke="#0D7377" stroke-width="1.5"/>
+<rect x="24" y="66" width="169" height="32" rx="8" fill="#0D7377"/>
+<rect x="24" y="86" width="169" height="12" fill="#0D7377"/>
+<text x="108.5" y="87" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">선도 (Forward)</text>
+<text x="36" y="120" font-size="9.5" font-weight="700" fill="#0F2B46">시장</text>
+<text x="36" y="134" font-size="9.5" fill="#475569">장외(OTC) · 맞춤형</text>
+<text x="36" y="156" font-size="9.5" font-weight="700" fill="#0F2B46">권리·의무</text>
+<text x="36" y="170" font-size="9.5" fill="#475569">양방향 의무</text>
+<text x="36" y="192" font-size="9.5" font-weight="700" fill="#0F2B46">정산·특징</text>
+<text x="36" y="206" font-size="9.5" fill="#475569">만기 일시 정산</text>
+<text x="36" y="220" font-size="8.8" font-weight="600" fill="#0D7377">거래상대방 신용위험 ↑</text>
+<rect x="205" y="66" width="169" height="162" rx="8" fill="#ECFDF5" stroke="#15803D" stroke-width="1.5"/>
+<rect x="205" y="66" width="169" height="32" rx="8" fill="#15803D"/>
+<rect x="205" y="86" width="169" height="12" fill="#15803D"/>
+<text x="289.5" y="87" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">선물 (Futures)</text>
+<text x="217" y="120" font-size="9.5" font-weight="700" fill="#0F2B46">시장</text>
+<text x="217" y="134" font-size="9.5" fill="#475569">거래소 · 표준화</text>
+<text x="217" y="156" font-size="9.5" font-weight="700" fill="#0F2B46">권리·의무</text>
+<text x="217" y="170" font-size="9.5" fill="#475569">양방향 의무</text>
+<text x="217" y="192" font-size="9.5" font-weight="700" fill="#0F2B46">정산·특징</text>
+<text x="217" y="206" font-size="9.5" fill="#475569">일일 정산(VM)</text>
+<text x="217" y="220" font-size="8.8" font-weight="600" fill="#15803D">청산소·증거금 관리</text>
+<rect x="386" y="66" width="169" height="162" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="1.5"/>
+<rect x="386" y="66" width="169" height="32" rx="8" fill="#B45309"/>
+<rect x="386" y="86" width="169" height="12" fill="#B45309"/>
+<text x="470.5" y="87" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">스왑 (Swap)</text>
+<text x="398" y="120" font-size="9.5" font-weight="700" fill="#0F2B46">시장</text>
+<text x="398" y="134" font-size="9.5" fill="#475569">장외(OTC) · 복수 기간</text>
+<text x="398" y="156" font-size="9.5" font-weight="700" fill="#0F2B46">권리·의무</text>
+<text x="398" y="170" font-size="9.5" fill="#475569">양방향 교환 의무</text>
+<text x="398" y="192" font-size="9.5" font-weight="700" fill="#0F2B46">정산·특징</text>
+<text x="398" y="206" font-size="9.5" fill="#475569">주기적 현금흐름 교환</text>
+<text x="398" y="220" font-size="8.8" font-weight="600" fill="#B45309">할인·전망 커브 분리</text>
+<rect x="567" y="66" width="169" height="162" rx="8" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.5"/>
+<rect x="567" y="66" width="169" height="32" rx="8" fill="#B91C1C"/>
+<rect x="567" y="86" width="169" height="12" fill="#B91C1C"/>
+<text x="651.5" y="87" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">옵션 (Option)</text>
+<text x="579" y="120" font-size="9.5" font-weight="700" fill="#0F2B46">시장</text>
+<text x="579" y="134" font-size="9.5" fill="#475569">거래소 / 장외(OTC)</text>
+<text x="579" y="156" font-size="9.5" font-weight="700" fill="#0F2B46">권리·의무</text>
+<text x="579" y="170" font-size="9.5" fill="#475569">매수자 선택권(비대칭)</text>
+<text x="579" y="192" font-size="9.5" font-weight="700" fill="#0F2B46">정산·특징</text>
+<text x="579" y="206" font-size="9.5" fill="#475569">프리미엄 지급·행사</text>
+<text x="579" y="220" font-size="8.8" font-weight="600" fill="#B91C1C">비선형·변동성 노출</text>
+<text x="380" y="250" text-anchor="middle" font-size="9.8" fill="#475569">핵심 구분: 명목금액(계약 규모) ≠ 계약가격(F 또는 K) ≠ 현재가치(PV) ≠ 실제 위험액(민감도·노출)</text>
+</svg>
+<figcaption><strong>그림 1.1</strong> 파생상품 4대 계약 구조 및 결제·위험 특성 비교. 권리·의무의 대칭성과 정산 주기 차이가 각 계약의 핵심 위험(신용·유동성·커브·비선형 변동성)을 결정한다.</figcaption>
+</figure>
+<div class="callout core"><span class="callout-title">핵심 정리 · 법적 명칭이 아니라 지급 함수와 계약 규약을 확인하라</span><p>금융기관 실무에서는 계약서에 적힌 법적 이름만으로 경제적 위험을 판단하지 않는다. 평가 엔진은 반드시 <strong>지급 통화, 지급일, 지급 함수(Payoff), 기준금리 확정(Fixing), 담보 계약(Collateral Agreement), 조기 종료 조건(Early Termination)</strong>을 확인해야 한다. 예컨대 같은 “옵션”이라도 프리미엄을 계약 초기에 선지급하는 현물형(Upfront) 옵션과 선물처럼 매일 정산하는 선물형(Futures-style margined) 옵션은 현금흐름 시점이 다르므로, 동일한 할인 규약을 적용하면 평가 오차가 발생한다.</p></div>
+<h2><span class="sec-num">1.3</span>명목금액 · 계약가격 · 공정가격 · 현재가치 · 위험액의 구분</h2>
+<p>박 대리가 처음 원장 화면을 보고 혼란에 빠졌던 가장 직접적인 이유는 서로 전혀 다른 차원의 금융 수치를 일상어에서 모두 “가격”이나 “계약 금액”으로 뭉뚱그려 부르기 때문이다. 금융 전산 스키마를 설계할 때나 리스크 보고서를 해석할 때는 아래 다섯 가지 자료 항목을 엄격히 분리해야 한다.</p>
+<table class="compact-table">
+  <thead><tr><th>자료 항목</th><th>영문</th><th>의미 (교육 참고자료 기준 사례 예시)</th><th>혼동 금지 사항</th></tr></thead>
+  <tbody>
+    <tr><td><strong>명목금액</strong></td><td>Notional (<code>N</code>)</td><td>현금흐름 계산의 기준 규모 (예: IRS <code>1억 원</code>)</td><td>실제 손실 가능액이나 현재가치가 아님</td></tr>
+    <tr><td><strong>계약 체결가격</strong></td><td>Strike / Delivery (<code>K</code>)</td><td>체결 시 고정된 미래 교환 단가 (예: 기존 선도 <code>K=100</code>)</td><td>체결 이후 시장이 변해도 <strong>고정</strong>됨</td></tr>
+    <tr><td><strong>공정 선도가격</strong></td><td>Forward Price (<code>F</code>)</td><td><strong>신규</strong> 선도 가치가 0이 되는 만기 인도 단가 (<code>103.05</code>)</td><td>오늘 현금으로 주고받는 가격이 아님</td></tr>
+    <tr><td><strong>현재가치</strong></td><td>Present Value (<code>PV</code>)</td><td>기존 계약의 현재 시점 청산·평가 가치 (<code>+2.8969</code>)</td><td>최초 체결 시 <code>0</code>이어도 미래 손실 가능</td></tr>
+    <tr><td><strong>위험 민감도 / 노출</strong></td><td>Sensitivity / Exposure</td><td>기초·금리 충격 시 PV 변화(<code>Δ</code>, <code>ρ</code>), 신용노출(EE)</td><td>명목금액에 단순 비례하지 않을 수 있음</td></tr>
+  </tbody>
+</table>
+<p><strong>명목금액(<code>N</code>)</strong>은 이자나 손익을 계산할 때 곱하는 기준 규모일 뿐, 오늘 주고받는 현금도 아니고 최대 손실액도 아니다. 명목금액 <code>1억 원</code>짜리 3년 금리스왑에서는 원금을 교환하지 않고 매년 금리 차이만 정산한다. 반대로 명목금액이 똑같이 <code>1억 원</code>이라도 만기가 1년인 계약과 10년인 계약은 금리 변동에 대한 위험 크기가 수 배 이상 다르다.</p>
+<p><strong>계약 체결가격(<code>K</code>)</strong>과 <strong>공정 선도가격(<code>F</code>)</strong>의 구분은 더욱 치명적이다. <code>F</code>는 “오늘 새롭게 공정한 선도계약을 체결한다면 만기에 얼마에 사고팔기로 약속해야 양쪽 모두 오늘 현금 교환 없이(<code>PV = 0</code>) 합의할 수 있는가”를 뜻하는 <strong>시장 기반 만기 인도 단가</strong>이다. 반면 <code>K</code>는 이미 체결된 <strong>과거 계약서에 도장 찍혀 고정된 단가</strong>이다. 체결 순간에는 <code>K = F</code>이므로 <code>PV = 0</code>이지만, 다음 날 주가나 금리가 변하면 시장의 <code>F</code>는 즉시 움직이고 원장의 <code>K</code>는 그대로 남는다. 바로 그 차이(<code>F − K</code>)를 오늘 시점으로 할인한 금액이 기존 계약의 <strong>현재가치(<code>PV</code>)</strong>이다.</p>
+<h3>이 장의 표준 기호 및 단위 요약</h3>
+<table class="compact-table">
+  <thead><tr><th>기호</th><th>명칭 (영문)</th><th>단위 / 차원</th><th>설명</th></tr></thead>
+  <tbody>
+    <tr><td><code>S</code>, <code>K</code>, <code>F</code></td><td>현물가 / 계약가 / 공정 선도가격</td><td>통화 (가상 단위)</td><td>기준 사례 <code>S = 100</code>, <code>K = 100</code>, 원시 <code>F = 103.0454533954</code> (표시 <code>103.0455</code>)</td></tr>
+    <tr><td><code>T</code></td><td>잔존 만기 (Time to Maturity)</td><td>년 (year)</td><td>기준 사례 <code>T = 1</code></td></tr>
+    <tr><td><code>r</code>, <code>q</code>, <code>σ</code></td><td>연속 무위험금리 / 배당률 / 변동성</td><td>소수 (연율)</td><td>기준 사례 <code>r = 0.05</code>, <code>q = 0.02</code>, <code>σ = 0.20</code></td></tr>
+    <tr><td><code>D(T)</code>, <code>A</code></td><td>할인계수 / 선불 선도가격</td><td>무차원 / 통화</td><td><code>D(T) = e<sup>−rT</sup></code>, <code>A = S·e<sup>−qT</sup></code></td></tr>
+    <tr><td><code>V_long</code></td><td>기존 Long 선도계약 현재가치</td><td>통화</td><td>체결 시 <code>0</code>, 기준 사례 <code>+2.8969248806</code></td></tr>
+    <tr><td><code>N</code>, <code>α_i</code>, <code>L_i</code>, <code>k_*</code></td><td>스왑 명목 / 연분수 / 변동금리 / 공정 쿠폰</td><td>통화 / 년 / 소수</td><td>3년 IRS <code>N = 1억 원</code>, <code>α_i = 1</code></td></tr>
+  </tbody>
+</table>
+<div class="callout warn"><span class="callout-title">전산 실무 경고 · 내부 계산 정밀도와 화면 표시 반올림의 분리</span><p>파생상품 평가와 대사(Reconciliation) 업무에서는 <strong>내부 계산 정밀도</strong>와 <strong>화면 표시 반올림</strong>을 엄격히 분리해야 한다. 본 장의 모든 기준 수치는 Python <code>60자리 Decimal</code> 고정밀 연산으로 검산한 뒤 표와 본문에 필요한 자릿수까지만 반올림해 제시한다. <code>V_long = 2.8969248806</code>을 화면에 <code>+2.90</code>으로 표시하더라도, 포트폴리오 합산·콜–풋 등가 대사·스왑 행 합산은 반드시 반올림 전 원시값을 기준으로 수행해야 누적 반올림 오차를 막을 수 있다.</p></div>
+<h2><span class="sec-num">1.4</span>선도가격과 기존 선도계약의 복제 평가</h2>
+<h3>복제 논리: 왜 선도가격에는 “미래 주가 예상치”가 들어가지 않을까?</h3>
+<p>파생상품을 처음 접하는 독자는 흔히 “1년 뒤 주가가 120으로 오를 것 같으면 선도가격도 120이어야 하지 않나?”라고 묻는다. 그러나 놀랍게도 <strong>선도가격 공식에는 투자자의 주관적인 미래 주가 전망이나 기대수익률이 전혀 등장하지 않는다.</strong> 선도계약의 만기 현금흐름을 오늘 시장에서 거래되는 현물 주식과 무위험채권만으로 완벽하게 <strong>복제(Replication)</strong>할 수 있기 때문이다.</p>
+<p>현재 주가가 <code>S</code>, 만기가 <code>T</code>, 확정 연속복리 무위험금리가 <code>r</code>, 연속 배당수익률이 <code>q</code>인 주식을 생각해 보자. 만기 <code>T</code> 시점에 이 주식 <code>1</code>단위를 수취하고 고정가격 <code>K</code>를 지급하는 <strong>매수 선도(Long Forward)</strong> 계약과 완전히 똑같은 만기 결과를 만들려면 오늘 두 가지 거래를 실행하면 된다.</p>
+<ol><li>오늘 시장에서 주식 <strong><code>e<sup>−qT</sup></code> 단위</strong>를 매수하고, 만기까지 들어오는 모든 배당을 즉시 같은 주식에 재투자한다. 그러면 복리로 불어난 주식 수량이 만기 <code>T</code> 시점에 정확히 <code>1</code>단위가 된다. 이때 오늘 들어가는 비용이 선불 선도가격 <strong><code>A = S·e<sup>−qT</sup></code></strong>이다.</li><li>만기에 확정적으로 지급해야 할 현금 <code>K</code>를 마련하기 위해 오늘 무위험채권에 <strong><code>B = K·e<sup>−rT</sup></code></strong>를 예치(또는 대출 상환 준비)한다. 만기가 되면 원리금이 정확히 <code>K</code>가 된다.</li></ol>
+<p>미래 주가 <code>S_T</code>가 폭등하든 폭락하든 “주식 <code>1</code>단위 수취 − 현금 <code>K</code> 지급”이라는 만기 결과는 기존 Long 선도계약과 이 복제 포트폴리오가 100% 동일하다. 따라서 차익거래가 존재하지 않는 시장이라면 오늘 기존 Long 선도계약의 현재가치는 반드시 복제 비용의 차이 <code>A − B</code>와 같아야 한다. 그리고 오늘 <strong>신규 계약의 가치가 <code>0</code>이 되도록</strong> 계약가격 <code>K</code>를 설정한 값이 곧 <strong>공정 선도가격 <code>F</code></strong>이다(식 1.1a~1.1b).</p>
+<div class="eq-block"><div class="eq-content"><math display="block"><mrow><mi>D</mi><mrow><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo></mrow><mo>=</mo><msup><mi>e</mi><mrow><mo>−</mo><mi mathvariant="normal">rT</mi></mrow></msup><mo>,</mo><mspace width="1.0em"/><mi>A</mi><mo>=</mo><mi>S</mi><msup><mi>e</mi><mrow><mo>−</mo><mi mathvariant="normal">qT</mi></mrow></msup><mo>,</mo><mspace width="1.0em"/><mi>F</mi><mo>=</mo><mfrac><mi>A</mi><mrow><mi>D</mi><mrow><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo></mrow></mrow></mfrac><mo>=</mo><mi>S</mi><msup><mi>e</mi><mrow><mrow><mo stretchy="false">(</mo><mrow><mi>r</mi><mo>−</mo><mi>q</mi></mrow><mo stretchy="false">)</mo></mrow><mi>T</mi></mrow></msup></mrow></math></div><div class="eq-num">(1.1a)</div></div>
+<div class="eq-group"><div class="eq-block"><div class="eq-content"><math display="block"><mrow><msub><mi>V</mi><mtext>long</mtext></msub><mo>=</mo><mi>A</mi><mo>−</mo><mi>K</mi><mi>D</mi><mrow><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo></mrow><mo>=</mo><mi>D</mi><mrow><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo></mrow><mrow><mo stretchy="false">(</mo><mrow><mi>F</mi><mo>−</mo><mi>K</mi></mrow><mo stretchy="false">)</mo></mrow></mrow></math></div><div class="eq-num">(1.1b)</div></div><div class="eq-notes"><strong>변수·단위·가정</strong>: <code>S</code> 현물가, <code>K</code> 계약가, <code>T</code> 잔존만기(년), <code>r</code> 확정 연속복리 무위험금리(소수), <code>q</code> 연속 배당수익률(소수). <code>F</code>는 만기 인도 단가이고 <code>V_long</code>은 현재 시점 청산가치이다. 이 식은 기초자산의 자유로운 매매·공매도, 차입·대여 금리 일치, 거래비용 없음을 전제한다.</div></div>
+<h3>숫자로 확인하는 무차익 강제력: 시장 선도가격이 105.00이라면?</h3>
+<p>복제 공식이 단순한 이론이 아니라 시장에서 강제되는 이유를 직접 숫자로 확인해 보자. 교육 참고자료 공통 기준(<code>S = 100, T = 1년, r = 5%, q = 2%</code>)에서 공정 선도가격은 <strong><code>F = 103.045453</code></strong>이다. 만약 어떤 거래소나 딜러가 1년 만기 선도를 <strong><code>105.00</code></strong>이라는 비싼 가격에 사겠다고 호가한다면, 차익거래자는 즉시 다음과 같은 <strong>Cash-and-Carry 차익거래</strong>를 실행한다.</p>
+<div class="example-box"><div class="example-header">예제 1.1 · Cash-and-Carry 차익거래 증명 (<code>F_market = 105.00 &gt; F_fair = 103.045453</code>)</div><div class="example-body"><p>- <strong>오늘 (<code>t = 0</code>) 실행</strong>: ① 연 5%로 현금 <strong><code>A = 98.019867</code></strong>을 차입하여 주식 <code>e<sup>−0.02</sup> = 0.980199</code> 단위를 매수한다(순현금 투입 <code>0</code>). ② 동시에 만기 인도 가격 <code>105.00</code>에 <strong>선도 1계약 매도(Short Forward)</strong>를 체결한다.</p><p>- <strong>만기 (<code>t = 1</code>) 정산</strong>: 배당 재투자로 불어난 주식 <strong><code>1.0000</code> 단위</strong>를 선도 매수자에게 인도하고 <strong><code>105.00</code></strong>을 수취한 뒤, 대출 원리금 <code>98.019867 × e<sup>0.05</sup> = 103.045453</code>을 상환한다.</p><p>- <strong>만기 주가별 최종 손익</strong>:</p><p>  - <code>S_T = 70</code> 폭락 시: 주식 인도 수취 <code>105.00</code> − 대출 상환 <code>103.045453</code> = <strong><code>+1.954547</code></strong></p><p>  - <code>S_T = 100</code> 보합 시: 주식 인도 수취 <code>105.00</code> − 대출 상환 <code>103.045453</code> = <strong><code>+1.954547</code></strong></p><p>  - <code>S_T = 140</code> 폭등 시: 주식 인도 수취 <code>105.00</code> − 대출 상환 <code>103.045453</code> = <strong><code>+1.954547</code></strong></p><p>- <strong>경제적 해석</strong>: 만기 주가가 얼마가 되든 단 1원의 자기자본도 들이지 않고 만기 기준 <strong><code>+1.954547</code></strong>(현재가치 환산 <strong><code>+1.859222</code></strong>)의 무위험 이익이 확정된다. 반대로 <code>F_market &lt; 103.045453</code>이면 주식을 공매도하고 선도를 매수하는 Reverse Cash-and-Carry가 작동한다. 이 양방향 압력이 선도가격을 미래 주가 예상치가 아닌 <strong>보유 비용(<code>r − q</code>)</strong>이 결정하는 <code>103.045453</code>에 못 박는다.</p></div></div>
+<h3>교육 참고자료 공통 기준 사례 검산과 콜–풋 등가 대사</h3>
+<table class="compact-table">
+  <thead><tr><th>항목</th><th>산식 / 의미</th><th class="num">계산값 (내부 고정밀 기준)</th><th class="num">표시값</th></tr></thead>
+  <tbody>
+    <tr><td>할인계수 <code>D(1)</code></td><td><code>e<sup>−0.05</sup></code></td><td class="num"><code>0.951229424501</code></td><td class="num"><code>0.9512</code></td></tr>
+    <tr><td>선불 선도가격 <code>A</code></td><td><code>100 · e<sup>−0.02</sup></code></td><td class="num"><code>98.0198673307</code></td><td class="num"><code>98.02</code></td></tr>
+    <tr><td><strong>공정 선도가격 <code>F</code></strong></td><td><code>A / D(1) = 100 · e<sup>0.03</sup></code></td><td class="num"><strong><code>103.0454533954</code></strong></td><td class="num"><strong><code>103.05</code></strong></td></tr>
+    <tr><td><strong>기존 Long 선도 <code>V_long</code></strong></td><td><code>D(1)·(F_raw − 100)</code> (원시 <code>F = 103.0454533954</code> 기준)</td><td class="num"><strong><code>+2.8969248806</code></strong></td><td class="num"><strong><code>+2.90</code></strong></td></tr>
+    <tr><td>신규 공정 선도 (<code>K = F</code>)</td><td><code>D(1)·(F − F)</code></td><td class="num"><code>0.0000000000</code></td><td class="num"><code>0.00</code></td></tr>
+    <tr><td><strong>콜–풋 가격차 대사</strong></td><td><code>Call(9.227006) − Put(6.330081)</code></td><td class="num"><strong><code>+2.8969248806</code></strong></td><td class="num"><strong><code>+2.90</code></strong></td></tr>
+  </tbody>
+</table>
+<p>표의 두 가지 결과를 꼼꼼히 읽어 보자. 첫째, 과거에 <code>K = 100</code>으로 체결한 기존 매수 선도는 만기 시점 <code>103.045453</code>에 형성된 공정 인도 단가보다 <code>3.045453</code> 싸게 살 권리·의무를 갖고 있으므로, 이를 오늘로 1년 할인(<code>× 0.951229</code>)한 현재가치가 정확히 <strong><code>+2.8969248806</code></strong>이 된다. 둘째, 마지막 행의 <strong>콜–풋 가격차 대사</strong>는 제3장(CH03)에서 본격 도출할 풋–콜 패리티(Put-Call Parity)의 예고편이다. 같은 조건의 유럽형 콜옵션(<code>9.227006</code>)을 매수하고 풋옵션(<code>6.330081</code>)을 매도하면 만기 손익이 Long 선도계약(<code>S_T − K</code>)과 완벽히 같아지므로, 두 옵션 가격의 차이도 소수점 12자리까지 선도계약 가치 <code>+2.8969248806</code>과 정확히 일치한다.</p>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 268" width="760" height="268" font-family="Noto Sans KR, Malgun Gothic, sans-serif">
+<rect width="760" height="268" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="380" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#0F2B46">그림 1.2 · 기존 Long 선도계약(K=100) 현재가치 V vs 만기 손익(S_T − K)</text>
+<text x="380" y="46" text-anchor="middle" font-size="10" fill="#475569">교육 참고자료 공통 기준: T=1년, r=5%, q=2% (연속복리) · S=100에서 F=103.05, V_long=+2.90</text>
+<line x1="90" y1="136" x2="660" y2="136" stroke="#64748B" stroke-width="1.2"/>
+<line x1="90" y1="68" x2="90" y2="204" stroke="#94A3B8" stroke-width="1.1"/>
+<polyline points="90.0,192.6 185.0,173.7 280.0,154.9 375.0,136.0 404.0,130.2 470.0,117.1 565.0,98.3 660.0,79.4" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="5 4"/>
+<polyline points="90.0,186.0 185.0,167.5 280.0,149.0 375.0,130.5 404.0,124.9 470.0,112.1 565.0,93.6 660.0,75.1" fill="none" stroke="#0D7377" stroke-width="2.8"/>
+<line x1="375.0" y1="68" x2="375.0" y2="204" stroke="#B45309" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="375.0" cy="130.5" r="4.8" fill="#B45309"/>
+<rect x="385.0" y="102.5" width="180" height="34" rx="5" fill="#FFFBEB" stroke="#B45309" stroke-width="1"/>
+<text x="393.0" y="117.5" font-size="9.2" font-weight="700" fill="#B45309">S=100 기준점 (K=100 고정)</text>
+<text x="393.0" y="129.5" font-size="9" fill="#0F2B46">F=103.05 · V_long=+2.8969</text>
+<text x="80" y="73" text-anchor="end" font-size="9.2" fill="#475569">+35</text>
+<text x="80" y="139" text-anchor="end" font-size="9.2" fill="#0F2B46">0</text>
+<text x="80" y="206" text-anchor="end" font-size="9.2" fill="#475569">−35</text>
+<text x="90.0" y="221" text-anchor="middle" font-size="9.5" fill="#0F2B46">70</text>
+<text x="185.0" y="221" text-anchor="middle" font-size="9.5" fill="#0F2B46">80</text>
+<text x="280.0" y="221" text-anchor="middle" font-size="9.5" fill="#0F2B46">90</text>
+<text x="375.0" y="221" text-anchor="middle" font-size="9.5" fill="#0F2B46">100</text>
+<text x="470.0" y="221" text-anchor="middle" font-size="9.5" fill="#0F2B46">110</text>
+<text x="565.0" y="221" text-anchor="middle" font-size="9.5" fill="#0F2B46">120</text>
+<text x="660.0" y="221" text-anchor="middle" font-size="9.5" fill="#0F2B46">130</text>
+<rect x="108" y="68" width="212" height="38" rx="5" fill="#F1F5F9"/>
+<line x1="118" y1="81" x2="142" y2="81" stroke="#0D7377" stroke-width="2.6"/><text x="148" y="84.5" font-size="9.3" fill="#0F2B46">현재가치 V_long = D(T)(F − K)</text>
+<line x1="118" y1="96" x2="142" y2="96" stroke="#475569" stroke-width="2" stroke-dasharray="5 4"/><text x="148" y="99.5" font-size="9.3" fill="#0F2B46">만기 손익 = S_T − K (K=100)</text>
+<text x="380" y="248" text-anchor="middle" font-size="9.6" fill="#475569">체결 후 K는 고정되고 S·r·q 변화로 F와 V가 움직인다. 신규 공정 선도(K=F)로 K를 함께 바꾸면 위험이 누락된다.</text>
+</svg>
+<figcaption><strong>그림 1.2</strong> 기존 Long 선도계약(K=100) 현재가치 V vs 만기 손익(S_T − K). 실선(현재가치)은 배당 할인(e^(−qT)) 때문에 점선(만기 손익)보다 기울기가 약간 완만하며, S=100에서 F=103.05와 V_long=+2.8969가 정확히 분리된다.</figcaption>
+</figure>
+<h3>확정 현금배당 · 외환(FX) · 원자재 선도 확장과 현실 제약</h3>
+<p>연속 배당률 가정은 수백 종목으로 구성된 주가지수에는 편리하지만, 개별 주식은 특정 배당락일에 <strong>확정 현금배당 <code>I_j</code></strong>를 지급한다. 이때는 배당의 현재가치를 현물에서 차감한 뒤 만기 할인계수로 나눈다. 외환 선도(FX Forward)에서는 외화를 보유하면 외화 무위험금리(<code>r<sub>f</sub></code>)를 받으므로 배당률 <code>q</code> 자리에 <code>r<sub>f</sub></code>가 들어가는 <strong>커버드 금리평형(Covered Interest Parity, CIP)</strong>이 성립한다. 원자재 선도에서는 보관비율(<code>u</code>)이 보유 비용을 높이는 반면, 실물 재고를 직접 보유해 공급 차질을 피하는 혜택인 <strong>편의수익률(Convenience Yield, <code>c</code>)</strong>이 보유 비용을 낮춘다(식 1.2a~1.2b).</p>
+<div class="eq-block"><div class="eq-content"><math display="block"><mrow><msub><mi>F</mi><mtext>div</mtext></msub><mo>=</mo><mfrac><mrow><mi>S</mi><mo>−</mo><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>I</mi><mi>j</mi></msub><mi>D</mi><mrow><mo stretchy="false">(</mo><msub><mi>t</mi><mi>j</mi></msub><mo stretchy="false">)</mo></mrow></mrow><mrow><mi>D</mi><mrow><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo></mrow></mrow></mfrac><mo>,</mo><mspace width="1.8em"/><msub><mi>F</mi><mtext>FX</mtext></msub><mo>=</mo><msub><mi>S</mi><mtext>FX</mtext></msub><mfrac><mrow><msub><mi>D</mi><mi>f</mi></msub><mrow><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo></mrow></mrow><mrow><msub><mi>D</mi><mi>d</mi></msub><mrow><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo></mrow></mrow></mfrac></mrow></math></div><div class="eq-num">(1.2a)</div></div>
+<div class="eq-block"><div class="eq-content"><math display="block"><mrow><msub><mi>F</mi><mtext>comm</mtext></msub><mo>=</mo><mi>S</mi><msup><mi>e</mi><mrow><mrow><mo stretchy="false">(</mo><mrow><mi>r</mi><mo>+</mo><mi>u</mi><mo>−</mo><mi>c</mi></mrow><mo stretchy="false">)</mo></mrow><mi>T</mi></mrow></msup></mrow></math></div><div class="eq-num">(1.2b)</div></div>
+<div class="example-box"><div class="example-header">예제 1.2 · 확정 현금배당 · FX CIP · 원자재 선도 계산 비교 (<code>T = 1년</code>)</div><div class="example-body"><p>- <strong>① 확정 현금배당</strong>: <code>S = 100, r = 5%</code>, <code>t = 0.5, 1.0</code>에 각 <code>I_j = 1.0</code> 지급 → 배당 현재가치 <code>1·e<sup>−0.025</sup> + 1·e<sup>−0.05</sup> = 1.926539</code> → <strong><code>F_div = (100 − 1.926539) / 0.951229 = 103.101795</code></strong>. (원장 점검: 배당락 시점의 배당수취권이 계약 소유권과 일치해야 한다.)</p><p>- <strong>② FX 선도 (CIP)</strong>: 현물환율 <code>S_FX = 1,300</code>, 국내금리 <code>r<sub>d</sub> = 3%</code>, 외화금리 <code>r<sub>f</sub> = 5%</code> → <strong><code>F_FX = 1,300 × e<sup>−0.05</sup> / e<sup>−0.03</sup> = 1,274.258275</code></strong>. 외화 금리가 더 높으므로 선물환율은 현물환율보다 낮게 형성된다.</p><p>- <strong>③ 원자재 선도</strong>: <code>S = 100, r = 5%</code>, 보관비율 <code>u = 3%</code>, 편의수익률 <code>c = 1%</code> → <strong><code>F_comm = 100 × e<sup>0.07</sup> = 107.250818</code></strong>. 단, 편의수익률 <code>c</code>는 시장에서 직접 거래되는 확정 현금흐름이 아니라 수급에 따라 암묵적으로 추정되는 변수이다.</p></div></div>
+<div class="callout pro"><span class="callout-title">전문 참고 · 무차익 공식이 무차익 구간(Band)으로 넓어지는 현실 조건</span><p>차입 금리와 대여 금리에 격차가 존재하거나 주식 공매도 시 대차수수료가 발생하면, 이론 선도가격은 단 하나의 숫자가 아니라 매수·매도 차익거래가 작동하지 않는 <strong>무차익 가격 구간(No-Arbitrage Band)</strong>으로 넓어진다. FX 시장에서도 외화 조달 스프레드(FX Basis)와 담보 통화가 다르면 관측된 FX Forward와 할인 커브의 일관성을 먼저 보정해야 하며, 날씨·거시지표처럼 현물을 보유할 수 없는 비거래 기초자산에는 단순 cash-and-carry 복제를 적용할 수 없다.</p></div>
+<h3>기존 선도계약의 민감도 — <code>K</code>는 반드시 고정한다</h3>
+<p>기존 Long 선도계약(<code>V_long = S·e<sup>−qT</sup> − K·e<sup>−rT</sup></code>)을 각 시장 입력으로 편미분하면 선도계약의 1차 민감도가 즉시 도출된다(식 1.3).</p>
+<div class="eq-group"><div class="eq-block"><div class="eq-content"><math display="block"><mrow><msub><mo>∂</mo><mi>S</mi></msub><mi>V</mi><mo>=</mo><msup><mi>e</mi><mrow><mo>−</mo><mi mathvariant="normal">qT</mi></mrow></msup><mo>,</mo><mspace width="1.8em"/><msub><mo>∂</mo><mi>r</mi></msub><mi>V</mi><mo>=</mo><mi>K</mi><mi>T</mi><msup><mi>e</mi><mrow><mo>−</mo><mi mathvariant="normal">rT</mi></mrow></msup><mo>,</mo><mspace width="1.8em"/><msub><mo>∂</mo><mi>q</mi></msub><mi>V</mi><mo>=</mo><mo>−</mo><mi>S</mi><mi>T</mi><msup><mi>e</mi><mrow><mo>−</mo><mi mathvariant="normal">qT</mi></mrow></msup></mrow></math></div><div class="eq-num">(1.3)</div></div><div class="eq-notes"><strong>기준 사례 민감도 해석 (<code>S = K = 100, T = 1, r = 5%, q = 2%</code>)</strong>:<br>- <strong>Delta (<code>∂V/∂S = +0.9801986733</code>)</strong>: 배당 할인 때문에 주식 1단위 변동 시 선도가치는 <code>0.9802</code>만큼 움직인다. 델타 헤지에는 현물 <code>1</code>주가 아니라 약 <code>0.9802</code>주 매도가 필요하다.<br>- <strong>Rho (<code>∂V/∂r = +95.1229424501</code>)</strong>: 금리가 오르면 만기 지급액 <code>K = 100</code>의 현재가치가 줄어 Long 선도가치는 상승한다(<code>+1bp = 0.0001</code> 상승 시 PV 약 <strong><code>+0.009512</code></strong> 증가).<br>- <strong>배당 민감도 (<code>∂V/∂q = −98.0198673307</code>)</strong>: 배당률이 상승하면 현물 보유의 이점이 커져 배당을 받지 못하는 선도 매수 계약의 가치는 하락한다.<br>- <strong>치명적 전산 주의</strong>: 시장 입력을 bump할 때 반드시 기존 계약의 <strong><code>K</code>를 고정</strong>해야 한다. 만약 신규 공정 선도처럼 <code>K</code>를 <code>F</code>와 함께 덮어쓰면 <code>V</code>가 매번 <code>0</code>이 되어 모든 위험이 누락된다.</div></div>
+<h2><span class="sec-num">1.5</span>선물의 일일 정산(Variation Margin)과 선도·선물 가격 차이</h2>
+<p>이제 박 대리의 세 번째 질문으로 넘어가자. 만기 시점의 누적 명목 손익만 보면 선도와 선물은 닮아 있다. 그러나 거래소와 중앙청산소(CCP)가 도입한 <strong>일일 정산(Variation Margin, VM)</strong>과 증거금 제도는 두 계약의 신용위험과 현금 유동성 구조를 완전히 다르게 만든다.</p>
+<table class="compact-table">
+  <thead><tr><th>구분</th><th>선도 (Forward)</th><th>선물 (Futures)</th></tr></thead>
+  <tbody>
+    <tr><td>시장 / 표준화</td><td>장외(OTC) · 맞춤형</td><td>거래소 · 표준화</td></tr>
+    <tr><td>정산 시점</td><td>만기 일시 정산</td><td><strong>매일 일일 정산(VM)</strong></td></tr>
+    <tr><td>신용위험</td><td>상대방 부도 위험(CVA 등) 존재</td><td>CCP 보증 · 개시/유지증거금으로 완화</td></tr>
+    <tr><td>유동성 위험</td><td>만기 전 중도 청산이 상대적으로 어려움</td><td><strong>손실일 현금 마진콜(유동성 압박)</strong> 발생 가능</td></tr>
+  </tbody>
+</table>
+<h3>일별 증거금 계좌로 보는 마진콜 유동성 위험</h3>
+<p>초기 체결가 <code>100</code>, 개시증거금 <code>10</code>, 유지증거금 <code>7</code>인 가상 선물 계좌가 <code>100 → 102 → 99 → 103 → 105</code> 경로를 지날 때와, 반대로 급락 경로(<code>100 → 96 → 92 → 95 → 93</code>)를 지날 때의 현금흐름을 비교해 보자.</p>
+<table class="compact-table">
+  <thead><tr><th>시점</th><th class="num">기본 경로 정산가</th><th class="num">일일 VM</th><th class="num">누적 VM</th><th class="num">증거금 잔액 (초기 10)</th><th class="num">선도 현금흐름</th><th>비고</th></tr></thead>
+  <tbody>
+    <tr><td><code>T0 (체결)</code></td><td class="num"><code>100</code></td><td class="num"><code>0</code></td><td class="num"><code>0</code></td><td class="num"><code>10</code></td><td class="num"><code>0</code></td><td>개시증거금 <code>10</code> 예치</td></tr>
+    <tr><td><code>D1</code></td><td class="num"><code>102</code></td><td class="num"><code>+2</code></td><td class="num"><code>+2</code></td><td class="num"><code>12</code></td><td class="num"><code>0</code></td><td>이익금 즉시 유입</td></tr>
+    <tr><td><code>D2</code></td><td class="num"><code>99</code></td><td class="num"><strong><code>−3</code></strong></td><td class="num"><code>−1</code></td><td class="num"><code>9</code></td><td class="num"><code>0</code></td><td>일일 현금 유출(유지선 <code>7</code> 상회)</td></tr>
+    <tr><td><code>D3</code></td><td class="num"><code>103</code></td><td class="num"><code>+4</code></td><td class="num"><code>+3</code></td><td class="num"><code>13</code></td><td class="num"><code>0</code></td><td>반등 이익금 즉시 유입</td></tr>
+    <tr><td><strong>만기</strong></td><td class="num"><strong><code>105</code></strong></td><td class="num"><strong><code>+2</code></strong></td><td class="num"><strong><code>+5</code></strong></td><td class="num"><strong><code>15</code></strong></td><td class="num"><strong><code>+5</code></strong></td><td><strong>총 명목 손익 동일(<code>+5</code>), 시점 상이</strong></td></tr>
+  </tbody>
+</table>
+<p>만약 가격이 <code>100 → 96 → 92</code>로 급락하면 <code>D2</code> 시점에 누적 손실이 <code>−8</code>이 되어 증거금 잔액이 <code>2</code>로 떨어지므로 유지증거금(<code>7</code>)을 밑돌아 <strong>즉시 <code>8</code>의 추가 현금을 납입해야 하는 마진콜(Margin Call)</strong>이 발생한다. 설령 만기까지 기다리면 가격이 반등해 큰 이익이 날 포지션이라도, 중간의 현금 유출을 버틸 유동성이 부족하면 강제 청산될 수 있다. 이것이 바로 선물 거래에서 신용위험이 줄어드는 대신 <strong>유동성 위험</strong>이 전면에 등장하는 이유다.</p>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 268" width="760" height="268" font-family="Noto Sans KR, Malgun Gothic, sans-serif">
+<rect width="760" height="268" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="380" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#0F2B46">그림 1.3 · 선물 일일 정산(VM) 현금흐름 vs 선도 만기 일시 정산 (가상 예시)</text>
+<text x="380" y="46" text-anchor="middle" font-size="10" fill="#475569">초기 체결가 100 → 만기 105 경로에서 총 명목 손익은 모두 +5이지만 현금흐름 시점이 완전히 다르다.</text>
+<line x1="76" y1="154" x2="684" y2="154" stroke="#64748B" stroke-width="1.2"/>
+<text x="66" y="90" text-anchor="end" font-size="9" fill="#475569">+5</text>
+<text x="66" y="157" text-anchor="end" font-size="9" fill="#0F2B46">0</text>
+<text x="66" y="200" text-anchor="end" font-size="9" fill="#475569">−3</text>
+<circle cx="120" cy="154" r="3" fill="#15803D"/>
+<circle cx="152" cy="154" r="3" fill="#0F2B46"/>
+<text x="136" y="218" text-anchor="middle" font-size="9.5" fill="#0F2B46">T0 (체결)</text>
+<rect x="232" y="127.0" width="24" height="27.0" rx="3" fill="#15803D"/>
+<text x="244" y="122.0" text-anchor="middle" font-size="9" font-weight="700" fill="#15803D">+2</text>
+<circle cx="276" cy="154" r="3" fill="#0F2B46"/>
+<text x="260" y="218" text-anchor="middle" font-size="9.5" fill="#0F2B46">D1 (102)</text>
+<rect x="356" y="154" width="24" height="40.5" rx="3" fill="#B91C1C"/>
+<text x="368" y="206.5" text-anchor="middle" font-size="9" font-weight="700" fill="#B91C1C">-3</text>
+<circle cx="400" cy="154" r="3" fill="#0F2B46"/>
+<text x="384" y="218" text-anchor="middle" font-size="9.5" fill="#0F2B46">D2 (99)</text>
+<rect x="480" y="100.0" width="24" height="54.0" rx="3" fill="#15803D"/>
+<text x="492" y="95.0" text-anchor="middle" font-size="9" font-weight="700" fill="#15803D">+4</text>
+<circle cx="524" cy="154" r="3" fill="#0F2B46"/>
+<text x="508" y="218" text-anchor="middle" font-size="9.5" fill="#0F2B46">D3 (103)</text>
+<rect x="604" y="127.0" width="24" height="27.0" rx="3" fill="#15803D"/>
+<text x="616" y="122.0" text-anchor="middle" font-size="9" font-weight="700" fill="#15803D">+2</text>
+<rect x="636" y="86.5" width="24" height="67.5" rx="3" fill="#0F2B46"/>
+<text x="648" y="81.5" text-anchor="middle" font-size="9" font-weight="700" fill="#0F2B46">+5</text>
+<text x="632" y="218" text-anchor="middle" font-size="9.5" fill="#0F2B46">만기 (105)</text>
+<rect x="92" y="64" width="246" height="24" rx="5" fill="#F1F5F9"/>
+<rect x="102" y="71" width="12" height="10" rx="2" fill="#15803D"/><text x="119" y="79.5" font-size="9.2" fill="#0F2B46">선물 일일 VM</text>
+<rect x="206" y="71" width="12" height="10" rx="2" fill="#0F2B46"/><text x="223" y="79.5" font-size="9.2" fill="#0F2B46">선도 만기 일시정산</text>
+<text x="380" y="246" text-anchor="middle" font-size="9.6" fill="#475569">확정금리에서는 선물=선도이나, 확률적 금리에서는 할인계수와 S_T의 공분산(Cov(D_T, S_T))이 가격 차이를 만든다.</text>
+</svg>
+<figcaption><strong>그림 1.3</strong> 선물 일일 정산(VM) 현금흐름 vs 선도 만기 일시 정산 (가상 예시). 총 명목 손익(+5)은 같지만 D2(−3)처럼 중간 손실일에 즉각적인 현금 유출이 발생한다.</figcaption>
+</figure>
+<h3>확정금리 vs 확률적 금리에서의 가격 차이</h3>
+<p>그렇다면 선물가격과 선도가격은 항상 같을까? <strong>금리가 확정적(Deterministic)이고 결제 조건이 동일하다면</strong> 두 가격은 이론적으로 정확히 일치한다. 그러나 <strong>확률적 금리(Stochastic Interest Rates)</strong> 환경에서는 매일 정산받은 VM 이익을 다른 금리로 재투자하거나 손실 난 VM 자금을 다른 금리로 조달해야 하므로 평가 측도가 달라진다. 단순화된 연속 정산 모형에서 선물가격은 머니마켓 측도(<code>Q</code>)의 기대값 <code>E<sup>Q</sup>[S_T]</code>이고 선도가격은 만기 할인계수로 가중한 기대값 <code>E<sup>Q</sup>[D_T · S_T] / E<sup>Q</sup>[D_T]</code>이므로, 두 가격의 차이는 식 (1.4)의 공분산 항으로 나타난다.</p>
+<div class="eq-block"><div class="eq-content"><math display="block"><mrow><msub><mi>F</mi><mtext>fwd</mtext></msub><mo>−</mo><msub><mi>F</mi><mtext>fut</mtext></msub><mo>=</mo><mfrac><mrow><msup><mtext>Cov</mtext><mi>Q</mi></msup><mrow><mo stretchy="false">(</mo><mrow><msub><mi>D</mi><mi>T</mi></msub><mo>,</mo><msub><mi>S</mi><mi>T</mi></msub></mrow><mo stretchy="false">)</mo></mrow></mrow><mrow><msup><mi>E</mi><mi>Q</mi></msup><mo>[</mo><msub><mi>D</mi><mi>T</mi></msub><mo>]</mo></mrow></mfrac></mrow></math></div><div class="eq-num">(1.4)</div></div>
+<div class="callout pro"><span class="callout-title">전문 참고 · 공분산 부호의 경제적 직관과 일반화 주의</span><p>금리가 오를 때(즉 할인계수 <code>D_T</code>가 하락할 때) 기초자산 가격 <code>S_T</code>도 함께 상승하는 자산이라면 <code>Cov<sup>Q</sup>(D_T, S_T) &lt; 0</code>이 된다. 이때 선물 매수자는 금리가 높아 재투자 수익률이 좋을 때 이익(VM 유입)을 얻고, 금리가 낮아 조달 비용이 적을 때 손실(VM 유출)을 겪으므로 선물이 선도보다 유리해져 <code>F_fut &gt; F_fwd</code>가 된다. 반대로 금리와 채권 가격처럼 음의 상관관계가 뚜렷한 국채선물 등에서는 부호가 달라질 수 있으므로, 실제 차이와 부호는 반드시 상품과 금리 모형에 따라 별도로 검증해야 한다.</p></div>
+<h2><span class="sec-num">1.6</span>금리스왑의 현금흐름과 단일커브·다중커브 평가 기초</h2>
+<p>실제 금융기관의 파생상품 장부에서 가장 큰 명목 비중을 차지하는 상품 가운데 하나가 <strong>금리스왑(Interest Rate Swap, IRS)</strong>이다. 어느 제조기업이 3년 만기 변동금리 대출 <code>1억 원</code>을 쓰고 있는데 향후 시중 금리가 급등해 이자 비용이 불어날까 걱정한다고 해 보자. 이 기업은 기존 대출을 중도 상환하고 새로 고정금리 대출을 받는 대신, 은행과 <strong>3년 만기 변동금리 수취 / 고정금리 지급 스왑</strong>을 체결할 수 있다. 그러면 대출의 변동이자 지급은 스왑의 변동이자 수취와 상쇄되고, 기업은 깔끔하게 확정된 고정금리 조달 구조로 전환된다.</p>
+<p>반대로 은행(고정금리 수취, Receive-Fixed IRS)의 입장에서 보면, 명목금액 <code>N</code>에 대해 매년 고정금리 <code>k</code>를 받고 기간 <code>i</code>의 변동금리 <code>L_i</code>를 지급하는 복수 기간 계약이다(통상 원금 교환 없음). 기간 <code>i</code>의 발생 연분수 <code>α_i</code>와 지급일 할인계수 <code>D_i</code>를 적용한 현재가치 및 최초 계약 가치가 <code>0</code>이 되는 <strong>공정 스왑금리(Par Swap Rate, <code>k_*</code>)</strong>는 식 (1.5a~1.5b)로 정의된다.</p>
+<div class="eq-block"><div class="eq-content"><math display="block"><mrow><msub><mi>V</mi><mtext>rec</mtext></msub><mo>=</mo><mi>N</mi><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>α</mi><mi>i</mi></msub><msub><mi>D</mi><mi>i</mi></msub><mrow><mo stretchy="false">(</mo><mrow><mi>k</mi><mo>−</mo><msub><mi>L</mi><mi>i</mi></msub></mrow><mo stretchy="false">)</mo></mrow></mrow></math></div><div class="eq-num">(1.5a)</div></div>
+<div class="eq-group"><div class="eq-block"><div class="eq-content"><math display="block"><mrow><msub><mi>k</mi><mo>*</mo></msub><mo>=</mo><mfrac><mrow><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>α</mi><mi>i</mi></msub><msub><mi>D</mi><mi>i</mi></msub><msub><mi>L</mi><mi>i</mi></msub></mrow><mrow><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>α</mi><mi>i</mi></msub><msub><mi>D</mi><mi>i</mi></msub></mrow></mfrac><mo>,</mo><mspace width="1.8em"/><msub><mi>L</mi><mi>i</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>D</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>/</mo><msub><mi>D</mi><mi>i</mi></msub><mo>−</mo><mn>1</mn></mrow><msub><mi>α</mi><mi>i</mi></msub></mfrac></mrow></math></div><div class="eq-num">(1.5b)</div></div><div class="eq-notes"><strong>단일커브 망원합 vs 다중커브 분리</strong>: 단일커브(할인 커브 = 전망 커브)이고 지급일이 기간말과 같으며 리셋 직후라면 <code>α_i·L_i·D_i = D_(i−1) − D_i</code>가 연쇄 상쇄(망원합)되어 변동 레그 현재가치가 <code>N·(D_0 − D_n)</code>으로 약분된다. 그러나 2008년 금융위기 이후 현금 담보 기반 <strong>할인 커브(Discount Curve)</strong>와 신용·유동성 스프레드가 반영된 <strong>전망 커브(Projection Curve)</strong>가 분리된 다중커브 환경에서는 이 약분을 절대 사용할 수 없다.</div></div>
+<h3>연도별 현금흐름 표로 확인하는 단일커브 vs 다중커브 평가</h3>
+<p>교육 참고자료 기준 <strong>3년 만기 고정 <code>k = 5%</code> 수취 IRS</strong>(<code>N = 1억 원</code>, 연 1회 지급 <code>α_i = 1</code>, 연속복리 <code>5%</code> 할인)의 1~3년 차 현금흐름과 현재가치를 기간별로 분해해 보자.</p>
+<table class="compact-table">
+  <thead><tr><th class="num">연도 <code>i</code></th><th class="num">할인계수 <code>D_i</code></th><th class="num">단일 <code>L_i</code></th><th class="num">단일 순현금흐름 (원)</th><th class="num">단일 PV (원)</th><th class="num">다중 <code>L_i</code></th><th class="num">다중 순현금흐름 (원)</th><th class="num">다중 PV (원)</th></tr></thead>
+  <tbody>
+    <tr><td class="num"><code>1</code></td><td class="num"><code>0.9512294245</code></td><td class="num"><code>5.127110%</code></td><td class="num"><code>−127,109.64</code></td><td class="num"><code>−120,910.43</code></td><td class="num"><code>4.00%</code></td><td class="num"><code>+1,000,000.00</code></td><td class="num"><code>+951,229.42</code></td></tr>
+    <tr><td class="num"><code>2</code></td><td class="num"><code>0.9048374180</code></td><td class="num"><code>5.127110%</code></td><td class="num"><code>−127,109.64</code></td><td class="num"><code>−115,013.56</code></td><td class="num"><code>4.50%</code></td><td class="num"><code>+500,000.00</code></td><td class="num"><code>+452,418.71</code></td></tr>
+    <tr><td class="num"><code>3</code></td><td class="num"><code>0.8607079764</code></td><td class="num"><code>5.127110%</code></td><td class="num"><code>−127,109.64</code></td><td class="num"><code>−109,404.28</code></td><td class="num"><code>5.00%</code></td><td class="num"><code>0.00</code></td><td class="num"><code>0.00</code></td></tr>
+    <tr class="total-row"><td class="num"><strong>합계</strong></td><td class="num"><strong>연금 <code>2.71677482</code></strong></td><td class="num"><strong><code>k* = 5.1271%</code></strong></td><td class="num"><strong><code>−381,328.91</code></strong></td><td class="num"><strong><code>−345,328.26</code></strong></td><td class="num"><strong><code>k* = 4.4833%</code></strong></td><td class="num"><strong><code>+1,500,000.00</code></strong></td><td class="num"><strong><code>+1,403,648.13</code></strong></td></tr>
+  </tbody>
+</table>
+<p class="table-note">※ 단일커브 개별 행 표시 PV의 단순합은 <code>−345,328.27원</code>으로 내부 원시값 합계(<code>−345,328.26원</code>)와 <code>0.01원</code> 반올림 차이가 난다.</p>
+<div class="example-box"><div class="example-header">예제 1.3 · 3년 IRS 단일커브 망원합 검산과 다중커브 부호 반전 해석</div><div class="example-body"><p>- <strong>① 단일커브 망원합 검산</strong>: 고정 레그 PV = <code>1억 × 0.05 × 2.7167748190 = 13,583,874.09원</code>. 변동 레그 PV = <code>1억 × (1 − D_3) = 1억 × (1 − 0.8607079764) = 13,929,202.36원</code>. 따라서 수취 PV = <code>13,583,874.09 − 13,929,202.36 = −345,328.26원</code>으로 위 표의 연도별 합산과 정확히 일치한다.</p><p>- <strong>② 연속복리 <code>5%</code>인데 공정 쿠폰이 <code>5.1271%</code>인 이유</strong>: 할인금리 <code>5%</code>는 연속복리 좌표이고 스왑 쿠폰은 연 1회 단순 이자 지급 좌표이므로 <code>e<sup>0.05</sup> − 1 = 5.127110%</code>가 된다.</p><p>- <strong>③ 다중커브 부호 반전</strong>: 동일한 할인 커브(<code>5%</code>)와 계약 고정금리(<code>5%</code>)인데도 전망 선도금리가 <code>4.0%, 4.5%, 5.0%</code>로 낮아지자 공정 쿠폰이 <code>4.483340%</code>로 내려가며 계약 가치가 <code>−345,328.26원</code> 손실에서 <strong><code>+1,403,648.13원</code> 이익</strong>으로 <strong><code>1,748,976.40원</code></strong>이나 뒤집힌다. 커브 역할 구분이 얼마나 치명적인지 단적으로 보여 준다.</p></div></div>
+<h2><span class="sec-num">1.7</span>실무 위험 체계와 금융 전산 평가·위험 처리 파이프라인</h2>
+<p>실제 금융기관의 파생상품 데스크와 리스크 관리 부서는 지금까지 구한 이론적 현재가치(Clean PV) 하나만으로 손익과 한도를 관리하지 않는다. 시장위험(Delta/Gamma/Vega/금리/환율) 외에도 세 가지 핵심 위험이 일상적인 평가·정산 업무에 직접 개입한다.</p>
+<ul><li><strong>거래상대방 신용위험 (Counterparty Credit Risk · Wrong-Way Risk)</strong>: 장외 선도·스왑의 PV가 <code>+10억 원</code>이더라도 상대방이 파산하면 이익을 회수할 수 없다. 특히 상대방 부도 확률이 높아질수록 우리 계약의 양(+)의 노출이 함께 커지는 <strong>역방향 위험(Wrong-Way Risk)</strong>이 존재하며, 실무에서는 <code>CVA/DVA</code>로 이를 별도 측정한다.</li><li><strong>유동성 및 담보·조달 위험</strong>: 거래소 선물 마진콜, 장외 계약의 현금·채권 담보 교환(CSA), 담보 헤어컷(Haircut), 중앙청산소 개시증거금 조달 비용(<code>FVA/MVA</code>)은 모두 현금 유동성 압박을 만든다.</li><li><strong>모델 위험 (Model Risk)</strong>: 무차익 가정의 붕괴(차입·공매도 제약), 비관측 변수(편의수익률 <code>c</code>) 추정 오차, 커브·변동성 모형 오지정은 평가와 헤지를 왜곡한다. 특히 <code>CVA, DVA, FVA, MVA</code>는 적용 범위를 명확히 정의하지 않고 기계적으로 합산하면 <strong>동일 위험의 중복 계산</strong>을 일으킬 수 있다.</li></ul>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 268" width="760" height="268" font-family="Noto Sans KR, Malgun Gothic, sans-serif">
+<rect width="760" height="268" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="380" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#0F2B46">그림 1.4 · 금융 전산 파생상품 평가 및 위험 처리 파이프라인</text>
+<text x="380" y="46" text-anchor="middle" font-size="10" fill="#475569">교육 참고자료 M01 §6 구현·검증 절차: 계약 조건과 시장 입력을 분리하고 단계별 결과를 대사·보관한다.</text>
+<rect x="24" y="82" width="128" height="92" rx="8" fill="#0F2B46"/>
+<text x="88" y="108" text-anchor="middle" font-size="10.8" font-weight="700" fill="#FFFFFF">1. 계약 데이터</text>
+<line x1="42" y1="120" x2="134" y2="120" stroke="rgba(255,255,255,0.45)" stroke-width="1"/>
+<text x="88" y="140" text-anchor="middle" font-size="9.2" fill="#FFFFFF">통화·지급일·K</text>
+<text x="88" y="156" text-anchor="middle" font-size="9.2" fill="#FFFFFF">Fixing·담보 규약</text>
+<line x1="155" y1="128" x2="167" y2="128" stroke="#0F2B46" stroke-width="2"/>
+<polygon points="167,123 173,128 167,133" fill="#0F2B46"/>
+<rect x="170" y="82" width="128" height="92" rx="8" fill="#0D7377"/>
+<text x="234" y="108" text-anchor="middle" font-size="10.8" font-weight="700" fill="#FFFFFF">2. 일정 & 현금흐름</text>
+<line x1="188" y1="120" x2="280" y2="120" stroke="rgba(255,255,255,0.45)" stroke-width="1"/>
+<text x="234" y="140" text-anchor="middle" font-size="9.2" fill="#FFFFFF">달력·Day Count</text>
+<text x="234" y="156" text-anchor="middle" font-size="9.2" fill="#FFFFFF">기확정 vs 예상 구분</text>
+<line x1="301" y1="128" x2="313" y2="128" stroke="#0F2B46" stroke-width="2"/>
+<polygon points="313,123 319,128 313,133" fill="#0F2B46"/>
+<rect x="316" y="82" width="128" height="92" rx="8" fill="#0369A1"/>
+<text x="380" y="108" text-anchor="middle" font-size="10.8" font-weight="700" fill="#FFFFFF">3. 시장 커브 보정</text>
+<line x1="334" y1="120" x2="426" y2="120" stroke="rgba(255,255,255,0.45)" stroke-width="1"/>
+<text x="380" y="140" text-anchor="middle" font-size="9.2" fill="#FFFFFF">Discount Curve</text>
+<text x="380" y="156" text-anchor="middle" font-size="9.2" fill="#FFFFFF">Projection Curve</text>
+<line x1="447" y1="128" x2="459" y2="128" stroke="#0F2B46" stroke-width="2"/>
+<polygon points="459,123 465,128 459,133" fill="#0F2B46"/>
+<rect x="462" y="82" width="128" height="92" rx="8" fill="#B45309"/>
+<text x="526" y="108" text-anchor="middle" font-size="10.8" font-weight="700" fill="#FFFFFF">4. 평가 (PV)</text>
+<line x1="480" y1="120" x2="572" y2="120" stroke="rgba(255,255,255,0.45)" stroke-width="1"/>
+<text x="526" y="140" text-anchor="middle" font-size="9.2" fill="#FFFFFF">선도·스왑·옵션</text>
+<text x="526" y="156" text-anchor="middle" font-size="9.2" fill="#FFFFFF">Clean PV 산출</text>
+<line x1="593" y1="128" x2="605" y2="128" stroke="#0F2B46" stroke-width="2"/>
+<polygon points="605,123 611,128 605,133" fill="#0F2B46"/>
+<rect x="608" y="82" width="128" height="92" rx="8" fill="#15803D"/>
+<text x="672" y="108" text-anchor="middle" font-size="10.8" font-weight="700" fill="#FFFFFF">5. 민감도 & 검증</text>
+<line x1="626" y1="120" x2="718" y2="120" stroke="rgba(255,255,255,0.45)" stroke-width="1"/>
+<text x="672" y="140" text-anchor="middle" font-size="9.2" fill="#FFFFFF">K 고정 bump</text>
+<text x="672" y="156" text-anchor="middle" font-size="9.2" fill="#FFFFFF">Par=0 · 상쇄 대사</text>
+<rect x="24" y="196" width="712" height="34" rx="6" fill="#F1F5F9" stroke="#CBD5E1"/>
+<text x="380" y="217" text-anchor="middle" font-size="9.6" font-weight="600" fill="#0F2B46">별도 관리 항목(단순 합산 금지): 거래상대방 신용위험(CVA/DVA) · 담보/조달(FVA/MVA) · 유동성 · 모델 위험 · 노드 vs 호가 민감도</text>
+<text x="380" y="250" text-anchor="middle" font-size="9.5" fill="#475569">검증 기준: 신규 Par 계약 PV=0 · 동일 현금흐름 반대 포지션 상쇄 · 콜−풋 가격차 = 선도 가치 · K 고정 시장 bump</text>
+</svg>
+<figcaption><strong>그림 1.4</strong> 금융 전산 파생상품 평가 및 위험 처리 파이프라인. 계약 데이터와 시장 커브 보정을 분리하고 K 고정 bump 및 대사 항등식을 통과한 뒤 위험 항목을 별도 저장한다.</figcaption>
+</figure>
+<h3>금융 IT 현장에서 반드시 적발해야 할 4대 파생상품 평가 장애</h3>
+<p>복잡한 확률모형보다 훨씬 자주 실무 장애를 일으키는 것은 아래 네 가지 데이터·규약 오류다.</p>
+<table class="compact-table">
+  <thead><tr><th>장애 유형</th><th>잘못된 구현 패턴</th><th>기준 사례 오차 영향</th><th>올바른 통제 및 검증 기준</th></tr></thead>
+  <tbody>
+    <tr><td><strong>① <code>K</code> 동시 변경 버그</strong></td><td>시장 bump 시 기존 <code>K</code>를 신규 <code>F</code>로 덮어씀</td><td><code>+1bp</code> 위험 <code>+0.009512</code> → <strong><code>0</code> 누락</strong></td><td>원장 <code>K</code> 불변 잠금 + <code>ΔV ≈ ρ·h</code> 검증</td></tr>
+    <tr><td><strong>② 단일커브 약분 오용</strong></td><td>다중커브 IRS에 <code>N(1−D_n)</code> 공식 적용</td><td><code>+1,403,648원</code> → <code>−345,328원</code> (<strong><code>174.9만 원</code> 오차·부호 반전</strong>)</td><td>Discount/Projection 커브 ID 분리 매핑</td></tr>
+    <tr><td><strong>③ 정산·할인 규약 혼동</strong></td><td>선물형 옵션에 현물형 할인 적용 / Fixing 덮어쓰기</td><td>프리미엄·이자 현금흐름 왜곡</td><td>Fixing 상태(<code>FIXED</code>/<code>ESTIMATED</code>)·정산 유형 분리</td></tr>
+    <tr><td><strong>④ 반올림·xVA 합산 오류</strong></td><td>행별 반올림 후 합산 / CVA·FVA 중복 합산</td><td>대사 불일치 및 위험 과대·과소 계상</td><td>원시값 합산 후 최종 표시 반올림 · xVA 별도 필드</td></tr>
+  </tbody>
+</table>
+<div class="summary-box"><h3>금융 IT 구현 및 검증 8단계 표준 파이프라인 (교육 참고자료 M01 §6)</h3><ul><li>1. <strong>계약 구조화</strong>: 계약 조건을 표준 현금흐름 일정(Cash Flow Schedule)과 지급함수로 분리해 저장한다.</li><li>2. <strong>일정·일수 계산</strong>: 영업일 달력과 Day Count 규약을 적용해 실제 발생 연분수(<code>α_i</code>)와 할인 시점을 산출한다.</li><li>3. <strong>상태 구분</strong>: 이미 확정된 Fixing, 미래 예상 Fixing, 조기 종료 여부를 별도 상태로 관리한다.</li><li>4. <strong>시장 커브 보정</strong>: 관측 시장 호가(Quote)를 보정하여 Discount 커브와 Projection 커브를 각각 생성한다.</li><li>5. <strong>원시 PV 산출</strong>: 지급별 PV와 통화별 합계를 계산하되, 대사 전까지 반올림하지 않은 원시값을 유지한다.</li><li>6. <strong>항등식 대사 검증</strong>: 신규 Par 계약 <code>PV = 0</code>, 동일 현금흐름 반대 포지션 상쇄, 콜–풋 가격차 = 선도 가치를 확인한다.</li><li>7. <strong>시장 충격 민감도</strong>: <strong>기존 계약의 <code>K</code>를 고정</strong>한 상태에서 시장 노드 또는 호가를 bump하고 커브를 재보정한다.</li><li>8. <strong>결과 분리 보관</strong>: Clean PV, 노드 민감도, 시장 호가 민감도, 가치 조정 항목(CVA/DVA/FVA/MVA)을 별도 필드로 저장한다.</li></ul></div>
+<h2><span class="sec-num">1.8</span>연습문제와 상세 해설</h2>
+<h3>연습문제</h3>
+<div class="exercise-item"><span class="ex-badge">계약 구분</span>명목금액 1억 원인 신규 공정 선도계약의 체결 시점 현재가치(PV)가 <code>0원</code>인 이유와, 이것이 “미래 위험이 없다”를 뜻하지 않는 이유를 경제적으로 설명하라.</div>
+<div class="exercise-item"><span class="ex-badge">차익거래</span>교육 참고자료 기준(<code>S = 100, T = 1년, r = 5%, q = 2%</code>)에서 1년 만기 시장 선도가격이 <code>105.00</code>에 거래되고 있다. 무위험 차익거래 전략과 만기 확정 이익을 구하라.</div>
+<div class="exercise-item"><span class="ex-badge">전산 버그</span>평가 시스템에서 시장 금리를 <code>+1bp</code> 올렸는데 기존 Long 선도계약(<code>K = 100</code>)의 가치 변화(<code>ΔV</code>)가 <code>0</code>으로 나왔다. 가장 유력한 구현 버그와 정상 변동폭을 설명하라.</div>
+<div class="exercise-item"><span class="ex-badge">선물 vs 선도</span>확정금리에서는 선물가격과 선도가격이 일치하지만 확률적 금리에서는 달라질 수 있는 원인을 일일 정산(VM) 현금흐름과 공분산 관점에서 설명하라.</div>
+<div class="exercise-item"><span class="ex-badge">금리스왑</span>다중커브 환경의 3년 금리스왑(<code>N = 1억, k = 5%</code>, 연속 5% 할인, 전망 <code>4.0%, 4.5%, 5.0%</code>)에 단일커브 망원합 공식을 잘못 적용하면 어느 정도의 평가 오차가 발생하는가?</div>
+<div class="exercise-item"><span class="ex-badge">위험 구분</span>선도·스왑의 Clean PV에 CVA, DVA, FVA, MVA를 반영할 때 단순 합산 시 유의해야 할 점은 무엇인가?</div>
+<h3>상세 해설</h3>
+<div class="solution-item"><strong>1.</strong> <strong>해설 (1)</strong>: 신규 공정 계약은 체결 순간 양쪽이 추가 현금 교환 없이 합의하도록 <code>K = F</code>로 설정되므로 현재가치가 대칭(<code>0원</code>)일 뿐이다. 체결 직후부터 <code>K</code>는 고정되고 시장의 <code>S·r·q</code>는 계속 변하므로 만기까지 큰 평가손익 변동성이 발생한다.</div>
+<div class="solution-item"><strong>2.</strong> <strong>해설 (2)</strong>: 연 5%로 <code>A = 98.019867</code>을 차입해 주식 <code>0.980199</code> 단위를 매수(배당 재투자)하고 동시에 <code>105.00</code>에 선도를 매도한다. 만기에는 주가가 얼마가 되든 <code>105.00 − 103.045453 = +1.954547</code>(현재가치 <code>+1.859222</code>)의 무위험 이익이 확정된다.</div>
+<div class="solution-item"><strong>3.</strong> <strong>해설 (3)</strong>: 기존 계약의 고정 인도가격 <code>K</code>를 금리 bump와 함께 새로 계산한 공정 선도가격 <code>F</code>로 덮어쓴 버그다. <code>K = 100</code>을 고정하면 <code>ρ = 95.122942</code>이므로 <code>+1bp(0.0001)</code> 상승 시 PV는 약 <code>+0.009512</code> 증가해야 정상이다.</div>
+<div class="solution-item"><strong>4.</strong> <strong>해설 (4)</strong>: 선물은 매일 손익을 현금(VM)으로 정산하므로 이익일의 재투자 금리와 손실일의 조달 금리가 확률적으로 변동한다. 이로 인해 만기 할인계수 <code>D_T</code>와 기초자산 가격 <code>S_T</code>의 공분산(<code>Cov<sup>Q</sup>(D_T, S_T)/E<sup>Q</sup>[D_T]</code>)이 선도·선물 가격 차이를 만든다.</div>
+<div class="solution-item"><strong>5.</strong> <strong>해설 (5)</strong>: 다중커브 정상 가치는 <code>+1,403,648.13원</code>이지만 단일커브 망원합을 오용하면 <code>−345,328.26원</code>으로 산출되어, 총 <strong><code>1,748,976.40원</code>의 오차와 부호 반전</strong>이 발생한다.</div>
+<div class="solution-item"><strong>6.</strong> <strong>해설 (6)</strong>: 각 가치 조정 항목은 서로 다른 계약·담보·조달 모델의 범위에 걸쳐 있으므로, 적용 조건을 명확히 나누지 않고 기계적으로 합산하면 동일 위험의 <strong>중복 계산</strong>이 발생할 수 있다.</div>
+<div class="summary-box"><h3>제1장 핵심 요약 및 V03 후속 장(CH02~CH10) 연결</h3><ul><li><strong>핵심 규율</strong>: 파생상품은 미래 권리·의무의 현재가치를 거래하는 계약이며, <code>명목금액 ≠ 계약가격(K) ≠ 공정 선도가격(F) ≠ 현재가치(PV) ≠ 위험 민감도</code>를 엄격히 구분하고 평가 시 기존 계약의 <code>K</code>를 고정한다.</li><li><strong>무차익과 실무</strong>: 선도가격은 미래 주가 예상치가 아니라 보유 비용(<code>r−q</code>)과 차익거래 소거로 결정되며, 선물의 일일 정산(VM)은 유동성·공분산 효과를, 스왑의 다중커브 분리는 평가 부호까지 바꾸는 차이를 만든다.</li><li><strong>다음 학습 연결</strong>: 이 장에서 세운 복제·무차익·전산 대사의 토대 위에서, <strong>V03-CH02(옵션 구조와 지급함수)</strong>에서 비대칭 선택권을 가진 유럽형·미국형 콜/풋 옵션으로 나아가고, 이어서 <strong>CH03(무차익·복제) → CH04(이항 트리) → CH05(BSM 모형) → CH06~CH07(변동성·표면) → CH08~CH09(1차·고차 Greeks) → CH10(통합 옵션 위험관리)</strong>로 체계적으로 확장한다.</li></ul></div>
+</body>
+</html>

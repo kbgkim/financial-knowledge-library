@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 255" width="760" height="255" role="img" aria-label="멀티커브 스왑 구조">
+  <title>멀티커브 스왑 구조</title>
+  <desc>멀티커브 스왑 구조</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111D2E"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4E89"/>
+    </marker>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13px; font-weight:700; fill:#111D2E; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:8.8px; font-weight:700; fill:#111D2E; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; font-weight:600; fill:#111D2E; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.1px; font-weight:700; fill:#FFFFFF !important; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="760" height="255" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="22" y="25" class="t-title">그림 4.1 · 멀티커브(Projection vs Discount) 구조 및 담보부 평가 (S03)</text><text x="22" y="40" class="t-sub">변동금리 미래 Fixing 전망 커브와 현금흐름 할인 커브(담보/CSA 기준)를 독립 ID로 분리 관리</text><line x1="20" y1="48" x2="740" y2="48" stroke="#DCE4EC" stroke-width="1"/><rect x="30" y="68" width="220" height="128" rx="6" fill="#EFF6FF" stroke="#1D4E89" stroke-width="1.4"/><rect x="30" y="68" width="220" height="27" rx="5" fill="#1D4E89"/><text x="140.0" y="86" text-anchor="middle" class="t-inv">Projection Curve (전망)</text><text x="140" y="118" text-anchor="middle" class="t-ax">선도금리 F_i = (P_p(t₀)/P_p(t₁)−1)/α</text><text x="140" y="140" text-anchor="middle" class="t-ax">확정 Fixing 시 커브 미사용</text><text x="140" y="162" text-anchor="middle" class="t-ax">기준금리별 Basis 상수 아님</text><rect x="270" y="68" width="220" height="128" rx="6" fill="#E6F4F4" stroke="#0D7377" stroke-width="1.4"/><rect x="270" y="68" width="220" height="27" rx="5" fill="#0D7377"/><text x="380.0" y="86" text-anchor="middle" class="t-inv">Discount Curve (할인)</text><text x="380" y="118" text-anchor="middle" class="t-ax">담보 통화·CSA·이자율 반영</text><text x="380" y="140" text-anchor="middle" class="t-ax">OIS 일률 적용 금지</text><text x="380" y="162" text-anchor="middle" class="t-ax">비담보 시 CVA/FVA 별도</text><rect x="510" y="68" width="220" height="128" rx="6" fill="#F8FAFC" stroke="#111D2E" stroke-width="1.4"/><rect x="510" y="68" width="220" height="27" rx="5" fill="#111D2E"/><text x="620.0" y="86" text-anchor="middle" class="t-inv">Swap PV (Receive Float)</text><text x="620" y="118" text-anchor="middle" class="t-val">Float PV : 4,335,000원</text><text x="620" y="140" text-anchor="middle" class="t-val">Fixed PV : 4,342,500원</text><text x="620" y="162" text-anchor="middle" class="t-val" fill="#B91C1C">순 PV : −7,500원</text><line x1="250" y1="132" x2="270" y2="132" stroke="#111D2E" stroke-width="1.3" marker-end="url(#arr)"/><line x1="490" y1="132" x2="510" y2="132" stroke="#111D2E" stroke-width="1.3" marker-end="url(#arr)"/><text x="22" y="245" class="t-ax">출처: v07_data.py (S03) · 원금 교환 있는 Cross-Currency Swap 및 OIS 일별 복리는 별도 규약 적용</text>
+</svg>

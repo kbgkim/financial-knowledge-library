@@ -1,0 +1,930 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>CH08 Expected Shortfall (Expected Shortfall and Coherent Risk Measures) — 금융 전문 교재</title>
+  <style>
+/* Editorial Design System v0.2 — Financial Professional Textbook (Financial Knowledge Library) */
+@page {
+  size: A4;
+  margin: 21mm 19mm 21mm 19mm;
+  @top-left {
+    content: "V01 금융상품 평가의 기초";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8pt;
+    color: #5A6B7B;
+    border-bottom: 0.5pt solid #CBD6E2;
+    padding-bottom: 4pt;
+    margin-bottom: 8pt;
+    vertical-align: bottom;
+  }
+  @top-right {
+    content: "제1장 · 금융의 시간가치 (Time Value of Money)";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8pt;
+    color: #5A6B7B;
+    border-bottom: 0.5pt solid #CBD6E2;
+    padding-bottom: 4pt;
+    margin-bottom: 8pt;
+    vertical-align: bottom;
+  }
+  @bottom-left {
+    content: "V01 CH01 주 제작 기준선 v0.2 (내부 검토용)";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 7.8pt;
+    color: #708090;
+    border-top: 0.5pt solid #DCE4EC;
+    padding-top: 5pt;
+    vertical-align: top;
+  }
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8.6pt;
+    font-weight: 700;
+    color: #162A45;
+    border-top: 0.5pt solid #DCE4EC;
+    padding-top: 5pt;
+    vertical-align: top;
+  }
+}
+
+@page :first {
+  margin: 17mm 19mm 19mm 19mm;
+  @top-left { content: none; border: none; }
+  @top-right { content: none; border: none; }
+  @bottom-left {
+    content: "Financial Knowledge Library · 교재 시리즈 금융상품 평가 및 리스크 지식 체계";
+    font-size: 7.8pt; color: #708090; border-top: 0.5pt solid #DCE4EC; padding-top: 5pt;
+  }
+  @bottom-right {
+    content: "1 / " counter(pages);
+    font-size: 8.6pt; font-weight: 700; color: #162A45; border-top: 0.5pt solid #DCE4EC; padding-top: 5pt;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  color: #182532;
+  background: #FFFFFF;
+  font-family: "Noto Serif KR", "Batang", serif;
+  font-size: 10.3pt;
+  line-height: 1.72;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ==================== CHAPTER OPENER ==================== */
+.chapter-opener {
+  page-break-after: always;
+}
+
+.series-bar {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 8.2pt;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  color: #0E6B6E;
+  text-transform: uppercase;
+  border-bottom: 1.5pt solid #162A45;
+  padding-bottom: 4pt;
+  margin-bottom: 10pt;
+  display: flex;
+  justify-content: space-between;
+}
+
+.opener-hero {
+  background: linear-gradient(135deg, #162A45 0%, #23436B 100%);
+  color: #FFFFFF;
+  padding: 17pt 21pt 15pt 21pt;
+  border-radius: 6pt;
+  margin-bottom: 11pt;
+}
+
+.opener-num {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 10.5pt;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #9ED8D6;
+  margin-bottom: 4pt;
+}
+
+.opener-title {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 24pt;
+  font-weight: 800;
+  line-height: 1.18;
+  margin: 0 0 4pt 0;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+
+.opener-en {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 11.5pt;
+  font-weight: 400;
+  color: #D2E1EE;
+  margin: 0 0 10pt 0;
+}
+
+.opener-meta {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.2pt;
+  color: #C7D8E8;
+  border-top: 0.6pt solid rgba(255,255,255,0.25);
+  padding-top: 7pt;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5pt;
+}
+
+.key-question {
+  background: #F4F7FA;
+  border-left: 3.5pt solid #0E6B6E;
+  padding: 9pt 13pt;
+  margin-bottom: 9.5pt;
+  border-radius: 0 4pt 4pt 0;
+}
+
+.key-question .kq-label {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  letter-spacing: 0.06em;
+  margin-bottom: 2.5pt;
+}
+
+.key-question p {
+  margin: 0;
+  font-size: 9.8pt;
+  font-weight: 600;
+  color: #162A45;
+  line-height: 1.54;
+  text-align: left;
+}
+
+.reader-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9pt;
+  margin-bottom: 9.5pt;
+}
+
+.reader-card {
+  border: 0.7pt solid #D4DEE8;
+  border-radius: 4pt;
+  padding: 7.5pt 10pt;
+  background: #FAFBFD;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.3pt;
+  line-height: 1.48;
+}
+
+.reader-card h4 {
+  margin: 0 0 3pt 0;
+  font-size: 8.7pt;
+  color: #162A45;
+  font-weight: 700;
+}
+
+.objectives-box {
+  border: 0.8pt solid #C8D6E3;
+  border-top: 2.5pt solid #162A45;
+  border-radius: 0 0 4pt 4pt;
+  padding: 8.5pt 12pt 8pt 12pt;
+  margin-bottom: 9.5pt;
+}
+
+.objectives-box h3 {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.6pt;
+  font-weight: 700;
+  color: #162A45;
+  margin: 0 0 5.5pt 0;
+}
+
+.objectives-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5pt 12pt;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.1pt;
+  line-height: 1.42;
+}
+
+.objectives-grid li {
+  padding-left: 15pt;
+  position: relative;
+}
+
+.objectives-grid li .obj-n {
+  position: absolute;
+  left: 0;
+  top: 0.5pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 7.8pt;
+}
+
+.toc-strip {
+  background: #F8FAFC;
+  border: 0.6pt solid #DCE4EC;
+  border-radius: 4pt;
+  padding: 7.5pt 10pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 7.9pt;
+  color: #3A5A78;
+  break-inside: avoid;
+}
+
+.toc-strip strong {
+  color: #162A45;
+  display: block;
+  margin-bottom: 3.5pt;
+  font-size: 8.3pt;
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2pt 9pt;
+}
+
+/* ==================== HEADINGS & BODY ==================== */
+h2 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 14.5pt;
+  font-weight: 800;
+  color: #162A45;
+  margin: 18pt 0 8.5pt 0;
+  padding-bottom: 4pt;
+  border-bottom: 1.5pt solid #162A45;
+  break-after: avoid;
+  page-break-after: avoid;
+  letter-spacing: -0.015em;
+}
+
+h2 .sec-num {
+  color: #0E6B6E;
+  margin-right: 5pt;
+}
+
+h3 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 11.3pt;
+  font-weight: 700;
+  color: #1E3A5F;
+  margin: 12pt 0 5pt 0;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+h4 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 10.2pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  margin: 9pt 0 4pt 0;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+p {
+  margin: 0 0 7pt 0;
+  orphans: 3;
+  widows: 3;
+  text-align: justify;
+}
+
+ul, ol {
+  margin: 3.5pt 0 8pt 0;
+  padding-left: 16pt;
+}
+
+li {
+  margin-bottom: 3.5pt;
+  orphans: 2;
+  widows: 2;
+}
+
+code {
+  font-family: "DejaVu Sans Mono", Consolas, monospace;
+  font-size: 8.8pt;
+  background: #F0F4F8;
+  color: #162A45;
+  padding: 0.8pt 3.2pt;
+  border-radius: 2.5pt;
+}
+
+/* ==================== EQUATIONS ==================== */
+.eq-group {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.eq-block {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #F6F9FC;
+  border: 0.7pt solid #D4E0EA;
+  border-left: 3pt solid #162A45;
+  border-radius: 0 4pt 4pt 0;
+  padding: 8.5pt 14pt;
+  margin: 8pt 0 9pt 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.eq-content {
+  flex: 1;
+  text-align: center;
+  font-size: 11.6pt;
+  color: #112233;
+}
+
+.eq-content math {
+  font-size: 12pt;
+}
+
+.eq-num {
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 8.8pt;
+  color: #5A6B7B;
+  margin-left: 12pt;
+  white-space: nowrap;
+}
+
+.eq-notes {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.8pt;
+  color: #36495B;
+  margin: -4pt 0 9pt 0;
+  padding: 5.5pt 10pt;
+  background: #FAFBFD;
+  border-left: 2.2pt solid #CBD6E2;
+  line-height: 1.56;
+  break-inside: avoid;
+}
+
+/* ==================== CALLOUTS & EXAMPLES ==================== */
+.callout {
+  border-radius: 4pt;
+  padding: 9pt 12pt;
+  margin: 9.5pt 0;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.1pt;
+  line-height: 1.62;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.callout p { text-align: left; margin-bottom: 4.5pt; }
+.callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+.callout ul { margin: 4pt 0; padding-left: 15pt; }
+
+.callout-title {
+  font-weight: 700;
+  font-size: 9.4pt;
+  margin-bottom: 4pt;
+  display: block;
+}
+
+.callout.core {
+  background: #EDF6F6;
+  border: 0.7pt solid #B5D9D9;
+  border-left: 3.2pt solid #0E6B6E;
+}
+.callout.core .callout-title { color: #0B5558; }
+
+.callout.warn {
+  background: #FDF5EC;
+  border: 0.7pt solid #E7C7A3;
+  border-left: 3.2pt solid #B56A1C;
+}
+.callout.warn .callout-title { color: #8F4F0F; }
+
+.callout.pro {
+  background: #F3F5F9;
+  border: 0.7pt solid #C5D2E0;
+  border-left: 3.2pt solid #162A45;
+}
+.callout.pro .callout-title { color: #162A45; }
+
+.example-box {
+  border: 0.8pt solid #B8D4D5;
+  border-radius: 5pt;
+  margin: 10pt 0;
+  overflow: hidden;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.1pt;
+  line-height: 1.62;
+}
+
+.example-header {
+  background: #0E6B6E;
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 9.5pt;
+  padding: 6pt 12pt;
+}
+
+.example-body {
+  padding: 9pt 12pt;
+  background: #F9FCFC;
+}
+
+.example-body p {
+  text-align: left;
+  margin-bottom: 5pt;
+}
+.example-body p:last-child { margin-bottom: 0; }
+
+/* ==================== TABLES (Natural Flow, Larger Text) ==================== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8.5pt 0 10pt 0;
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 8.8pt;
+  line-height: 1.48;
+  font-variant-numeric: tabular-nums;
+}
+
+thead {
+  display: table-header-group;
+}
+
+tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+table.compact-table {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+th {
+  background: #162A45;
+  color: #FFFFFF;
+  font-weight: 600;
+  padding: 5.5pt 7pt;
+  text-align: left;
+  border: 0.5pt solid #162A45;
+}
+
+th code {
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+}
+
+th.num, td.num {
+  text-align: right;
+  font-family: "DejaVu Sans Mono", "Noto Sans KR", monospace;
+  font-size: 8.4pt;
+}
+
+td {
+  padding: 5pt 7pt;
+  border-bottom: 0.5pt solid #D4DEE8;
+  vertical-align: top;
+}
+
+tbody tr:nth-child(even) {
+  background: #F7F9FB;
+}
+
+tr.total-row td {
+  background: #EBF2F7;
+  font-weight: 700;
+  border-top: 1pt solid #162A45;
+  border-bottom: 1.2pt solid #162A45;
+}
+
+tr.highlight-row td {
+  background: #EDF6F6;
+  font-weight: 600;
+}
+
+.table-note {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.2pt;
+  color: #506273;
+  margin: -6pt 0 9.5pt 0;
+  line-height: 1.48;
+  text-align: left;
+}
+
+/* ==================== FIGURES ==================== */
+figure {
+  margin: 10pt 0 11pt 0;
+  padding: 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  text-align: center;
+}
+
+figure svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+figcaption {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.4pt;
+  color: #46596C;
+  margin-top: 5pt;
+  text-align: left;
+  line-height: 1.48;
+}
+
+figcaption strong {
+  color: #162A45;
+}
+
+/* ==================== EXERCISES & SUMMARY ==================== */
+.exercise-item {
+  border-left: 2.3pt solid #3A5A78;
+  padding: 3.5pt 0 3.5pt 10pt;
+  margin-bottom: 7pt;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  font-size: 9.7pt;
+  line-height: 1.62;
+}
+
+.ex-badge {
+  display: inline-block;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 7.8pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  background: #E9F4F4;
+  border: 0.5pt solid #B5D9D9;
+  border-radius: 3pt;
+  padding: 0.5pt 5pt;
+  margin-right: 5pt;
+}
+
+.solution-item {
+  background: #F8FAFC;
+  border: 0.6pt solid #DCE4EC;
+  border-radius: 4pt;
+  padding: 6.5pt 10pt;
+  margin-bottom: 6pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.9pt;
+  line-height: 1.56;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.solution-item strong { color: #162A45; }
+
+.summary-box {
+  background: #162A45;
+  color: #FFFFFF;
+  border-radius: 5pt;
+  padding: 13pt 15pt;
+  margin: 11pt 0;
+  break-inside: avoid;
+}
+
+.summary-box h3 {
+  color: #9ED8D6;
+  margin: 0 0 7pt 0;
+  font-size: 10.8pt;
+}
+
+.summary-box ul {
+  margin: 0;
+  padding-left: 15pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9pt;
+  line-height: 1.62;
+  color: #EEF4F9;
+}
+
+.summary-box li strong { color: #FFFFFF; }
+.summary-box code { background: rgba(255, 255, 255, 0.16); color: #FFFFFF; }
+
+
+@page {
+  @top-left { content: "V04 포트폴리오 리스크 관리"; }
+  @top-right { content: "제8장 · Expected Shortfall (Expected Shortfall and Coherent Risk Measures)"; }
+  @bottom-left { content: "V04 CH08 제작본 v0.2.1 (전문 편집본)"; }
+}
+@page :first {
+  @bottom-left { content: "Financial Knowledge Library · V04 포트폴리오 리스크 관리"; }
+}
+/* V04 small polish for wide math / matrices / code tables */
+.eq-box math { font-size: 10.6pt; }
+mtable mtd { padding: 1.5pt 5pt; text-align: center; }
+th code, .summary-box code { color: #E2F1F1 !important; background: rgba(255,255,255,0.16) !important; }
+.svg-wrap svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+.eq-box { overflow-x: visible; }
+table { table-layout: auto; word-break: normal; }
+td { word-break: keep-all; }
+td.num { text-align: right; font-family: "DejaVu Sans Mono", Consolas, monospace; font-size: 8.3pt; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  </style>
+</head>
+<body>
+<!-- AUTO-GENERATED FROM chapter.md BY md_to_book.py — DO NOT EDIT MANUALLY -->
+<section class="chapter-opener">
+  <div class="series-bar">
+    <span>금융상품 평가와 리스크 관리 실무 시리즈 · VOLUME V04</span>
+    <span>V04 포트폴리오 리스크 관리</span>
+  </div>
+  <div class="opener-hero">
+    <div class="opener-num">CHAPTER 08</div>
+    <h1 class="opener-title">Expected Shortfall</h1>
+    <p class="opener-en">Expected Shortfall and Coherent Risk Measures</p>
+    <div class="opener-meta">
+      <span>도서: V04 포트폴리오 리스크 관리 — 공분산·위험요인 매핑에서 VaR·ES·배분·백테스팅과 통합 리스크까지</span>
+      <span>연계 Academy: C04-L08 (V04 연계 후보) · 판본 v0.2.1 · 기준일 2026-12-29</span>
+    </div>
+  </div>
+  <div class="key-question">
+    <div class="kq-label">핵심 질문 · OPENING QUESTION</div>
+    <p>“Expected Shortfall의 분위수 적분 정의는 연속분포와 이산분포에서 어떻게 다르게 구현되어야 하며, 경계 확률질량 처리와 Rockafellar–Uryasev 최적화가 VaR 대비 어떤 일관성과 한계를 가지는가?”</p>
+  </div>
+  <div class="reader-box">
+    <div class="reader-card">
+      <h4>주요 대상 독자</h4>
+      리스크 관리 실무자, 포트폴리오 최적화·IT 엔진 개발자, 정량 검증 담당자
+    </div>
+    <div class="reader-card">
+      <h4>선수 지식 및 범위</h4>
+      제4~7장의 VaR 일반화 역함수, 가중 경험분포 및 표준정규분포 적분 기초를 전제한다.
+    </div>
+  </div>
+  <div class="objectives-box">
+    <h3>이 장의 학습 목표 (Learning Objectives)</h3>
+    <ol class="objectives-grid">
+      <li><span class="obj-n">01</span>꼬리 분위수 적분 평균으로서의 ES 엄밀 정의와 연속분포(<code>E[L | L &gt; VaR]</code>) 및 이산분포 일반식(<code>q + E[(L−q)_+]/(1−α)</code>)의 관계를 도출한다.</li>
+      <li><span class="obj-n">02</span>이산분포 경계 확률질량 부분 포함 규칙(<code>ES = 80</code> vs 오구현 <code>100</code> / <code>4</code>)을 정확히 계산하고 전산 구현으로 연결한다.</li>
+      <li><span class="obj-n">03</span>Rockafellar–Uryasev 볼록 최적화 표현 <code>min_a [a + E[(L−a)_+]/(1−α)]</code>을 이해하고 부분가법성을 증명한다.</li>
+      <li><span class="obj-n">04</span>일관적 위험측도(Coherent Risk Measure) 4대 공리와 VaR 대비 ES의 관계(<code>ES ≥ VaR</code>, 꼬리 민감도)를 비교한다.</li>
+      <li><span class="obj-n">05</span>정규분포 ES 계수 <code>φ(z_α)/(1−α)</code> 도출과 교육 참고자료 6개 모형 VaR/ES 비율을 대조하고 elicitability 한계를 파악한다.</li>
+    </ol>
+  </div>
+  <div class="toc-strip">
+    <strong>이 장의 구성 (Contents)</strong>
+    <div class="toc-grid">
+      <span>8.1 ES의 수학적 정의: 분위수 적분, 연속분포와 이산분포</span>
+      <span>8.2 Rockafellar–Uryasev 볼록 최적화 표현</span>
+      <span>8.3 일관적 위험측도(Coherent Risk Measure) 4대 공리</span>
+      <span>8.4 VaR와 ES의 관계, 정규 ES 유도 및 모형별 비교</span>
+      <span>8.5 연습문제 및 해설</span>
+      <span>8.6 원천 및 검증 경계</span>
+    </div>
+  </div>
+</section>
+<h2><span class="sec-num">8.1</span>ES의 수학적 정의: 분위수 적분, 연속분포와 이산분포</h2>
+<p>제4장에서 확인했듯 VaR는 “<code>α</code> 경계를 넘지 않을 손실”만 알려 줄 뿐, 그 경계를 넘어섰을 때 <strong>얼마나 참혹한 손실이 기다리는지</strong> 전혀 반영하지 못하며 일반 분포에서 부분가법성도 위반한다. <strong>Expected Shortfall(ES, 조건부 VaR/CVaR)</strong>은 손실분포의 상위 <code>(1 − α)</code> 꼬리 구간 <code>[α, 1]</code> 전체에 걸쳐 VaR(일반화 역함수 <code>F_L⁻¹(u)</code>)를 적분 평균한 값이다(<code>E[L_+] &lt; ∞</code>, <code>α ∈ (0, 1)</code>).</p>
+<div class="eq-group"><div class="eq-block"><div class="eq-content"><math display="block"><mrow><msub><mi mathvariant="normal">ES</mi><mi>α</mi></msub><mrow><mo stretchy="false">(</mo><mi>L</mi><mo stretchy="false">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>−</mo><mi>α</mi></mrow></mfrac><msubsup><mo>∫</mo><mi>α</mi><mn>1</mn></msubsup><msubsup><mi>F</mi><mi>L</mi><mrow><mo>−</mo><mn>1</mn></mrow></msubsup><mrow><mo stretchy="false">(</mo><mi>u</mi><mo stretchy="false">)</mo></mrow><mspace width="0.18em"/><mi mathvariant="normal">du</mi><mo>=</mo><mi>q</mi><mo>+</mo><mfrac><mrow><mi>E</mi><mo>[</mo><msub><mrow><mo stretchy="false">(</mo><mrow><mi>L</mi><mo>−</mo><mi>q</mi></mrow><mo stretchy="false">)</mo></mrow><mo>+</mo></msub><mo>]</mo></mrow><mrow><mn>1</mn><mo>−</mo><mi>α</mi></mrow></mfrac></mrow></math></div><div class="eq-num">(8.1)</div></div><div class="eq-notes">- <strong>연속분포에서의 동치</strong>: 손실 <code>L</code>이 연속분포(<code>Pr(L = q) = 0</code>)를 따르면 <code>E[(L − q)_+] = E[(L − q)·1_{L &gt; q}] = (1 − α)(E[L | L &gt; q] − q)</code>이므로 식 (8.1)은 친숙한 조건부 기댓값 <strong><code>ES_α(L) = E[L | L &gt; VaR_α(L)]</code></strong>과 정확히 일치한다.<br>- <strong>이산분포의 결정적 함정 (경계 확률질량)</strong>: Acerbi &amp; Tasche(2002)가 보인 것처럼, 경계 <code>q = VaR_α</code>에 양의 확률질량 <code>Pr(L = q) &gt; 0</code>이 몰려 <code>F_L(q) &gt; α</code>가 되는 이산분포에서는 <code>E[L | L &gt; q]</code>도 틀리고 <code>E[L | L ≥ q]</code>도 틀린다. <strong>경계값 <code>q</code>의 질량 중 정확히 <code>F_L(q) − α</code>만큼만 꼬리에 부분 포함</strong>해야 식 (8.1)의 분위수 적분 정의와 일관성(부분가법성)이 유지된다!<br>  - 가중 이산 표본 전개식: <code>ES_α = [ L_(j)·(C_j − α) + Σ_{k=j+1}<sup>n</sup> L_(k)·w_(k) ] / (1 − α)</code> (여기서 <code>j = min{k : C_k ≥ α}</code>).</div></div>
+<div class="example-box"><div class="example-header"></div><div class="example-body"><p><strong>예제 8.1 — 교육 참고자료 이산 경계 확률질량 검증 (<code>ES = 80</code> vs <code>100</code> vs <code>4</code>)</strong></p><p>- <strong>분포</strong>: <code>96%</code> 확률로 손실 <code>0</code>, <code>4%</code> 확률로 손실 <code>100</code>. 신뢰수준 <code>α = 95%</code> (<code>1 − α = 0.05</code>).</p><p>- <strong>VaR</strong>: <code>F_L(0) = 0.96 ≥ 0.95</code>이므로 <strong><code>q = VaR_0.95 = 0</code></strong>, 경계 초과 질량 <code>F_L(0) − α = 0.96 − 0.95 = 0.01</code>.</p><p>- <strong>정확한 ES (경계 질량 <code>1%</code>만 부분 포함)</strong>:</p><p>  - <code>ES = 0 + [0.04 × max(100 − 0, 0)] / 0.05 = 4 / 0.05 = </code> <strong><code>80.00</code></strong>.</p><p>  - 직관적 검증: 상위 꼬리 <code>5%</code> 질량 중 <code>4%</code>는 손실 <code>100</code>, 나머지 <code>1%</code>는 경계 손실 <code>0</code>이므로 <code>(0.04×100 + 0.01×0) / 0.05 = 80.00</code>.</p><p>- <strong>잘못된 구현 ① (<code>E[L | L &gt; VaR]</code>)</strong>: <code>E[L | L &gt; 0] = 100.00</code> (경계 <code>1%</code> 누락, 오차 <strong><code>+20</code></strong> 과대계상!).</p><p>- <strong>잘못된 구현 ② (<code>E[L | L ≥ VaR]</code>)</strong>: <code>E[L | L ≥ 0] = 0.04×100 = 4.00</code> (경계 <code>96%</code> 전체 포함, 오차 <strong><code>−76</code></strong> 치명적 과소계상!).</p></div></div>
+<figure>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 235" width="680" height="235" role="img" aria-label="그림 8.1 이산 ES 비교">
+  <title>그림 8.1 이산 ES 비교</title>
+  <desc>그림 8.1 이산 ES 비교</desc>
+  <defs>
+    <pattern id="hatchTeal" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#0E6B6E" stroke-width="1.4" stroke-opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchAmber" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B56A1C" stroke-width="1.4" stroke-opacity="0.5"/>
+    </pattern>
+    <pattern id="hatchRed" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#A62626" stroke-width="1.5" stroke-opacity="0.45"/>
+    </pattern>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13.5px; font-weight:700; fill:#162A45; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:10px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:9.3px; font-weight:700; fill:#162A45; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:10px; font-weight:600; fill:#162A45; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.8px; font-weight:700; fill:#FFFFFF !important; }
+      .halo { paint-order:stroke fill; stroke:#FFFFFF; stroke-width:3px; stroke-linejoin:round; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="680" height="235" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="64" y="22" class="t-title">그림 8.1 · 이산분포(0: 96%, 100: 4%) 95% ES 계산: 정답 vs 2대 오구현</text>
+<text x="64" y="37" class="t-sub">상위 꼬리 5% = 손실 100(4%) + 경계 손실 0(1%) ⇒ (0.04×100 + 0.01×0) / 0.05 = 80.00</text>
+<line x1="64" y1="183.0" x2="652" y2="183.0" stroke="#DCE4EC"/>
+<text x="56" y="186.0" text-anchor="end" class="t-ax">0</text>
+<line x1="64" y1="160.1" x2="652" y2="160.1" stroke="#DCE4EC"/>
+<text x="56" y="163.1" text-anchor="end" class="t-ax">20</text>
+<line x1="64" y1="137.2" x2="652" y2="137.2" stroke="#DCE4EC"/>
+<text x="56" y="140.2" text-anchor="end" class="t-ax">40</text>
+<line x1="64" y1="114.4" x2="652" y2="114.4" stroke="#DCE4EC"/>
+<text x="56" y="117.4" text-anchor="end" class="t-ax">60</text>
+<line x1="64" y1="91.5" x2="652" y2="91.5" stroke="#DCE4EC"/>
+<text x="56" y="94.5" text-anchor="end" class="t-ax">80</text>
+<line x1="64" y1="68.6" x2="652" y2="68.6" stroke="#DCE4EC"/>
+<text x="56" y="71.6" text-anchor="end" class="t-ax">100</text>
+<rect x="98.5" y="183.0" width="78" height="3.0" rx="3" fill="#162A45"/>
+<text x="137.5" y="177.0" text-anchor="middle" class="t-val halo" fill="#162A45">0</text>
+<text x="137.5" y="201" text-anchor="middle" class="t-lbl">VaR 95%</text>
+<rect x="245.5" y="178.4" width="78" height="4.6" rx="3" fill="#B56A1C"/>
+<text x="284.5" y="172.4" text-anchor="middle" class="t-val halo" fill="#B56A1C">4</text>
+<text x="284.5" y="201" text-anchor="middle" class="t-lbl">오구현: E[L|L≥0]</text>
+<rect x="392.5" y="91.5" width="78" height="91.5" rx="3" fill="#0E6B6E"/>
+<text x="431.5" y="85.5" text-anchor="middle" class="t-val halo" fill="#0E6B6E">80</text>
+<text x="431.5" y="201" text-anchor="middle" class="t-lbl">정확한 ES (부분질량)</text>
+<rect x="539.5" y="68.6" width="78" height="114.4" rx="3" fill="#A62626"/>
+<text x="578.5" y="62.6" text-anchor="middle" class="t-val halo" fill="#A62626">100</text>
+<text x="578.5" y="201" text-anchor="middle" class="t-lbl">오구현: E[L|L>0]</text>
+<line x1="64" y1="183.0" x2="652" y2="183.0" stroke="#162A45" stroke-width="1.2"/>
+</svg>
+<figcaption>이산분포(0: 96%, 100: 4%)에서의 정확한 ES(80) vs 오구현 비교</figcaption>
+</figure>
+<h2><span class="sec-num">8.2</span>Rockafellar–Uryasev 볼록 최적화 표현</h2>
+<p>보조 임계값 <code>a ∈ ℝ</code>를 도입한 목적함수 <code>J(a) = a + E[(L − a)_+] / (1 − α)</code>는 항상 <code>a</code>에 대해 볼록(convex)하며, <strong>VaR 경계 <code>a* = VaR_α(L)</code>에서 최솟값 <code>ES_α(L)</code>을 달성</strong>한다(Rockafellar &amp; Uryasev, 2002).</p>
+<div class="eq-block"><div class="eq-content"><math display="block"><mrow><msub><mi mathvariant="normal">ES</mi><mi>α</mi></msub><mrow><mo stretchy="false">(</mo><mi>L</mi><mo stretchy="false">)</mo></mrow><mo>=</mo><munder><mi mathvariant="normal">min</mi><mrow><mi>a</mi><mo>∈</mo><mi>ℝ</mi></mrow></munder><mrow><mo>[</mo><mrow><mi>a</mi><mo>+</mo><mfrac><mrow><mi>E</mi><mo>[</mo><msub><mrow><mo stretchy="false">(</mo><mrow><mi>L</mi><mo>−</mo><mi>a</mi></mrow><mo stretchy="false">)</mo></mrow><mo>+</mo></msub><mo>]</mo></mrow><mrow><mn>1</mn><mo>−</mo><mi>α</mi></mrow></mfrac></mrow><mo>]</mo></mrow></mrow></math></div><div class="eq-num">(8.2)</div></div>
+<p>이 표현은 실무 포트폴리오 최적화에서 엄청난 위력을 발휘한다. <code>N</code>개의 시나리오 손실 <code>L_j(w)</code>에 대해 초과 손실 보조변수 <code>u_j ≥ 0, u_j ≥ L_j(w) − a</code>를 도입하면, ES 최소화 문제는 <strong>선형계획법(Linear Programming, LP)</strong>으로 변환되어 전역 최적해(Global Optimum)를 빠르게 찾을 수 있다. (단, 거래 규모에 따른 비선형 시장충격 비용이 존재하면 선형성이 깨진다.)</p>
+<figure>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 250" width="680" height="250" role="img" aria-label="그림 8.2 RU 볼록 최적화">
+  <title>그림 8.2 RU 볼록 최적화</title>
+  <desc>그림 8.2 RU 볼록 최적화</desc>
+  <defs>
+    <pattern id="hatchTeal" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#0E6B6E" stroke-width="1.4" stroke-opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchAmber" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B56A1C" stroke-width="1.4" stroke-opacity="0.5"/>
+    </pattern>
+    <pattern id="hatchRed" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#A62626" stroke-width="1.5" stroke-opacity="0.45"/>
+    </pattern>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13.5px; font-weight:700; fill:#162A45; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:10px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:9.3px; font-weight:700; fill:#162A45; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:10px; font-weight:600; fill:#162A45; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.8px; font-weight:700; fill:#FFFFFF !important; }
+      .halo { paint-order:stroke fill; stroke:#FFFFFF; stroke-width:3px; stroke-linejoin:round; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="680" height="250" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="60" y="22" class="t-title">그림 8.2 · Rockafellar–Uryasev 목적함수 J(a)의 볼록성과 최적점 (a*=0, ES=80)</text>
+<text x="60" y="37" class="t-sub">J(a) = a + E[(L−a)_+]/(1−α) · α=95%, (0: 96%, 100: 4%) · 최소값은 정확히 VaR 경계에서 달성</text>
+<line x1="60" y1="196.2" x2="650" y2="196.2" stroke="#DCE4EC"/>
+<text x="52" y="199.2" text-anchor="end" class="t-ax">80</text>
+<line x1="60" y1="165.0" x2="650" y2="165.0" stroke="#DCE4EC"/>
+<text x="52" y="168.0" text-anchor="end" class="t-ax">160</text>
+<line x1="60" y1="133.8" x2="650" y2="133.8" stroke="#DCE4EC"/>
+<text x="52" y="136.8" text-anchor="end" class="t-ax">240</text>
+<line x1="60" y1="102.6" x2="650" y2="102.6" stroke="#DCE4EC"/>
+<text x="52" y="105.6" text-anchor="end" class="t-ax">320</text>
+<line x1="60" y1="71.4" x2="650" y2="71.4" stroke="#DCE4EC"/>
+<text x="52" y="74.4" text-anchor="end" class="t-ax">400</text>
+<text x="60.0" y="220" text-anchor="middle" class="t-ax">-20</text>
+<text x="144.3" y="220" text-anchor="middle" class="t-ax">0</text>
+<text x="228.6" y="220" text-anchor="middle" class="t-ax">20</text>
+<text x="312.9" y="220" text-anchor="middle" class="t-ax">40</text>
+<text x="397.1" y="220" text-anchor="middle" class="t-ax">60</text>
+<text x="481.4" y="220" text-anchor="middle" class="t-ax">80</text>
+<text x="565.7" y="220" text-anchor="middle" class="t-ax">100</text>
+<text x="650.0" y="220" text-anchor="middle" class="t-ax">120</text>
+<polyline points="60.0,48.0 68.4,62.8 76.9,77.6 85.3,92.5 93.7,107.3 102.1,122.1 110.6,136.9 119.0,151.7 127.4,166.6 135.9,181.4 144.3,196.2 152.7,196.0 161.1,195.9 169.6,195.7 178.0,195.6 186.4,195.4 194.9,195.3 203.3,195.1 211.7,195.0 220.1,194.8 228.6,194.6 237.0,194.5 245.4,194.3 253.9,194.2 262.3,194.0 270.7,193.9 279.1,193.7 287.6,193.5 296.0,193.4 304.4,193.2 312.9,193.1 321.3,192.9 329.7,192.8 338.1,192.6 346.6,192.5 355.0,192.3 363.4,192.1 371.9,192.0 380.3,191.8 388.7,191.7 397.1,191.5 405.6,191.4 414.0,191.2 422.4,191.1 430.9,190.9 439.3,190.7 447.7,190.6 456.1,190.4 464.6,190.3 473.0,190.1 481.4,190.0 489.9,189.8 498.3,189.6 506.7,189.5 515.1,189.3 523.6,189.2 532.0,189.0 540.4,188.9 548.9,188.7 557.3,188.6 565.7,188.4 574.1,187.6 582.6,186.8 591.0,186.1 599.4,185.3 607.9,184.5 616.3,183.7 624.7,182.9 633.1,182.2 641.6,181.4 650.0,180.6" fill="none" stroke="#0E6B6E" stroke-width="2.6"/>
+<circle cx="144.3" cy="196.2" r="5.2" fill="#B56A1C" stroke="#fff" stroke-width="1.5"/>
+<text x="152.3" y="188.2" class="t-val halo" fill="#B56A1C">최소점 (VaR=0, ES=80)</text>
+<line x1="60" y1="48" x2="60" y2="204" stroke="#162A45" stroke-width="1.2"/>
+<line x1="60" y1="204" x2="650" y2="204" stroke="#162A45" stroke-width="1.2"/>
+<text x="355.0" y="238" text-anchor="middle" class="t-lbl">보조 임계값 a</text>
+</svg>
+<figcaption>Rockafellar–Uryasev 목적함수 J(a)의 볼록성과 최소점(VaR, ES)</figcaption>
+</figure>
+<h2><span class="sec-num">8.3</span>일관적 위험측도(Coherent Risk Measure) 4대 공리</h2>
+<p>Artzner et al.(1999)는 손실 양수 부호 규약(<code>L = −PnL</code>)에서 합리적 위험측도 <code>ρ(L)</code>가 만족해야 할 <strong>4대 공리</strong>를 정의했다.</p>
+<table class="compact-table">
+  <thead><tr><th>공리</th><th>수식</th><th>경제적 의미</th><th>VaR</th><th>ES</th></tr></thead>
+  <tbody>
+    <tr><td><strong>1. 단조성 (Monotonicity)</strong></td><td><code>L₁ ≤ L₂ ⇒ ρ(L₁) ≤ ρ(L₂)</code></td><td>모든 상태에서 더 큰 손실은 더 큰 위험</td><td>✓</td><td>✓</td></tr>
+    <tr><td><strong>2. 현금 가산성 (Cash Additivity)</strong></td><td><code>ρ(L + c) = ρ(L) + c</code></td><td>확정 손실 <code>c</code> 추가 시 위험도 정확히 <code>c</code> 증가</td><td>✓</td><td>✓</td></tr>
+    <tr><td><strong>3. 양의 동차성 (Positive Homogeneity)</strong></td><td><code>ρ(kL) = kρ(L), k ≥ 0</code></td><td>포지션 <code>k</code>배 확대 시 위험도 <code>k</code>배</td><td>✓</td><td>✓</td></tr>
+    <tr><td><strong>4. 부분가법성 (Subadditivity)</strong></td><td><code>ρ(L₁ + L₂) ≤ ρ(L₁) + ρ(L₂)</code></td><td>분산투자가 위험을 키우지 않음</td><td><strong>✕</strong></td><td><strong>✓</strong></td></tr>
+  </tbody>
+</table>
+<div class="callout pro"><span class="callout-title"></span><p><strong>ES 부분가법성의 한 줄 증명</strong>: <code>(x + y)_+ ≤ x_+ + y_+</code> 부등식과 식 (8.2)의 최적화 표현을 결합해 <code>L₁</code>의 최적 임계값 <code>a₁</code>과 <code>L₂</code>의 최적 임계값 <code>a₂</code>의 합 <code>a₁ + a₂</code>를 후보로 대입하면, <code>ES(L₁+L₂) ≤ (a₁+a₂) + E[(L₁−a₁)_+ + (L₂−a₂)_+]/(1−α) = ES(L₁) + ES(L₂)</code>가 즉시 성립한다.</p></div>
+<h2><span class="sec-num">8.4</span>VaR와 ES의 관계, 정규 ES 유도 및 모형별 비교</h2>
+<p>모든 분포와 <code>α ∈ (0, 1)</code>에 대해 <code>F_L⁻¹(u)</code>는 단조 비감소 함수이므로, <code>[α, 1]</code> 구간의 평균인 ES는 항상 <strong><code>ES_α(L) ≥ VaR_α(L)</code></strong>를 만족한다. 등호는 손실이 상수(<code>s = 0</code>)이거나 <code>[α, 1]</code> 구간에서 분위수가 평탄한 경우에만 성립하며, 연속 양분산 분포에서는 항상 <code>ES_α(L) &gt; VaR_α(L)</code>이다.</p>
+<h3>정규분포 ES 닫힌식 유도</h3>
+<p>표준정규 밀도 <code>φ(z) = (2π)^{-1/2} e^{-z²/2}</code>의 도함수가 <code>φ&#x27;(z) = −z φ(z)</code>이므로, <code>[z_α, ∞)</code>에서 적분하면 <code>∫_{z_α}^∞ z φ(z) dz = [−φ(z)]_{z_α}^∞ = φ(z_α)</code>가 된다. 따라서 정규 손실 <code>L = m + s Z</code>의 ES는 식 (8.3)으로 닫힌다.</p>
+<div class="eq-block"><div class="eq-content"><math display="block"><mrow><msub><mi mathvariant="normal">ES</mi><mi>α</mi></msub><mo>=</mo><mi>m</mi><mo>+</mo><mi>s</mi><mfrac><mrow><mi>φ</mi><mrow><mo stretchy="false">(</mo><msub><mi>z</mi><mi>α</mi></msub><mo stretchy="false">)</mo></mrow></mrow><mrow><mn>1</mn><mo>−</mo><mi>α</mi></mrow></mfrac></mrow></math></div><div class="eq-num">(8.3)</div></div>
+<h3>교육 참고자료 6개 모형의 97.5% VaR vs ES 및 꼬리 배율(<code>ES / VaR</code>) 비교</h3>
+<table class="compact-table">
+  <thead><tr><th>모형 (<code>TA-06</code>, 97.5%, 1일)</th><th class="num">VaR (원)</th><th class="num">ES (원)</th><th class="num"><code>ES / VaR</code> 배율</th><th>꼬리 특성 해석</th></tr></thead>
+  <tbody>
+    <tr><td><code>delta_normal</code> (정규 이론)</td><td class="num"><code>771,603.37</code></td><td class="num"><code>920,351.87</code></td><td class="num"><code>1.1928×</code></td><td>정규 이론 배율 <code>2.3378 / 1.9600</code></td></tr>
+    <tr><td><code>mc_linear</code> (20만 정규)</td><td class="num"><code>773,551.88</code></td><td class="num"><code>923,845.00</code></td><td class="num"><code>1.1943×</code></td><td>표본 오차 범위 내 정규 배율 일치</td></tr>
+    <tr><td><code>mc_delta_gamma</code> (20만 정규)</td><td class="num"><code>767,865.89</code></td><td class="num"><code>915,934.12</code></td><td class="num"><code>1.1928×</code></td><td>양의 볼록성으로 VaR·ES 동시 소폭 감소</td></tr>
+    <tr><td><code>mc_full</code> (20만 전체 재평가)</td><td class="num"><code>767,964.71</code></td><td class="num"><code>916,024.18</code></td><td class="num"><code>1.1928×</code></td><td>Delta-Gamma 대비 VaR <code>98.82원</code> · ES <code>90.07원</code> 차이</td></tr>
+    <tr><td><code>synthetic_HS</code> (1,000일 합성)</td><td class="num"><code>846,385.85</code></td><td class="num"><code>1,073,680.21</code></td><td class="num"><strong><code>1.2685×</code></strong></td><td>두꺼운 t-꼬리 + 고변동 국면으로 배율 급증</td></tr>
+    <tr><td><code>synthetic_FHS</code> (1,000일 합성)</td><td class="num"><code>678,470.01</code></td><td class="num"><code>828,964.38</code></td><td class="num"><code>1.2218×</code></td><td>저변동 재스케일 후에도 t-잔차 꼬리 반영</td></tr>
+  </tbody>
+</table>
+<p><em>※ 표 해석</em>: <strong>평균 <code>m = 0</code>, 동일 신뢰수준(<code>α = 97.5%</code>), 양의 표준편차(<code>s &gt; 0</code>)인 정규분포</strong>에서는 <code>ES/VaR = 1.1928×</code>로 고정되지만(<code>m ≠ 0</code>이면 비율이 달라짐), 두꺼운 꼬리를 가진 <code>synthetic_HS</code>에서는 <strong><code>1.2685×</code></strong>까지 벌어진다. 이는 ES가 VaR보다 <strong>꼬리 두께(Fat Tail)에 훨씬 민감하게 반응</strong>함을 수치로 입증한다.</p>
+<figure>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 250" width="680" height="250" role="img" aria-label="그림 8.3 VaR ES 계수 비교">
+  <title>그림 8.3 VaR ES 계수 비교</title>
+  <desc>그림 8.3 VaR ES 계수 비교</desc>
+  <defs>
+    <pattern id="hatchTeal" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#0E6B6E" stroke-width="1.4" stroke-opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchAmber" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B56A1C" stroke-width="1.4" stroke-opacity="0.5"/>
+    </pattern>
+    <pattern id="hatchRed" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#A62626" stroke-width="1.5" stroke-opacity="0.45"/>
+    </pattern>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13.5px; font-weight:700; fill:#162A45; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:10px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:9.3px; font-weight:700; fill:#162A45; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:10px; font-weight:600; fill:#162A45; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.8px; font-weight:700; fill:#FFFFFF !important; }
+      .halo { paint-order:stroke fill; stroke:#FFFFFF; stroke-width:3px; stroke-linejoin:round; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="680" height="250" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="60" y="22" class="t-title">그림 8.3 · 신뢰수준(α)별 정규 VaR 계수(z) vs ES 계수(φ(z)/(1−α))</text>
+<text x="60" y="37" class="t-sub">α = 97.5%에서 z = 1.960, ES 계수 = 2.338 (+19.3%) · α = 99%에서 z = 2.326, ES 계수 = 2.665 (+14.6%)</text>
+<line x1="60" y1="204.0" x2="550" y2="204.0" stroke="#DCE4EC"/>
+<text x="52" y="207.0" text-anchor="end" class="t-ax">1.0σ</text>
+<line x1="60" y1="174.0" x2="550" y2="174.0" stroke="#DCE4EC"/>
+<text x="52" y="177.0" text-anchor="end" class="t-ax">1.5σ</text>
+<line x1="60" y1="144.0" x2="550" y2="144.0" stroke="#DCE4EC"/>
+<text x="52" y="147.0" text-anchor="end" class="t-ax">2.0σ</text>
+<line x1="60" y1="114.0" x2="550" y2="114.0" stroke="#DCE4EC"/>
+<text x="52" y="117.0" text-anchor="end" class="t-ax">2.5σ</text>
+<line x1="60" y1="84.0" x2="550" y2="84.0" stroke="#DCE4EC"/>
+<text x="52" y="87.0" text-anchor="end" class="t-ax">3.0σ</text>
+<line x1="60" y1="54.0" x2="550" y2="54.0" stroke="#DCE4EC"/>
+<text x="52" y="57.0" text-anchor="end" class="t-ax">3.5σ</text>
+<text x="60.0" y="220" text-anchor="middle" class="t-ax">90.0%</text>
+<text x="188.9" y="220" text-anchor="middle" class="t-ax">92.5%</text>
+<text x="317.9" y="220" text-anchor="middle" class="t-ax">95.0%</text>
+<text x="446.8" y="220" text-anchor="middle" class="t-ax">97.5%</text>
+<text x="524.2" y="220" text-anchor="middle" class="t-ax">99.0%</text>
+<polyline points="60.0,187.1 70.5,186.4 81.1,185.7 91.6,185.0 102.2,184.2 112.7,183.5 123.3,182.7 133.8,181.9 144.4,181.1 154.9,180.3 165.5,179.5 176.0,178.7 186.5,177.8 197.1,177.0 207.6,176.1 218.2,175.2 228.7,174.2 239.3,173.3 249.8,172.3 260.4,171.3 270.9,170.3 281.4,169.2 292.0,168.1 302.5,167.0 313.1,165.8 323.6,164.7 334.2,163.4 344.7,162.1 355.3,160.8 365.8,159.5 376.4,158.0 386.9,156.5 397.4,155.0 408.0,153.3 418.5,151.6 429.1,149.8 439.6,147.8 450.2,145.7 460.7,143.5 471.3,141.1 481.8,138.5 492.3,135.6 502.9,132.4 513.4,128.7 524.0,124.5 534.5,119.5" fill="none" stroke="#0E6B6E" stroke-width="2.5" stroke-dasharray="6,3"/>
+<polyline points="60.0,158.7 70.5,158.1 81.1,157.5 91.6,156.9 102.2,156.3 112.7,155.7 123.3,155.0 133.8,154.4 144.4,153.7 154.9,153.0 165.5,152.3 176.0,151.6 186.5,150.9 197.1,150.2 207.6,149.4 218.2,148.7 228.7,147.9 239.3,147.1 249.8,146.2 260.4,145.4 270.9,144.5 281.4,143.6 292.0,142.7 302.5,141.7 313.1,140.7 323.6,139.7 334.2,138.6 344.7,137.5 355.3,136.4 365.8,135.2 376.4,133.9 386.9,132.6 397.4,131.2 408.0,129.8 418.5,128.3 429.1,126.7 439.6,125.0 450.2,123.1 460.7,121.2 471.3,119.0 481.8,116.7 492.3,114.1 502.9,111.3 513.4,108.0 524.0,104.2 534.5,99.6" fill="none" stroke="#162A45" stroke-width="2.6"/>
+<circle cx="446.8" cy="146.4" r="4.2" fill="#0E6B6E" stroke="#fff" stroke-width="1.2"/>
+<circle cx="446.8" cy="123.7" r="4.2" fill="#162A45" stroke="#fff" stroke-width="1.2"/>
+<text x="440.8" y="115.7" text-anchor="end" class="t-val halo">ES 2.338σ</text>
+<text x="452.8" y="160.4" class="t-val halo" fill="#0E6B6E">VaR 1.960σ</text>
+<rect x="560" y="66" width="110" height="58" rx="5" fill="#FAFBFD" stroke="#CBD5E1"/>
+<line x1="568" y1="84" x2="586" y2="84" stroke="#162A45" stroke-width="2.4"/><text x="591" y="87" class="t-ax">ES 계수</text>
+<line x1="568" y1="106" x2="586" y2="106" stroke="#0E6B6E" stroke-width="2.4" stroke-dasharray="6,3"/><text x="591" y="109" class="t-ax">VaR 계수 z</text>
+<line x1="60" y1="48" x2="60" y2="204" stroke="#162A45" stroke-width="1.2"/>
+<line x1="60" y1="204" x2="550" y2="204" stroke="#162A45" stroke-width="1.2"/>
+<text x="305.0" y="238" text-anchor="middle" class="t-lbl">신뢰수준 α</text>
+</svg>
+<figcaption>신뢰수준(α)별 정규분포 VaR 계수(z) vs ES 계수(φ(z)/(1−α)) 비교</figcaption>
+</figure>
+<h3>금융 IT 실전 장애 진단표</h3>
+<table class="compact-table">
+  <thead><tr><th>장애 유형</th><th>잘못된 구현 패턴</th><th>발생 영향 (예제 8.1)</th><th>통제 기준</th></tr></thead>
+  <tbody>
+    <tr><td>엄격 초과 평균</td><td><code>mean(L[L &gt; VaR])</code></td><td><code>80</code> → <strong><code>100</code></strong> 과대계상</td><td>경계 질량 부분 포함 식(8.1)</td></tr>
+    <tr><td>비엄격 초과 평균</td><td><code>mean(L[L &gt;= VaR])</code></td><td><code>80</code> → <strong><code>4</code></strong> 치명적 과소</td><td><code>(C_j − α)</code> 잔여 질량 반영</td></tr>
+    <tr><td>정규 ES 단독 맹신</td><td>두꺼운 꼬리에 정규 계수 적용</td><td>꼬리 손실 체계적 과소추정</td><td>HS/MC/t-분포 ES 병행</td></tr>
+    <tr><td>규제 ES 혼동</td><td>일반 ES를 FRTB 자본에 직대입</td><td>유동성 기간·스트레스 요건 위반</td><td>V05(TA-07) 별도 규제 규칙 적용</td></tr>
+  </tbody>
+</table>
+<h2><span class="sec-num">8.5</span>연습문제 및 해설</h2>
+<p><strong>문제 1 (경계 확률질량)</strong> — 손실 <code>0</code>의 확률이 <code>96%</code>, 손실 <code>100</code>의 확률이 <code>4%</code>일 때 <code>95%</code> ES와 <code>97.5%</code> ES를 각각 구하라.</p>
+<ul><li><strong>해설</strong>: <code>95%</code> (<code>1−α=0.05</code>): <code>VaR=0</code>, <code>ES = 0 + 0.04×100/0.05 = 80.00</code>. <code>97.5%</code> (<code>1−α=0.025</code>): <code>F(0)=0.96 &lt; 0.975</code>이므로 <code>VaR=100</code>, <code>ES = 100 + 0 = 100.00</code>.</li></ul>
+<p><strong>문제 2 (정규 ES)</strong> — 선형 손실 표준편차 <code>s = 393,682.42원</code>, 평균 <code>0</code>, <code>α = 97.5%</code>에서 <code>ES_97.5%</code>를 구하라.</p>
+<ul><li><strong>해설</strong>: ES 계수 <code>φ(1.959964)/0.025 = 2.337803</code>이므로 <code>ES = 393,682.42 × 2.337803 = 920,351.87원</code>.</li></ul>
+<p><strong>문제 3 (한계)</strong> — ES가 일관적 위험측도인데도 백테스팅과 예측 비교가 VaR보다 어려운 이유는?</p>
+<ul><li><strong>해설</strong>: 상위 <code>(1 − α)</code> 꼬리 표본 수가 매우 적어 추정 분산이 크고, ES 단독으로는 엄밀한 의미의 <strong>elicitability(단독 손실함수 최소화 가능성)</strong>가 부족해 <strong>VaR와 ES의 공동 평가 점수(Joint Scoring)</strong>나 별도 꼬리 잔차 검정이 필요하기 때문이다.</li></ul>
+<div class="summary-box"><h3></h3><ul><li><strong>제8장 요약</strong>: ES는 <strong>분위수 적분 평균으로 정의되는 일관적 위험측도</strong>이지만, 이산분포 경계 확률질량(<code>C_j − α</code>)의 정확한 분할과 소표본 꼬리 민감도·공동 백테스팅 한계를 반드시 관리해야 한다. 제9장에서는 전체 VaR/ES를 요인·상품별로 합산 일관하게 분해하는 Euler 위험 배분을 학습한다.</li></ul></div>
+<h2><span class="sec-num">8.6</span>원천 및 검증 경계</h2>
+<ul><li><strong>주 원천</strong>: <code>교육 참고자료-deep/M08-expected-shortfall.md</code> (<code>v1.0-deep</code>, <code>dedc9e5f...</code>).</li><li><strong>외부 참고</strong>: R3 Acerbi &amp; Tasche (2002), R4 Artzner et al. (1999), R5 Rockafellar &amp; Uryasev (2002) (서지·초록 확인).</li></ul>
+</body>
+</html>

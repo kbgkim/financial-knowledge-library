@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>C03-L02 · 옵션 계약의 구조와 손익 (V03 v0.2.3)</title>
+<style>
+:root{--navy:#0F2B46;--teal:#0D7377;--bg:#F8FAFC;--card:#FFF;--border:#CBD5E1;--text:#1E293B;--muted:#475569;--pos:#15803D;--neg:#B91C1C;}
+*{box-sizing:border-box} body{margin:0;font-family:'Noto Sans KR','Malgun Gothic',sans-serif;background:var(--bg);color:var(--text);line-height:1.65;}
+header{background:linear-gradient(135deg,#0F2B46,#1B3A5C);color:#fff;padding:18px 20px 14px;}
+.hdr-in{max-width:1040px;margin:0 auto;}
+.portal-back{display:inline-block;color:#E2E8F0;text-decoration:none;font-size:12.5px;font-weight:700;margin-bottom:6px;}
+.portal-back:hover{text-decoration:underline;color:#fff;}
+.badge{display:inline-block;font-size:11.5px;background:rgba(255,255,255,.15);padding:3px 9px;border-radius:999px;font-weight:700;margin-right:6px;}
+h1{margin:6px 0 4px;font-size:21px;} .sub{margin:0;color:#CBD5E1;font-size:13px;}
+.nav-bar{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20;}
+.nav-in{max-width:1040px;margin:0 auto;display:flex;gap:8px;padding:8px 16px;flex-wrap:wrap;align-items:center;}
+.track-btn{border:1px solid var(--border);background:#fff;padding:7px 14px;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer;color:var(--navy);}
+.track-btn.active{background:var(--navy);color:#fff;border-color:var(--navy);}
+.nav-links{margin-left:auto;display:flex;gap:10px;font-size:12.5px;}
+.nav-links a{color:var(--teal);text-decoration:none;font-weight:700;}
+main{max-width:1040px;margin:16px auto 40px;padding:0 16px;}
+.panel{display:none;} .panel.active{display:block;}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin-bottom:16px;box-shadow:0 2px 8px rgba(15,43,70,.04);}
+.card h2{margin:0 0 10px;font-size:17px;color:var(--navy);border-bottom:2px solid #E2E8F0;padding-bottom:6px;}
+.ld-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;}
+.ld-btn{border:1px solid var(--border);background:#F8FAFC;padding:5px 10px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;}
+.ld-btn.active{background:var(--teal);color:#fff;border-color:var(--teal);}
+.callout{background:#EFF6FF;border-left:4px solid var(--teal);padding:12px 14px;border-radius:0 8px 8px 0;font-size:13.5px;margin:10px 0;}
+.warn{background:#FEF2F2;border-left-color:var(--neg);}
+.lab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin:12px 0;}
+.fld label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:3px;}
+.fld input,.fld select{width:100%;padding:7px 9px;border:1px solid var(--border);border-radius:7px;font-size:13px;font-family:Consolas,monospace;}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0;}
+.kpi{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:10px 12px;}
+.k-lbl{font-size:11.5px;color:var(--muted);font-weight:700;} .k-val{font-size:16px;font-weight:700;color:var(--navy);font-family:Consolas,monospace;margin-top:3px;}
+.k-val.pos{color:var(--pos);} .k-val.neg{color:var(--neg);}
+.err-msg{color:var(--neg);font-size:12.5px;font-weight:700;min-height:18px;margin:4px 0;}
+.reset-btn{border:1px solid var(--border);background:#fff;color:var(--navy);padding:5px 11px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer;}
+.reset-btn:hover{background:#F1F5F9;}
+.q-item{border:1px solid #E2E8F0;border-radius:9px;padding:12px 14px;margin-bottom:10px;background:#F8FAFC;}
+.q-opt{display:block;width:100%;text-align:left;margin:5px 0;padding:8px 11px;border:1px solid var(--border);border-radius:7px;background:#fff;cursor:pointer;font-size:13px;}
+.q-opt.correct{background:#DCFCE7;border-color:#15803D;font-weight:700;}
+.q-opt.wrong{background:#FEE2E2;border-color:#B91C1C;}
+.q-fb{display:none;margin-top:6px;padding:8px 10px;border-radius:6px;font-size:12.5px;background:#EFF6FF;color:#0F2B46;}
+.q-fb.show{display:block;}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px;}
+th,td{border:1px solid #E2E8F0;padding:6px 8px;text-align:right;} th{background:#0F2B46;color:#fff;text-align:center;} td:first-child{text-align:left;font-weight:700;}
+.svg-box{background:#fff;border:1px solid #E2E8F0;border-radius:8px;padding:8px;margin-top:10px;overflow-x:auto;}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:16px;}
+@media(max-width:480px){h1{font-size:18px;} .nav-links{margin-left:0;width:100%;}}
+/* === V01-PARITY QUIZ RESTORATION (교재 편집 기준 Academy Baseline) === */
+.v01-quiz-head { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid #CBD5E1; }
+.v01-quiz-head progress { width:200px; height:14px; accent-color:#0D7377; }
+.v01-q-card { border:1px solid #CBD5E1; border-radius:10px; padding:13px 15px; margin:11px 0; background:#FAFBFD; }
+.v01-q-card legend { font-weight:700; color:#0F2B46; padding:0 4px; font-size:0.95rem; }
+.v01-q-opt { display:flex; align-items:flex-start; gap:8px; padding:7px 9px; margin:4px 0; border-radius:7px; cursor:pointer; font-size:0.9rem; border:1px solid transparent; }
+.v01-q-opt:hover { background:#EDF3F8; }
+.v01-q-opt:has(input:focus-visible) { outline:2px solid #0D7377; outline-offset:1px; background:#E0F2FE; }
+.v01-q-opt input[type="radio"] { margin-top:4px; accent-color:#0D7377; width:16px; height:16px; flex-shrink:0; cursor:pointer; }
+.v01-q-fb { margin-top:8px; padding:9px 12px; border-radius:8px; font-size:0.89rem; line-height:1.55; }
+.v01-q-fb.ok { background:#E6F4F4; border-left:3.5px solid #0D7377; color:#0B4D50; }
+.v01-q-fb.no { background:#FDECEC; border-left:3.5px solid #B91C1C; color:#7C1D1E; }
+.v01-q-btn { font:inherit; font-size:12.5px; font-weight:700; cursor:pointer; padding:6px 12px; border-radius:8px; border:1.5px solid #0F2B46; background:#fff; color:#0F2B46; }
+.v01-q-btn:hover, .v01-q-btn:focus-visible { background:#E6F4F4; border-color:#0D7377; color:#0D7377; outline:2px solid #0D7377; outline-offset:1px; }
+.v01-q-btn.accent { border-color:#B45309; color:#B45309; background:#FFFBEB; }
+.v01-quiz-jump { cursor:pointer; border:1.5px solid #0D7377; background:#E6F4F4; color:#0B4D50; border-radius:8px; font-weight:700; font-size:12.5px; padding:7px 12px; }
+.v01-quiz-jump:hover, .v01-quiz-jump:focus-visible { background:#0D7377; color:#fff; }
+@media (max-width:600px) { .v01-quiz-head progress { width:100%; } }
+
+@media (max-width:600px) { body,html,main,.wrap,.card,.panel { max-width:100%; overflow-x:hidden; } table { display:block; width:100%; overflow-x:auto; } }
+</style></head><body>
+<header><div class="hdr-in">
+  <a class="portal-back" href="../../academy/index.html">← C03 과정 홈</a><br>
+  <span class="badge">C03-L02</span><span class="badge">V03-CH02 v0.2.4</span>
+  <h1>제2장. 옵션 계약의 구조와 손익</h1>
+  <p class="sub">Call/Put · Long/Short · Payoff vs Profit · 조합 전략 · 정적 경계</p>
+</div></header>
+<nav class="nav-bar"><div class="nav-in">
+  <button class="track-btn active" data-track="core">핵심 학습</button>
+  <button class="track-btn" data-track="lab">Financial Lab</button>
+  <button class="track-btn" data-track="ref">전문 참고</button>
+  <div class="nav-links"><a href="../CH01/learning.html">← 이전 장</a><a href="../CH03/learning.html">다음 장 →</a></div>
+</div></nav>
+<main>
+  <section id="track-core" class="panel active">
+    <div class="card">
+      <h2>수준별 핵심 요약 (L0–L3)</h2>
+      <div class="ld-row">
+        <button class="ld-btn active" data-l="L0">L0 입문</button>
+        <button class="ld-btn" data-l="L1">L1 기초</button>
+        <button class="ld-btn" data-l="L2">L2 실무</button>
+        <button class="ld-btn" data-l="L3">L3 심화</button>
+      </div>
+      <div class="callout" id="ldOut"></div>
+    </div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <h2 style="margin:0;border:none;padding:0;">핵심 개념 확인 퀴즈 (4문항)</h2>
+        <button class="reset-btn" id="quizReset">퀴즈 초기화</button>
+      </div>
+      <div id="quizWrap" style="margin-top:10px;"></div>
+    </div>
+  </section>
+  <section id="track-lab" class="panel">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <h2 style="margin:0;border:none;padding:0;">Financial Lab · 옵션 손익·조달비용·전략 시뮬레이터</h2>
+        <button class="reset-btn" id="labReset">기준값 복원</button>
+      </div>
+      
+        <div class="lab-grid">
+          <div class="fld"><label for="c2Strat">전략 선택</label><select id="c2Strat"><option value="single">단일 옵션 (Call/Put)</option><option value="prot_put">Protective Put (주식+풋)</option><option value="cov_call">Covered Call (주식−콜)</option><option value="bull">Bull Call Spread (95/105)</option><option value="straddle">Long Straddle (K=100)</option><option value="butterfly">Long Butterfly (90/100/110)</option></select></div>
+          <div class="fld"><label for="c2Type">옵션 유형 (단일)</label><select id="c2Type"><option value="call">Call (콜)</option><option value="put">Put (풋)</option></select></div>
+          <div class="fld"><label for="c2Side">포지션 방향 (단일)</label><select id="c2Side"><option value="long">Long (매수 +1)</option><option value="short">Short (매도 −1)</option></select></div>
+          <div class="fld"><label for="c2ST">만기 주가 S_T</label><input type="number" id="c2ST" value="120" step="1" min="0" max="300"></div>
+          <div class="fld"><label for="c2K">행사가 K</label><input type="number" id="c2K" value="100" step="1" min="1" max="300"></div>
+          <div class="fld"><label for="c2Prem">초기 프리미엄 V₀</label><input type="number" id="c2Prem" value="9.227006" step="any" min="0" max="200"></div>
+          <div class="fld"><label for="c2R">무위험금리 r (%)</label><input type="number" id="c2R" value="5" step="0.5" min="-5" max="25"></div>
+          <div class="fld"><label for="c2Mult">계약 승수 M</label><input type="number" id="c2Mult" value="1" step="1" min="1" max="1000000"></div>
+        </div>
+        <div class="err-msg" id="labErr"></div>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="k-lbl">만기 지급액 (Payoff)</div><div class="k-val" id="k1">—</div></div>
+          <div class="kpi"><div class="k-lbl">단순 순손익 (Simple Profit)</div><div class="k-val" id="k2">—</div></div>
+          <div class="kpi"><div class="k-lbl">조달반영 순손익 (T=1년)</div><div class="k-val" id="k3">—</div></div>
+          <div class="kpi"><div class="k-lbl">단순 손익분기점 (BE)</div><div class="k-val" id="k4">—</div></div>
+        </div>
+        <p class="callout" id="c2Spec">적용 계약 명세 대기 중</p>
+        <div class="svg-box"><svg id="labSvg" viewBox="0 0 640 160" width="100%" height="160" role="img" aria-label="옵션 만기 손익 곡선"></svg></div>
+        
+    </div>
+  </section>
+  <section id="track-ref" class="panel">
+    <div class="card">
+      <h2>핵심 산식 및 검증 규약 색인</h2>
+      <table><thead><tr><th>번호</th><th>명칭</th><th>산식 / 조건</th></tr></thead><tbody><tr><td>(2.1a/b)</td><td>Payoff & Profit</td><td style="font-family:Consolas,monospace;text-align:left;">C_T=max(S_T-K,0), Profit=H_T-V_0, Fin=H_T-V_0/D(T)</td></tr><tr><td>(2.2a/b)</td><td>정적 경계</td><td style="font-family:Consolas,monospace;text-align:left;">max(0,A-B)<=C<=A, -D(T)<=(C(K2)-C(K1))/(K2-K1)<=0</td></tr><tr><td>(2.3)</td><td>조합 전략</td><td style="font-family:Consolas,monospace;text-align:left;">Straddle=|S_T-K|, Butterfly=(S_T-K1)^+-2(S_T-K2)^++(S_T-K3)^+</td></tr></tbody></table>
+      <div class="callout" style="margin-top:12px;"><strong>원천 및 검증 한계:</strong> 교육 참고자료-deep (제작 시 참조한 검토 자료). 학습 효과 미검증, 학습자 평가 미실시, 정식 접근성 감사 미실시 (교육용 공개판).</div>
+    </div>
+  </section>
+</main>
+<footer>V03-CH02 옵션 계약의 구조와 손익 v0.2.4 (교재 편집 기준 · 오프라인 file:// 독립 실행)</footer>
+<script>
+(() => {
+  
+const N = x => {
+  const z = Math.abs(x);
+  if (z > 37) return x < 0 ? 0 : 1;
+  const e = Math.exp(-0.5 * z * z);
+  let c;
+  if (z < 7.07106781186547) {
+    const b = 0.03526249659989109 * z + 0.7003830644436881;
+    const n = ((((((b * z + 6.37396220353165) * z + 33.912866078383) * z + 112.0792914978709) * z + 221.2135961699311) * z + 220.2068679123761) * e);
+    const d = (((((((0.08838834764831844 * z + 1.755667163182642) * z + 16.06417757920695) * z + 86.78073220294608) * z + 296.5642487796737) * z + 637.3336333788311) * z + 793.8265125199484) * z + 440.4137358247522);
+    c = n / d;
+  } else {
+    c = e / (z + 1 / (z + 2 / (z + 3 / (z + 4 / (z + 0.65))))) / 2.506628274631001;
+  }
+  return x < 0 ? c : 1 - c;
+};
+const phi = x => Math.exp(-0.5 * x * x) / Math.sqrt(2 * Math.PI);
+const parseStrict = (id, min, max, label) => {
+  const raw = document.getElementById(id).value.trim();
+  if (raw === '') return { ok: false, msg: `입력 오류: ${label}은(는) 빈 값일 수 없습니다(자동 0 변환 금지).` };
+  const v = Number(raw);
+  if (!Number.isFinite(v)) return { ok: false, msg: `입력 오류: ${label}에 유한한 숫자를 입력하세요.` };
+  if (v < min || v > max) return { ok: false, msg: `입력 오류: ${label} 허용 범위(${min} ~ ${max})를 벗어났습니다.` };
+  return { ok: true, val: v };
+};
+const setInvalid = (ids, errId, msg) => {
+  document.getElementById(errId).textContent = msg;
+  ids.forEach(id => { const el = document.getElementById(id); if (el) { el.textContent = '— (입력 오류)'; el.className = 'k-val'; } });
+};
+const bsmAll = (S, K, T, r, q, v) => {
+  if (T <= 0) {
+    const c = Math.max(S - K, 0), p = Math.max(K - S, 0);
+    return { C: c, P: p, d1: NaN, d2: NaN, A: S, B: K, dc: S > K ? 1 : 0, dp: S < K ? -1 : 0, g: 0, vega: 0, tc: 0, tp: 0, rc: 0, rp: 0, vanna: 0, volga: 0 };
+  }
+  const A = S * Math.exp(-q * T), B = K * Math.exp(-r * T);
+  if (v <= 0) {
+    const c = Math.max(A - B, 0), p = Math.max(B - A, 0);
+    return { C: c, P: p, d1: A > B ? Infinity : -Infinity, d2: A > B ? Infinity : -Infinity, A, B, dc: A > B ? Math.exp(-q*T) : 0, dp: A < B ? -Math.exp(-q*T) : 0, g: 0, vega: 0, tc: 0, tp: 0, rc: A > B ? T*B : 0, rp: A < B ? -T*B : 0, vanna: 0, volga: 0 };
+  }
+  const sq = Math.sqrt(T);
+  const d1 = (Math.log(S / K) + (r - q + 0.5 * v * v) * T) / (v * sq);
+  const d2 = d1 - v * sq;
+  const eq = Math.exp(-q * T);
+  const C = A * N(d1) - B * N(d2);
+  const P = B * N(-d2) - A * N(-d1);
+  const dc = eq * N(d1), dp = eq * (N(d1) - 1);
+  const g = eq * phi(d1) / (S * v * sq);
+  const vega = A * phi(d1) * sq;
+  const tc = -A * phi(d1) * v / (2 * sq) - r * B * N(d2) + q * A * N(d1);
+  const tp = -A * phi(d1) * v / (2 * sq) + r * B * N(-d2) - q * A * N(-d1);
+  const rc = T * B * N(d2), rp = T * B * (N(d2) - 1);
+  const vanna = -eq * phi(d1) * d2 / v;
+  const volga = vega * d1 * d2 / v;
+  return { C, P, d1, d2, A, B, dc, dp, g, vega, tc, tp, rc, rp, vanna, volga };
+};
+
+  const openTrack = t => {
+    document.querySelectorAll('.track-btn').forEach(x => x.classList.toggle('active', x.dataset.track === t));
+    document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'track-' + t));
+  };
+  document.querySelectorAll('.track-btn').forEach(b => b.addEventListener('click', () => openTrack(b.dataset.track)));
+  const LD = {"L0": "옵션은 보험료를 내고 유리할 때만 행사하는 선택권입니다. 만기 지급액(Payoff)은 항상 0 이상이지만 순손익(Profit)은 초기 프리미엄을 빼야 합니다.", "L1": "콜 지급 max(S_T−K,0), 풋 지급 max(K−S_T,0), 단순 손익 H_T−V_0, 조달반영 손익 H_T−V_0/D(T). 정적 경계 max(0, A−B) ≤ C ≤ A.", "L2": "유럽형 깊은 ITM 풋(r>0)은 조기행사 불가로 음의 시간가치가 정상이며 무차익 위반이 아니다. Moneyness 좌표(Spot/Forward/Log-Forward)를 구분한다.", "L3": "미국형 옵션은 적응적 정지시점 최적정지 문제이며, 수직 스프레드 기울기 단조성과 볼록성(Butterfly ≥ 0)은 CH07 변동성 표면 정적 무차익의 토대다."};
+  const renderLD = k => { document.getElementById('ldOut').textContent = LD[k]; };
+  document.querySelectorAll('.ld-btn').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.ld-btn').forEach(x => x.classList.toggle('active', x === b));
+    renderLD(b.dataset.l);
+  }));
+  renderLD('L0');
+
+  const QS = [{"q": "1. 교육 참고자료 기준 콜(K=100, C₀=9.2270) 매수 후 만기 주가가 105일 때 지급액과 단순 순손익은?", "opts": ["지급액 +5.00, 순손익 −4.2270", "지급액 +5.00, 순손익 +5.00", "지급액 0, 순손익 −9.2270"], "ans": 0, "fb": ["정답: 지급액은 +5.00이지만 프리미엄 9.2270을 차감해 순손익은 −4.2270입니다.", "오답: 초기 프리미엄을 차감해야 순손익이 됩니다.", "오답: S_T=105>100이므로 행사해 +5.00을 회수합니다."]}, {"q": "2. 양의 금리 환경에서 깊은 ITM 유럽형 풋의 시간가치가 음수일 때 올바른 해석은?", "opts": ["즉시 무위험 차익거래가 발생한다.", "유럽형은 조기행사가 불가하므로 정상이며 무차익 위반이 아니다.", "항상 BSM 계산 버그이다."], "ans": 1, "fb": ["오답: 유럽형은 만기 전 행사 불가라 차익거래가 성립하지 않습니다.", "정답: 할인된 하한 K·D(T)−S < K−S이므로 유럽형 음의 시간가치는 정상입니다.", "오답: 유럽형 옵션의 경제적 특성입니다."]}, {"q": "3. 무배당·양의 금리 환경에서 조기행사 프리미엄이 존재하는 미국형 옵션은?", "opts": ["미국형 콜만", "미국형 풋", "둘 다 없음"], "ans": 1, "fb": ["오답: 무배당·r≥0 미국형 콜은 조기행사 유인이 없습니다.", "정답: 미국형 풋은 행사가 K를 미리 수취해 이자를 얻을 유인이 있습니다.", "오답: 미국형 풋에는 조기행사 프리미엄이 존재합니다."]}, {"q": "4. K=100 Long Straddle(콜 9.2270 + 풋 6.3301)의 초기 총비용은?", "opts": ["9.2270", "15.5571", "2.8969"], "ans": 1, "fb": ["오답: 풋 프리미엄도 함께 지불해야 합니다.", "정답: C₀ + P₀ = 9.227006 + 6.330081 = 15.557086입니다.", "오답: 2.8969는 C₀ − P₀ (선도 가치)입니다."]}];
+  const qWrap = document.getElementById('quizWrap');
+  const renderQuiz = () => {
+    qWrap.innerHTML = QS.map((item, qi) =>
+      `<div class="q-item"><div><strong>${item.q}</strong></div>` +
+      item.opts.map((opt, oi) => `<button class="q-opt" data-q="${qi}" data-o="${oi}">${opt}</button>`).join('') +
+      `<div class="q-fb" id="qfb-${qi}"></div></div>`
+    ).join('');
+    qWrap.querySelectorAll('.q-opt').forEach(btn => btn.addEventListener('click', () => {
+      const qi = +btn.dataset.q, oi = +btn.dataset.o, item = QS[qi];
+      qWrap.querySelectorAll(`.q-opt[data-q="${qi}"]`).forEach(s => s.classList.remove('correct','wrong'));
+      btn.classList.add(oi === item.ans ? 'correct' : 'wrong');
+      const fb = document.getElementById(`qfb-${qi}`);
+      fb.textContent = item.fb[oi]; fb.classList.add('show');
+    }));
+  };
+  document.getElementById('quizReset').addEventListener('click', renderQuiz);
+  renderQuiz();
+
+  
+        const kIds = ['k1','k2','k3','k4'];
+        const solvePiecewiseBE = (f, knots) => {
+          const pts = [...new Set([0, ...knots.filter(x => x > 0)])].sort((a,b) => a - b);
+          const eps = 1e-14 * Math.max(1, ...pts);
+          const roots = [];
+          const intervals = [];
+          for (let i = 0; i < pts.length; i++) {
+            const a = pts[i], fa = f(a);
+            if (i + 1 < pts.length) {
+              const b = pts[i + 1], fb = f(b);
+              if (Math.abs(fa) <= eps && Math.abs(fb) <= eps) {
+                intervals.push(`[${a.toFixed(4)}, ${b.toFixed(4)}]`);
+              } else if (Math.abs(fa) <= eps) {
+                roots.push(a);
+              } else if ((fa < -eps && fb > eps) || (fa > eps && fb < -eps)) {
+                roots.push(a + (0 - fa) * (b - a) / (fb - fa));
+              }
+            } else {
+              const b = a + 100, fb = f(b), slope = (fb - fa) / 100;
+              if (Math.abs(fa) <= eps && Math.abs(slope) <= eps) {
+                intervals.push(`[${a.toFixed(4)}, ∞)`);
+              } else {
+                if (Math.abs(fa) <= eps) roots.push(a);
+                else if (Math.abs(slope) > eps) {
+                  const r = a - fa / slope;
+                  if (r > a) roots.push(r);
+                }
+              }
+            }
+          }
+          if (intervals.length) return `구간 전체 손익 0: ${intervals.join(' ∪ ')}`;
+          const uniq = [];
+          roots.sort((a,b) => a - b).forEach(r => { if (!uniq.length || Math.abs(r - uniq[uniq.length-1]) > 1e-10) uniq.push(r); });
+          if (!uniq.length) return '손익분기점 없음';
+          const fmtRoot = r => {
+            const nearKnot = pts.some(p => Math.abs(r - p) > 0 && Math.abs(r - p) < 1e-4);
+            return nearKnot ? r.toFixed(10) : r.toFixed(4);
+          };
+          return uniq.map(fmtRoot).join(' / ');
+        };
+        const syncInputs = strat => {
+          const isSingle = strat === 'single';
+          const usesK = isSingle || strat === 'prot_put' || strat === 'cov_call' || strat === 'straddle';
+          document.getElementById('c2Type').disabled = !isSingle;
+          document.getElementById('c2Side').disabled = !isSingle;
+          document.getElementById('c2Prem').disabled = !isSingle;
+          document.getElementById('c2K').disabled = !usesK;
+        };
+        const calc = () => {
+          const strat = document.getElementById('c2Strat').value;
+          syncInputs(strat);
+          const st = parseStrict('c2ST', 0, 300, '만기 주가 S_T');
+          const k = parseStrict('c2K', 1, 300, '행사가 K');
+          const prem = parseStrict('c2Prem', 0, 200, '프리미엄 V₀');
+          const r = parseStrict('c2R', -5, 25, '무위험금리 r');
+          const m = parseStrict('c2Mult', 1, 1000000, '계약 승수 M');
+          const req = strat === 'single' ? [st, k, prem, r, m] : ((strat === 'bull' || strat === 'butterfly') ? [st, r, m] : [st, k, r, m]);
+          for (const x of req) { if (!x.ok) { setInvalid(kIds, 'labErr', x.msg); document.getElementById('labSvg').innerHTML=''; document.getElementById('c2Spec').textContent=x.msg; return; } }
+          document.getElementById('labErr').textContent = '';
+          const typ = document.getElementById('c2Type').value;
+          const side = document.getElementById('c2Side').value === 'long' ? 1 : -1;
+          const D1 = Math.exp(-(r.val/100)*1.0);
+          let knots = [], spec = '';
+          const evalStrat = s => {
+            if (strat === 'single') {
+              knots = [k.val];
+              const pay = side * (typ === 'call' ? Math.max(s - k.val, 0) : Math.max(k.val - s, 0));
+              const cost = side * prem.val;
+              const pDisp = (prem.val > 0 && prem.val < 1e-5) ? prem.val.toExponential(4) : prem.val.toFixed(6);
+              spec = `단일 ${side>0?'Long':'Short'} ${typ==='call'?'Call':'Put'} · K=${k.val}, V₀=${pDisp}, 승수 M=${m.val}`;
+              return { pay, simp: pay - cost, fin: pay - cost / D1 };
+            }
+            if (strat === 'prot_put') {
+              knots = [k.val]; const p0 = 6.330081; const pay = Math.max(s, k.val);
+              spec = `Protective Put (현물 S₀=100 + 풋 K=${k.val}, 고정 P₀=6.330081, 총비용 106.330081, 승수 M=${m.val} · 유형/방향/V₀ 미사용)`;
+              return { pay, simp: pay - 100 - p0, fin: pay - (100 + p0)/D1 };
+            }
+            if (strat === 'cov_call') {
+              knots = [k.val]; const c0 = 9.227006; const pay = Math.min(s, k.val);
+              spec = `Covered Call (현물 S₀=100 − 콜 K=${k.val}, 고정 C₀=9.227006, 순비용 90.772994, 승수 M=${m.val} · 유형/방향/V₀ 미사용)`;
+              return { pay, simp: pay - 100 + c0, fin: pay - (100 - c0)/D1 };
+            }
+            if (strat === 'bull') {
+              knots = [95, 105]; const cost = 4.951608; const pay = Math.max(s-95,0) - Math.max(s-105,0);
+              spec = `Bull Call Spread (고정 K₁=95/K₂=105, 순비용 4.951608, 승수 M=${m.val} · 유형/방향/K/V₀ 미사용)`;
+              return { pay, simp: pay - cost, fin: pay - cost/D1 };
+            }
+            if (strat === 'straddle') {
+              knots = [k.val]; const cost = 15.557086; const pay = Math.abs(s - k.val);
+              spec = `Long Straddle (K=${k.val} 콜+풋, 고정 총비용 15.557086, 승수 M=${m.val} · 유형/방향/V₀ 미사용)`;
+              return { pay, simp: pay - cost, fin: pay - cost/D1 };
+            }
+            knots = [90, 100, 110]; const cost = 1.858279; const pay = Math.max(s-90,0) - 2*Math.max(s-100,0) + Math.max(s-110,0);
+            spec = `Long Butterfly (고정 K=90/100/110, 순비용 1.858279, 승수 M=${m.val} · 유형/방향/K/V₀ 미사용)`;
+            return { pay, simp: pay - cost, fin: pay - cost/D1 };
+          };
+          const res = evalStrat(st.val);
+          const beStr = solvePiecewiseBE(s => evalStrat(s).simp, knots);
+          document.getElementById('k1').textContent = (res.pay * m.val).toFixed(4);
+          const e2 = document.getElementById('k2'); e2.textContent = (res.simp*m.val>=0?'+':'') + (res.simp*m.val).toFixed(4); e2.className = 'k-val ' + (res.simp>=0?'pos':'neg');
+          const e3 = document.getElementById('k3'); e3.textContent = (res.fin*m.val>=0?'+':'') + (res.fin*m.val).toFixed(4); e3.className = 'k-val ' + (res.fin>=0?'pos':'neg');
+          document.getElementById('k4').textContent = beStr;
+          document.getElementById('c2Spec').textContent = spec;
+          let pts = [];
+          for (let s = 60; s <= 140; s += 2) {
+            const x = 40 + (s - 60)/80 * 560;
+            const y = 84 - Math.max(-35, Math.min(35, evalStrat(s).simp)) * 1.8;
+            pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+          }
+          document.getElementById('labSvg').innerHTML = `<line x1="40" y1="84" x2="600" y2="84" stroke="#94A3B8"/><polyline points="${pts.join(' ')}" fill="none" stroke="#0D7377" stroke-width="2.5"/><text x="45" y="18" font-size="11" fill="#0F2B46">만기 주가(60~140)별 단순 순손익 곡선 (1계약 기준)</text>`;
+        };
+        ['c2Strat','c2Type','c2Side','c2ST','c2K','c2Prem','c2R','c2Mult'].forEach(id => document.getElementById(id).addEventListener('input', calc));
+        document.getElementById('labReset').addEventListener('click', () => {
+          document.getElementById('c2Strat').value='single'; document.getElementById('c2Type').value='call'; document.getElementById('c2Side').value='long';
+          document.getElementById('c2ST').value=120; document.getElementById('c2K').value=100; document.getElementById('c2Prem').value=9.227006; document.getElementById('c2R').value=5; document.getElementById('c2Mult').value=1; calc();
+        });
+        calc();
+        
+
+  const syncHash = () => { if (location.hash === '#track-lab') openTrack('lab'); else if (location.hash === '#track-ref') openTrack('ref'); else openTrack('core'); };
+  window.addEventListener('hashchange', syncHash); syncHash();
+})();
+</script><script data-v01-quiz-restore="true">
+(() => {
+  const legacyBox = document.getElementById('quizContainer') || document.getElementById('quizBox') || document.getElementById('quizWrap');
+  if (!legacyBox) return;
+  const legacyCard = legacyBox.closest('.card') || legacyBox.parentElement;
+  if (!legacyCard) return;
+
+  // 1. Extract exact original questions, options, correct answers & per-option feedback without altering any financial text
+  const itemEls = Array.from(legacyBox.querySelectorAll('.quiz-item, .q-item'));
+  if (!itemEls.length) return;
+  const extracted = itemEls.map((el, qi) => {
+    const qTextEl = el.querySelector('strong') || el.querySelector('div');
+    const qText = qTextEl ? qTextEl.textContent.trim() : `문항 ${qi + 1}`;
+    const optBtns = Array.from(el.querySelectorAll('.q-opt'));
+    const opts = optBtns.map(b => b.textContent.trim());
+    const fbEl = el.querySelector('.q-fb');
+    let ans = 0;
+    const fbs = optBtns.map((b, oi) => {
+      b.click();
+      // Check if clicking marked button or item as correct; if V02-CH01 needs grade button, check after grade
+      const isOkBtn = b.classList.contains('correct') || el.classList.contains('correct');
+      let fbText = fbEl ? fbEl.textContent.trim() : '';
+      if (!isOkBtn && !b.classList.contains('wrong') && !el.classList.contains('wrong')) {
+        const gradeBtn = document.getElementById('btnGradeQuiz');
+        if (gradeBtn) {
+          gradeBtn.click();
+          fbText = fbEl ? fbEl.textContent.trim() : fbText;
+        }
+      }
+      if (b.classList.contains('correct') || el.classList.contains('correct') || /^(정답|정확합니다)/.test(fbText)) ans = oi;
+      return fbText;
+    });
+    return { q: qText, opts, ans, fb: fbs };
+  });
+
+  // Reset legacy quiz cleanly before hiding
+  const legacyReset = document.getElementById('btnResetQuiz') || document.getElementById('quizReset');
+  if (legacyReset) legacyReset.click();
+  legacyBox.style.display = 'none';
+  ['btnGradeQuiz', 'btnResetQuiz', 'quizReset', 'quizScore', 'quizSummary'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el && legacyCard.contains(el)) {
+      if (el.parentElement && el.parentElement.children.length <= 3 && !el.parentElement.classList.contains('card')) {
+        el.style.display = 'none';
+      } else {
+        el.style.display = 'none';
+      }
+    }
+  });
+
+  // 2. Mount V01-parity semantic quiz section inside legacyCard
+  legacyCard.id = 'sec-quiz';
+  const host = document.createElement('div');
+  host.id = 'v01-quiz-host';
+  host.innerHTML = `
+    <div class="v01-quiz-head">
+      <div>
+        <strong id="quiz-score" aria-live="polite">응답 0 / ${extracted.length} · 정답 0 / ${extracted.length}</strong>
+        <div style="font-size:12px;color:#475569;">라디오 보기 클릭 또는 키보드(Tab + ↑/↓) 선택 시 정답 여부와 오개념 교정 해설이 즉시 표시됩니다.</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <progress id="quiz-progress" max="${extracted.length}" value="0" aria-label="퀴즈 응답 진행률"></progress>
+        <button type="button" class="v01-q-btn accent" id="quiz-retry">오답만 다시 풀기</button>
+        <button type="button" class="v01-q-btn" id="quiz-reset">전체 초기화</button>
+      </div>
+    </div>
+    <div id="quiz-container"></div>
+  `;
+  legacyBox.insertAdjacentElement('afterend', host);
+
+  let answers = {};
+  const renderV01Quiz = () => {
+    const cont = document.getElementById('quiz-container');
+    cont.innerHTML = extracted.map((item, i) => `
+      <fieldset class="v01-q-card">
+        <legend>${item.q}</legend>
+        ${item.opts.map((opt, j) => `
+          <label class="v01-q-opt">
+            <input type="radio" name="v01_q${i}" value="${j}" ${answers[i] === j ? 'checked' : ''}>
+            <span>${opt}</span>
+          </label>
+        `).join('')}
+        <div id="v01-qfb-${i}" class="v01-q-fb" aria-live="polite" hidden></div>
+      </fieldset>
+    `).join('');
+    cont.querySelectorAll('input[type="radio"]').forEach(r => r.addEventListener('change', e => {
+      const qi = Number(e.target.name.replace('v01_q', ''));
+      answers[qi] = Number(e.target.value);
+      updateV01Quiz();
+    }));
+    updateV01Quiz();
+  };
+
+  const updateV01Quiz = () => {
+    let ansCount = 0, okCount = 0;
+    extracted.forEach((item, i) => {
+      const box = document.getElementById('v01-qfb-' + i);
+      const ch = answers[i];
+      if (ch === undefined) { box.hidden = true; box.textContent = ''; return; }
+      ansCount++;
+      const ok = ch === item.ans;
+      if (ok) okCount++;
+      box.hidden = false;
+      box.className = 'v01-q-fb ' + (ok ? 'ok' : 'no');
+      const rawFb = item.fb[ch] || '';
+      const prefix = ok ? '✓ 정답입니다. ' : '✕ 다시 생각해 보세요. ';
+      box.textContent = prefix + rawFb;
+    });
+    document.getElementById('quiz-progress').value = ansCount;
+    document.getElementById('quiz-score').textContent = `응답 ${ansCount} / ${extracted.length} · 정답 ${okCount} / ${extracted.length}`;
+  };
+
+  document.getElementById('quiz-retry').addEventListener('click', () => {
+    extracted.forEach((q, i) => { if (answers[i] !== q.ans) delete answers[i]; });
+    renderV01Quiz();
+  });
+  document.getElementById('quiz-reset').addEventListener('click', () => {
+    answers = {};
+    renderV01Quiz();
+  });
+  renderV01Quiz();
+
+  // 3. Add visible Quiz jump button in track navigation bar + #sec-quiz hash support
+  const navRow = document.querySelector('.track-row, .track-nav-inner, .nav-in');
+  const jumpToQuiz = () => {
+    const coreBtn = document.querySelector('.track-btn[data-track="core"]');
+    if (coreBtn) coreBtn.click();
+    const sec = document.getElementById('sec-quiz');
+    if (sec) sec.scrollIntoView({ behavior: 'auto', block: 'start' });
+  };
+  if (navRow && !document.getElementById('btnJumpQuiz')) {
+    const jb = document.createElement('button');
+    jb.type = 'button'; jb.id = 'btnJumpQuiz'; jb.className = 'v01-quiz-jump';
+    jb.textContent = `이해도 퀴즈 (${extracted.length}문항)`;
+    jb.addEventListener('click', jumpToQuiz);
+    const navLinks = navRow.querySelector('.nav-links');
+    if (navLinks) navRow.insertBefore(jb, navLinks); else navRow.appendChild(jb);
+  }
+  const checkQuizHash = () => { if (location.hash === '#sec-quiz') jumpToQuiz(); };
+  window.addEventListener('hashchange', checkQuizHash);
+  checkQuizHash();
+})();
+</script>
+</body></html>

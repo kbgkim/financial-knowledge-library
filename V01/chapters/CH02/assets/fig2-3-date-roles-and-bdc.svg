@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 294" width="760" height="294" role="img" aria-labelledby="t d">
+  <title id="t">채권 날짜 역할과 영업일 조정</title>
+  <desc id="d">거래일·결제일·평가일·기산일·Fixing일·지급일 분리 및 2027-01-31 영업일 조정과 월말 앵커 보존</desc>
+  <defs>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#162A45"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0E6B6E"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#A65E14"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", sans-serif; fill: #1D2B3A; }
+    .mono { font-family: "DejaVu Sans Mono", "Cascadia Mono", Consolas, monospace; }
+    .title { font-size: 13.5px; font-weight: 700; fill: #162A45; }
+    .sub { font-size: 10.5px; fill: #556575; }
+    .label { font-size: 11px; font-weight: 600; }
+    .small { font-size: 10px; fill: #556575; }
+    .axis { font-size: 10.5px; fill: #556575; }
+    .inv { fill: #FFFFFF !important; }
+    .c-teal { fill: #0E6B6E !important; }
+    .c-amber { fill: #A65E14 !important; }
+    .c-crimson { fill: #9E2A2B !important; }
+    .c-slate { fill: #3A5A78 !important; }
+    .c-navy { fill: #162A45 !important; }
+  </style>
+  <rect x="0.5" y="0.5" width="759" height="293" rx="6" fill="#FAFBFD" stroke="#DCE4EC"/>
+  <text x="24" y="27" class="title">그림 2.3 채권 핵심 날짜의 역할 분리와 영업일 조정(BDC) · 월말 앵커 보존</text>
+  <text x="24" y="44" class="sub">상단: 거래·결제·평가·기산·Fixing·지급일 분리 · 하단: 2027-01-31(일) 합성 주말 달력 조정 및 월말 드리프트 방지</text>
+  <rect x="24" y="60" width="110" height="64" rx="5" fill="#EDF2F7" stroke="#162A45" stroke-width="1.3"/>
+  <text x="79.0" y="79" text-anchor="middle" class="small" style="fill:#162A45;font-weight:700">거래일</text>
+  <text x="79.0" y="94" text-anchor="middle" class="small mono" style="font-size:9px">Trade Date</text>
+  <text x="79.0" y="112" text-anchor="middle" class="small">조건 합의</text>
+  <rect x="144" y="60" width="110" height="64" rx="5" fill="#E9F4F4" stroke="#0E6B6E" stroke-width="1.3"/>
+  <text x="199.0" y="79" text-anchor="middle" class="small" style="fill:#0E6B6E;font-weight:700">결제일</text>
+  <text x="199.0" y="94" text-anchor="middle" class="small mono" style="font-size:9px">Settlement</text>
+  <text x="199.0" y="112" text-anchor="middle" class="small">대금·증권 교환</text>
+  <rect x="264" y="60" width="110" height="64" rx="5" fill="#EEF3F7" stroke="#3A5A78" stroke-width="1.3"/>
+  <text x="319.0" y="79" text-anchor="middle" class="small" style="fill:#3A5A78;font-weight:700">평가일</text>
+  <text x="319.0" y="94" text-anchor="middle" class="small mono" style="font-size:9px">Valuation</text>
+  <text x="319.0" y="112" text-anchor="middle" class="small">시장 스냅샷</text>
+  <rect x="384" y="60" width="110" height="64" rx="5" fill="#FDF3E7" stroke="#A65E14" stroke-width="1.3"/>
+  <text x="439.0" y="79" text-anchor="middle" class="small" style="fill:#A65E14;font-weight:700">기산일</text>
+  <text x="439.0" y="94" text-anchor="middle" class="small mono" style="font-size:9px">Accrual Start</text>
+  <text x="439.0" y="112" text-anchor="middle" class="small">이자 발생 개시</text>
+  <rect x="504" y="60" width="110" height="64" rx="5" fill="#FCECEC" stroke="#9E2A2B" stroke-width="1.3"/>
+  <text x="559.0" y="79" text-anchor="middle" class="small" style="fill:#9E2A2B;font-weight:700">Fixing일</text>
+  <text x="559.0" y="94" text-anchor="middle" class="small mono" style="font-size:9px">Reset Date</text>
+  <text x="559.0" y="112" text-anchor="middle" class="small">FRN 금리 확정</text>
+  <rect x="624" y="60" width="110" height="64" rx="5" fill="#EDF2F7" stroke="#162A45" stroke-width="1.3"/>
+  <text x="679.0" y="79" text-anchor="middle" class="small" style="fill:#162A45;font-weight:700">지급일</text>
+  <text x="679.0" y="94" text-anchor="middle" class="small mono" style="font-size:9px">Payment Date</text>
+  <text x="679.0" y="112" text-anchor="middle" class="small">실제 현금 이동</text>
+  <rect x="24" y="142" width="358" height="134" rx="6" fill="#FFFFFF" stroke="#162A45" stroke-width="1.2"/>
+  <text x="38" y="162" class="label c-navy">(a) 영업일 조정 사례: 2027-01-31 (일요일, 합성 주말 달력)</text>
+  <rect x="42" y="174" width="74" height="44" rx="4" fill="#E9F4F4" stroke="#0E6B6E"/>
+  <text x="79" y="193" text-anchor="middle" class="small mono" style="fill:#0E6B6E;font-weight:700">1/29 (금)</text>
+  <text x="79" y="209" text-anchor="middle" class="small">영업일</text>
+  <rect x="124" y="174" width="74" height="44" rx="4" fill="#F4F6F8" stroke="#556575"/>
+  <text x="161" y="193" text-anchor="middle" class="small mono" style="fill:#556575;font-weight:700">1/30 (토)</text>
+  <text x="161" y="209" text-anchor="middle" class="small">휴일</text>
+  <rect x="206" y="174" width="74" height="44" rx="4" fill="#FCECEC" stroke="#9E2A2B"/>
+  <text x="243" y="193" text-anchor="middle" class="small mono" style="fill:#9E2A2B;font-weight:700">1/31 (일)</text>
+  <text x="243" y="209" text-anchor="middle" class="small">원래 지급일</text>
+  <rect x="288" y="174" width="74" height="44" rx="4" fill="#FDF3E7" stroke="#A65E14"/>
+  <text x="325" y="193" text-anchor="middle" class="small mono" style="fill:#A65E14;font-weight:700">2/01 (월)</text>
+  <text x="325" y="209" text-anchor="middle" class="small">다음 달</text>
+  <text x="38" y="240" class="small c-amber" font-weight="700">• Following → 2027-02-01 (월): 다음 영업일로 이동</text>
+  <text x="38" y="258" class="small c-teal" font-weight="700">• Modified Following → 2027-01-29 (금): 월 변경 시 이전 영업일</text>
+  <rect x="398" y="142" width="338" height="134" rx="6" fill="#FFFFFF" stroke="#0E6B6E" stroke-width="1.2"/>
+  <text x="412" y="162" class="label c-teal">(b) 조정 전 앵커 보존 vs 월말 드리프트 오류</text>
+  <rect x="412" y="174" width="310" height="40" rx="4" fill="#E9F4F4" stroke="#0E6B6E"/>
+  <text x="422" y="191" class="small c-teal" font-weight="700">✓ 정상 (앵커 보존): 1/31 → 2/28 → 3/31 → 4/30</text>
+  <text x="422" y="206" class="small">조정 전 월말 앵커에서 일정 생성 후 개별 영업일 조정 적용</text>
+  <rect x="412" y="222" width="310" height="40" rx="4" fill="#FCECEC" stroke="#9E2A2B"/>
+  <text x="422" y="239" class="small c-crimson" font-weight="700">✕ 오류 (드리프트): 1/29(조정일) + 1M → 2/28 → 3/28</text>
+  <text x="422" y="254" class="small">직전 조정일에서 날짜를 누적 가산하면 모든 후속 지급일 왜곡</text>
+</svg>

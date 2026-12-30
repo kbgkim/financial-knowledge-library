@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" width="760" height="250" role="img" aria-label="FX 3단 손익 브리지">
+  <title>FX 3단 손익 브리지</title>
+  <desc>FX 3단 손익 브리지</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111D2E"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4E89"/>
+    </marker>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13px; font-weight:700; fill:#111D2E; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:8.8px; font-weight:700; fill:#111D2E; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; font-weight:600; fill:#111D2E; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.1px; font-weight:700; fill:#FFFFFF !important; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="760" height="250" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="22" y="25" class="t-title">그림 6.2 · FX 3단 손익 브리지 (V: 100k→101k USD, S: 1,300→1,320 KRW/USD)</text><text x="22" y="40" class="t-sub">총 변화 +3,320,000 KRW = 로컬 평가 +1,300,000 + 환율 효과 +2,000,000 + 교차항 +20,000</text><line x1="20" y1="48" x2="740" y2="48" stroke="#DCE4EC" stroke-width="1"/><text x="196" y="83" text-anchor="end" class="t-lbl">로컬 평가 (S₀ΔV)</text><rect x="206" y="66" width="141.1" height="22" fill="#0D7377" rx="3"/><text x="355.1" y="82" class="t-val">1,300,000 KRW</text><text x="196" y="119" text-anchor="end" class="t-lbl">환율 효과 (V₀ΔS)</text><rect x="206" y="102" width="217.1" height="22" fill="#1D4E89" rx="3"/><text x="431.1" y="118" class="t-val">2,000,000 KRW</text><text x="196" y="155" text-anchor="end" class="t-lbl">교차항 (ΔVΔS)</text><rect x="206" y="138" width="4.0" height="22" fill="#B45309" rx="3"/><text x="218.0" y="154" class="t-val">20,000 KRW</text><text x="196" y="191" text-anchor="end" class="t-lbl">총 원화 손익</text><rect x="206" y="174" width="360.5" height="22" fill="#111D2E" rx="3"/><text x="574.5" y="190" class="t-val">3,320,000 KRW</text><text x="22" y="240" class="t-ax">출처: v07_data.py (S05) · 교차항 귀속 정책이 달라도 총합은 불변</text>
+</svg>

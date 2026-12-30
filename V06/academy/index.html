@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none';">
+<title>Financial Knowledge Academy · C06 (V06 금융기관의 자본·위험·손익)</title>
+<style>
+  :root { --navy:#13294B; --teal:#0F766E; --amber:#B45309; --bg:#F5F7FA; --card:#fff; --line:#CBD5E1; --text:#1E293B; --muted:#475569; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { font-family:"Noto Sans KR","Malgun Gothic",-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.58; overflow-x:hidden; }
+  header { background:linear-gradient(135deg,#13294B 0%,#0F5A5F 100%); color:#fff; padding:28px 20px 22px; }
+  .wrap { max-width:1060px; margin:0 auto; }
+  .kicker { font-size:11.5px; font-weight:700; letter-spacing:0.12em; color:#99F6E4; margin-bottom:6px; }
+  h1 { font-size:26px; line-height:1.25; margin-bottom:6px; }
+  header p { font-size:13.5px; color:#E2E8F0; max-width:780px; }
+  .pills { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
+  .pill { font-size:11px; font-weight:700; padding:3px 10px; border-radius:999px; background:rgba(255,255,255,0.16); border:1px solid rgba(255,255,255,0.3); }
+  main { padding:22px 20px 44px; }
+  .banner { background:#FFFBEB; border:1px solid #F59E0B; border-left:4px solid var(--amber); border-radius:8px; padding:10px 14px; font-size:12.5px; color:#78350F; margin-bottom:18px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; }
+  .lesson { display:block; text-decoration:none; color:inherit; background:var(--card); border:1px solid var(--line); border-top:4px solid var(--teal); border-radius:11px; padding:14px 15px; transition:transform .12s ease, border-color .12s ease; }
+  .lesson:hover, .lesson:focus-visible { border-color:var(--navy); transform:translateY(-2px); outline:3px solid #D97706; outline-offset:2px; }
+  .l-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; }
+  .l-id { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:11px; font-weight:700; color:var(--teal); background:#E6F4F4; padding:2px 7px; border-radius:4px; }
+  .l-ch { font-size:10.5px; color:var(--muted); font-weight:700; }
+  .lesson h3 { font-size:15px; color:var(--navy); margin-bottom:5px; }
+  .lesson p { font-size:12.3px; color:var(--muted); margin-bottom:8px; }
+  .l-lab { font-size:11.3px; font-weight:700; color:#312E81; background:#E0E7FF; display:inline-block; padding:2px 8px; border-radius:5px; }
+  .refs { margin-top:20px; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; font-size:12.6px; }
+  .refs h2 { font-size:15px; color:var(--navy); margin-bottom:6px; }
+  .refs a { color:var(--teal); font-weight:700; }
+  footer { text-align:center; font-size:11px; color:var(--muted); padding:14px; border-top:1px solid var(--line); background:#fff; }
+  @media (max-width:600px) { h1 { font-size:21px; } .grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="kicker">FINANCIAL KNOWLEDGE ACADEMY · COURSE C06 (CANDIDATE)</div>
+    <h1>V06 금융기관의 자본·위험·손익</h1>
+    <p>회계·규제·경제적 자본 구분부터 EL/UL/ECL, Euler·Shapley 자본 배분, RAROC·EP, 금융상품별 손익, P&amp;L Explain 및 통합 대사까지 8개 강의와 VP2 인터랙티브 Financial Lab을 오프라인 단독으로 제공합니다.</p>
+    <div class="pills">
+      <span class="pill">교재 편집 기준 공식 운영 기준</span>
+      <span class="pill">Academy VP1 · Lab VP2</span>
+      <span class="pill">교재 편집 기준 L0~L3 × D1~D3</span>
+      <span class="pill">8개 Lesson · 32개 퀴즈 문항</span>
+      <span class="pill">오프라인 file:// · 외부 요청 0</span>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="banner"><strong>상태 고지:</strong> 본 포털은 <code>교재 시리즈</code> V06 통합 개정판 <code>v0.2.1</code>(교육용 합성 사례)입니다. · <code>학습 효과 미검증</code> · <code>정식 접근성 감사 미실시</code>.</div>
+  <div class="grid">
+    <a class="lesson" href="../chapters/CH01/learning.html">
+      <div class="l-head"><span class="l-id">C06-L01</span><span class="l-ch">CH01 · VP1/VP2</span></div>
+      <h3>금융기관의 자본 개념</h3>
+      <p>8대 자본 구분 · Stock/Flow · 레버리지 충격 · 브리지</p>
+      <div class="l-lab">Lab: 대차대조표·자본변동 브리지 Lab</div>
+    </a>
+
+    <a class="lesson" href="../chapters/CH02/learning.html">
+      <div class="l-head"><span class="l-id">C06-L02</span><span class="l-ch">CH02 · VP1/VP2</span></div>
+      <h3>규제자본과 경제적 자본</h3>
+      <p>NCR · Basel III(12.5 환산) · EC 분산집계 · 혼용 금지</p>
+      <div class="l-lab">Lab: NCR·Basel·EC 3체계 분리 Lab</div>
+    </a>
+
+    <a class="lesson" href="../chapters/CH03/learning.html">
+      <div class="l-head"><span class="l-id">C06-L03</span><span class="l-ch">CH03 · VP1/VP2</span></div>
+      <h3>기대손실과 비기대손실</h3>
+      <p>베르누이 EL/UL/VaR/ES · WWR · Fréchet · IFRS 9 ECL</p>
+      <div class="l-lab">Lab: 이산 신용손실·WWR Lab</div>
+    </a>
+
+    <a class="lesson" href="../chapters/CH04/learning.html">
+      <div class="l-head"><span class="l-id">C06-L04</span><span class="l-ch">CH04 · VP1/VP2</span></div>
+      <h3>자본 배분 방법론</h3>
+      <p>Euler 일반 조건 vs s>0 · Shapley 비영 v(∅) 대사 · 이산 ES</p>
+      <div class="l-lab">Lab: Euler·Shapley(n=2~5) Lab</div>
+    </a>
+
+    <a class="lesson" href="../chapters/CH05/learning.html">
+      <div class="l-head"><span class="l-id">C06-L05</span><span class="l-ch">CH05 · VP1/VP2</span></div>
+      <h3>RAROC와 위험조정 성과</h3>
+      <p>RAROC·EP·R_req·평균자본 · 분모0/음자본 예외</p>
+      <div class="l-lab">Lab: RAROC·신규거래 증분 Lab</div>
+    </a>
+
+    <a class="lesson" href="../chapters/CH06/learning.html">
+      <div class="l-head"><span class="l-id">C06-L06</span><span class="l-ch">CH06 · VP1/VP2</span></div>
+      <h3>금융상품별 손익</h3>
+      <p>주식(FIFO 불변)·채권 Carry·Roll-down·FX·선물 VM</p>
+      <div class="l-lab">Lab: 4상품 경제손익·VM버그 Lab</div>
+    </a>
+
+    <a class="lesson" href="../chapters/CH07/learning.html">
+      <div class="l-head"><span class="l-id">C06-L07</span><span class="l-ch">CH07 · VP1/VP2</span></div>
+      <h3>P&L Explain</h3>
+      <p>Taylor 7항 Greeks · 순차/역순 · FRTB PLA 구분</p>
+      <div class="l-lab">Lab: BSM Explain·단위오류 Lab</div>
+    </a>
+
+    <a class="lesson" href="../chapters/CH08/learning.html">
+      <div class="l-head"><span class="l-id">C06-L08</span><span class="l-ch">CH08 · VP1/VP2</span></div>
+      <h3>자본·위험·손익 통합 사례</h3>
+      <p>별개 법인 NCR/EC 브리지 · 단일 스냅샷 · HOLD 격리</p>
+      <div class="l-lab">Lab: 통합 브리지·장애격리 Lab</div>
+    </a>
+  </div>
+  <section class="refs">
+    <h2>연계 출판 산출물</h2>
+    <p>• 통합 교재 PDF: <a href="../volume/V06-book.pdf">volume/V06-book.pdf</a> (단일 원천 2-pass TOC + 북마크)<br>
+       • 개별 장 PDF: <code>chapters/CH01~CH08/chapter.pdf</code> · 연구 원천: <code>제작 시 참조한 검토 자료</code></p>
+  </section>
+</main>
+<footer>Financial Knowledge Library · V06 Academy 포털 v0.2.1 · 교재 편집 기준 (VP1/VP2) · 오프라인 단독 실행</footer>
+</body>
+</html>

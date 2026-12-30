@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:;">
+<title>Financial Knowledge Academy · V02-CH05 Convexity v0.3.1</title>
+<style>
+  :root { --navy:#0F2B46; --teal:#0D7377; --amber:#B45309; --bg:#F8FAFC; --card:#FFFFFF; --line:#CBD5E1; --text:#1E293B; --muted:#475569; --green:#15803D; --red:#B91C1C; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Noto Sans KR", "Malgun Gothic", -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.62; }
+  header { background: linear-gradient(135deg, #0F2B46 0%, #164E63 100%); color: #fff; padding: 20px 24px 16px; }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .badge { font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28); }
+  h1 { font-size: 24px; margin-bottom: 4px; }
+  .subtitle { font-size: 13.5px; color: #E2E8F0; }
+  .prog-row { margin-top: 12px; display: flex; align-items: center; gap: 12px; font-size: 12px; background: rgba(0,0,0,0.22); padding: 7px 12px; border-radius: 8px; }
+  .prog-bar { flex: 1; height: 8px; background: rgba(255,255,255,0.22); border-radius: 999px; overflow: hidden; }
+  .prog-fill { height: 100%; width: 0%; background: #F59E0B; transition: width .25s ease; }
+  nav.tracks { background: #fff; border-bottom: 1px solid var(--line); padding: 10px 24px; position: sticky; top: 0; z-index: 10; }
+  .track-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .track-btn, .lab-tab, .c-tab, .ld-btn, .preset-btn { cursor: pointer; border: 1px solid var(--line); background: #fff; color: var(--navy); border-radius: 8px; font-weight: 700; font-size: 12.5px; padding: 7px 14px; transition: .15s; }
+  .track-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .lab-tab.active, .ld-btn.active, .preset-btn.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+  .c-tab.active { background: #E0F2FE; border-color: var(--teal); color: var(--navy); }
+  main { padding: 20px 24px 48px; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; margin-bottom: 16px; }
+  .card h2 { font-size: 17px; color: var(--navy); margin-bottom: 10px; }
+  .card h3 { font-size: 14.5px; color: var(--navy); margin: 8px 0 6px; }
+  .callout { background: #F0F9FF; border-left: 4px solid var(--teal); padding: 10px 14px; border-radius: 6px; font-size: 13px; margin: 10px 0; }
+  .callout.warn { background: #FFFBEB; border-left-color: var(--amber); }
+  .ld-controls { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0 12px; align-items: center; }
+  .ld-group { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .ld-label { font-size: 12px; font-weight: 700; color: var(--muted); }
+  .ld-btn { padding: 5px 10px; font-size: 12px; border-radius: 999px; }
+  .ld-out { background: #F8FAFC; border: 1px solid #CBD5E1; border-left: 4px solid var(--teal); border-radius: 8px; padding: 13px 16px; font-size: 13.5px; }
+  .lab-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .lab-pane { display: none; }
+  .lab-pane.active { display: block; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin: 12px 0; }
+  .kpi { background: #F8FAFC; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+  .k-lbl { font-size: 11px; color: var(--muted); font-weight: 700; }
+  .k-val { font-size: 15.5px; font-weight: 800; color: var(--navy); font-variant-numeric: tabular-nums; margin-top: 2px; }
+  .k-val.pos { color: var(--green); }
+  .k-val.neg { color: var(--red); }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 8px; }
+  th, td { border-bottom: 1px solid #E2E8F0; padding: 7px 9px; text-align: right; font-variant-numeric: tabular-nums; }
+  th { background: var(--navy); color: #fff; font-weight: 700; }
+  th:first-child, td:first-child { text-align: left; }
+  tr:nth-child(even) td { background: #F8FAFC; }
+  .mono { font-family: Consolas, "Courier New", monospace; }
+  input[type="range"] { width: 100%; accent-color: var(--teal); }
+  .slider-row { display: grid; grid-template-columns: 200px 1fr 125px; gap: 12px; align-items: center; margin: 8px 0; font-size: 13px; }
+  .q-item { border: 1px solid var(--line); border-radius: 10px; padding: 14px; margin-bottom: 12px; background: #fff; }
+  .q-opt { display: block; width: 100%; text-align: left; margin-top: 6px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 7px; background: #F8FAFC; cursor: pointer; font-size: 13px; }
+  .q-opt.selected { border-color: var(--navy); background: #E0F2FE; font-weight: 700; }
+  .q-opt.correct { border-color: var(--green); background: #DCFCE7; }
+  .q-opt.wrong { border-color: var(--red); background: #FEE2E2; }
+  .q-fb { margin-top: 8px; padding: 8px 12px; border-radius: 6px; font-size: 12.5px; background: #F1F5F9; display: none; }
+  .q-fb.show { display: block; }
+  footer { text-align: center; font-size: 11.5px; color: var(--muted); padding: 16px; border-top: 1px solid var(--line); background: #fff; }
+
+@media (max-width: 600px) {
+  body, html { overflow-x: hidden; max-width: 100%; }
+  main, .wrap, .card, .panel, header, nav.tracks { max-width: 100%; overflow-x: hidden; }
+  table { display: block; width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .slider-row { grid-template-columns: 1fr; gap: 4px; }
+  .ld-controls { flex-direction: column; align-items: flex-start; }
+  pre, code { overflow-wrap: anywhere; word-break: break-word; }
+}
+.portal-back { display:inline-block; text-decoration:none; font-size:11.5px; font-weight:700; color:#fff; background:rgba(255,255,255,0.2); border:1px solid rgba(255,255,255,0.4); padding:3px 10px; border-radius:999px; }
+.portal-back:hover, .portal-back:focus-visible { background:rgba(255,255,255,0.34); outline:2px solid #FDE68A; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="badges"><a class="portal-back" href="../../academy/index.html">← C02 과정 홈</a>
+      <span class="badge">Financial Knowledge Academy · V02-CH05 (C02-L05 후보)</span>
+      <span class="badge">v0.3.1 · 교재 편집 기준</span>
+      <span class="badge">교재 편집 기준 L0–L3 × D1–D3 · 오프라인 독립 실행</span>
+    </div>
+    <h1>V02 제5장. Convexity 및 고차 금리 민감도</h1>
+    <p class="subtitle">DV01 중립 헤지 이후 남는 +5.5만~+5.9만 원의 원인을 2차 곡률(C_y=24.4724)과 1·2·3차 근사, 음의 볼록성 반례로 실험합니다.</p>
+    <div class="prog-row">
+      <strong>학습 진행률</strong>
+      <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+      <span id="progText">17% (1/3 트랙 · 퀴즈 0/6)</span>
+    </div>
+  </div>
+</header>
+
+<nav class="tracks">
+  <div class="wrap track-row">
+    <button class="track-btn active" data-track="core">1. 핵심 학습 (Core · 시나리오·L×D·퀴즈)</button>
+    <button class="track-btn" data-track="lab">2. Financial Lab (4종 Convexity·잔여위험 실험)</button>
+    <button class="track-btn" data-track="ref">3. 전문 참고 (Reference · 산식·규약·연결)</button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section id="track-core" class="panel active">
+    <div class="card">
+      <h2>도입 사례 · “DV01을 0으로 맞췄는데 왜 5.5만 원이 남았을까?”</h2>
+      <p>교육 참고자료 기준채(<code>P₀ = 95,670,523.33원</code>, <code>D_mod = 4.4003069981</code>, <strong><code>C_y = 24.4724050463</code></strong>, <strong><code>P″ = 2,341,287,797.91</code></strong>)를 2년 할인채 <code>−2.4367억</code>으로 헤지해 1차 위험을 0으로 만들어도, <code>Net P″ = +11.39억 &gt; 0</code> 때문에 ±100bp에서 양의 잔여 손익(<strong>+55,160.57원 / +58,767.11원</strong>)이 남습니다.</p>
+      <div class="callout warn"><strong>핵심 규율:</strong> 수학적 정의 <code>C_y = P″/P</code>에는 <code>1/2</code> 계수가 포함되지 않으며, 2차 테일러 손익 기여 <code>½·P″·(Δy)²</code>에서만 <code>1/2</code>을 곱합니다.</div>
+    </div>
+
+    <div class="card">
+      <h2>교재 편집 기준 통합 개념 탐색기 (L0~L3 학습 수준 × D1~D3 설명 깊이)</h2>
+      <div class="lab-tabs">
+        <button class="c-tab active" data-cid="c1">개념 1. 곡률 &amp; 1/2 계수</button>
+        <button class="c-tab" data-cid="c2">개념 2. 복리 좌표별 Convexity</button>
+        <button class="c-tab" data-cid="c3">개념 3. 1·2·3차 근사 &amp; 잔여손익</button>
+        <button class="c-tab" data-cid="c4">개념 4. 음의 Convexity 반례</button>
+      </div>
+      <div class="ld-controls">
+        <div class="ld-group"><span class="ld-label">학습 수준:</span>
+          <button class="ld-btn" data-lvl="L0">L0 입문 직관</button><button class="ld-btn" data-lvl="L1">L1 금융 개념</button>
+          <button class="ld-btn active" data-lvl="L2">L2 산식·실무</button><button class="ld-btn" data-lvl="L3">L3 전문·예외</button>
+        </div>
+        <div class="ld-group"><span class="ld-label">설명 깊이:</span>
+          <button class="ld-btn" data-dep="D1">D1 핵심</button><button class="ld-btn" data-dep="D2">D2 원리·사례</button><button class="ld-btn active" data-dep="D3">D3 심화·한계</button>
+        </div>
+      </div>
+      <div class="ld-out" id="ldOut"></div>
+    </div>
+
+    <div class="card">
+      <h2>오개념 교정형 퀴즈 (6문항 · 선택 즉시 해설)</h2>
+      <div id="quizBox"></div>
+      <div style="display:flex;gap:10px;margin-top:10px;align-items:center;">
+        <button class="track-btn active" id="btnGradeQuiz">채점하기</button>
+        <button class="track-btn" id="btnResetQuiz">초기화</button>
+        <span id="quizScore" style="font-size:13px;font-weight:700;color:var(--navy);"></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="track-lab" class="panel">
+    <div class="card">
+      <h2>Financial Lab · 4대 Convexity &amp; 2차 잔여위험 실험실</h2>
+      <div class="lab-tabs">
+        <button class="lab-tab active" data-lab="lab1" id="tabLab1">Lab 1. 1·2·3차 근사 vs 완전 재평가</button>
+        <button class="lab-tab" data-lab="lab2" id="tabLab2">Lab 2. 복리 좌표별 Convexity</button>
+        <button class="lab-tab" data-lab="lab3" id="tabLab3">Lab 3. DV01 헤지 잔여손익 (2차)</button>
+        <button class="lab-tab" data-lab="lab4" id="tabLab4">Lab 4. 음의 Convexity 상한 반례</button>
+      </div>
+
+      <div id="lab1" class="lab-pane active">
+        <h3>Lab 1. 충격 크기(bp)별 1·2·3차 테일러 근사 및 오차</h3>
+        <div class="slider-row"><strong>YTM 충격 (bp)</strong><input type="range" id="l1Bp" min="-300" max="300" step="25" value="100"><span class="mono" id="l1BpLbl">+100bp</span></div>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="k-lbl">완전 재평가 손익</div><div class="k-val" id="l1Ex">—</div></div>
+          <div class="kpi"><div class="k-lbl">1차 오차 O(h²)</div><div class="k-val neg" id="l1E1">—</div></div>
+          <div class="kpi"><div class="k-lbl">2차 오차 O(h³)</div><div class="k-val" id="l1E2">—</div></div>
+          <div class="kpi"><div class="k-lbl">3차 오차 O(h⁴)</div><div class="k-val pos" id="l1E3">—</div></div>
+        </div>
+      </div>
+
+      <div id="lab2" class="lab-pane">
+        <h3>Lab 2. 동일 가격·현금흐름 복리 좌표별 Convexity 비교</h3>
+        <table>
+          <thead><tr><th>복리 좌표</th><th>동일 금리(%)</th><th>Convexity</th><th>비고</th></tr></thead>
+          <tbody>
+            <tr><td><strong>명목 m=1 (유효 연)</strong></td><td class="mono">5.0000000000%</td><td class="mono">24.4724050463</td><td style="text-align:left;">표준 좌표</td></tr>
+            <tr><td>명목 m=2 (반기)</td><td class="mono">4.9390153192%</td><td class="mono">23.4958717996</td><td style="text-align:left;">복리 빈도 증가 → 수치 감소</td></tr>
+            <tr><td>명목 m=4 (분기)</td><td class="mono">4.9088937716%</td><td class="mono">22.9488609243</td><td style="text-align:left;">연쇄법칙 보정</td></tr>
+            <tr><td>명목 m=12 (월)</td><td class="mono">4.8889485404%</td><td class="mono">22.5613213623</td><td style="text-align:left;">연쇄법칙 보정</td></tr>
+            <tr><td><strong>연속복리 z</strong></td><td class="mono">4.8790164169%</td><td class="mono">22.3605042156</td><td style="text-align:left;">Σ wᵢ tᵢ²</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div id="lab3" class="lab-pane">
+        <h3>Lab 3. CH04 DV01 중립 헤지 잔여 손익: 실제 vs ½·Net P″·(Δy)²</h3>
+        <div class="slider-row"><strong>평행 충격 |Δy| (bp)</strong><input type="range" id="l3Bp" min="-300" max="300" step="50" value="100"><span class="mono" id="l3BpLbl">+100bp</span></div>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="k-lbl">Net P″ (원/금리²)</div><div class="k-val">+1,138,488,731</div></div>
+          <div class="kpi"><div class="k-lbl">2차 예측 (½·Net P″·h²)</div><div class="k-val pos" id="l3Quad">—</div></div>
+          <div class="kpi"><div class="k-lbl">실제 헤지 잔여 손익</div><div class="k-val pos" id="l3Exact">—</div></div>
+          <div class="kpi"><div class="k-lbl">3차 이상 고차 차이</div><div class="k-val" id="l3Diff">—</div></div>
+        </div>
+      </div>
+
+      <div id="lab4" class="lab-pane">
+        <h3>Lab 4. 매끄러운 상한 함수 반례 (음의 Convexity, K=1억, w=100만)</h3>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="k-lbl">y=4% 가치 V</div><div class="k-val">99,306,852.82원</div></div>
+          <div class="kpi"><div class="k-lbl">V″(4%)</div><div class="k-val neg">−48,296,180,911</div></div>
+          <div class="kpi"><div class="k-lbl">해석적 C_y</div><div class="k-val neg">−486.3328</div></div>
+          <div class="kpi"><div class="k-lbl">1bp C_eff</div><div class="k-val neg">−486.2917</div></div>
+        </div>
+        <div class="callout warn">실제 콜옵션부 채권의 무차익 모형이 아닌 수학적 상한 반례입니다. 양의 볼록성을 모든 상품·포지션에 일반화하지 마세요.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="track-ref" class="panel">
+    <div class="card">
+      <h2>핵심 산식 참조표</h2>
+      <table>
+        <thead><tr><th>식</th><th>항목</th><th>Plain Text 수식</th><th>적용 조건</th></tr></thead>
+        <tbody>
+          <tr><td>(5.1)</td><td>정규화 Convexity</td><td class="mono">C_y = P2 / P (1/2 미포함)</td><td>CF≥0, y&gt;−1</td></tr>
+          <tr><td>(5.2)</td><td>복리 좌표 변환</td><td class="mono">C_z = SUM w_i * t_i^2</td><td>연쇄법칙 d²y/dq² 포함</td></tr>
+          <tr><td>(5.3)</td><td>2차 테일러·잔차</td><td class="mono">ΔP/P ≈ −D_mod·h + 0.5·C_y·h²</td><td>R₂ = P'''(ξ)h³/6</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Financial Knowledge Library · V02-CH05 Convexity 및 고차 금리 민감도 v0.3.1 (교재 편집 기준 · 교육용 공개판)
+</footer>
+
+<script>
+(() => {
+  const normZero = x => Math.abs(x) < 0.005 ? 0 : x;
+  const fmtWon = x => normZero(x).toLocaleString('ko-KR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '원';
+  const fmtSWon = x => { const v = normZero(x); return (v >= 0 ? '+' : '') + fmtWon(v); };
+  const CFS = [[1,4e6],[2,4e6],[3,4e6],[4,4e6],[5,104e6]];
+  const P = y => CFS.reduce((s,[t,cf]) => s + cf/Math.pow(1+y,t), 0);
+  const P1 = y => -CFS.reduce((s,[t,cf]) => s + t*cf/Math.pow(1+y,t+1), 0);
+  const P2 = y => CFS.reduce((s,[t,cf]) => s + t*(t+1)*cf/Math.pow(1+y,t+2), 0);
+  const P3 = y => -CFS.reduce((s,[t,cf]) => s + t*(t+1)*(t+2)*cf/Math.pow(1+y,t+3), 0);
+  const y0 = 0.05, p0 = P(y0), p1 = P1(y0), p2 = P2(y0), p3 = P3(y0);
+
+  const visited = new Set(['core']), quizDone = new Set();
+  const updateProg = () => {
+    const pct = Math.round(((visited.size/3)*0.5 + (quizDone.size/6)*0.5)*100);
+    document.getElementById('progFill').style.width = pct + '%';
+    document.getElementById('progText').textContent = `${pct}% (${visited.size}/3 트랙 · 퀴즈 ${quizDone.size}/6)`;
+  };
+  document.querySelectorAll('.track-btn[data-track]').forEach(btn => btn.addEventListener('click', () => {
+    visited.add(btn.dataset.track);
+    document.querySelectorAll('.track-btn[data-track]').forEach(b=>b.classList.toggle('active',b===btn));
+    document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id==='track-'+btn.dataset.track));
+    updateProg();
+  }));
+
+  const CONCEPTS = {
+    c1: { title: '가격 곡률과 1/2 계수',
+      L: { L0: '직선(듀레이션)이 실제 휘어진 채권 곡선에서 벗어나는 휘어짐 정도가 볼록성(Convexity)입니다.',
+           L1: 'C_y = P″/P = 24.4724(기준채). 수학적 정의에는 1/2 계수가 포함되지 않습니다.',
+           L2: '손익 기여식을 쓸 때만 ½·P″·(Δy)² = 11.71원(1bp)처럼 1/2을 곱합니다.',
+           L3: '금리 커브 자체의 모양(Curvature)과 가격 볼록성(Convexity)은 서로 다른 개념입니다.' },
+      D: { D1: '핵심: P″ = 2,341,287,797.91원/금리².', D2: '1bp² 단위 2차 도함수는 23.41원/bp².', D3: '한계: 시스템 API마다 1/2 포함 여부를 확인해야 합니다.' } },
+    c2: { title: '복리 좌표별 Convexity',
+      L: { L0: 'D_mod와 마찬가지로 금리를 어떤 복리 기준으로 재느냐에 따라 숫자가 바뀝니다.',
+           L1: 'm=1: 24.4724, m=2: 23.4959, 연속복리 z: 22.3605.',
+           L2: 'C_q = C_y(dy/dq)² − D_mod·d²y/dq² 연쇄법칙 때문에 복리 빈도가 늘수록 수치가 작아집니다.',
+           L3: '동일 경제적 변환에서는 1·2차 항을 함께 쓴 테일러 근사 결과가 일치합니다.' },
+      D: { D1: '핵심: C_z = Σ wᵢ tᵢ².', D2: '좌표 명시 없이 서로 다른 Convexity를 비교하지 마세요.', D3: '한계: 2차 변환은 1차 배율 제곱만 곱하면 틀립니다.' } },
+    c3: { title: '1·2·3차 근사 & 헤지 잔여손익',
+      L: { L0: '듀레이션 직선만 쓰면 큰 충격에서 틀리지만, 곡률(2차)을 더하면 훨씬 정확해집니다.',
+           L1: '+100bp 오차: 1차 114,545.83원 → 2차 2,518.56원 → 3차 47.67원.',
+           L2: 'CH04 DV01 헤지(1차=0) 후 Net P″ = +11.39억 때문에 ±100bp에서 약 +5.5~+5.9만 원 잔여 손익.',
+           L3: 'Lagrange 잔차 상계 |R₂| ≤ |h|³/6 · max|P³|로 최대 오차를 추정할 수 있습니다.' },
+      D: { D1: '핵심: L₁ 오차 O(h²), L₂ 오차 O(h³).', D2: '큰 스트레스 충격에서는 완전 재평가가 필수.', D3: '한계: 옵션성·비평행 충격은 별도 모델 필요.' } },
+    c4: { title: '음의 Convexity 반례',
+      L: { L0: '가격에 상한이 걸리면 금리가 내려도 가격이 못 올라 오히려 손해 방향 곡률이 됩니다.',
+           L1: '매끄러운 상한 함수(K=1억, w=100만, y=4%)에서 C_y = −486.3328.',
+           L2: 'V″ = (1−s)P″ − s(1−s)P′²/w의 음의 항이 지배해 위로 볼록(오목)해집니다.',
+           L3: 'Short 고정금리채의 금액 Convexity(−P″)는 음수이나 부호 있는 평가가치로 정규화한 C_short=(−P″)/(−P)는 양수일 수 있습니다. 콜옵션부 채권·MBS·혼합 부호 CF와 구분하세요.' },
+      D: { D1: '핵심: 양의 볼록성은 무옵션 Long 고정 CF 조건.', D2: 'V₀ ≈ 0이면 정규화 C 대신 금액 Hessian 사용.', D3: '한계: 상한 함수 반례 ≠ 실제 콜러블 프라이서.' } }
+  };
+  let cid='c1', lvl='L2', dep='D3';
+  const renderLD = () => { const c=CONCEPTS[cid]; document.getElementById('ldOut').innerHTML=`<strong>${c.title} · ${lvl} × ${dep}</strong><br>${c.L[lvl]}<br><span style="color:var(--muted);font-size:12.5px;">[${dep}] ${c.D[dep]}</span>`; };
+  document.querySelectorAll('.c-tab').forEach(b=>b.addEventListener('click',()=>{cid=b.dataset.cid;document.querySelectorAll('.c-tab').forEach(x=>x.classList.toggle('active',x===b));renderLD();}));
+  document.querySelectorAll('[data-lvl]').forEach(b=>b.addEventListener('click',()=>{lvl=b.dataset.lvl;document.querySelectorAll('[data-lvl]').forEach(x=>x.classList.toggle('active',x===b));renderLD();}));
+  document.querySelectorAll('[data-dep]').forEach(b=>b.addEventListener('click',()=>{dep=b.dataset.dep;document.querySelectorAll('[data-dep]').forEach(x=>x.classList.toggle('active',x===b));renderLD();}));
+  renderLD();
+
+  document.querySelectorAll('.lab-tab').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('.lab-tab').forEach(x=>x.classList.toggle('active',x===b));
+    document.querySelectorAll('.lab-pane').forEach(p=>p.classList.toggle('active',p.id===b.dataset.lab));
+  }));
+
+  function updateLab1() {
+    const bp = Number(document.getElementById('l1Bp').value);
+    const h = bp / 10000;
+    document.getElementById('l1BpLbl').textContent = (bp>=0?'+':'') + bp + 'bp';
+    const ex = P(y0 + h) - p0;
+    const l1 = p1 * h, l2 = l1 + 0.5 * p2 * h * h, l3 = l2 + (1/6) * p3 * h * h * h;
+    document.getElementById('l1Ex').textContent = fmtSWon(ex);
+    document.getElementById('l1E1').textContent = fmtWon(Math.abs(ex - l1));
+    document.getElementById('l1E2').textContent = fmtWon(Math.abs(ex - l2));
+    document.getElementById('l1E3').textContent = fmtWon(Math.abs(ex - l3));
+  }
+  document.getElementById('l1Bp').addEventListener('input', updateLab1);
+  updateLab1();
+
+  function updateLab3() {
+    const bp = Number(document.getElementById('l3Bp').value);
+    const h = bp / 10000;
+    document.getElementById('l3BpLbl').textContent = (bp>=0?'+':'') + bp + 'bp';
+    const h2 = y => 1e8 / Math.pow(1+y, 2);
+    const h2_p2 = y => 6e8 / Math.pow(1+y, 4);
+    const qH = -(-p1 * 0.0001) / (h2(y0) * (2/1.05) * 0.0001);
+    const netP2 = p2 + qH * h2_p2(y0);
+    const quad = 0.5 * netP2 * h * h;
+    const exact = (P(y0+h) - p0) + qH * (h2(y0+h) - h2(y0));
+    document.getElementById('l3Quad').textContent = fmtSWon(quad);
+    document.getElementById('l3Exact').textContent = fmtSWon(exact);
+    document.getElementById('l3Diff').textContent = fmtSWon(exact - quad);
+  }
+  document.getElementById('l3Bp').addEventListener('input', updateLab3);
+  updateLab3();
+
+  const QUIZ = [
+    { q: '1. 수학적 표준 정의 C_y = P″/P에 1/2 계수가 포함되는가?',
+      opts: ['포함되지 않는다 (테일러 손익 기여 ½·C_y·h²에서만 곱한다)', '항상 포함된다', '단위에 따라 다르다'], ans: 0,
+      fb: ['정확합니다! C_y=24.4724에는 1/2이 없으며 손익 근사식에만 1/2을 곱합니다.', '수학적 정의와 실무 1/2 사전 반영 관례를 혼동하면 2배 오차가 납니다.', '1/2은 정의 규약의 문제입니다.'] },
+    { q: '2. 동일 가격 기준채에서 유효 연(m=1) 대비 연속복리(z)의 Convexity는?',
+      opts: ['더 크다 (24.47 → 26.5)', '더 작다 (24.4724 → 22.3605)', '항상 같다'], ans: 1,
+      fb: ['D_mod와 반대로 Convexity는 복리 빈도가 늘수록 작아집니다.', '정확합니다! 연쇄법칙 −D_mod·d²y/dq² 항이 차감됩니다.', '복리 좌표에 따라 수치가 달라집니다.'] },
+    { q: '3. +100bp 충격에서 2차 근사 오차(절대값)의 크기는?',
+      opts: ['114,545.83원', '2,518.56원', '0.00원'], ans: 1,
+      fb: ['114,545.83원은 1차 근사 오차입니다.', '정확합니다! 2차 보정으로 오차가 약 45분의 1로 줄어듭니다.', '고차항(3차 이상)이 남아 정확히 0은 아닙니다.'] },
+    { q: '4. CH04 DV01 중립 헤지(1차=0) 후 ±100bp에서 양의 잔여 손익이 남는 이유는?',
+      opts: ['Net P″ > 0 (5년 기준채 볼록성 > 가중 2년 할인채 볼록성)', 'DV01 부호를 잘못 썼기 때문', '수수료 환급 때문'], ans: 0,
+      fb: ['정확합니다! 2차 항(½·Net P″·h² = +56,924.44원)과 3차 이상 고차 항이 함께 남습니다.', '1차 잔여 DV01은 정확히 0입니다.', '본 사례는 수수료 0 가정입니다.'] },
+    { q: '5. 매끄러운 상한 함수(K=1억, w=100만, y=4%)의 C_y 부호는?',
+      opts: ['양수 (+486.33)', '음수 (−486.33)', '0'], ans: 1,
+      fb: ['상한에 눌려 위로 볼록(오목)해지므로 음수입니다.', '정확합니다! V″의 음의 항이 지배해 음의 Convexity가 나타납니다.', 'V″가 큰 음수이므로 0이 아닙니다.'] },
+    { q: '6. 양의 Convexity를 일반화할 수 없는 경우는?',
+      opts: ['무옵션 Long 고정금리채', 'Short 고정금리채·콜옵션부 채권·혼합 부호 현금흐름', '만기 1년 무이표채 Long'], ans: 1,
+      fb: ['무옵션 Long 고정금리채(y>−1)는 양의 Convexity를 가집니다.', '정확합니다! 포지션 부호와 옵션성·혼합 부호 여부를 반드시 확인해야 합니다.', '양의 단일 현금흐름 Long은 양의 Convexity입니다.'] }
+  ];
+  const sel = {}, qBox = document.getElementById('quizBox');
+  QUIZ.forEach((it, qi) => {
+    const d = document.createElement('div'); d.className = 'q-item';
+    d.innerHTML = `<strong>${it.q}</strong>` + it.opts.map((o,oi)=>`<button class="q-opt" data-q="${qi}" data-o="${oi}">${oi+1}. ${o}</button>`).join('') + `<div class="q-fb" id="qfb-${qi}"></div>`;
+    qBox.appendChild(d);
+  });
+  qBox.querySelectorAll('.q-opt').forEach(btn => btn.addEventListener('click', () => {
+    const qi=Number(btn.dataset.q), oi=Number(btn.dataset.o); sel[qi]=oi; quizDone.add(qi);
+    btn.parentElement.querySelectorAll('.q-opt').forEach(b=>b.classList.remove('selected','correct','wrong'));
+    btn.classList.add('selected', oi===QUIZ[qi].ans ? 'correct' : 'wrong');
+    const fb=document.getElementById('qfb-'+qi); fb.textContent=QUIZ[qi].fb[oi]; fb.classList.add('show'); updateProg();
+  }));
+  document.getElementById('btnGradeQuiz').addEventListener('click', () => {
+    let ok=0; QUIZ.forEach((it,qi)=>{if(sel[qi]===it.ans)ok++;});
+    document.getElementById('quizScore').textContent=`점수: ${ok} / ${QUIZ.length}`;
+  });
+  document.getElementById('btnResetQuiz').addEventListener('click', () => {
+    Object.keys(sel).forEach(k=>delete sel[k]); quizDone.clear();
+    qBox.querySelectorAll('.q-opt').forEach(b=>b.classList.remove('selected','correct','wrong'));
+    qBox.querySelectorAll('.q-fb').forEach(f=>{f.textContent='';f.classList.remove('show');});
+    document.getElementById('quizScore').textContent=''; updateProg();
+  });
+  updateProg();
+
+  function applyHash() {
+    const h = (location.hash || '').replace('#', '');
+    if (h === 'track-lab' || h === 'track-ref' || h === 'track-core') {
+      const btn = document.querySelector('.track-btn[data-track="' + h.replace('track-', '') + '"]');
+      if (btn) btn.click();
+    }
+  }
+  applyHash();
+  window.addEventListener('hashchange', applyHash);
+})();
+</script>
+</body>
+</html>

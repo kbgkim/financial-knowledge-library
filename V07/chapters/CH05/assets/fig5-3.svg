@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 240" width="760" height="240" role="img" aria-label="단방향 CVA 계산">
+  <title>단방향 CVA 계산</title>
+  <desc>단방향 CVA 계산</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111D2E"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4E89"/>
+    </marker>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13px; font-weight:700; fill:#111D2E; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:8.8px; font-weight:700; fill:#111D2E; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; font-weight:600; fill:#111D2E; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.1px; font-weight:700; fill:#FFFFFF !important; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="760" height="240" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="22" y="25" class="t-title">그림 5.3 · 단방향 CVA 계산: 한계 PD(정확) vs 누적 PD 이중계산 오류</text><text x="22" y="40" class="t-sub">LGD=0.6 · DF=[0.98, 0.95] · EE=[6, 8]백만원 · 한계 PD=[0.01, 0.015]</text><line x1="20" y1="48" x2="740" y2="48" stroke="#DCE4EC" stroke-width="1"/><text x="230" y="96" text-anchor="end" class="t-lbl">정확 CVA (한계 PD 사용)</text><rect x="240" y="78" width="246.2" height="26" fill="#0D7377" rx="3"/><text x="494.2" y="96" class="t-val">103,680원</text><text x="230" y="144" text-anchor="end" class="t-lbl">오류 CVA (2구간 누적 PD 0.025)</text><rect x="240" y="126" width="354.5" height="26" fill="#B91C1C" rx="3"/><text x="602.5" y="144" class="t-val">149,280원</text><text x="380" y="196" text-anchor="middle" class="t-lbl" fill="#B91C1C">이중계산 과대 오차: +45,600원 (WWR 존재 시 EE·PD 분리곱도 불가!)</text><text x="22" y="230" class="t-ax">출처: v07_data.py (S04) · 시장 일관 CVA PD와 내부 실제 손실 EL PD를 구분 (DVA/FVA 별도)</text>
+</svg>

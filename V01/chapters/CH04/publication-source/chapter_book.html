@@ -1,0 +1,1389 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>CH04 채권 평가 (Bond Valuation) — 금융 전문 교재</title>
+  <style>
+/* Editorial Design System v0.2 — Financial Professional Textbook (Financial Knowledge Library) */
+@page {
+  size: A4;
+  margin: 21mm 19mm 21mm 19mm;
+  @top-left {
+    content: "V01 금융상품 평가의 기초";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8pt;
+    color: #5A6B7B;
+    border-bottom: 0.5pt solid #CBD6E2;
+    padding-bottom: 4pt;
+    margin-bottom: 8pt;
+    vertical-align: bottom;
+  }
+  @top-right {
+    content: "제1장 · 금융의 시간가치 (Time Value of Money)";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8pt;
+    color: #5A6B7B;
+    border-bottom: 0.5pt solid #CBD6E2;
+    padding-bottom: 4pt;
+    margin-bottom: 8pt;
+    vertical-align: bottom;
+  }
+  @bottom-left {
+    content: "V01 CH01 주 제작 기준선 v0.2 (내부 검토용)";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 7.8pt;
+    color: #708090;
+    border-top: 0.5pt solid #DCE4EC;
+    padding-top: 5pt;
+    vertical-align: top;
+  }
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8.6pt;
+    font-weight: 700;
+    color: #162A45;
+    border-top: 0.5pt solid #DCE4EC;
+    padding-top: 5pt;
+    vertical-align: top;
+  }
+}
+
+@page :first {
+  margin: 17mm 19mm 19mm 19mm;
+  @top-left { content: none; border: none; }
+  @top-right { content: none; border: none; }
+  @bottom-left {
+    content: "Financial Knowledge Library · 교재 시리즈 금융상품 평가 및 리스크 지식 체계";
+    font-size: 7.8pt; color: #708090; border-top: 0.5pt solid #DCE4EC; padding-top: 5pt;
+  }
+  @bottom-right {
+    content: "1 / " counter(pages);
+    font-size: 8.6pt; font-weight: 700; color: #162A45; border-top: 0.5pt solid #DCE4EC; padding-top: 5pt;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  color: #182532;
+  background: #FFFFFF;
+  font-family: "Noto Serif KR", "Batang", serif;
+  font-size: 10.3pt;
+  line-height: 1.72;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ==================== CHAPTER OPENER ==================== */
+.chapter-opener {
+  page-break-after: always;
+}
+
+.series-bar {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 8.2pt;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  color: #0E6B6E;
+  text-transform: uppercase;
+  border-bottom: 1.5pt solid #162A45;
+  padding-bottom: 4pt;
+  margin-bottom: 10pt;
+  display: flex;
+  justify-content: space-between;
+}
+
+.opener-hero {
+  background: linear-gradient(135deg, #162A45 0%, #23436B 100%);
+  color: #FFFFFF;
+  padding: 17pt 21pt 15pt 21pt;
+  border-radius: 6pt;
+  margin-bottom: 11pt;
+}
+
+.opener-num {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 10.5pt;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #9ED8D6;
+  margin-bottom: 4pt;
+}
+
+.opener-title {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 24pt;
+  font-weight: 800;
+  line-height: 1.18;
+  margin: 0 0 4pt 0;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+
+.opener-en {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 11.5pt;
+  font-weight: 400;
+  color: #D2E1EE;
+  margin: 0 0 10pt 0;
+}
+
+.opener-meta {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.2pt;
+  color: #C7D8E8;
+  border-top: 0.6pt solid rgba(255,255,255,0.25);
+  padding-top: 7pt;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5pt;
+}
+
+.key-question {
+  background: #F4F7FA;
+  border-left: 3.5pt solid #0E6B6E;
+  padding: 9pt 13pt;
+  margin-bottom: 9.5pt;
+  border-radius: 0 4pt 4pt 0;
+}
+
+.key-question .kq-label {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  letter-spacing: 0.06em;
+  margin-bottom: 2.5pt;
+}
+
+.key-question p {
+  margin: 0;
+  font-size: 9.8pt;
+  font-weight: 600;
+  color: #162A45;
+  line-height: 1.54;
+  text-align: left;
+}
+
+.reader-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9pt;
+  margin-bottom: 9.5pt;
+}
+
+.reader-card {
+  border: 0.7pt solid #D4DEE8;
+  border-radius: 4pt;
+  padding: 7.5pt 10pt;
+  background: #FAFBFD;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.3pt;
+  line-height: 1.48;
+}
+
+.reader-card h4 {
+  margin: 0 0 3pt 0;
+  font-size: 8.7pt;
+  color: #162A45;
+  font-weight: 700;
+}
+
+.objectives-box {
+  border: 0.8pt solid #C8D6E3;
+  border-top: 2.5pt solid #162A45;
+  border-radius: 0 0 4pt 4pt;
+  padding: 8.5pt 12pt 8pt 12pt;
+  margin-bottom: 9.5pt;
+}
+
+.objectives-box h3 {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.6pt;
+  font-weight: 700;
+  color: #162A45;
+  margin: 0 0 5.5pt 0;
+}
+
+.objectives-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5pt 12pt;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.1pt;
+  line-height: 1.42;
+}
+
+.objectives-grid li {
+  padding-left: 15pt;
+  position: relative;
+}
+
+.objectives-grid li .obj-n {
+  position: absolute;
+  left: 0;
+  top: 0.5pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 7.8pt;
+}
+
+.toc-strip {
+  background: #F8FAFC;
+  border: 0.6pt solid #DCE4EC;
+  border-radius: 4pt;
+  padding: 7.5pt 10pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 7.9pt;
+  color: #3A5A78;
+  break-inside: avoid;
+}
+
+.toc-strip strong {
+  color: #162A45;
+  display: block;
+  margin-bottom: 3.5pt;
+  font-size: 8.3pt;
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2pt 9pt;
+}
+
+/* ==================== HEADINGS & BODY ==================== */
+h2 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 14.5pt;
+  font-weight: 800;
+  color: #162A45;
+  margin: 18pt 0 8.5pt 0;
+  padding-bottom: 4pt;
+  border-bottom: 1.5pt solid #162A45;
+  break-after: avoid;
+  page-break-after: avoid;
+  letter-spacing: -0.015em;
+}
+
+h2 .sec-num {
+  color: #0E6B6E;
+  margin-right: 5pt;
+}
+
+h3 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 11.3pt;
+  font-weight: 700;
+  color: #1E3A5F;
+  margin: 12pt 0 5pt 0;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+h4 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 10.2pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  margin: 9pt 0 4pt 0;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+p {
+  margin: 0 0 7pt 0;
+  orphans: 3;
+  widows: 3;
+  text-align: justify;
+}
+
+ul, ol {
+  margin: 3.5pt 0 8pt 0;
+  padding-left: 16pt;
+}
+
+li {
+  margin-bottom: 3.5pt;
+  orphans: 2;
+  widows: 2;
+}
+
+code {
+  font-family: "DejaVu Sans Mono", Consolas, monospace;
+  font-size: 8.8pt;
+  background: #F0F4F8;
+  color: #162A45;
+  padding: 0.8pt 3.2pt;
+  border-radius: 2.5pt;
+}
+
+/* ==================== EQUATIONS ==================== */
+.eq-group {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.eq-block {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #F6F9FC;
+  border: 0.7pt solid #D4E0EA;
+  border-left: 3pt solid #162A45;
+  border-radius: 0 4pt 4pt 0;
+  padding: 8.5pt 14pt;
+  margin: 8pt 0 9pt 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.eq-content {
+  flex: 1;
+  text-align: center;
+  font-size: 11.6pt;
+  color: #112233;
+}
+
+.eq-content math {
+  font-size: 12pt;
+}
+
+.eq-num {
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 8.8pt;
+  color: #5A6B7B;
+  margin-left: 12pt;
+  white-space: nowrap;
+}
+
+.eq-notes {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.8pt;
+  color: #36495B;
+  margin: -4pt 0 9pt 0;
+  padding: 5.5pt 10pt;
+  background: #FAFBFD;
+  border-left: 2.2pt solid #CBD6E2;
+  line-height: 1.56;
+  break-inside: avoid;
+}
+
+/* ==================== CALLOUTS & EXAMPLES ==================== */
+.callout {
+  border-radius: 4pt;
+  padding: 9pt 12pt;
+  margin: 9.5pt 0;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.1pt;
+  line-height: 1.62;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.callout p { text-align: left; margin-bottom: 4.5pt; }
+.callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+.callout ul { margin: 4pt 0; padding-left: 15pt; }
+
+.callout-title {
+  font-weight: 700;
+  font-size: 9.4pt;
+  margin-bottom: 4pt;
+  display: block;
+}
+
+.callout.core {
+  background: #EDF6F6;
+  border: 0.7pt solid #B5D9D9;
+  border-left: 3.2pt solid #0E6B6E;
+}
+.callout.core .callout-title { color: #0B5558; }
+
+.callout.warn {
+  background: #FDF5EC;
+  border: 0.7pt solid #E7C7A3;
+  border-left: 3.2pt solid #B56A1C;
+}
+.callout.warn .callout-title { color: #8F4F0F; }
+
+.callout.pro {
+  background: #F3F5F9;
+  border: 0.7pt solid #C5D2E0;
+  border-left: 3.2pt solid #162A45;
+}
+.callout.pro .callout-title { color: #162A45; }
+
+.example-box {
+  border: 0.8pt solid #B8D4D5;
+  border-radius: 5pt;
+  margin: 10pt 0;
+  overflow: hidden;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.1pt;
+  line-height: 1.62;
+}
+
+.example-header {
+  background: #0E6B6E;
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 9.5pt;
+  padding: 6pt 12pt;
+}
+
+.example-body {
+  padding: 9pt 12pt;
+  background: #F9FCFC;
+}
+
+.example-body p {
+  text-align: left;
+  margin-bottom: 5pt;
+}
+.example-body p:last-child { margin-bottom: 0; }
+
+/* ==================== TABLES (Natural Flow, Larger Text) ==================== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8.5pt 0 10pt 0;
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 8.8pt;
+  line-height: 1.48;
+  font-variant-numeric: tabular-nums;
+}
+
+thead {
+  display: table-header-group;
+}
+
+tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+table.compact-table {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+th {
+  background: #162A45;
+  color: #FFFFFF;
+  font-weight: 600;
+  padding: 5.5pt 7pt;
+  text-align: left;
+  border: 0.5pt solid #162A45;
+}
+
+th code {
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+}
+
+th.num, td.num {
+  text-align: right;
+  font-family: "DejaVu Sans Mono", "Noto Sans KR", monospace;
+  font-size: 8.4pt;
+}
+
+td {
+  padding: 5pt 7pt;
+  border-bottom: 0.5pt solid #D4DEE8;
+  vertical-align: top;
+}
+
+tbody tr:nth-child(even) {
+  background: #F7F9FB;
+}
+
+tr.total-row td {
+  background: #EBF2F7;
+  font-weight: 700;
+  border-top: 1pt solid #162A45;
+  border-bottom: 1.2pt solid #162A45;
+}
+
+tr.highlight-row td {
+  background: #EDF6F6;
+  font-weight: 600;
+}
+
+.table-note {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.2pt;
+  color: #506273;
+  margin: -6pt 0 9.5pt 0;
+  line-height: 1.48;
+  text-align: left;
+}
+
+/* ==================== FIGURES ==================== */
+figure {
+  margin: 10pt 0 11pt 0;
+  padding: 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  text-align: center;
+}
+
+figure svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+figcaption {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.4pt;
+  color: #46596C;
+  margin-top: 5pt;
+  text-align: left;
+  line-height: 1.48;
+}
+
+figcaption strong {
+  color: #162A45;
+}
+
+/* ==================== EXERCISES & SUMMARY ==================== */
+.exercise-item {
+  border-left: 2.3pt solid #3A5A78;
+  padding: 3.5pt 0 3.5pt 10pt;
+  margin-bottom: 7pt;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  font-size: 9.7pt;
+  line-height: 1.62;
+}
+
+.ex-badge {
+  display: inline-block;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 7.8pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  background: #E9F4F4;
+  border: 0.5pt solid #B5D9D9;
+  border-radius: 3pt;
+  padding: 0.5pt 5pt;
+  margin-right: 5pt;
+}
+
+.solution-item {
+  background: #F8FAFC;
+  border: 0.6pt solid #DCE4EC;
+  border-radius: 4pt;
+  padding: 6.5pt 10pt;
+  margin-bottom: 6pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.9pt;
+  line-height: 1.56;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.solution-item strong { color: #162A45; }
+
+.summary-box {
+  background: #162A45;
+  color: #FFFFFF;
+  border-radius: 5pt;
+  padding: 13pt 15pt;
+  margin: 11pt 0;
+  break-inside: avoid;
+}
+
+.summary-box h3 {
+  color: #9ED8D6;
+  margin: 0 0 7pt 0;
+  font-size: 10.8pt;
+}
+
+.summary-box ul {
+  margin: 0;
+  padding-left: 15pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9pt;
+  line-height: 1.62;
+  color: #EEF4F9;
+}
+
+.summary-box li strong { color: #FFFFFF; }
+.summary-box code { background: rgba(255, 255, 255, 0.16); color: #FFFFFF; }
+
+
+/* Dynamic Chapter Running Header/Footer Override (generated from chapter.md frontmatter) */
+@page {
+  @top-left { content: "V01 금융상품 평가의 기초"; }
+  @top-right { content: "제4장 · 채권 평가 (Bond Valuation)"; }
+  @bottom-left { content: "V01 CH04 제작본 v0.2 (내부 검토용)"; }
+}
+
+  </style>
+</head>
+<body>
+<!-- AUTO-GENERATED FROM chapter.md BY md_to_book.py — DO NOT EDIT MANUALLY -->
+<section class="chapter-opener">
+  <div class="series-bar">
+    <span>금융상품 평가와 리스크 관리 실무 시리즈 · VOLUME V01</span>
+    <span>V01 금융상품 평가의 기초</span>
+  </div>
+  <div class="opener-hero">
+    <div class="opener-num">CHAPTER 04</div>
+    <h1 class="opener-title">채권 평가</h1>
+    <p class="opener-en">Bond Valuation</p>
+    <div class="opener-meta">
+      <span>도서: V01 금융상품 평가의 기초 — 현재가치에서 채권 평가와 금리 커브까지</span>
+      <span>연계 Academy: C01-L04 · 판본 v0.2 · 기준일 2026-12-28</span>
+    </div>
+  </div>
+  <div class="key-question">
+    <div class="kq-label">핵심 질문 · OPENING QUESTION</div>
+    <p>“액면 1억 원, 연 쿠폰 4%인 5년 만기 채권은 시장 금리가 5%일 때 왜 9,567만 원에 거래되며, 쿠폰 지급일 사이의 결제 대금(Dirty Price)과 호가 가격(Clean Price)은 전산 시스템에서 어떻게 정확히 분리·검산해야 할까?”</p>
+  </div>
+  <div class="reader-box">
+    <div class="reader-card">
+      <h4>주요 대상 독자</h4>
+      증권회사 및 금융기관 IT 개발·운영 담당자, 채권 평가 및 리스크 관리 실무자, 금융상품 평가 체계를 학습하는 개발자와 입문자
+    </div>
+    <div class="reader-card">
+      <h4>선수 지식 및 범위</h4>
+      V01 제1장(금융의 시간가치), 제2장(채권 계약과 현금흐름), 제3장(현재가치와 할인계수)의 기본 개념을 전제한다. 이 장 자체의 이해에 필요한 핵심 선행 개념은 간결히 요약해 연결하며, YTM 수치 역산(제5장)과 커브 부트스트래핑(제6장)의 심화 내용은 별도 장으로 구분한다.
+    </div>
+  </div>
+  <div class="objectives-box">
+    <h3>이 장의 학습 목표 (Learning Objectives)</h3>
+    <ol class="objectives-grid">
+      <li><span class="obj-n">01</span>확정 현금흐름 할인 원리에 기반한 채권 이론가격 산출 구조를 설명한다.</li>
+      <li><span class="obj-n">02</span>채권 계약 입력(액면·쿠폰·일정·상환)과 시장 할인 입력(YTM·Spot)을 구분한다.</li>
+      <li><span class="obj-n">03</span>단일 YTM 기반 채권 평가식과 정규 이표채 연금현가식을 도출하고 j=0 경계를 처리한다.</li>
+      <li><span class="obj-n">04</span>표면금리와 YTM의 관계에 따른 액면가·할인채·할증채 및 음의 금리(DF&gt;1) 영역을 해석한다.</li>
+      <li><span class="obj-n">05</span>단일 YTM 평가와 만기별 Spot 커브 평가의 경제적·수치적 차이를 설명한다.</li>
+      <li><span class="obj-n">06</span>거래일·결제일·평가일·쿠폰 지급일의 역할과 일수 계산 규약(30E/360, ACT/365F 등)에 따른 경과이자(AI)를 계산한다.</li>
+      <li><span class="obj-n">07</span>쿠폰 지급일 사이 분수기간 평가에서 Dirty Price, Clean Price, 액면 100당 호가의 관계를 도출한다.</li>
+      <li><span class="obj-n">08</span>무이표채·연 이표채·반기 이표채·분할상환채의 현금흐름과 현재가치 차이를 비교한다.</li>
+      <li><span class="obj-n">09</span>금융 전산 채권 평가 시스템의 입력 검증(정의역 vs UI 범위), 업무별 반올림 규약, 4대 오류 및 대사 항등식을 적용한다.</li>
+    </ol>
+  </div>
+  <div class="toc-strip">
+    <strong>이 장의 구성 (Contents)</strong>
+    <div class="toc-grid">
+      <span>4.1 채권 평가의 목적과 경제적 원리</span>
+      <span>4.2 채권 계약 조건과 현금흐름 생성</span>
+      <span>4.3 쿠폰·원금의 현재가치와 단일 YTM 기반 평가</span>
+      <span>4.4 액면가·할인채·할증채 관계와 가격–수익률 곡선</span>
+      <span>4.5 Spot Rate 및 할인계수 기반 평가: 단일 YTM과의 구분</span>
+      <span>4.6 평가일·결제일·쿠폰 지급일과 경과이자(Accrued Interest)</span>
+      <span>4.7 Clean Price, Dirty Price 및 액면 100당 호가</span>
+      <span>4.8 채권 유형 및 지급 주기별 평가: 무이표채·반기 이표채·분할상환채</span>
+      <span>4.9 금융 전산 평가 데이터, 정밀도·반올림 규약 및 결과 대사</span>
+      <span>4.10 종합 계산 사례</span>
+      <span>4.11 연습문제와 상세 해설</span>
+    </div>
+  </div>
+</section>
+<h2><span class="sec-num">4.1</span>채권 평가의 목적과 경제적 원리</h2>
+<h3>직관적 질문에서 출발하기</h3>
+<p>발행자가 앞으로 5년 동안 매년 <code>4,000,000원</code>의 이자(쿠폰)를 지급하고, 5년 만기일에 원금 <code>100,000,000원</code>을 돌려주기로 약속한 채권이 있다. 투자자가 만기까지 받게 될 명목 금액의 총합은 <code>120,000,000원</code>(1~4년 차 쿠폰 400만 원 × 4 + 5년 차 쿠폰·원금 1억 400만 원)이다. 그런데 오늘 시장에서 동일한 위험 수준의 채권에 연 <code>5%</code>의 수익률이 요구된다면, 이 채권의 적정 가격은 얼마여야 할까?</p>
+<p><strong>채권 평가(Bond Valuation)</strong>란 채권 계약이 약정한 모든 미래 현금흐름(쿠폰과 원금 상환)을 평가 기준일(<code>t = 0</code>)의 현재가치로 환산해 합산함으로써 공정가치(이론가격)를 산출하는 과정이다. 금융기관에서는 이 평가액을 기준으로 매매 호가 검증, 일별 시가평가(Mark-to-Market), 평가손익(P&amp;L) 산출, 담보 가치 산정, 그리고 리스크·자본 규제 보고를 수행한다.</p>
+<h3>무위험 확정 현금흐름과 일반 회사채 평가의 구분</h3>
+<p>이 장의 기준 사례는 계약 현금흐름이 확정되어 있고 발행자 부도 위험과 내재옵션이 없는 <strong>무위험(또는 단일 위험등급 확정) 채권</strong>을 전제로 할인 구조를 설명한다. 그러나 실무의 <strong>일반 회사채(Corporate Bond)</strong> 평가에서는 다음 세 가지 요인이 할인 커브 선택과 가격 결정에 직접 반영된다.</p>
+<ul><li><strong>신용위험(Credit Risk)</strong>: 발행자의 부도 확률(PD)과 부도 시 회수율(Recovery Rate)에 따른 위험 보상이 <strong>신용 스프레드(Credit Spread)</strong> 형태로 무위험 커브에 가산되거나, 해당 신용등급별 위험조정 할인 커브가 사용된다.</li><li><strong>유동성 프리미엄(Liquidity Premium)</strong>: 시장 거래량이 적어 원하는 시점에 공정가로 매도하기 어려운 종목일수록 더 높은 할인율(유동성 스프레드)이 요구된다.</li><li><strong>계약상 내재옵션(Embedded Options)</strong>: 발행자 조기상환권(Callable)이나 투자자 조기상환청구권(Puttable)이 붙은 채권은 금리 수준에 따라 현금흐름 자체가 변하므로, 단순 무위험·단일 커브 할인이 아니라 옵션가치 조정(OAS 등)과 확률 모형이 필요하다(V02~V03 범위).</li></ul>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 278" width="760" height="278" role="img" aria-labelledby="t d">
+  <title id="t">채권 가격 결정 구조</title>
+  <desc id="d">계약, 시장, 규약 입력에서 Dirty Price, 경과이자, Clean Price 및 액면 100당 호가로 이어지는 평가 흐름</desc>
+  <defs>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#162A45"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0E6B6E"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#B56A1C"/>
+    </marker>
+    <pattern id="hatch-slate" width="6" height="6" patternTransform="rotate(-45 0 0)" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#E3EBF2"/>
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#3A5A78" stroke-width="1.2"/>
+    </pattern>
+    <pattern id="hatch-amber" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#F4DFC8"/>
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B56A1C" stroke-width="1.3"/>
+    </pattern>
+  </defs>
+  <style>
+    text { font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #162A45; }
+    .mono { font-family: 'DejaVu Sans Mono', Consolas, monospace; }
+    .title { font-size: 14.5px; font-weight: 700; fill: #162A45; }
+    .sub { font-size: 11px; fill: #5A6B7B; }
+    .axis { font-size: 10.5px; fill: #5A6B7B; }
+    .label { font-size: 11.2px; font-weight: 600; }
+    .small { font-size: 10.2px; fill: #5A6B7B; }
+    .inv { fill: #FFFFFF !important; }
+    .c-teal { fill: #0E6B6E !important; }
+    .c-amber { fill: #B56A1C !important; }
+    .c-crimson { fill: #9E2A2B !important; }
+    .c-slate { fill: #3A5A78 !important; }
+    .c-navy { fill: #162A45 !important; }
+    .halo { paint-order: stroke; stroke: #FAFBFD; stroke-width: 4.5px; stroke-linejoin: round; }
+  </style>
+  <rect x="0.5" y="0.5" width="759" height="277" rx="6" fill="#FAFBFD" stroke="#DCE4EC"/>
+  <text x="24" y="27" class="title">그림 4.1 채권 가격 결정 구조: 계약·시장·규약 입력에서 Clean/Dirty 가격까지</text>
+  <text x="24" y="44" class="sub">계약 현금흐름과 시장 할인 입력을 분리하고, Dirty Price에서 경과이자(AI)를 차감해 Clean Price와 액면 100당 호가를 산출</text>
+  <rect x="24" y="62" width="212" height="50" rx="5" fill="#EDF2F7" stroke="#162A45" stroke-width="1.3"/>
+  <text x="34" y="82" class="small" style="fill:#162A45;font-weight:700">계약 입력 (Contract)</text>
+  <text x="34" y="100" class="small">액면 1억 · 쿠폰 4% · 5년 · 연 1회</text>
+  <line x1="236" y1="87" x2="268" y2="149" stroke="#162A45" stroke-width="1.4" marker-end="url(#arr-navy)"/>
+  <rect x="24" y="124" width="212" height="50" rx="5" fill="#E9F4F4" stroke="#0E6B6E" stroke-width="1.3"/>
+  <text x="34" y="144" class="small" style="fill:#0E6B6E;font-weight:700">시장 입력 (Market)</text>
+  <text x="34" y="162" class="small">평가·결제일 · YTM 5% 또는 Spot 커브</text>
+  <line x1="236" y1="149" x2="268" y2="149" stroke="#0E6B6E" stroke-width="1.4" marker-end="url(#arr-navy)"/>
+  <rect x="24" y="186" width="212" height="50" rx="5" fill="#FDF3E7" stroke="#B56A1C" stroke-width="1.3"/>
+  <text x="34" y="206" class="small" style="fill:#B56A1C;font-weight:700">계산 규약 (Convention)</text>
+  <text x="34" y="224" class="small">30E/360 · 연복리 · 영업일/권리락</text>
+  <line x1="236" y1="211" x2="268" y2="149" stroke="#B56A1C" stroke-width="1.4" marker-end="url(#arr-navy)"/>
+  <rect x="274" y="72" width="134" height="152" rx="6" fill="#E9F4F4" stroke="#0E6B6E" stroke-width="1.4"/>
+  <rect x="274" y="72" width="134" height="25" rx="6" fill="#0E6B6E"/>
+  <text x="341.0" y="89" text-anchor="middle" class="small inv" font-weight="700">1. 현금흐름·DF 결합</text>
+  <text x="283" y="120" class="small">CFᵢ 생성 (400만×4,</text>
+  <text x="283" y="140" class="small">만기 1억 400만)</text>
+  <text x="283" y="160" class="small">DF(0, tᵢ) 산출</text>
+  <text x="283" y="180" class="small">PVᵢ = CFᵢ × DFᵢ</text>
+  <text x="283" y="200" class="small">P_dirty = Σ PVᵢ</text>
+  <rect x="434" y="72" width="134" height="152" rx="6" fill="#FDF3E7" stroke="#B56A1C" stroke-width="1.4"/>
+  <rect x="434" y="72" width="134" height="25" rx="6" fill="#B56A1C"/>
+  <text x="501.0" y="89" text-anchor="middle" class="small inv" font-weight="700">2. 경과이자 분리</text>
+  <text x="443" y="120" class="small">AI = C × 경과비율</text>
+  <text x="443" y="140" class="small">예(4/15): 90/360</text>
+  <text x="443" y="160" class="small">AI = 1,000,000원</text>
+  <text x="443" y="180" class="small">P_clean =</text>
+  <text x="443" y="200" class="small">P_dirty − AI</text>
+  <rect x="594" y="72" width="142" height="152" rx="6" fill="#EDF2F7" stroke="#162A45" stroke-width="1.4"/>
+  <rect x="594" y="72" width="142" height="25" rx="6" fill="#162A45"/>
+  <text x="665.0" y="89" text-anchor="middle" class="small inv" font-weight="700">3. 가격·호가 출력</text>
+  <text x="603" y="120" class="small">Dirty: 결제 대금</text>
+  <text x="603" y="140" class="small">96,844,614.42원</text>
+  <text x="603" y="160" class="small">Clean: 호가 기준</text>
+  <text x="603" y="180" class="small">95,844,614.42원</text>
+  <text x="603" y="200" class="small">액면 100당 95.8446</text>
+  <line x1="408" y1="148" x2="432" y2="148" stroke="#162A45" stroke-width="1.6" marker-end="url(#arr-navy)"/>
+  <line x1="568" y1="148" x2="592" y2="148" stroke="#162A45" stroke-width="1.6" marker-end="url(#arr-navy)"/>
+  <rect x="24" y="238" width="712" height="28" rx="4" fill="#FFFFFF" stroke="#DCE4EC"/>
+  <text x="380" y="256" text-anchor="middle" class="small c-navy" font-weight="600">핵심 원칙: 쿠폰 지급 직후(2027-01-15)에는 AI = 0이므로 Clean = Dirty = 95,670,523.33원 · Clean과 Dirty의 차이는 평가 손실이 아닌 경과이자임</text>
+</svg>
+<figcaption><strong>그림 4.1</strong> 채권 가격 결정 구조. 계약·시장·규약 입력을 분리해 Dirty Price를 산출한 뒤 경과이자(AI)를 차감해 Clean Price와 액면 100당 호가를 도출한다.</figcaption>
+</figure>
+<h3>다른 장과의 범위 경계</h3>
+<ul><li><strong>선행 연결 (CH01~CH03)</strong>: 이 장은 시간가치(CH01), 채권 계약·현금흐름 구조(CH02), 할인계수(CH03)를 결합하여 <strong>“주어진 계약과 할인 입력으로부터 채권 가격을 결정하는 전 과정”</strong>을 완결한다.</li><li><strong>후속 분리 (CH05~CH07)</strong>: 시장 가격에서 역으로 YTM을 찾는 수치 해법(이분법·Newton법)과 실현수익률 분석은 제5장(금리와 채권 수익률)에서, 시장 호가로부터 Spot/Forward 커브를 부트스트래핑·보간하는 기법은 제6장(기간구조와 금리 커브)에서 상세히 다룬다.</li></ul>
+<h2><span class="sec-num">4.2</span>채권 계약 조건과 현금흐름 생성</h2>
+<p>채권 가격은 <strong>계약이 결정하는 현금흐름</strong>과 <strong>시장이 결정하는 할인계수</strong>의 곱을 합산해 결정된다. 따라서 평가의 첫 단계는 시장 금리를 보기 전에 계약 조건만으로 확정 현금흐름 일정(<code>CF<sub>i</sub></code>)을 정확히 생성하는 일이다.</p>
+<h3>계약의 핵심 요소와 용어 구분</h3>
+<table class="compact-table">
+  <thead><tr><th>용어</th><th>영문 표기</th><th>의미 및 기준채 예시</th></tr></thead>
+  <tbody>
+    <tr><td><strong>액면금액 (Face Value)</strong></td><td><code>F</code> (Par / Principal)</td><td>쿠폰과 원금 상환을 계산하는 계약 기준 원금 (<code>100,000,000원</code>)</td></tr>
+    <tr><td><strong>표면금리 (Coupon Rate)</strong></td><td><code>c</code></td><td>계약상 약정된 연간 쿠폰 비율 (<code>연 4%</code> → 연 쿠폰 <code>4,000,000원</code>)</td></tr>
+    <tr><td><strong>발행가격 vs 평가가격</strong></td><td>Issue vs Valuation Price</td><td>발행가격은 최초 발행 시 납입가, 평가가격은 현재 기준일 시점의 잔존 현금흐름 PV</td></tr>
+    <tr><td><strong>상환 구조</strong></td><td>Redemption Structure</td><td>만기 일시상환(Bullet) vs 분할상환(Amortizing)</td></tr>
+  </tbody>
+</table>
+<h3>현금흐름 생성 일반식</h3>
+<p>기초 잔존 원금을 <code>N_(i-1)</code>, 해당 기간 연 쿠폰율을 <code>c_i</code>, 이자 발생 연분수(accrual fraction)를 <code>alpha_i</code>, 해당 시점 원금 상환액을 <code>R<sub>i</sub></code>라 하면 <code>i</code>번째 지급일의 쿠폰 <code>C_i</code>, 총 현금흐름 <code>CF<sub>i</sub></code>, 기말 잔존 원금 <code>N_i</code>는 식 (4.1)로 정의된다.</p>
+<div class="eq-group"><div class="eq-block"><div class="eq-content"><math display="block"><mrow><msub><mi>C</mi><mi>i</mi></msub><mo>=</mo><msub><mi>N</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>·</mo><msub><mi>c</mi><mi>i</mi></msub><mo>·</mo><msub><mi>α</mi><mi>i</mi></msub><mo>,</mo><mspace width="1.8em"/><msub><mi mathvariant="normal">CF</mi><mi>i</mi></msub><mo>=</mo><msub><mi>C</mi><mi>i</mi></msub><mo>+</mo><msub><mi>R</mi><mi>i</mi></msub><mo>,</mo><mspace width="1.8em"/><msub><mi>N</mi><mi>i</mi></msub><mo>=</mo><msub><mi>N</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>−</mo><msub><mi>R</mi><mi>i</mi></msub></mrow></math></div><div class="eq-num">(4.1)</div></div><div class="eq-notes"><strong>변수·부호·대사 조건</strong>: 투자자 관점에서 수취(쿠폰·원금 상환)는 양수(<code>+</code>), 채권 매입 대금은 음수(<code>−</code>)로 표기할 수 있으며 시스템 전체에서 부호 관점을 통일해야 한다. 정규 연 <code>m</code>회 고정 쿠폰 계약이 <code>F · c / m</code>으로 약정된 경우 해당 계약 규칙을 우선한다. 전 기간 원금 상환 합계 <code>Σ R<sub>i</sub></code>는 최초 액면 <code>F</code>와 일치하고 종료 잔액 <code>N_n</code>은 <code>0</code>이어야 한다.</div></div>
+<h3>이 장의 공통 기준채 (교육 참고자료 Benchmark Bond)</h3>
+<p>시리즈 전체의 일관된 비교와 검산을 위해 다음 가상 채권을 공통 기준으로 사용한다.</p>
+<ul><li><strong>계약 조건</strong>: 액면금액 <code>100,000,000원</code>, 표면금리 연 <code>4%</code>(연간 쿠폰 <code>4,000,000원</code>), 잔존 만기 <code>5년</code>, 연 1회 지급, 만기 일시상환</li><li><strong>일정 및 규약</strong>: 기준 평가일=결제일 <code>2027-01-15</code>(쿠폰 지급 직후, <code>AI = 0</code>), 만기일 <code>2032-01-15</code>, Day Count <code>30E/360</code>, 영업일 조정·세금·수수료·권리락(Ex-coupon) 미적용</li><li><strong>시장 입력</strong>: 기준 YTM <strong>연 유효금리 <code>5%</code></strong> (별도 비교 시 1~5년 Spot <code>3%, 3.5%, 4%, 4.5%, 5%</code>)</li></ul>
+<h2><span class="sec-num">4.3</span>쿠폰·원금의 현재가치와 단일 YTM 기반 평가</h2>
+<h3>채권 평가 기본식</h3>
+<p>평가 기준일(<code>t = 0</code>)에서 확정된 미래 현금흐름 <code>CF<sub>1</sub>, …, CF<sub>n</sub></code>이 각각 시점 <code>t<sub>1</sub>, …, t<sub>n</sub></code>에 지급되고, 각 지급일의 할인계수가 <code>DF(0, t<sub>i</sub>)</code>라면 채권의 이론 결제 가격(Dirty Price)은 식 (4.2)로 정의된다.</p>
+<div class="eq-block"><div class="eq-content"><math display="block"><mrow><msub><mi>P</mi><mtext>dirty</mtext></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi mathvariant="normal">CF</mi><mi>i</mi></msub><mo>·</mo><mi mathvariant="normal">DF</mi><mrow><mo stretchy="false">(</mo><mrow><mn>0</mn><mo>,</mo><msub><mi>t</mi><mi>i</mi></msub></mrow><mo stretchy="false">)</mo></mrow></mrow></math></div><div class="eq-num">(4.2)</div></div>
+<h3>단일 YTM 기반 정규 고정금리 이표채 연금현가식 도출</h3>
+<p>쿠폰 지급 직후 시점에서 만기 일시상환 고정금리 이표채를 평가하고, 모든 지급 기간에 동일한 <strong>기간 유효수익률 <code>j</code></strong>를 적용하면 <code>DF(0, i) = (1 + j)<sup>-i</sup></code>이다. 쿠폰 지급액 <code>C</code>의 현재가치 합은 초항 <code>C/(1+j)</code>, 공비 <code>1/(1+j)</code>인 등비수열의 합이므로 <code>j ≠ 0</code>일 때 식 (4.3)의 닫힌 형태(연금현가식)로 정리된다.</p>
+<div class="eq-group"><div class="eq-block"><div class="eq-content"><math display="block"><mrow><mi>P</mi><mo>=</mo><mi>C</mi><mo>·</mo><mfrac><mrow><mn>1</mn><mo>−</mo><msup><mrow><mo stretchy="false">(</mo><mrow><mn>1</mn><mo>+</mo><mi>j</mi></mrow><mo stretchy="false">)</mo></mrow><mrow><mo>−</mo><mi>n</mi></mrow></msup></mrow><mi>j</mi></mfrac><mo>+</mo><mi>F</mi><mo>·</mo><msup><mrow><mo stretchy="false">(</mo><mrow><mn>1</mn><mo>+</mo><mi>j</mi></mrow><mo stretchy="false">)</mo></mrow><mrow><mo>−</mo><mi>n</mi></mrow></msup></mrow></math></div><div class="eq-num">(4.3)</div></div><div class="eq-notes"><strong>정의역 및 <code>j = 0</code> 경계 예외</strong>: 식 (4.3)은 <code>j &gt; −1</code> 및 <code>j ≠ 0</code>, <code>n &gt;= 1</code> 정수, 정규 쿠폰 직후 만기 일시상환 조건에서 성립한다. <strong><code>j = 0</code>일 때는 분모가 0이 되므로 연금현가식을 그대로 호출하면 <code>0/0</code> (<code>NaN</code>) 오류가 발생한다.</strong> <code>j = 0</code>에서는 극한값인 <code>P = n · C + F</code>(예: 기준채 <code>5 × 4,000,000 + 100,000,000 = 120,000,000원</code>)로 분기하거나 식 (4.2)의 직접 합산을 사용해야 한다.</div></div>
+<div class="example-box"><div class="example-header">예제 4.1 · 교육 참고자료 기준채의 단일 YTM 5% 평가 및 연금현가식 대조</div><div class="example-body"><p>- <strong>입력</strong>: <code>F = 100,000,000원</code>, <code>C = 4,000,000원</code>, <code>n = 5</code>, 연 유효 YTM <code>j = 0.05</code> (쿠폰 직후)</p><p>- <strong>① 쿠폰 현재가치 (연금현가)</strong>: <code>4,000,000 × (1 − 1.05<sup>-5</sup>) / 0.05 = 4,000,000 × 4.3294766706… = 17,317,906.6825…원</code> → <strong><code>17,317,906.68원</code></strong></p><p>- <strong>② 만기 원금 현재가치</strong>: <code>100,000,000 × 1.05<sup>-5</sup> = 100,000,000 × 0.7835261665… = 78,352,616.6468…원</code> → <strong><code>78,352,616.65원</code></strong></p><p>- <strong>③ 총 평가액</strong>: 정확 유리수 <code>390,728,080,000,000 / 4,084,101 = 95,670,523.329369…원</code> → <strong><code>95,670,523.33원</code></strong> (액면 100당 <code>95.67052333</code>)</p><p>- <strong>검산</strong>: 1~5년 차 개별 현금흐름을 식 (4.2)로 직접 할인 합산한 결과와 소수 15자리 이상 완전히 일치한다.</p></div></div>
+<h2><span class="sec-num">4.4</span>액면가·할인채·할증채 관계와 가격–수익률 곡선</h2>
+<p>동일한 지급 주기와 복리 기준에서 채권 가격이 액면 <code>F</code>보다 높은지 낮은지는 <strong>표면금리(쿠폰율 <code>c</code>)와 시장 요구수익률(YTM <code>y</code>)의 대소 관계</strong>로 결정된다.</p>
+<ul><li><strong>액면채 (Par Bond, <code>c = y</code>)</strong>: 시장이 요구하는 이자와 채권이 주는 쿠폰이 정확히 일치하므로 가격은 액면과 같다. 기준채에서 <code>YTM = 4%</code>이면 쿠폰 PV <code>17,807,289.32원</code> + 원금 PV <code>82,192,710.68원</code> = <strong><code>100,000,000.00원</code></strong>.</li><li><strong>할인채 (Discount Bond, <code>c &lt; y</code>)</strong>: 채권 쿠폰(<code>4%</code>)이 시장 금리(<code>5%</code>·<code>6%</code>)보다 적으므로, 부족한 이자만큼 가격을 깎아서 거래된다(<code>YTM 5% → 95,670,523.33원</code>, <code>YTM 6% → 91,575,272.43원</code>).</li><li><strong>할증채 (Premium Bond, <code>c &gt; y</code>)</strong>: 채권 쿠폰(<code>4%</code>)이 시장 금리(<code>3%</code>)보다 매력적이므로 웃돈을 주고 거래된다(<code>YTM 3% → 104,579,707.19원</code>).</li><li><strong>영 금리 및 음의 금리 (<code>y ≤ 0</code>)</strong>: <code>YTM = 0%</code>에서는 미할인 총 지급액 <strong><code>120,000,000.00원</code></strong>이 되며, 음의 금리 <code>YTM = −1%</code>에서는 모든 만기의 할인계수가 <code>1</code>보다 크므로(<code>DF &gt; 1</code>) 가격이 <strong><code>125,767,856.41원</code></strong>으로 미할인 총 지급액보다도 높아진다.</li></ul>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 325" width="760" height="325" role="img" aria-labelledby="t d">
+  <title id="t">채권 가격-수익률 곡선</title>
+  <desc id="d">YTM 변화에 따른 기준채 가격 곡선과 할증·액면·할인·음금리 구간</desc>
+  <defs>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#162A45"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0E6B6E"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#B56A1C"/>
+    </marker>
+    <pattern id="hatch-slate" width="6" height="6" patternTransform="rotate(-45 0 0)" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#E3EBF2"/>
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#3A5A78" stroke-width="1.2"/>
+    </pattern>
+    <pattern id="hatch-amber" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#F4DFC8"/>
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B56A1C" stroke-width="1.3"/>
+    </pattern>
+  </defs>
+  <style>
+    text { font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #162A45; }
+    .mono { font-family: 'DejaVu Sans Mono', Consolas, monospace; }
+    .title { font-size: 14.5px; font-weight: 700; fill: #162A45; }
+    .sub { font-size: 11px; fill: #5A6B7B; }
+    .axis { font-size: 10.5px; fill: #5A6B7B; }
+    .label { font-size: 11.2px; font-weight: 600; }
+    .small { font-size: 10.2px; fill: #5A6B7B; }
+    .inv { fill: #FFFFFF !important; }
+    .c-teal { fill: #0E6B6E !important; }
+    .c-amber { fill: #B56A1C !important; }
+    .c-crimson { fill: #9E2A2B !important; }
+    .c-slate { fill: #3A5A78 !important; }
+    .c-navy { fill: #162A45 !important; }
+    .halo { paint-order: stroke; stroke: #FAFBFD; stroke-width: 4.5px; stroke-linejoin: round; }
+  </style>
+  <rect x="0.5" y="0.5" width="759" height="324" rx="6" fill="#FAFBFD" stroke="#DCE4EC"/>
+  <text x="24" y="27" class="title">그림 4.2 채권 가격–수익률(Price–Yield) 곡선과 할증·액면·할인 영역</text>
+  <text x="24" y="44" class="sub">교육 참고자료 기준채(액면 1억 원, 연 쿠폰 4%, 5년 만기, 쿠폰 직후) · YTM −2% ~ +10% 구간의 비선형 역관계</text>
+  <rect x="78" y="66" width="318.0" height="129.1" fill="#E9F4F4" opacity="0.55"/>
+  <rect x="396.0" y="195.1" width="318.0" height="76.9" fill="#FDF3E7" opacity="0.65"/>
+  <line x1="78" y1="256.6" x2="714" y2="256.6" stroke="#DCE4EC"/>
+  <text x="70" y="260.6" text-anchor="end" class="axis mono">80</text>
+  <line x1="78" y1="225.9" x2="714" y2="225.9" stroke="#DCE4EC"/>
+  <text x="70" y="229.9" text-anchor="end" class="axis mono">90</text>
+  <line x1="78" y1="195.1" x2="714" y2="195.1" stroke="#3A5A78" stroke-dasharray="4 3"/>
+  <text x="70" y="199.1" text-anchor="end" class="axis mono">100</text>
+  <line x1="78" y1="164.4" x2="714" y2="164.4" stroke="#DCE4EC"/>
+  <text x="70" y="168.4" text-anchor="end" class="axis mono">110</text>
+  <line x1="78" y1="133.6" x2="714" y2="133.6" stroke="#DCE4EC"/>
+  <text x="70" y="137.6" text-anchor="end" class="axis mono">120</text>
+  <line x1="78" y1="102.9" x2="714" y2="102.9" stroke="#DCE4EC"/>
+  <text x="70" y="106.9" text-anchor="end" class="axis mono">130</text>
+  <line x1="78.0" y1="66" x2="78.0" y2="272" stroke="#DCE4EC"/>
+  <text x="78.0" y="288" text-anchor="middle" class="axis">-2%</text>
+  <line x1="184.0" y1="66" x2="184.0" y2="272" stroke="#DCE4EC"/>
+  <text x="184.0" y="288" text-anchor="middle" class="axis">0%</text>
+  <line x1="290.0" y1="66" x2="290.0" y2="272" stroke="#DCE4EC"/>
+  <text x="290.0" y="288" text-anchor="middle" class="axis">2%</text>
+  <line x1="396.0" y1="66" x2="396.0" y2="272" stroke="#DCE4EC"/>
+  <text x="396.0" y="288" text-anchor="middle" class="axis">4%</text>
+  <line x1="502.0" y1="66" x2="502.0" y2="272" stroke="#DCE4EC"/>
+  <text x="502.0" y="288" text-anchor="middle" class="axis">6%</text>
+  <line x1="608.0" y1="66" x2="608.0" y2="272" stroke="#DCE4EC"/>
+  <text x="608.0" y="288" text-anchor="middle" class="axis">8%</text>
+  <line x1="714.0" y1="66" x2="714.0" y2="272" stroke="#DCE4EC"/>
+  <text x="714.0" y="288" text-anchor="middle" class="axis">10%</text>
+  <text x="70" y="59" text-anchor="end" class="small">(백만원)</text>
+  <text x="714" y="304" text-anchor="end" class="small">연 유효 YTM (%)</text>
+  <line x1="78" y1="272" x2="714" y2="272" stroke="#162A45" stroke-width="1.3"/>
+  <line x1="78" y1="66" x2="78" y2="272" stroke="#162A45" stroke-width="1.3"/>
+  <polyline points="78.0,97.1 91.2,101.9 104.5,106.6 117.8,111.3 131.0,115.9 144.2,120.4 157.5,124.9 170.8,129.3 184.0,133.6 197.2,137.9 210.5,142.1 223.8,146.3 237.0,150.4 250.2,154.4 263.5,158.4 276.8,162.3 290.0,166.2 303.2,170.0 316.5,173.7 329.8,177.4 343.0,181.1 356.2,184.6 369.5,188.2 382.8,191.7 396.0,195.1 409.2,198.5 422.5,201.9 435.8,205.2 449.0,208.4 462.2,211.7 475.5,214.8 488.8,218.0 502.0,221.0 515.2,224.1 528.5,227.1 541.8,230.0 555.0,233.0 568.2,235.8 581.5,238.7 594.8,241.5 608.0,244.2 621.2,247.0 634.5,249.7 647.8,252.3 661.0,254.9 674.2,257.5 687.5,260.1 700.8,262.6 714.0,265.1" fill="none" stroke="#162A45" stroke-width="2.8"/>
+  <text x="90" y="183.1" class="label c-teal">할증 영역 (Premium: 쿠폰율 4% &gt; YTM)</text>
+  <text x="702" y="215.1" text-anchor="end" class="label c-amber">할인 영역 (Discount: 쿠폰율 4% &lt; YTM)</text>
+  <circle cx="131.0" cy="115.9" r="4.5" fill="#9E2A2B" stroke="#FFFFFF" stroke-width="1.4"/>
+  <text x="141.0" y="107.9" text-anchor="start" class="small mono halo" style="fill:#9E2A2B;font-weight:700">−1%: 125.77M (DF>1)</text>
+  <circle cx="184.0" cy="133.6" r="4.5" fill="#3A5A78" stroke="#FFFFFF" stroke-width="1.4"/>
+  <text x="194.0" y="125.6" text-anchor="start" class="small mono halo" style="fill:#3A5A78;font-weight:700">0%: 120.00M (미할인 합)</text>
+  <circle cx="396.0" cy="195.1" r="4.5" fill="#0E6B6E" stroke="#FFFFFF" stroke-width="1.4"/>
+  <text x="406.0" y="185.1" text-anchor="start" class="small mono halo" style="fill:#0E6B6E;font-weight:700">4% (액면): 100.00M</text>
+  <circle cx="449.0" cy="208.4" r="4.5" fill="#B56A1C" stroke="#FFFFFF" stroke-width="1.4"/>
+  <text x="459.0" y="199.4" text-anchor="start" class="small mono halo" style="fill:#B56A1C;font-weight:700">5% (기준): 95.67M</text>
+  <circle cx="502.0" cy="221.0" r="4.5" fill="#162A45" stroke="#FFFFFF" stroke-width="1.4"/>
+  <text x="510.0" y="236.0" text-anchor="start" class="small mono halo" style="fill:#162A45;font-weight:700">6%: 91.58M</text>
+  <text x="78" y="308" class="small">※ 4%→5%(+100bp) 시 −432.9만 원 하락, 5%→6%(+100bp) 시 −409.5만 원 하락: 가격 곡선이 아래로 볼록(Convex)함을 확인</text>
+</svg>
+<figcaption><strong>그림 4.2</strong> 채권 가격–수익률(Price–Yield) 곡선과 할증·액면·할인·음금리 영역. 금리 상승 시 가격이 하락하되 하락 폭이 점차 완만해지는 볼록(Convex)한 역관계를 보인다.</figcaption>
+</figure>
+<p>그림 4.2에서 금리가 <code>4% → 5%</code>로 <code>+100bp</code> 오를 때 가격은 <code>−4,329,476.67원</code> 하락하지만, <code>5% → 6%</code>로 똑같이 <code>+100bp</code> 오를 때는 <code>−4,095,250.90원</code> 하락하여 변동 폭이 줄어든다. 채권 가격 곡선이 아래로 볼록한 이 비선형 성질(듀레이션과 볼록성)은 V02(채권 평가와 금리 위험)의 핵심 주제로 이어진다.</p>
+<h2><span class="sec-num">4.5</span>Spot Rate 및 할인계수 기반 평가: 단일 YTM과의 구분</h2>
+<p>단일 YTM 평가는 만기가 1년인 쿠폰과 만기가 5년인 원금에 똑같은 할인율을 적용한다. 그러나 실제 채권 시장에서는 만기마다 무위험 수익률이 다른 <strong>현물금리 기간구조(Spot Curve)</strong>가 형성된다. 무차익 원칙(no-arbitrage)에 따르면 각 시점 <code>t<sub>i</sub></code>의 현금흐름은 해당 만기의 현물금리 <code>s_i</code>로부터 산출된 할인계수 <code>DF(0, t<sub>i</sub>) = (1 + s_i)<sup>-t<sub>i</sub></sup></code>로 할인해야 한다.</p>
+<div class="eq-block"><div class="eq-content"><math display="block"><mrow><msub><mi>P</mi><mtext>spot</mtext></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi mathvariant="normal">CF</mi><mi>i</mi></msub><mo>·</mo><msup><mrow><mo stretchy="false">(</mo><mrow><mn>1</mn><mo>+</mo><msub><mi>s</mi><mi>i</mi></msub></mrow><mo stretchy="false">)</mo></mrow><mrow><mo>−</mo><msub><mi>t</mi><mi>i</mi></msub></mrow></msup></mrow></math></div><div class="eq-num">(4.4)</div></div>
+<h3>교육 참고자료 사례 A(단일 YTM 5%) vs 사례 B(상승 Spot 커브 3 / 3.5 / 4 / 4.5 / 5%)</h3>
+<table class="compact-table">
+  <thead><tr><th class="num">연도</th><th class="num">명목 <code>CF<sub>i</sub></code> (원)</th><th class="num">A: YTM 5% DF</th><th class="num">A: YTM PV (원)</th><th class="num">B: Spot 금리</th><th class="num">B: Spot DF</th><th class="num">B: Spot PV (원)</th><th class="num">차이 B−A (원)</th></tr></thead>
+  <tbody>
+    <tr><td class="num">1</td><td class="num">4,000,000</td><td class="num"><code>0.9523809524</code></td><td class="num">3,809,523.81</td><td class="num"><code>3.0%</code></td><td class="num"><code>0.9708737864</code></td><td class="num">3,883,495.15</td><td class="num"><code>+73,971.34</code></td></tr>
+    <tr><td class="num">2</td><td class="num">4,000,000</td><td class="num"><code>0.9070294785</code></td><td class="num">3,628,117.91</td><td class="num"><code>3.5%</code></td><td class="num"><code>0.9335107004</code></td><td class="num">3,734,042.80</td><td class="num"><code>+105,924.89</code></td></tr>
+    <tr><td class="num">3</td><td class="num">4,000,000</td><td class="num"><code>0.8638375985</code></td><td class="num">3,455,350.39</td><td class="num"><code>4.0%</code></td><td class="num"><code>0.8889963587</code></td><td class="num">3,555,985.43</td><td class="num"><code>+100,635.04</code></td></tr>
+    <tr><td class="num">4</td><td class="num">4,000,000</td><td class="num"><code>0.8227024748</code></td><td class="num">3,290,809.90</td><td class="num"><code>4.5%</code></td><td class="num"><code>0.8385613436</code></td><td class="num">3,354,245.37</td><td class="num"><code>+63,435.47</code></td></tr>
+    <tr><td class="num">5</td><td class="num">104,000,000</td><td class="num"><code>0.7835261665</code></td><td class="num">81,486,721.31</td><td class="num"><code>5.0%</code></td><td class="num"><code>0.7835261665</code></td><td class="num">81,486,721.31</td><td class="num"><code>0.00</code></td></tr>
+    <tr class="total-row"><td class="num"><strong>합계</strong></td><td class="num"><strong>120,000,000</strong></td><td class="num">—</td><td class="num"><strong>95,670,523.33</strong></td><td class="num">—</td><td class="num">—</td><td class="num"><strong>96,014,490.07</strong></td><td class="num"><strong><code>+343,966.74</code></strong></td></tr>
+  </tbody>
+</table>
+<p class="table-note">※ 사례 A의 개별 표시 행 단순합은 <code>95,670,523.32원</code>으로 내부 합계 표시값(<code>95,670,523.33원</code>)과 <code>0.01원</code> 차이가 난다. 사례 B의 쿠폰 PV는 <code>17,661,873.42원</code>, 원금 PV는 사례 A와 동일한 <code>78,352,616.65원</code>이다.</p>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 315" width="760" height="315" role="img" aria-labelledby="t d">
+  <title id="t">단일 YTM vs Spot 커브 평가 비교</title>
+  <desc id="d">단일 YTM 5%와 우상향 Spot 3~5%의 할인율 비교 및 연도별 쿠폰 현재가치 차이</desc>
+  <defs>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#162A45"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0E6B6E"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#B56A1C"/>
+    </marker>
+    <pattern id="hatch-slate" width="6" height="6" patternTransform="rotate(-45 0 0)" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#E3EBF2"/>
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#3A5A78" stroke-width="1.2"/>
+    </pattern>
+    <pattern id="hatch-amber" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#F4DFC8"/>
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B56A1C" stroke-width="1.3"/>
+    </pattern>
+  </defs>
+  <style>
+    text { font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #162A45; }
+    .mono { font-family: 'DejaVu Sans Mono', Consolas, monospace; }
+    .title { font-size: 14.5px; font-weight: 700; fill: #162A45; }
+    .sub { font-size: 11px; fill: #5A6B7B; }
+    .axis { font-size: 10.5px; fill: #5A6B7B; }
+    .label { font-size: 11.2px; font-weight: 600; }
+    .small { font-size: 10.2px; fill: #5A6B7B; }
+    .inv { fill: #FFFFFF !important; }
+    .c-teal { fill: #0E6B6E !important; }
+    .c-amber { fill: #B56A1C !important; }
+    .c-crimson { fill: #9E2A2B !important; }
+    .c-slate { fill: #3A5A78 !important; }
+    .c-navy { fill: #162A45 !important; }
+    .halo { paint-order: stroke; stroke: #FAFBFD; stroke-width: 4.5px; stroke-linejoin: round; }
+  </style>
+  <rect x="0.5" y="0.5" width="759" height="314" rx="6" fill="#FAFBFD" stroke="#DCE4EC"/>
+  <text x="24" y="27" class="title">그림 4.3 단일 YTM 5% 평가 vs 상승 Spot 커브(3~5%) 평가 비교</text>
+  <text x="24" y="44" class="sub">좌: 만기별 적용 할인율 비교 · 우: 연도별 현재가치 차이(1~4년 차 쿠폰 할인 차이 합계 +343,966.74원, 5년 차 원금 PV 동일)</text>
+  <text x="206.0" y="66" text-anchor="middle" class="label">(a) 만기별 할인율 구조 (%)</text>
+  <line x1="66" y1="256.0" x2="346" y2="256.0" stroke="#DCE4EC"/>
+  <text x="59" y="259.5" text-anchor="end" class="axis mono">2%</text>
+  <line x1="66" y1="211.0" x2="346" y2="211.0" stroke="#DCE4EC"/>
+  <text x="59" y="214.5" text-anchor="end" class="axis mono">3%</text>
+  <line x1="66" y1="166.0" x2="346" y2="166.0" stroke="#DCE4EC"/>
+  <text x="59" y="169.5" text-anchor="end" class="axis mono">4%</text>
+  <line x1="66" y1="121.0" x2="346" y2="121.0" stroke="#DCE4EC"/>
+  <text x="59" y="124.5" text-anchor="end" class="axis mono">5%</text>
+  <line x1="66" y1="76.0" x2="346" y2="76.0" stroke="#DCE4EC"/>
+  <text x="59" y="79.5" text-anchor="end" class="axis mono">6%</text>
+  <line x1="66" y1="256" x2="346" y2="256" stroke="#162A45"/>
+  <line x1="66" y1="76" x2="66" y2="256" stroke="#162A45"/>
+  <text x="94.0" y="272" text-anchor="middle" class="axis">1년</text>
+  <text x="150.0" y="272" text-anchor="middle" class="axis">2년</text>
+  <text x="206.0" y="272" text-anchor="middle" class="axis">3년</text>
+  <text x="262.0" y="272" text-anchor="middle" class="axis">4년</text>
+  <text x="318.0" y="272" text-anchor="middle" class="axis">5년</text>
+  <polyline points="94.0,121.0 150.0,121.0 206.0,121.0 262.0,121.0 318.0,121.0" fill="none" stroke="#3A5A78" stroke-width="2.3" stroke-dasharray="6 4"/>
+  <polyline points="94.0,211.0 150.0,188.5 206.0,166.0 262.0,143.5 318.0,121.0" fill="none" stroke="#B56A1C" stroke-width="2.8"/>
+  <circle cx="94.0" cy="211.0" r="3.8" fill="#B56A1C" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="94.0" y="227.0" text-anchor="middle" class="small mono halo c-amber" font-weight="700">3.0%</text>
+  <circle cx="150.0" cy="188.5" r="3.8" fill="#B56A1C" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="150.0" y="204.5" text-anchor="middle" class="small mono halo c-amber" font-weight="700">3.5%</text>
+  <circle cx="206.0" cy="166.0" r="3.8" fill="#B56A1C" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="206.0" y="182.0" text-anchor="middle" class="small mono halo c-amber" font-weight="700">4.0%</text>
+  <circle cx="262.0" cy="143.5" r="3.8" fill="#B56A1C" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="262.0" y="159.5" text-anchor="middle" class="small mono halo c-amber" font-weight="700">4.5%</text>
+  <circle cx="318.0" cy="121.0" r="3.8" fill="#B56A1C" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="318.0" y="137.0" text-anchor="middle" class="small mono halo c-amber" font-weight="700">5.0%</text>
+  <text x="78" y="108" class="small c-slate" font-weight="700">단일 YTM 5.0% (전 만기 동일)</text>
+  <text x="575.0" y="66" text-anchor="middle" class="label">(b) 연도별 현재가치 차이: Spot PV − YTM PV (만원)</text>
+  <line x1="420" y1="256.0" x2="730" y2="256.0" stroke="#DCE4EC"/>
+  <text x="413" y="259.5" text-anchor="end" class="axis mono">+0</text>
+  <line x1="420" y1="211.0" x2="730" y2="211.0" stroke="#DCE4EC"/>
+  <text x="413" y="214.5" text-anchor="end" class="axis mono">+3</text>
+  <line x1="420" y1="166.0" x2="730" y2="166.0" stroke="#DCE4EC"/>
+  <text x="413" y="169.5" text-anchor="end" class="axis mono">+6</text>
+  <line x1="420" y1="121.0" x2="730" y2="121.0" stroke="#DCE4EC"/>
+  <text x="413" y="124.5" text-anchor="end" class="axis mono">+9</text>
+  <line x1="420" y1="76.0" x2="730" y2="76.0" stroke="#DCE4EC"/>
+  <text x="413" y="79.5" text-anchor="end" class="axis mono">+12</text>
+  <line x1="420" y1="256" x2="730" y2="256" stroke="#162A45"/>
+  <line x1="420" y1="76" x2="420" y2="256" stroke="#162A45"/>
+  <rect x="441.7" y="145.0" width="36" height="111.0" rx="3" fill="#0E6B6E"/>
+  <text x="459.7" y="139.0" text-anchor="middle" class="small mono" style="fill:#0E6B6E;font-weight:700">+7.40</text>
+  <text x="459.7" y="272" text-anchor="middle" class="axis">1년 차</text>
+  <rect x="499.3" y="97.1" width="36" height="158.9" rx="3" fill="#0E6B6E"/>
+  <text x="517.3" y="91.1" text-anchor="middle" class="small mono" style="fill:#0E6B6E;font-weight:700">+10.59</text>
+  <text x="517.3" y="272" text-anchor="middle" class="axis">2년 차</text>
+  <rect x="557.0" y="105.0" width="36" height="151.0" rx="3" fill="#0E6B6E"/>
+  <text x="575.0" y="99.0" text-anchor="middle" class="small mono" style="fill:#0E6B6E;font-weight:700">+10.06</text>
+  <text x="575.0" y="272" text-anchor="middle" class="axis">3년 차</text>
+  <rect x="614.7" y="160.8" width="36" height="95.2" rx="3" fill="#0E6B6E"/>
+  <text x="632.7" y="154.8" text-anchor="middle" class="small mono" style="fill:#0E6B6E;font-weight:700">+6.34</text>
+  <text x="632.7" y="272" text-anchor="middle" class="axis">4년 차</text>
+  <text x="690.3" y="250.0" text-anchor="middle" class="small mono" style="fill:#5A6B7B;font-weight:700">+0.00</text>
+  <text x="690.3" y="272" text-anchor="middle" class="axis">5년 차</text>
+  <rect x="24" y="278" width="712" height="26" rx="4" fill="#E9F4F4" stroke="#0E6B6E"/>
+  <text x="380" y="295" text-anchor="middle" class="small mono c-teal" font-weight="700">단일 YTM 5%: 95,670,523.33원  |  상승 Spot(3~5%): 96,014,490.07원 (+343,966.74원, 역산 YTM 4.91847887%)</text>
+</svg>
+<figcaption><strong>그림 4.3</strong> 단일 YTM 5% 평가 vs 상승 Spot 커브(3~5%) 평가 비교. 5년 만기 금리는 동일하지만 1~4년 차 쿠폰이 더 낮은 Spot 금리로 할인되어 총액이 +343,966.74원 높아진다.</figcaption>
+</figure>
+<div class="callout core"><span class="callout-title">핵심 정리 · YTM과 Spot 커브의 역할 분리 및 커브 선택 원칙</span><p>5년 Spot 금리가 <code>5%</code>라도 우상향 커브에서 채권의 역산 단일 YTM은 <code>5%</code>가 아니라 <strong><code>4.91847887%</code></strong>다. <strong>Spot/할인 커브</strong>는 현금흐름별 공정가치를 도출하는 <strong>가격 결정 입력</strong>이고, <strong>YTM</strong>은 이미 결정된 가격을 하나의 평균적 내부수익률로 요약·소통하는 <strong>결과 지표</strong>다. 실무에서는 국채의 경우 무위험(국채) Spot 커브를, 일반 회사채의 경우 발행자 신용등급·유동성에 대응하는 신용조정 커브(또는 무위험 커브 + 스프레드)를 선택해야 한다.</p></div>
+<h2><span class="sec-num">4.6</span>평가일·결제일·쿠폰 지급일과 경과이자(Accrued Interest)</h2>
+<h3>채권 거래의 핵심 날짜 구분</h3>
+<p>실제 채권 거래는 쿠폰 지급일 당일에만 일어나지 않는다. 금융 전산에서 다음 날짜들은 서로 다른 역할을 가지므로 반드시 분리 관리해야 한다.</p>
+<ul><li><strong>거래일(Trade Date)</strong>: 매수자와 매도자가 거래 조건에 합의한 날.</li><li><strong>결제일(Settlement Date)</strong>: 실제 대금과 채권이 교환되는 날(국내·해외 채권 시장의 <code>T+1</code> 또는 <code>T+2</code> 결제). 경과이자와 결제 대금(Dirty Price)은 결제일을 기준으로 정산한다.</li><li><strong>평가일(Valuation Date)</strong>: 시장데이터(금리 커브·호가)를 스냅샷하는 기준일. 이 장의 기준 사례에서는 평가일과 결제일이 같다고 가정한다.</li><li><strong>이자 기산일·쿠폰 지급일(Accrual Start / Payment Date)</strong>: 직전 쿠폰 기산일과 다음 쿠폰 지급일.</li><li><strong>권리락(Ex-coupon) 주의</strong>: 일부 시장에서는 쿠폰 지급일 직전 일정 기간에 매수하면 다가올 쿠폰을 매도자가 수취하므로, 단순히 <code>결제일 &lt; 지급일</code> 조건만으로 쿠폰 수취 권리를 단정해서는 안 된다(기준 사례는 Ex-coupon 미적용).</li></ul>
+<h3>경과이자(Accrued Interest, AI) 산식, 기간 규약 3중 구분 및 실제 날짜 기준 Day Count</h3>
+<p>쿠폰 지급일 사이에 채권을 매매하면, 직전 쿠폰 지급일부터 결제일까지 이미 쌓인 이자 몫은 채권을 보유했던 <strong>매도자의 몫</strong>이다. 그러나 다음 쿠폰 지급일에 발행자는 그날 채권을 보유한 <strong>매수자에게 쿠폰 전액</strong>을 지급한다. 따라서 매수자는 결제 시점에 직전 쿠폰일부터 결제일까지 경과한 이자인 <strong>경과이자(Accrued Interest, AI)</strong>를 매도자에게 미리 정산해 주어야 한다.</p>
+<p>금융 전산에서는 혼동하기 쉬운 다음 <strong>세 가지 기간 변수</strong>를 반드시 분리 정의한다.</p>
+<ol><li><strong>발생 연분수 (Accrual Year Fraction, <code>α_accrual</code>)</strong>: 연간 표면금리 <code>c</code>에 곱해 이자 발생액을 산출하는 연 단위 분수(<code>30E/360 = d_30E/360</code>, <code>ACT/360 = actual_days/360</code>, <code>ACT/365F = actual_days/365</code>).</li><li><strong>쿠폰 기간 내 경과 비율 (Coupon-Period Accrual Ratio, <code>α_period</code>)</strong>: 당해 지급 주기의 쿠폰액 <code>C_period</code> 중 결제일까지 경과한 비율(<code>AI = C_period × α_period</code>). <strong>연간 지급(<code>m = 1</code>, <code>C_period = F·c</code>)</strong>에서는 1쿠폰 기간이 1년이므로 <code>α_period</code>와 발생 연분수가 일치하지만, <strong>반기 지급(<code>m = 2</code>, <code>C_period = F·c/2</code>)</strong>에서는 1쿠폰 기간이 반년(예: <code>30E/360</code> 기준 180일)이므로 <code>AI = (F·c/2) × (경과일수 / 당해 반기 기준일수)</code>로 계산하며(예: 반기 중 90일 경과 시 <code>90/180 = 0.5 × 200만 = 100만 원</code>), 연 단위 발생 연분수(<code>90/360 = 0.25 × 400만</code>)와의 적용 조건을 계약서에서 확인해야 한다.</li><li><strong>할인 기간 (Discounting Time, <code>t<sub>i</sub></code>, <code>w</code>)</strong>: 현재가치 <code>DF(0, t<sub>i</sub>)</code> 지수에 들어가는 잔존 만기(연 또는 쿠폰 기간 단위 <code>w + i − 1</code>)로, 발생 연분수 규약과 서로 다를 수 있다.</li></ol>
+<p>정규 쿠폰 기간 내 비례 경과이자는 식 (4.5)로 계산한다(연간 지급 기준채에서는 <code>C = F·c</code>, <code>α = α_period = α_accrual</code>).</p>
+<div class="eq-block"><div class="eq-content"><math display="block"><mrow><mi mathvariant="normal">AI</mi><mo>=</mo><mi>C</mi><mo>·</mo><mi>α</mi></mrow></math></div><div class="eq-num">(4.5)</div></div>
+<p>실제 결제일(<code>2027-01-15</code> 쿠폰 직후 출발)에 따라 <strong>실제 경과일수(<code>actual_days</code>)</strong>와 <strong><code>30E/360</code> 일수(<code>d_30E</code>)</strong>는 다르게 움직인다. 예컨대 <code>2027-04-15</code>에는 우연히 둘 다 <code>90일</code>이지만, <code>2027-07-15</code>에는 실제 일수가 <strong><code>181일</code></strong>인 반면 <code>30E/360</code> 일수는 <strong><code>180일</code></strong>이며, 윤년(<code>2028-01-15 ~ 07-15</code>)에는 실제 <code>182일</code> 대 <code>180일</code>로 벌어진다.</p>
+<table class="compact-table">
+  <thead><tr><th>실제 결제일 (직전 쿠폰 <code>1/15</code>)</th><th class="num">실제 일수</th><th class="num"><code>30E/360</code> 일수</th><th class="num"><code>30E/360</code> AI (원)</th><th class="num"><code>ACT/360</code> AI (원)</th><th class="num"><code>ACT/365F</code> AI (원)</th><th>비고</th></tr></thead>
+  <tbody>
+    <tr><td><code>2027-01-31</code></td><td class="num">16</td><td class="num">15</td><td class="num">166,666.67</td><td class="num">177,777.78</td><td class="num">175,342.47</td><td>월말 31일 → <code>30E</code> 클램핑</td></tr>
+    <tr><td><code>2027-02-28</code></td><td class="num">44</td><td class="num">43</td><td class="num">477,777.78</td><td class="num">488,888.89</td><td class="num">482,191.78</td><td>평년 2월 말 경계</td></tr>
+    <tr><td><strong><code>2027-04-15</code> (교육 참고자료 기준)</strong></td><td class="num"><strong>90</strong></td><td class="num"><strong>90</strong></td><td class="num"><strong><code>1,000,000.00</code></strong></td><td class="num"><code>1,000,000.00</code></td><td class="num"><code>986,301.37</code></td><td><code>ACT/365F</code> 대비 <code>+13,698.63원</code></td></tr>
+    <tr><td><strong><code>2027-07-15</code> (반년 시점)</strong></td><td class="num"><strong>181</strong></td><td class="num"><strong>180</strong></td><td class="num"><strong><code>2,000,000.00</code></strong></td><td class="num"><strong><code>2,011,111.11</code></strong></td><td class="num"><strong><code>1,983,561.64</code></strong></td><td>실제 181일 vs 30E 180일 분리</td></tr>
+    <tr><td><code>2028-01-14</code> (쿠폰 직전)</td><td class="num">364</td><td class="num">359</td><td class="num">3,988,888.89</td><td class="num">4,044,444.44</td><td class="num">3,989,041.10</td><td><code>ACT/360</code>은 연 쿠폰 초과 가능</td></tr>
+    <tr><td><code>2028-02-29</code> (윤년, <code>2028-01-15</code> 기준)</td><td class="num">45</td><td class="num">44</td><td class="num">488,888.89</td><td class="num">500,000.00</td><td class="num">493,150.68</td><td>윤년 2월 29일 반영</td></tr>
+  </tbody>
+</table>
+<div class="callout warn"><span class="callout-title">실무 주의 · 실제 날짜 분리 계산 및 하위 규약 특정</span><p>전산 구현에서 단일 일수 값에 분모만 <code>360</code>과 <code>365</code>로 바꿔 나누면 <code>2027-07-15</code> 같은 날짜에서 <code>30E/360</code>(180일)과 <code>ACT/360</code>(181일)이 혼동되는 심각한 버그가 발생한다. 반드시 <strong>실제 달력 날짜로부터 <code>actual_days</code>와 <code>30E/360</code> 일수를 별도 산출</strong>하고, <code>ACT/ACT</code>는 <code>ISDA</code>와 <code>ICMA</code> 하위 규약까지 특정해야 한다.</p></div>
+<h2><span class="sec-num">4.7</span>Clean Price, Dirty Price 및 액면 100당 호가</h2>
+<h3>쿠폰 지급일 사이 분수기간 평가식</h3>
+<p>직전 쿠폰 지급일로부터 <code>α</code> 기간이 경과하고 다음 쿠폰 지급일까지 <strong><code>w = 1 − α</code></strong> 기간이 남았을 때(<code>0 &lt; w ≤ 1</code>), 잔존 <code>n</code>개 현금흐름의 만기 지수는 <code>w, w+1, …, w+n-1</code>이 된다. 정규 분수기간 규약에서의 Dirty Price와 Clean Price는 식 (4.6)과 (4.7)로 정의된다.</p>
+<div class="eq-block"><div class="eq-content"><math display="block"><mrow><msub><mi>P</mi><mtext>dirty</mtext></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi mathvariant="normal">CF</mi><mi>i</mi></msub><mo>·</mo><msup><mrow><mo stretchy="false">(</mo><mrow><mn>1</mn><mo>+</mo><mi>j</mi></mrow><mo stretchy="false">)</mo></mrow><mrow><mo>−</mo><mrow><mo stretchy="false">(</mo><mrow><mi>w</mi><mo>+</mo><mi>i</mi><mo>−</mo><mn>1</mn></mrow><mo stretchy="false">)</mo></mrow></mrow></msup></mrow></math></div><div class="eq-num">(4.6)</div></div>
+<div class="eq-block"><div class="eq-content"><math display="block"><mrow><msub><mi>P</mi><mtext>clean</mtext></msub><mo>=</mo><msub><mi>P</mi><mtext>dirty</mtext></msub><mo>−</mo><mi mathvariant="normal">AI</mi><mo>,</mo><mspace width="1.8em"/><msub><mtext>Quote</mtext><mn>100</mn></msub><mo>=</mo><mfrac><mrow><mn>100</mn><mo>·</mo><mi>P</mi></mrow><msub><mtext>Principal</mtext><mtext>basis</mtext></msub></mfrac></mrow></math></div><div class="eq-num">(4.7)</div></div>
+<div class="example-box"><div class="example-header">예제 4.2 · 2027-04-15 평가일(쿠폰 지급일 사이)의 Dirty Price, Clean Price 및 검산</div><div class="example-body"><p>- <strong>조건</strong>: 교육 참고자료 기준채, 평가·결제일 <code>2027-04-15</code>, <code>30E/360</code>, 유효 연 YTM <code>5%</code></p><p>- <strong>① 경과 비율 및 잔존 지수</strong>: <code>2027-01-15 ~ 04-15</code> 경과 <code>90/360 = 0.25년</code>, 다음 쿠폰까지 잔존 <code>w = 0.75년</code> → 할인 지수 <code>0.75, 1.75, 2.75, 3.75, 4.75년</code></p><p>- <strong>② Dirty Price (직접 합산)</strong>:</p><p>  <code>4,000,000×1.05<sup>-0.75</sup> + 4,000,000×1.05<sup>-1.75</sup> + 4,000,000×1.05<sup>-2.75</sup> + 4,000,000×1.05<sup>-3.75</sup> + 104,000,000×1.05<sup>-4.75</sup></code> = <strong><code>96,844,614.42원</code></strong> (액면 100당 <code>96.84461442</code>)</p><p>- <strong>③ 독립 항등식 검산</strong>: 식 (4.6)의 각 항은 쿠폰 직후(<code>2027-01-15</code>) 가격 <code>P_0</code>에 <code>(1 + j)^α</code>를 곱한 값과 수학적으로 동일하다.</p><p>  <code>95,670,523.329369… × 1.05<sup>0.25</sup> = 96,844,614.4201…원</code> → <strong><code>96,844,614.42원</code></strong> (정확 일치!)</p><p>- <strong>④ 경과이자 및 Clean Price</strong>:</p><p>  <code>AI = 4,000,000 × (90 / 360) = 1,000,000.00원</code></p><p>  <code>P_clean = 96,844,614.42 − 1,000,000.00 =</code> <strong><code>95,844,614.42원</code></strong> (액면 100당 <code>95.84461442</code>)</p></div></div>
+<h3>왜 시장은 Clean Price로 호가하고 Dirty Price로 결제하는가?</h3>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 325" width="760" height="325" role="img" aria-labelledby="t d">
+  <title id="t">Clean Price, Dirty Price 및 경과이자 궤적</title>
+  <desc id="d">2개 쿠폰 주기 동안의 Dirty Price 톱니바퀴 추이와 Clean Price, 2027-04-15 경과이자 100만원 분해</desc>
+  <defs>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#162A45"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0E6B6E"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#B56A1C"/>
+    </marker>
+    <pattern id="hatch-slate" width="6" height="6" patternTransform="rotate(-45 0 0)" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#E3EBF2"/>
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#3A5A78" stroke-width="1.2"/>
+    </pattern>
+    <pattern id="hatch-amber" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#F4DFC8"/>
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B56A1C" stroke-width="1.3"/>
+    </pattern>
+  </defs>
+  <style>
+    text { font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #162A45; }
+    .mono { font-family: 'DejaVu Sans Mono', Consolas, monospace; }
+    .title { font-size: 14.5px; font-weight: 700; fill: #162A45; }
+    .sub { font-size: 11px; fill: #5A6B7B; }
+    .axis { font-size: 10.5px; fill: #5A6B7B; }
+    .label { font-size: 11.2px; font-weight: 600; }
+    .small { font-size: 10.2px; fill: #5A6B7B; }
+    .inv { fill: #FFFFFF !important; }
+    .c-teal { fill: #0E6B6E !important; }
+    .c-amber { fill: #B56A1C !important; }
+    .c-crimson { fill: #9E2A2B !important; }
+    .c-slate { fill: #3A5A78 !important; }
+    .c-navy { fill: #162A45 !important; }
+    .halo { paint-order: stroke; stroke: #FAFBFD; stroke-width: 4.5px; stroke-linejoin: round; }
+  </style>
+  <rect x="0.5" y="0.5" width="759" height="324" rx="6" fill="#FAFBFD" stroke="#DCE4EC"/>
+  <text x="24" y="27" class="title">그림 4.4 쿠폰 주기 내 Dirty Price(톱니바퀴), Clean Price 및 경과이자(AI) 추이</text>
+  <text x="24" y="44" class="sub">교육 참고자료 기준채 · YTM 5% 고정, 30E/360 · 2027-01-15~2029-01-15 (2개 쿠폰 주기) 동안의 가격 궤적과 2027-04-15 기준 사례</text>
+  <line x1="78" y1="266.0" x2="714" y2="266.0" stroke="#DCE4EC"/>
+  <text x="70" y="269.5" text-anchor="end" class="axis mono">94</text>
+  <line x1="78" y1="216.0" x2="714" y2="216.0" stroke="#DCE4EC"/>
+  <text x="70" y="219.5" text-anchor="end" class="axis mono">96</text>
+  <line x1="78" y1="166.0" x2="714" y2="166.0" stroke="#DCE4EC"/>
+  <text x="70" y="169.5" text-anchor="end" class="axis mono">98</text>
+  <line x1="78" y1="116.0" x2="714" y2="116.0" stroke="#DCE4EC"/>
+  <text x="70" y="119.5" text-anchor="end" class="axis mono">100</text>
+  <line x1="78" y1="66.0" x2="714" y2="66.0" stroke="#DCE4EC"/>
+  <text x="70" y="69.5" text-anchor="end" class="axis mono">102</text>
+  <text x="70" y="59" text-anchor="end" class="small">(백만원)</text>
+  <line x1="78" y1="266" x2="714" y2="266" stroke="#162A45" stroke-width="1.3"/>
+  <line x1="78" y1="66" x2="78" y2="266" stroke="#162A45" stroke-width="1.3"/>
+  <line x1="78.0" y1="266" x2="78.0" y2="271" stroke="#162A45"/>
+  <text x="78.0" y="284" text-anchor="middle" class="small">2027-01-15</text>
+  <line x1="157.5" y1="266" x2="157.5" y2="271" stroke="#162A45"/>
+  <text x="157.5" y="284" text-anchor="middle" class="small">2027-04-15</text>
+  <line x1="237.0" y1="266" x2="237.0" y2="271" stroke="#162A45"/>
+  <text x="237.0" y="284" text-anchor="middle" class="small">2027-07-15</text>
+  <line x1="396.0" y1="266" x2="396.0" y2="271" stroke="#162A45"/>
+  <text x="396.0" y="284" text-anchor="middle" class="small">2028-01-15 (쿠폰일)</text>
+  <line x1="555.0" y1="266" x2="555.0" y2="271" stroke="#162A45"/>
+  <text x="555.0" y="284" text-anchor="middle" class="small">2028-07-15</text>
+  <line x1="714.0" y1="266" x2="714.0" y2="271" stroke="#162A45"/>
+  <text x="714.0" y="284" text-anchor="middle" class="small">2029-01-15</text>
+  <polygon points="78.0,224.2 86.0,221.3 93.9,218.4 101.8,215.5 109.8,212.5 117.8,209.6 125.7,206.7 133.7,203.7 141.6,200.8 149.6,197.8 157.5,194.9 165.4,191.9 173.4,189.0 181.4,186.0 189.3,183.0 197.2,180.1 205.2,177.1 213.2,174.1 221.1,171.1 229.0,168.2 237.0,165.2 245.0,162.2 252.9,159.2 260.9,156.2 268.8,153.2 276.8,150.2 284.7,147.2 292.6,144.2 300.6,141.1 308.5,138.1 316.5,135.1 324.5,132.1 332.4,129.0 340.3,126.0 348.3,123.0 356.2,119.9 364.2,116.9 372.2,113.8 380.1,110.8 388.1,107.7 396.0,104.6 396.0,204.6 388.1,205.2 380.1,205.8 372.2,206.3 364.2,206.9 356.2,207.4 348.3,208.0 340.3,208.5 332.4,209.0 324.5,209.6 316.5,210.1 308.5,210.6 300.6,211.1 292.6,211.7 284.7,212.2 276.8,212.7 268.8,213.2 260.9,213.7 252.9,214.2 245.0,214.7 237.0,215.2 229.0,215.7 221.1,216.1 213.2,216.6 205.2,217.1 197.2,217.6 189.3,218.0 181.4,218.5 173.4,219.0 165.4,219.4 157.5,219.9 149.6,220.3 141.6,220.8 133.7,221.2 125.7,221.7 117.8,222.1 109.8,222.5 101.8,223.0 93.9,223.4 86.0,223.8 78.0,224.2" fill="#F4DFC8" opacity="0.58"/>
+  <polyline points="78.0,224.2 86.0,221.3 93.9,218.4 101.8,215.5 109.8,212.5 117.8,209.6 125.7,206.7 133.7,203.7 141.6,200.8 149.6,197.8 157.5,194.9 165.4,191.9 173.4,189.0 181.4,186.0 189.3,183.0 197.2,180.1 205.2,177.1 213.2,174.1 221.1,171.1 229.0,168.2 237.0,165.2 245.0,162.2 252.9,159.2 260.9,156.2 268.8,153.2 276.8,150.2 284.7,147.2 292.6,144.2 300.6,141.1 308.5,138.1 316.5,135.1 324.5,132.1 332.4,129.0 340.3,126.0 348.3,123.0 356.2,119.9 364.2,116.9 372.2,113.8 380.1,110.8 388.1,107.7 396.0,104.6" fill="none" stroke="#B56A1C" stroke-width="2.6"/>
+  <polyline points="78.0,224.2 86.0,223.8 93.9,223.4 101.8,223.0 109.8,222.5 117.8,222.1 125.7,221.7 133.7,221.2 141.6,220.8 149.6,220.3 157.5,219.9 165.4,219.4 173.4,219.0 181.4,218.5 189.3,218.0 197.2,217.6 205.2,217.1 213.2,216.6 221.1,216.1 229.0,215.7 237.0,215.2 245.0,214.7 252.9,214.2 260.9,213.7 268.8,213.2 276.8,212.7 284.7,212.2 292.6,211.7 300.6,211.1 308.5,210.6 316.5,210.1 324.5,209.6 332.4,209.0 340.3,208.5 348.3,208.0 356.2,207.4 364.2,206.9 372.2,206.3 380.1,205.8 388.1,205.2 396.0,204.6" fill="none" stroke="#0E6B6E" stroke-width="2.6" stroke-dasharray="6 3"/>
+  <polygon points="396.0,204.6 403.9,201.7 411.9,198.8 419.8,195.8 427.8,192.9 435.8,189.9 443.7,186.9 451.7,184.0 459.6,181.0 467.6,178.0 475.5,175.1 483.4,172.1 491.4,169.1 499.3,166.1 507.3,163.1 515.2,160.1 523.2,157.1 531.2,154.1 539.1,151.1 547.0,148.1 555.0,145.1 563.0,142.1 570.9,139.1 578.8,136.0 586.8,133.0 594.8,130.0 602.7,127.0 610.6,123.9 618.6,120.9 626.6,117.8 634.5,114.8 642.4,111.7 650.4,108.7 658.4,105.6 666.3,102.5 674.2,99.5 682.2,96.4 690.1,93.3 698.1,90.3 706.1,87.2 714.0,84.1 714.0,184.1 706.1,184.7 698.1,185.3 690.1,185.8 682.2,186.4 674.2,187.0 666.3,187.5 658.4,188.1 650.4,188.7 642.4,189.2 634.5,189.8 626.6,190.3 618.6,190.9 610.6,191.4 602.7,192.0 594.8,192.5 586.8,193.0 578.8,193.5 570.9,194.1 563.0,194.6 555.0,195.1 547.0,195.6 539.1,196.1 531.2,196.6 523.2,197.1 515.2,197.6 507.3,198.1 499.3,198.6 491.4,199.1 483.4,199.6 475.5,200.1 467.6,200.5 459.6,201.0 451.7,201.5 443.7,201.9 435.8,202.4 427.8,202.9 419.8,203.3 411.9,203.8 403.9,204.2 396.0,204.6" fill="#F4DFC8" opacity="0.58"/>
+  <polyline points="396.0,204.6 403.9,201.7 411.9,198.8 419.8,195.8 427.8,192.9 435.8,189.9 443.7,186.9 451.7,184.0 459.6,181.0 467.6,178.0 475.5,175.1 483.4,172.1 491.4,169.1 499.3,166.1 507.3,163.1 515.2,160.1 523.2,157.1 531.2,154.1 539.1,151.1 547.0,148.1 555.0,145.1 563.0,142.1 570.9,139.1 578.8,136.0 586.8,133.0 594.8,130.0 602.7,127.0 610.6,123.9 618.6,120.9 626.6,117.8 634.5,114.8 642.4,111.7 650.4,108.7 658.4,105.6 666.3,102.5 674.2,99.5 682.2,96.4 690.1,93.3 698.1,90.3 706.1,87.2 714.0,84.1" fill="none" stroke="#B56A1C" stroke-width="2.6"/>
+  <polyline points="396.0,204.6 403.9,204.2 411.9,203.8 419.8,203.3 427.8,202.9 435.8,202.4 443.7,201.9 451.7,201.5 459.6,201.0 467.6,200.5 475.5,200.1 483.4,199.6 491.4,199.1 499.3,198.6 507.3,198.1 515.2,197.6 523.2,197.1 531.2,196.6 539.1,196.1 547.0,195.6 555.0,195.1 563.0,194.6 570.9,194.1 578.8,193.5 586.8,193.0 594.8,192.5 602.7,192.0 610.6,191.4 618.6,190.9 626.6,190.3 634.5,189.8 642.4,189.2 650.4,188.7 658.4,188.1 666.3,187.5 674.2,187.0 682.2,186.4 690.1,185.8 698.1,185.3 706.1,184.7 714.0,184.1" fill="none" stroke="#0E6B6E" stroke-width="2.6" stroke-dasharray="6 3"/>
+  <line x1="396.0" y1="104.6" x2="396.0" y2="204.6" stroke="#9E2A2B" stroke-width="1.8" stroke-dasharray="3 2"/>
+  <text x="402.0" y="157.6" class="small mono halo c-crimson" font-weight="700">쿠폰 지급 낙차 −400만 원</text>
+  <line x1="157.5" y1="194.9" x2="157.5" y2="219.9" stroke="#162A45" stroke-width="2.2"/>
+  <circle cx="157.5" cy="194.9" r="4.2" fill="#B56A1C" stroke="#FFFFFF" stroke-width="1.2"/>
+  <circle cx="157.5" cy="219.9" r="4.2" fill="#0E6B6E" stroke="#FFFFFF" stroke-width="1.2"/>
+  <rect x="139.5" y="72" width="212" height="48" rx="4" fill="#FFFFFF" stroke="#162A45" stroke-width="1.1"/>
+  <text x="147.5" y="87" class="small c-navy" font-weight="700">2027-04-15 (경과 90/360)</text>
+  <text x="147.5" y="101" class="small mono c-amber">Dirty: 96,844,614.42원</text>
+  <text x="147.5" y="114" class="small mono c-teal">Clean: 95,844,614.42 (AI 100만)</text>
+  <line x1="78" y1="304" x2="104" y2="304" stroke="#B56A1C" stroke-width="2.6"/><text x="110" y="308" class="small">Dirty Price (결제 대금)</text>
+  <line x1="250" y1="304" x2="276" y2="304" stroke="#0E6B6E" stroke-width="2.6" stroke-dasharray="6 3"/><text x="282" y="308" class="small">Clean Price (호가 기준)</text>
+  <rect x="424" y="295" width="13" height="11" fill="#F4DFC8" stroke="#B56A1C"/><text x="442" y="308" class="small">경과이자 AI = Dirty − Clean</text>
+</svg>
+<figcaption><strong>그림 4.4</strong> 쿠폰 주기 내 Dirty Price(톱니바퀴), Clean Price 및 경과이자(AI) 추이. 쿠폰 지급일에 Dirty Price가 쿠폰액만큼 급락하는 톱니바퀴 현상이 발생하지만 Clean Price는 연속적으로 움직인다.</figcaption>
+</figure>
+<p>그림 4.4처럼 금리가 5%로 전혀 변하지 않아도 <strong>Dirty Price(결제 대금)</strong>는 시간이 갈수록 경과이자가 쌓여 올라가다가 쿠폰 지급일 순간에 쿠폰액(<code>4,000,000원</code>)만큼 뚝 떨어지는 <strong>톱니바퀴(Sawtooth) 궤적</strong>을 그린다. 만약 시장이 Dirty Price로 호가한다면 거래자들은 가격 변동이 금리 변화 때문인지 단순히 날짜가 지나서인지 한눈에 구분하기 어렵다. 따라서 시장은 시간 경과에 따른 기계적 이자 누적을 제거한 <strong>Clean Price(호가 가격)</strong>로 거래 가격을 소통하고, 실제 결제 시점에는 경과이자를 합산한 <strong>Dirty Price</strong>로 자금을 수수한다.</p>
+<div class="callout core"><span class="callout-title">핵심 정리 · Dirty Price의 시간 경과 효과 분해 (양의 YTM vs 음의 YTM)</span><p>일정한 YTM 하에서 시간이 흐를 때 발생하는 <strong>Dirty Price 변화</strong>와 계약상 <strong>경과이자(AI) 누적</strong>은 서로 다른 메커니즘이며, 그 차이가 <strong>Clean Price 변화(만기 수렴, Pull-to-Par)</strong>다.</p><ul><li><strong>기준 할인채 (<code>YTM = +5%</code>, <code>2027-01-15 → 04-15</code>)</strong>: 시간 경과에 따른 Dirty Price 총 변화 <strong><code>+1,174,091.09원</code></strong>(<code>95,670,523.33 → 96,844,614.42원</code>, <code>P_0 × (1.05<sup>0.25</sup> − 1)</code>) = 계약 경과이자 <strong><code>+1,000,000.00원</code></strong> + Clean Price 만기 수렴 상승 <strong><code>+174,091.09원</code></strong>(<code>95,670,523.33 → 95,844,614.42원</code>).</li><li><strong>음의 금리 할증채 (<code>YTM = −1%</code>, 동일 기간)</strong>: <code>P_0 = 125,767,856.41원</code>에 <code>0.99<sup>0.25</sup></code>를 곱하므로 <strong>Dirty Price는 오히려 <code>−315,605.64원</code> 하락</strong>(<code>125,452,250.77원</code>)한다. 그럼에도 계약 쿠폰은 연 4%이므로 <strong>경과이자(AI)는 동일하게 <code>+1,000,000.00원</code> 증가</strong>하고, 결과적으로 <strong>Clean Price는 <code>−1,315,605.64원</code> 하락</strong>(<code>124,452,250.77원</code>)하며 액면(1억 원) 방향으로 수렴한다. Clean과 Dirty의 차이는 어떤 금리에서도 평가 손실이 아닌 경과이자(<code>AI</code>)다.</li></ul></div>
+<h2><span class="sec-num">4.8</span>채권 유형 및 지급 주기별 평가: 무이표채·반기 이표채·분할상환채</h2>
+<p>다음 비교는 <strong>동일한 최초 기준 원금(<code>100,000,000원</code>), 동일한 만기(<code>5년</code>), 동일한 유효 연 할인율(<code>5%</code>, <code>2027-01-15</code> 기준), 그리고 표면금리 <code>4%</code>(무이표채는 <code>0%</code>) 및 각 유형의 약정 지급 일정·현금흐름 가정</strong> 하에서 수행한다. 기준 원금, 금리 관계(할인채 vs 할증채) 또는 지급 일정 가정이 바뀌면 가격 순위 역시 달라진다.</p>
+<h3>1) 무이표채 / 할인채 (Zero-Coupon Bond)</h3>
+<p>중간 쿠폰 없이 만기 <code>T</code>에 액면 <code>F</code>만 일시 상환하므로 식 (4.8)로 평가한다.</p>
+<div class="eq-block"><div class="eq-content"><math display="block"><mrow><msub><mi>P</mi><mtext>zero</mtext></msub><mo>=</mo><mi>F</mi><mo>·</mo><mi mathvariant="normal">DF</mi><mrow><mo stretchy="false">(</mo><mrow><mn>0</mn><mo>,</mo><mi>T</mi></mrow><mo stretchy="false">)</mo></mrow><mo>=</mo><mi>F</mi><mo>·</mo><msup><mrow><mo stretchy="false">(</mo><mrow><mn>1</mn><mo>+</mo><mi>r</mi></mrow><mo stretchy="false">)</mo></mrow><mrow><mo>−</mo><mi>T</mi></mrow></msup></mrow></math></div><div class="eq-num">(4.8)</div></div>
+<ul><li>기준 사례 (<code>F = 1억 원</code>, <code>T = 5년</code>, <code>r = 5%</code>): <code>100,000,000 × 1.05<sup>-5</sup> =</code> <strong><code>78,352,616.65원</code></strong> (연 이표채의 원금 PV와 정확히 동일).</li></ul>
+<h3>2) 반기 지급 이표채 (Semiannual Coupon Bond) — 등가 금리 환산 필수</h3>
+<p>연 쿠폰 <code>4%</code>를 연 2회 반기 지급하면 매 0.5년마다 <code>2,000,000원</code>씩 총 <code>10회</code> 지급되고 마지막 10회차에 원금 <code>1억 원</code>이 합산(<code>1억 200만 원</code>)된다. 이때 <strong>유효 연율 <code>5%</code>와 경제적으로 동일한 반기 유효 기간율</strong>은 <code>q<sub>2</sub> = √1.05 − 1 = 2.46950766%</code>다.</p>
+<ul><li><strong>정확한 반기채 평가 (<code>q<sub>2</sub> = 2.46950766%</code>)</strong>: 쿠폰 PV <code>17,531,740.20원</code> + 원금 PV <code>78,352,616.65원</code> = <strong><code>95,884,356.85원</code></strong></li><li><strong>기준채 대비 차이</strong>: <strong><code>+213,833.52원</code></strong>. 연간 쿠폰 400만 원 중 절반(200만 원)을 매번 6개월씩 더 일찍 수취하므로 쿠폰 현재가치가 높아진다(만기 원금 PV는 동일).</li><li><strong>흔한 실무 오류 비교</strong>: 유효 연율 <code>5%</code>를 반기 평가에 적용하면서 <code>q<sub>2</sub></code> 대신 <strong>단순 2등분 명목 반기율 <code>2.5%</code></strong>를 잘못 대입하면 가격이 <code>95,623,968.03원</code>으로 산출되어 <strong><code>−260,388.81원</code>의 과소평가 오류</strong>가 발생한다.</li></ul>
+<h3>3) 분할상환채 (Amortizing Bond)</h3>
+<p>매년 원금 <code>20,000,000원</code>씩 5년간 균등 상환하고, 쿠폰은 <strong>직전 기말 잔존 원금(<code>Nᵢ₋₁</code>)의 <code>4%</code></strong>로 지급하는 교육 참고자료 M02/M04 분할상환채를 평가해 보자.</p>
+<table class="compact-table">
+  <thead><tr><th class="num">지급 연도</th><th class="num">기초 원금 (백만)</th><th class="num">쿠폰 <code>C_i</code> (백만)</th><th class="num">원금 상환 <code>R<sub>i</sub></code> (백만)</th><th class="num">총 지급 <code>CF<sub>i</sub></code> (원)</th><th class="num">DF (5%)</th><th class="num">현재가치 <code>PV<sub>i</sub></code> (원)</th></tr></thead>
+  <tbody>
+    <tr><td class="num">1</td><td class="num">100</td><td class="num">4.0</td><td class="num">20</td><td class="num">24,000,000</td><td class="num"><code>0.9523809524</code></td><td class="num">22,857,142.86</td></tr>
+    <tr><td class="num">2</td><td class="num">80</td><td class="num">3.2</td><td class="num">20</td><td class="num">23,200,000</td><td class="num"><code>0.9070294785</code></td><td class="num">21,043,083.90</td></tr>
+    <tr><td class="num">3</td><td class="num">60</td><td class="num">2.4</td><td class="num">20</td><td class="num">22,400,000</td><td class="num"><code>0.8638375985</code></td><td class="num">19,349,962.21</td></tr>
+    <tr><td class="num">4</td><td class="num">40</td><td class="num">1.6</td><td class="num">20</td><td class="num">21,600,000</td><td class="num"><code>0.8227024748</code></td><td class="num">17,770,373.46</td></tr>
+    <tr><td class="num">5</td><td class="num">20</td><td class="num">0.8</td><td class="num">20</td><td class="num">20,800,000</td><td class="num"><code>0.7835261665</code></td><td class="num">16,297,344.26</td></tr>
+    <tr class="total-row"><td class="num"><strong>합계</strong></td><td class="num"><strong>종료 잔액 0</strong></td><td class="num"><strong>12.0</strong></td><td class="num"><strong>100</strong></td><td class="num"><strong>112,000,000</strong></td><td class="num">—</td><td class="num"><strong>97,317,906.68</strong></td></tr>
+  </tbody>
+</table>
+<ul><li><strong>구성 분해</strong>: 쿠폰 PV <code>10,728,373.27원</code> + 원금 PV <code>86,589,533.41원</code> = <strong><code>97,317,906.68원</code></strong> (기준채 대비 <strong><code>+1,647,383.35원</code></strong>). 잔존 원금이 줄어 총 명목 쿠폰은 2,000만 원에서 1,200만 원으로 감소하지만, 시장 금리(5%)보다 낮은 쿠폰(4%)을 주는 원금을 조기에 회수함으로써 발생하는 원금 PV 증가(<code>+8,236,916.76원</code>)가 쿠폰 PV 감소(<code>−6,589,533.41원</code>)를 크게 상회한다.</li><li><strong>비교 조건 의존성 (할증채 반전 사례)</strong>: 위 우위는 <strong>할인채(<code>c = 4% &lt; YTM = 5%</code>) 가정</strong>에 의존한다. 만약 시장 금리가 <code>YTM = 3%</code>인 <strong>할증채(<code>c &gt; y</code>)</strong> 조건이라면 높은 쿠폰(4%)을 주는 원금을 조기에 상환받는 것이 불리해져, 분할상환채(<code>102,801,952.09원</code>)가 연 이표채(<code>104,579,707.19원</code>)보다 <strong><code>−1,777,755.10원</code> 더 낮게</strong> 평가된다.</li><li><strong>호가 기준 원금 주의</strong>: 분할상환채를 액면 100당 호가로 표시할 때는 분모 <code>Principal_basis</code>가 <strong>최초 액면(original face)</strong>인지 <strong>현재 잔존 원금(current/remaining face)</strong>인지 반드시 명시해야 한다.</li></ul>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" role="img" aria-labelledby="t d">
+  <title id="t">채권 유형별 현재가치 구성 비교</title>
+  <desc id="d">무이표채, 연 이표채, 반기 이표채, 분할상환채의 원금 PV와 쿠폰 PV 비교</desc>
+  <defs>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#162A45"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0E6B6E"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#B56A1C"/>
+    </marker>
+    <pattern id="hatch-slate" width="6" height="6" patternTransform="rotate(-45 0 0)" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#E3EBF2"/>
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#3A5A78" stroke-width="1.2"/>
+    </pattern>
+    <pattern id="hatch-amber" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#F4DFC8"/>
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B56A1C" stroke-width="1.3"/>
+    </pattern>
+  </defs>
+  <style>
+    text { font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #162A45; }
+    .mono { font-family: 'DejaVu Sans Mono', Consolas, monospace; }
+    .title { font-size: 14.5px; font-weight: 700; fill: #162A45; }
+    .sub { font-size: 11px; fill: #5A6B7B; }
+    .axis { font-size: 10.5px; fill: #5A6B7B; }
+    .label { font-size: 11.2px; font-weight: 600; }
+    .small { font-size: 10.2px; fill: #5A6B7B; }
+    .inv { fill: #FFFFFF !important; }
+    .c-teal { fill: #0E6B6E !important; }
+    .c-amber { fill: #B56A1C !important; }
+    .c-crimson { fill: #9E2A2B !important; }
+    .c-slate { fill: #3A5A78 !important; }
+    .c-navy { fill: #162A45 !important; }
+    .halo { paint-order: stroke; stroke: #FAFBFD; stroke-width: 4.5px; stroke-linejoin: round; }
+  </style>
+  <rect x="0.5" y="0.5" width="759" height="299" rx="6" fill="#FAFBFD" stroke="#DCE4EC"/>
+  <text x="24" y="27" class="title">그림 4.5 채권 유형별 현재가치 구성 비교 (액면 1억 원, 만기 5년, 유효 연 5%)</text>
+  <text x="24" y="44" class="sub">동일 기준 원금·할인채(쿠폰 4% &lt; 유효 연 5%)·약정 지급 일정 가정 기준 (할증채 YTM 3%에서는 분할상환채가 연 이표채보다 낮음)</text>
+  <text x="148" y="88" text-anchor="end" class="small c-navy" font-weight="700">무이표채 (할인채)</text>
+  <text x="148" y="102" text-anchor="end" class="small">쿠폰 없음 · 만기 1억 일시상환</text>
+  <rect x="158" y="76" width="291.0" height="24" rx="3" fill="#162A45"/>
+  <text x="303.5" y="92" text-anchor="middle" class="small mono inv" font-weight="700">원금 PV 78.35M</text>
+  <text x="457.0" y="92" class="small mono c-navy" font-weight="700">78,352,616.65원</text>
+  <text x="148" y="136" text-anchor="end" class="small c-navy" font-weight="700">연 이표채 (기준채)</text>
+  <text x="148" y="150" text-anchor="end" class="small">연 400만 · 만기 1억</text>
+  <rect x="158" y="124" width="291.0" height="24" rx="3" fill="#162A45"/>
+  <rect x="449.0" y="124" width="64.3" height="24" rx="3" fill="#0E6B6E"/>
+  <text x="303.5" y="140" text-anchor="middle" class="small mono inv" font-weight="700">원금 PV 78.35M</text>
+  <text x="481.2" y="140" text-anchor="middle" class="small mono inv" font-weight="700">17.32M</text>
+  <text x="521.3" y="140" class="small mono c-navy" font-weight="700">95,670,523.33원</text>
+  <text x="148" y="184" text-anchor="end" class="small c-navy" font-weight="700">반기 이표채 (등가 EAR)</text>
+  <text x="148" y="198" text-anchor="end" class="small">반기 200만 (기준 대비 +21.4만)</text>
+  <rect x="158" y="172" width="291.0" height="24" rx="3" fill="#162A45"/>
+  <rect x="449.0" y="172" width="65.1" height="24" rx="3" fill="#0E6B6E"/>
+  <text x="303.5" y="188" text-anchor="middle" class="small mono inv" font-weight="700">원금 PV 78.35M</text>
+  <text x="481.6" y="188" text-anchor="middle" class="small mono inv" font-weight="700">17.53M</text>
+  <text x="522.1" y="188" class="small mono c-navy" font-weight="700">95,884,356.85원</text>
+  <text x="148" y="232" text-anchor="end" class="small c-navy" font-weight="700">분할상환채 (균등 원금)</text>
+  <text x="148" y="246" text-anchor="end" class="small">매년 원금 2,000만 (+164.7만)</text>
+  <rect x="158" y="220" width="321.6" height="24" rx="3" fill="#162A45"/>
+  <rect x="479.6" y="220" width="39.8" height="24" rx="3" fill="#0E6B6E"/>
+  <text x="318.8" y="236" text-anchor="middle" class="small mono inv" font-weight="700">원금 PV 86.59M</text>
+  <text x="527.5" y="236" class="small mono c-navy" font-weight="700">97,317,906.68원</text>
+  <rect x="158" y="268" width="12" height="11" fill="#162A45"/><text x="175" y="277" class="small">원금 현재가치 (Principal PV)</text>
+  <rect x="345" y="268" width="12" height="11" fill="#0E6B6E"/><text x="362" y="277" class="small">쿠폰 현재가치 (Coupon PV)</text>
+</svg>
+<figcaption><strong>그림 4.5</strong> 채권 유형별 현재가치 구성 비교. 동일한 유효 연 5%에서도 현금흐름의 조기 회수 효과로 인해 무이표채 &lt; 연 이표채 &lt; 반기 이표채 &lt; 분할상환채 순으로 가격이 높아진다.</figcaption>
+</figure>
+<h2><span class="sec-num">4.9</span>금융 전산 평가 데이터, 정밀도·반올림 규약 및 결과 대사</h2>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 286" width="760" height="286" role="img" aria-labelledby="t d">
+  <title id="t">금융 전산 채권 평가 4대 오류 및 대사 포인트</title>
+  <desc id="d">경과이자 중복 가산, 반기율 단순 분할, Day Count 혼용, 경계·원금 기준 오류 차단 및 4대 대사 항등식</desc>
+  <defs>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#162A45"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0E6B6E"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#B56A1C"/>
+    </marker>
+    <pattern id="hatch-slate" width="6" height="6" patternTransform="rotate(-45 0 0)" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#E3EBF2"/>
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#3A5A78" stroke-width="1.2"/>
+    </pattern>
+    <pattern id="hatch-amber" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#F4DFC8"/>
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B56A1C" stroke-width="1.3"/>
+    </pattern>
+  </defs>
+  <style>
+    text { font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #162A45; }
+    .mono { font-family: 'DejaVu Sans Mono', Consolas, monospace; }
+    .title { font-size: 14.5px; font-weight: 700; fill: #162A45; }
+    .sub { font-size: 11px; fill: #5A6B7B; }
+    .axis { font-size: 10.5px; fill: #5A6B7B; }
+    .label { font-size: 11.2px; font-weight: 600; }
+    .small { font-size: 10.2px; fill: #5A6B7B; }
+    .inv { fill: #FFFFFF !important; }
+    .c-teal { fill: #0E6B6E !important; }
+    .c-amber { fill: #B56A1C !important; }
+    .c-crimson { fill: #9E2A2B !important; }
+    .c-slate { fill: #3A5A78 !important; }
+    .c-navy { fill: #162A45 !important; }
+    .halo { paint-order: stroke; stroke: #FAFBFD; stroke-width: 4.5px; stroke-linejoin: round; }
+  </style>
+  <rect x="0.5" y="0.5" width="759" height="285" rx="6" fill="#FAFBFD" stroke="#DCE4EC"/>
+  <text x="24" y="27" class="title">그림 4.6 금융 전산 채권 평가 대사(Reconciliation) 및 4대 대표 오류 차단 포인트</text>
+  <text x="24" y="44" class="sub">원장·평가·리스크 시스템 간 불일치를 예방하기 위한 입력 검증, 규약 통제 및 출력 대사 체크포인트</text>
+  <rect x="24" y="64" width="166" height="114" rx="6" fill="#FCECEC" stroke="#9E2A2B" stroke-width="1.4"/>
+  <rect x="24" y="64" width="166" height="25" rx="6" fill="#9E2A2B"/>
+  <text x="107.0" y="81" text-anchor="middle" class="small inv" font-weight="700">오류 1 · AI 중복 가산</text>
+  <text x="33" y="112" class="small">Dirty 반환 엔진 결과에</text>
+  <text x="33" y="134" class="small">AI를 다시 더하는 사고</text>
+  <text x="33" y="156" class="small">→ Clean/Dirty 플래그 필수</text>
+  <rect x="206" y="64" width="166" height="114" rx="6" fill="#FDF3E7" stroke="#B56A1C" stroke-width="1.4"/>
+  <rect x="206" y="64" width="166" height="25" rx="6" fill="#B56A1C"/>
+  <text x="289.0" y="81" text-anchor="middle" class="small inv" font-weight="700">오류 2 · 반기율 단순 분할</text>
+  <text x="215" y="112" class="small">유효 연 5%에 2.5% 대입</text>
+  <text x="215" y="134" class="small">→ −26.0만 원 과소평가</text>
+  <text x="215" y="156" class="small">→ q₂ = √1.05 − 1 적용</text>
+  <rect x="388" y="64" width="166" height="114" rx="6" fill="#E9F4F4" stroke="#0E6B6E" stroke-width="1.4"/>
+  <rect x="388" y="64" width="166" height="25" rx="6" fill="#0E6B6E"/>
+  <text x="471.0" y="81" text-anchor="middle" class="small inv" font-weight="700">오류 3 · Day Count 혼용</text>
+  <text x="397" y="112" class="small">90일 경과이자: 30E/360</text>
+  <text x="397" y="134" class="small">100만 vs ACT/365F 98.6만</text>
+  <text x="397" y="156" class="small">→ 발생·할인 연분수 분리</text>
+  <rect x="570" y="64" width="166" height="114" rx="6" fill="#EDF2F7" stroke="#162A45" stroke-width="1.4"/>
+  <rect x="570" y="64" width="166" height="25" rx="6" fill="#162A45"/>
+  <text x="653.0" y="81" text-anchor="middle" class="small inv" font-weight="700">오류 4 · 경계·원금 기준</text>
+  <text x="579" y="112" class="small">j=0 시 연금식 0/0 예외</text>
+  <text x="579" y="134" class="small">분할상환 호가 원금 혼동</text>
+  <text x="579" y="156" class="small">→ 직접 합산·잔액 대사</text>
+  <rect x="24" y="196" width="712" height="74" rx="5" fill="#FFFFFF" stroke="#162A45" stroke-width="1.2"/>
+  <text x="38" y="216" class="label c-navy">필수 전산 대사 항등식 (Reconciliation Invariants)</text>
+  <text x="38" y="238" class="small mono c-teal" font-weight="700">① 원금 상환 합계 = 최초 액면, 종료 잔액 = 0          ② Clean Price + 경과이자(AI) = Dirty Price</text>
+  <text x="38" y="257" class="small mono c-teal" font-weight="700">③ 정규 이표채 연금현가식 = 지급별 직접 합산          ④ 쿠폰일 사이 Dirty(t) = P₀ × (1 + y)^α</text>
+</svg>
+<figcaption><strong>그림 4.6</strong> 금융 전산 채권 평가 대사 및 4대 대표 오류 차단 포인트. AI 중복 가산, 반기율 단순 분할, Day Count 혼용, 경계·원금 기준 오류를 구조적으로 차단해야 한다.</figcaption>
+</figure>
+<h3>1) 금융 변수별 정의역 vs UI 입력 범위 (일괄 차단 금지 원칙)</h3>
+<p>금융 전산 입력 검증에서는 <strong>모든 변수에 동일한 “양수·정수” 규칙을 일괄 적용해서는 안 된다.</strong> 변수별 수학적 정의역과 업무 허용 범위를 분리 설계해야 한다.</p>
+<table class="compact-table">
+  <thead><tr><th>변수</th><th>수학적 정의역</th><th>허용해야 할 정상 실무 입력 예시</th><th>차단해야 할 비정상 입력</th></tr></thead>
+  <tbody>
+    <tr><td><strong>할인율 / YTM (<code>y</code>)</strong></td><td><code>1 + y &gt; 0</code> (<code>y &gt; −1</code>)</td><td><strong>음의 금리(<code>−1%</code>)</strong>, <code>0%</code>, <strong>소수 금리(<code>4.75%</code>, <code>2.4695%</code>)</strong></td><td><code>y &lt;= −100%</code>, <code>NaN</code>, 단위 미명시</td></tr>
+    <tr><td><strong>현금흐름 (<code>CF<sub>i</sub></code>)</strong></td><td>실수(부호 허용)</td><td>수취(<code>+</code>), <strong>매입 대금·지급(<code>−</code>)</strong>, 소수 금액</td><td>통화 불일치, 기준일 이전 만료 지급 포함</td></tr>
+    <tr><td><strong>표면금리 (<code>c</code>)</strong></td><td><code>c &gt;= 0</code> (특수 계약 제외)</td><td><code>0%</code>(무이표채), <strong>소수 쿠폰(<code>3.875%</code>)</strong></td><td>음수 쿠폰(일반 고정채), 단위 혼동(<code>4</code> vs <code>0.04</code>)</td></tr>
+    <tr><td><strong>기간·잔존 만기 (<code>w</code>, <code>t</code>)</strong></td><td><code>t &gt; 0</code>, <code>0 &lt; w &lt;= 1</code></td><td><strong>분수기간(<code>0.75년</code>, <code>4.75년</code>)</strong>, 정수 연수</td><td>만기일 ≤ 평가일(만기 경과 채권)</td></tr>
+  </tbody>
+</table>
+<h3>2) 금융 업무별 정밀도, 오차 지표 및 통화별 반올림·대사 규약</h3>
+<p>채권 평가에서는 모든 출력을 하나의 오차 기준이나 반올림 규칙으로 통일할 수 없으며, <strong>오차 지표(절대오차 vs 상대오차)</strong>와 <strong>업무·통화별 대사 허용차</strong>를 분리 관리한다.</p>
+<ul><li><strong>내부 평가 엔진 (절대오차 vs 상대오차)</strong>: 쿠폰 할인, 분수 지수(<code>1.05<sup>-0.75</sup></code>), 반기 등가율(<code>√1.05 − 1</code>) 계산은 중간 반올림 없이 <code>IEEE-754 binary64</code> 또는 고정밀 <code>Decimal</code>로 수행한다. 검증 시 액면 규모(1억 원 vs 1조 원)에 따라 절대오차(<code>|x̂ − x|</code>) 기준이 달라지므로, <strong>무차원 값(DF·YTM)은 절대오차(예: <code>1e-10</code>)</strong>, <strong>금액은 상대오차(예: <code>1e-12</code>)와 통화 단위 절대오차</strong>를 함께 통제한다.</li><li><strong>경과이자(<code>AI</code>) 및 결제 대금(<code>Dirty Price</code>)</strong>: 통화 최소 결제 단위(KRW 원 단위 절사/반올림 또는 소수 2자리, USD·EUR 센트 <code>0.01</code>, JPY 엔 정수 단위)와 거래소·예탁결제원 결제 규약에 따라 최종 단계에서만 반올림한다.</li><li><strong>시장 호가(<code>Clean Quote</code>)</strong>: 액면 100(또는 KRW 10,000)당 소수점 2~4자리(또는 8자리 내부 표시) 등 시장 호가 단위를 따른다.</li><li><strong>회계·리스크 대사 허용차</strong>: 개별 지급 행의 표시값 합계(<code>95,670,523.32원</code>)와 내부 원시 합계 표시값(<code>95,670,523.33원</code>) 간 <code>0.01원</code> 같은 반올림 잔차는 오류로 숨기지 말고 통화 단위별 대사 허용차(예: KRW 1원/0.01원, USD 0.01달러)와 별도 주석으로 관리한다.</li></ul>
+<h3>3) 실무 4대 전산 오류 및 필수 대사 항등식</h3>
+<ol><li><strong>경과이자(<code>AI</code>) 중복 가산</strong>: 평가 엔진이 이미 <code>Dirty Price</code>를 반환하는데 하위 결제·보고 모듈이 <code>AI</code>를 한 번 더 더하는 사고 → 출력 필드에 <code>price_type = DIRTY | CLEAN</code> 명시 필수.</li><li><strong>반기율 단순 2등분</strong>: 유효 연율 <code>5%</code>를 <code>2.5%</code>로 나누어 적용(<code>−260,388.81원</code> 오차) → 복리 규약(<code>EFFECTIVE_ANNUAL</code> vs <code>NOMINAL_SEMIANNUAL</code>) 명시 및 환산 함수 분리.</li><li><strong>Day Count 규약 혼용</strong>: <code>2027-01-15 ~ 04-15</code> 90일 경과이자에서 <code>30E/360</code>(<code>1,000,000원</code>)과 <code>ACT/365F</code>(<code>986,301.37원</code>) 혼용 → 발생 연분수와 할인 연분수 규약을 계약 테이블에 각각 저장.</li><li><strong><code>j = 0</code> 연금식 예외 및 분할상환 원금 기준 혼동</strong>: <code>j = 0</code>에서 <code>0/0</code> NaN 발생 차단, 분할상환채 호가 기준 원금(최초 액면 vs 잔존 원금) 명시.</li></ol>
+<p><strong>필수 대사 항등식 4종</strong>: ① <code>Σ R<sub>i</sub> = F</code> 및 종료 잔액 <code>N_n = 0</code>, ② <code>P_clean + AI = P_dirty</code>, ③ 정규 이표채 연금현가식(4.3) = 지급별 직접 합산(4.2), ④ 쿠폰일 사이 <code>P_dirty(t) = P_dirty(0) × (1 + y)^α</code>(동일 단일 YTM·정규 분수기간 규약).</p>
+<h2><span class="sec-num">4.10</span>종합 계산 사례</h2>
+<h3>사례 1 · 교육 참고자료 기준채 YTM 수준별 가격 종합표 (<code>2027-01-15</code>, 쿠폰 직후)</h3>
+<table class="compact-table">
+  <thead><tr><th class="num">연 유효 YTM</th><th class="num">쿠폰 PV 합계 (원)</th><th class="num">원금 PV (원)</th><th class="num">총 평가액 (원)</th><th class="num">액면 100당 호가</th><th>상태</th></tr></thead>
+  <tbody>
+    <tr><td class="num"><code>−1.0%</code></td><td class="num">20,614,285.13</td><td class="num">105,153,571.28</td><td class="num"><code>125,767,856.41</code></td><td class="num"><code>125.76785641</code></td><td>음금리 (<code>DF &gt; 1</code>, 미할인 합 초과)</td></tr>
+    <tr><td class="num"><code>0.0%</code></td><td class="num">20,000,000.00</td><td class="num">100,000,000.00</td><td class="num"><code>120,000,000.00</code></td><td class="num"><code>120.00000000</code></td><td>영 금리 (미할인 총 지급액)</td></tr>
+    <tr><td class="num"><code>3.0%</code></td><td class="num">18,318,828.75</td><td class="num">86,260,878.44</td><td class="num"><code>104,579,707.19</code></td><td class="num"><code>104.57970719</code></td><td>할증채 (Premium)</td></tr>
+    <tr><td class="num"><code>4.0%</code></td><td class="num">17,807,289.32</td><td class="num">82,192,710.68</td><td class="num"><code>100,000,000.00</code></td><td class="num"><code>100.00000000</code></td><td>액면채 (Par)</td></tr>
+    <tr><td class="num"><strong>5.0% (기준)</strong></td><td class="num"><strong>17,317,906.68</strong></td><td class="num"><strong>78,352,616.65</strong></td><td class="num"><strong><code>95,670,523.33</code></strong></td><td class="num"><strong><code>95.67052333</code></strong></td><td><strong>할인채 (Discount)</strong></td></tr>
+    <tr><td class="num"><code>6.0%</code></td><td class="num">16,849,455.14</td><td class="num">74,725,817.29</td><td class="num"><code>91,575,272.43</code></td><td class="num"><code>91.57527243</code></td><td>할인 확대</td></tr>
+  </tbody>
+</table>
+<h3>사례 2 · 채권 유형·평가일·할인 규약별 종합 비교표 (동일 유효 연 5% 기준)</h3>
+<table class="compact-table">
+  <thead><tr><th>사례 구분</th><th class="num">쿠폰 PV (원)</th><th class="num">원금 PV (원)</th><th class="num">Dirty Price (원)</th><th class="num">AI (원)</th><th class="num">Clean Price (원)</th><th class="num">기준 대비 차이 (원)</th></tr></thead>
+  <tbody>
+    <tr><td><strong>연 이표채 기준 (<code>1/15</code>)</strong></td><td class="num"><strong>17,317,906.68</strong></td><td class="num"><strong>78,352,616.65</strong></td><td class="num"><strong>95,670,523.33</strong></td><td class="num"><strong>0.00</strong></td><td class="num"><strong>95,670,523.33</strong></td><td class="num"><strong>0.00</strong></td></tr>
+    <tr><td>상승 Spot 커브 (<code>3~5%</code>)</td><td class="num">17,661,873.42</td><td class="num">78,352,616.65</td><td class="num">96,014,490.07</td><td class="num">0.00</td><td class="num">96,014,490.07</td><td class="num"><code>+343,966.74</code></td></tr>
+    <tr><td>쿠폰일 사이 (<code>4/15</code>, <code>30E/360</code>)</td><td class="num">17,530,432.68</td><td class="num">79,314,181.74</td><td class="num">96,844,614.42</td><td class="num">1,000,000.00</td><td class="num">95,844,614.42</td><td class="num">Dirty <code>+1,174,091.09</code></td></tr>
+    <tr><td>무이표채 (할인채)</td><td class="num">0.00</td><td class="num">78,352,616.65</td><td class="num">78,352,616.65</td><td class="num">0.00</td><td class="num">78,352,616.65</td><td class="num"><code>−17,317,906.68</code></td></tr>
+    <tr><td>반기 이표채 (<code>q<sub>2</sub> = 2.4695%</code>)</td><td class="num">17,531,740.20</td><td class="num">78,352,616.65</td><td class="num">95,884,356.85</td><td class="num">0.00</td><td class="num">95,884,356.85</td><td class="num"><code>+213,833.52</code></td></tr>
+    <tr><td>분할상환채 (연 2,000만 상환)</td><td class="num">10,728,373.27</td><td class="num">86,589,533.41</td><td class="num">97,317,906.68</td><td class="num">0.00</td><td class="num">97,317,906.68</td><td class="num"><code>+1,647,383.35</code></td></tr>
+  </tbody>
+</table>
+<div class="example-box"><div class="example-header">사례 3 · 전산 평가 오류 4종 정량 진단</div><div class="example-body"><p><strong>① AI 중복 가산</strong>: <code>2027-04-15</code> Dirty(<code>96,844,614.42원</code>)에 <code>AI 1,000,000원</code>을 다시 가산하면 결제 대금이 <code>97,844,614.42원</code>으로 <code>+100만 원</code> 과대 정산된다.</p><p><strong>② 반기율 오적용</strong>: 유효 연 <code>5%</code> 반기채에 <code>2.5%</code> 대입 시 <code>95,623,968.03원</code>이 되어 정확값(<code>95,884,356.85원</code>) 대비 <code>−260,388.81원</code> 오차 발생.</p><p><strong>③ Day Count 혼용</strong>: <code>2027-04-15</code> 경과이자에 <code>30E/360</code>(<code>1,000,000.00원</code>) 대신 <code>ACT/365F</code>(<code>986,301.37원</code>)를 오적용하면 <code>−13,698.63원</code> 불일치 발생.</p><p><strong>④ <code>YTM = 0%</code> 연금식 호출</strong>: <code>(1 − 1.0<sup>-5</sup>) / 0</code>이 <code>0/0 = NaN</code>을 반환하므로 <code>j = 0</code> 분기(<code>120,000,000.00원</code>) 필수.</p></div></div>
+<h2><span class="sec-num">4.11</span>연습문제와 상세 해설</h2>
+<h3>연습문제</h3>
+<div class="exercise-item"><span class="ex-badge">개념 1</span>채권의 Clean Price가 Dirty Price보다 경과이자(<code>AI</code>)만큼 낮다고 해서 매도자가 손실을 보는가? 시장이 Clean Price로 호가하고 Dirty Price로 결제하는 이유를 설명하라.</div>
+<div class="exercise-item"><span class="ex-badge">계산 2</span>액면 <code>100,000,000원</code>, 만기 <code>5년</code>인 무이표채를 연 유효금리 <code>5%</code>로 평가한 가격과, 기준채(쿠폰 4%)의 YTM <code>0%</code> 가격을 각각 구하라.</div>
+<div class="exercise-item"><span class="ex-badge">Clean/Dirty 3</span>교육 참고자료 기준채를 <code>2027-04-15</code>에 <code>30E/360</code>, 유효 연 YTM <code>5%</code>로 평가할 때 경과이자(<code>AI</code>), Dirty Price, Clean Price를 구하고, 쿠폰 직후 가격(<code>95,670,523.33원</code>)에 <code>1.05<sup>0.25</sup></code>를 곱하는 검산 식의 의미를 설명하라.</div>
+<div class="exercise-item"><span class="ex-badge">Day Count 4</span>위 문제 3에서 계약상 경과이자 일수 규약만 <code>30E/360</code>에서 <code>ACT/365F</code>로 바뀐다면(<code>2027-01-15 ~ 04-15</code> 실제 90일), 경과이자는 얼마로 변하는가?</div>
+<div class="exercise-item"><span class="ex-badge">Spot 비교 5</span>교육 참고자료 기준채의 5년 만기 현물금리가 <code>5%</code>인데도 우상향 Spot 커브(<code>3/3.5/4/4.5/5%</code>) 평가액(<code>96,014,490.07원</code>)이 단일 YTM <code>5%</code> 평가액(<code>95,670,523.33원</code>)보다 <code>+343,966.74원</code> 높게 나오는 이유를 설명하라.</div>
+<div class="exercise-item"><span class="ex-badge">반기 규약 6</span>동일한 유효 연율 <code>5%</code>에서 반기 이표채(<code>95,884,356.85원</code>)가 연 이표채(<code>95,670,523.33원</code>)보다 <code>+213,833.52원</code> 높은 경제적 이유와, 전산에서 반기율로 <code>2.5%</code>를 넣으면 안 되는 이유를 설명하라.</div>
+<div class="exercise-item"><span class="ex-badge">분할상환 7</span>매년 원금 <code>2,000만 원</code>씩 균등 상환하는 5년 분할상환채(쿠폰 4%, 유효 연 5%)는 총 명목 쿠폰이 2,000만 원에서 1,200만 원으로 줄어드는데도 왜 연 이표채보다 비싼 <code>97,317,906.68원</code>으로 평가되는가?</div>
+<div class="exercise-item"><span class="ex-badge">전산 오류 8</span>채권 평가 웹 API 검증 코드에 “모든 입력 금리는 <code>0</code>보다 큰 정수여야 한다”는 규칙을 넣었다. 이 검증 규칙이 초래하는 실무 장애 3가지를 지적하고 올바른 변수별 검증 기준을 제시하라.</div>
+<h3>상세 해설</h3>
+<div class="solution-item"><strong>1.</strong> <strong>아니오, 손실이 아니다.</strong> 매수자는 결제일에 Clean Price가 아니라 경과이자(<code>AI</code>)가 포함된 <strong>Dirty Price</strong>를 매도자에게 지급하므로 매도자는 보유 기간 이자를 정당하게 정산받는다. 시장은 쿠폰일에 발생하는 톱니바퀴 낙차를 제거해 순수 금리 변동에 따른 가격을 비교하기 위해 Clean Price로 호가한다.</div>
+<div class="solution-item"><strong>2.</strong> 무이표채 <code>P = 100,000,000 × 1.05<sup>-5</sup> = 78,352,616.65원</code>. 기준채 <code>YTM = 0%</code>에서는 모든 <code>DF = 1</code>이므로 <code>P = 5 × 4,000,000 + 100,000,000 = 120,000,000.00원</code>이다. <em>(오개념 주의: <code>j = 0</code>을 연금현가식에 대입하면 <code>0/0</code> 오류가 나므로 직접 합산 분기가 필요하다.)</em></div>
+<div class="solution-item"><strong>3.</strong> 경과 <code>90/360 = 0.25년</code> → <code>AI = 4,000,000 × 0.25 = 1,000,000.00원</code>. 지수 <code>0.75~4.75년</code> 할인 합산 Dirty Price = <code>96,844,614.42원</code>, Clean Price = <code>96,844,614.42 − 1,000,000.00 = 95,844,614.42원</code>. 모든 잔존 현금흐름의 만기가 동일하게 <code>0.25년</code> 짧아졌으므로 각 할인계수가 <code>1.05<sup>0.25</sup></code>배가 되어 <code>P_0 × 1.05<sup>0.25</sup> = 96,844,614.42원</code>과 정확히 일치한다.</div>
+<div class="solution-item"><strong>4.</strong> <code>ACT/365F</code>에서는 실제 일수 90일을 365로 나누므로 <code>AI = 4,000,000 × (90 / 365) = 986,301.3698…원</code> → <strong><code>986,301.37원</code></strong>(<code>30E/360</code> 대비 <code>−13,698.63원</code>).</div>
+<div class="solution-item"><strong>5.</strong> 5년 차 원금과 마지막 쿠폰의 할인율은 <code>5%</code>로 같지만, <strong>1~4년 차 쿠폰 400만 원이 <code>5%</code>보다 낮은 현물금리(<code>3.0%~4.5%</code>)로 덜 할인되어</strong> 쿠폰 현재가치가 <code>+343,966.74원</code> 증가했기 때문이다.</div>
+<div class="solution-item"><strong>6.</strong> 반기 이표채는 연간 쿠폰의 절반(200만 원)을 매번 6개월 먼저 수취하므로 시간가치만큼 현재가치가 커진다. 한편 반기율 <code>2.5%</code>는 유효 연율 <code>5.0625%</code>에 해당하므로 원래 조건(<code>5%</code>)보다 과대 할인되어 <code>95,623,968.03원</code>(<code>−260,388.81원</code> 오차)이 나온다. 정확한 등가 반기율은 <code>√1.05 − 1 ≈ 2.46950766%</code>다.</div>
+<div class="solution-item"><strong>7.</strong> 표면금리(<code>4%</code>)가 시장 할인율(<code>5%</code>)보다 낮은 할인채 구조에서는 원금을 만기까지 묶어 두지 않고 조기에 회수할수록 유리하다. 원금 조기 상환에 따른 원금 PV 증가(<code>+8,236,916.76원</code>)가 쿠폰 PV 감소(<code>−6,589,533.41원</code>)를 <code>+1,647,383.35원</code> 상회하기 때문이다.</div>
+<div class="solution-item"><strong>8.</strong> ① <strong>음의 금리(<code>−1%</code>)</strong> 및 <strong>영 금리(<code>0%</code>, 무이표채 쿠폰 <code>0%</code>)</strong> 차단, ② <strong><code>4.75%</code>, <code>2.4695%</code> 같은 정상 소수 금리</strong> 차단, ③ <strong>매입 대금 등 음의 현금흐름</strong> 차단. 올바른 검증은 변수별 정의역(<code>y &gt; −1</code>, <code>c &gt;= 0</code>, <code>t &gt; 0</code>, 부호 허용 <code>CF</code>)을 기준으로 설계해야 한다.</div>
+<div class="summary-box"><h3>제4장 핵심 요약 및 다음 학습 안내</h3><ul><li><strong>채권 가격의 본질</strong>: 확정 현금흐름 <code>CF<sub>i</sub></code>에 해당 지급 시점의 할인계수 <code>DF(0, t<sub>i</sub>)</code>를 곱해 합산한 값이 결제 가격(<code>P_dirty</code>)이며, 표면금리와 YTM의 대소로 할증·액면·할인이 결정된다.</li><li><strong>Clean vs Dirty</strong>: 쿠폰 지급일 사이에서는 <code>P_clean = P_dirty − AI</code>로 호가 가격과 결제 대금을 구분하며, 두 가격의 차이는 평가 손실이 아닌 경과이자다.</li><li><strong>구조·규약·전산</strong>: 단일 YTM ≠ Spot 커브, 반기 등가율 <code>√(1+R) − 1</code>, Day Count(<code>30E/360</code> vs <code>ACT/365F</code>), <code>j = 0</code> 예외 및 변수별 정의역 검증을 엄격히 통제해야 한다.</li><li><strong>다음 학습 연결</strong>: 교재 V01 <strong>제5장. 금리와 채권 수익률</strong>(<code>교육 참고자료 M05</code>, YTM 수치 역산·실현수익률) 및 <strong>제6장. 기간구조와 금리 커브</strong>(<code>교육 참고자료 M06</code>), 그리고 연계 Academy <code>learning.html</code>(<code>C01-L04</code>)로 이어진다.</li></ul></div>
+<div class="callout pro"><span class="callout-title">원천 추적 · 교재 편집 기준 적용 프로필 · 출판 권리 고지</span><p><strong>원천</strong>: <code>제작 시 참조한 검토 자료</code>(SHA-256 일치 검증) <code>M02</code>(<code>CONSOLIDATED</code>)·<code>M03</code>(<code>RECONSTRUCTED</code>)·<code>M04</code>(<code>CONSOLIDATED</code>)·<code>M05</code>(<code>CONSOLIDATED</code>)·<code>M07</code>(<code>PARTIALLY_RECOVERED + CONSOLIDATED</code>), 실무 보강 <code>S01</code>·<code>S06</code>, <code>TA-10</code> 출판 기획, <code>CH01 AGY v0.2</code> 기준선.</p><p><strong>교재 편집 기준 속성</strong>: Knowledge Type <code>concept/formula/process/implementation</code> · Format <code>guided-learning + technical-reference</code> · Language <code>publication-ko</code> · Depth <code>D1–D3</code> · Level <code>L0–L3</code> · Presentation <code>Single-Source Markdown → PDF/SVG</code> · Verification <code>V1–V3 검증 / V4 설계 검토(객관적 학습 효과 NOT_VERIFIED)</code>.</p><p><strong>권리</strong>: 서술, SVG 도식 6종, 종합 사례 및 연습문제는 연구 원천에 기반해 자체 작성·재계산했으며 비공개 자료를 포함하지 않는다. 본 판본은 내부 제작본(<code>v0.2</code>)이며 외부 공개·출판 승인은 별도 절차 대상이다.</p></div>
+</body>
+</html>

@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>C03-L07 · 변동성 표면, 정적 무차익 및 모형 보정 (V03 v0.2.2)</title>
+<style>
+:root{--navy:#0F2B46;--teal:#0D7377;--bg:#F8FAFC;--card:#FFF;--border:#CBD5E1;--text:#1E293B;--muted:#475569;--pos:#15803D;--neg:#B91C1C;}
+*{box-sizing:border-box} body{margin:0;font-family:'Noto Sans KR','Malgun Gothic',sans-serif;background:var(--bg);color:var(--text);line-height:1.65;}
+header{background:linear-gradient(135deg,#0F2B46,#1B3A5C);color:#fff;padding:18px 20px 14px;}
+.hdr-in{max-width:1040px;margin:0 auto;}
+.portal-back{display:inline-block;color:#E2E8F0;text-decoration:none;font-size:12.5px;font-weight:700;margin-bottom:6px;}
+.portal-back:hover{text-decoration:underline;color:#fff;}
+.badge{display:inline-block;font-size:11.5px;background:rgba(255,255,255,.15);padding:3px 9px;border-radius:999px;font-weight:700;margin-right:6px;}
+h1{margin:6px 0 4px;font-size:21px;} .sub{margin:0;color:#CBD5E1;font-size:13px;}
+.nav-bar{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20;}
+.nav-in{max-width:1040px;margin:0 auto;display:flex;gap:8px;padding:8px 16px;flex-wrap:wrap;align-items:center;}
+.track-btn{border:1px solid var(--border);background:#fff;padding:7px 14px;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer;color:var(--navy);}
+.track-btn.active{background:var(--navy);color:#fff;border-color:var(--navy);}
+.nav-links{margin-left:auto;display:flex;gap:10px;font-size:12.5px;}
+.nav-links a{color:var(--teal);text-decoration:none;font-weight:700;}
+main{max-width:1040px;margin:16px auto 40px;padding:0 16px;}
+.panel{display:none;} .panel.active{display:block;}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin-bottom:16px;box-shadow:0 2px 8px rgba(15,43,70,.04);}
+.card h2{margin:0 0 10px;font-size:17px;color:var(--navy);border-bottom:2px solid #E2E8F0;padding-bottom:6px;}
+.ld-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;}
+.ld-btn{border:1px solid var(--border);background:#F8FAFC;padding:5px 10px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;}
+.ld-btn.active{background:var(--teal);color:#fff;border-color:var(--teal);}
+.callout{background:#EFF6FF;border-left:4px solid var(--teal);padding:12px 14px;border-radius:0 8px 8px 0;font-size:13.5px;margin:10px 0;}
+.warn{background:#FEF2F2;border-left-color:var(--neg);}
+.lab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin:12px 0;}
+.fld label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:3px;}
+.fld input,.fld select{width:100%;padding:7px 9px;border:1px solid var(--border);border-radius:7px;font-size:13px;font-family:Consolas,monospace;}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0;}
+.kpi{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:10px 12px;}
+.k-lbl{font-size:11.5px;color:var(--muted);font-weight:700;} .k-val{font-size:16px;font-weight:700;color:var(--navy);font-family:Consolas,monospace;margin-top:3px;}
+.k-val.pos{color:var(--pos);} .k-val.neg{color:var(--neg);}
+.err-msg{color:var(--neg);font-size:12.5px;font-weight:700;min-height:18px;margin:4px 0;}
+.reset-btn{border:1px solid var(--border);background:#fff;color:var(--navy);padding:5px 11px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer;}
+.reset-btn:hover{background:#F1F5F9;}
+.q-item{border:1px solid #E2E8F0;border-radius:9px;padding:12px 14px;margin-bottom:10px;background:#F8FAFC;}
+.q-opt{display:block;width:100%;text-align:left;margin:5px 0;padding:8px 11px;border:1px solid var(--border);border-radius:7px;background:#fff;cursor:pointer;font-size:13px;}
+.q-opt.correct{background:#DCFCE7;border-color:#15803D;font-weight:700;}
+.q-opt.wrong{background:#FEE2E2;border-color:#B91C1C;}
+.q-fb{display:none;margin-top:6px;padding:8px 10px;border-radius:6px;font-size:12.5px;background:#EFF6FF;color:#0F2B46;}
+.q-fb.show{display:block;}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px;}
+th,td{border:1px solid #E2E8F0;padding:6px 8px;text-align:right;} th{background:#0F2B46;color:#fff;text-align:center;} td:first-child{text-align:left;font-weight:700;}
+.svg-box{background:#fff;border:1px solid #E2E8F0;border-radius:8px;padding:8px;margin-top:10px;overflow-x:auto;}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:16px;}
+@media(max-width:480px){h1{font-size:18px;} .nav-links{margin-left:0;width:100%;}}
+/* === V01-PARITY QUIZ RESTORATION (교재 편집 기준 Academy Baseline) === */
+.v01-quiz-head { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid #CBD5E1; }
+.v01-quiz-head progress { width:200px; height:14px; accent-color:#0D7377; }
+.v01-q-card { border:1px solid #CBD5E1; border-radius:10px; padding:13px 15px; margin:11px 0; background:#FAFBFD; }
+.v01-q-card legend { font-weight:700; color:#0F2B46; padding:0 4px; font-size:0.95rem; }
+.v01-q-opt { display:flex; align-items:flex-start; gap:8px; padding:7px 9px; margin:4px 0; border-radius:7px; cursor:pointer; font-size:0.9rem; border:1px solid transparent; }
+.v01-q-opt:hover { background:#EDF3F8; }
+.v01-q-opt:has(input:focus-visible) { outline:2px solid #0D7377; outline-offset:1px; background:#E0F2FE; }
+.v01-q-opt input[type="radio"] { margin-top:4px; accent-color:#0D7377; width:16px; height:16px; flex-shrink:0; cursor:pointer; }
+.v01-q-fb { margin-top:8px; padding:9px 12px; border-radius:8px; font-size:0.89rem; line-height:1.55; }
+.v01-q-fb.ok { background:#E6F4F4; border-left:3.5px solid #0D7377; color:#0B4D50; }
+.v01-q-fb.no { background:#FDECEC; border-left:3.5px solid #B91C1C; color:#7C1D1E; }
+.v01-q-btn { font:inherit; font-size:12.5px; font-weight:700; cursor:pointer; padding:6px 12px; border-radius:8px; border:1.5px solid #0F2B46; background:#fff; color:#0F2B46; }
+.v01-q-btn:hover, .v01-q-btn:focus-visible { background:#E6F4F4; border-color:#0D7377; color:#0D7377; outline:2px solid #0D7377; outline-offset:1px; }
+.v01-q-btn.accent { border-color:#B45309; color:#B45309; background:#FFFBEB; }
+.v01-quiz-jump { cursor:pointer; border:1.5px solid #0D7377; background:#E6F4F4; color:#0B4D50; border-radius:8px; font-weight:700; font-size:12.5px; padding:7px 12px; }
+.v01-quiz-jump:hover, .v01-quiz-jump:focus-visible { background:#0D7377; color:#fff; }
+@media (max-width:600px) { .v01-quiz-head progress { width:100%; } }
+
+@media (max-width:600px) { body,html,main,.wrap,.card,.panel { max-width:100%; overflow-x:hidden; } table { display:block; width:100%; overflow-x:auto; } }
+</style></head><body>
+<header><div class="hdr-in">
+  <a class="portal-back" href="../../academy/index.html">← C03 과정 홈</a><br>
+  <span class="badge">C03-L07</span><span class="badge">V03-CH07 v0.2.2</span>
+  <h1>제7장. 변동성 표면, 정적 무차익 및 모형 보정</h1>
+  <p class="sub">로그 선도 좌표 k · 총분산 w 보간 · Sticky Strike vs Sticky Log-Moneyness</p>
+</div></header>
+<nav class="nav-bar"><div class="nav-in">
+  <button class="track-btn active" data-track="core">핵심 학습</button>
+  <button class="track-btn" data-track="lab">Financial Lab</button>
+  <button class="track-btn" data-track="ref">전문 참고</button>
+  <div class="nav-links"><a href="../CH06/learning.html">← 이전 장</a><a href="../CH08/learning.html">다음 장 →</a></div>
+</div></nav>
+<main>
+  <section id="track-core" class="panel active">
+    <div class="card">
+      <h2>수준별 핵심 요약 (L0–L3)</h2>
+      <div class="ld-row">
+        <button class="ld-btn active" data-l="L0">L0 입문</button>
+        <button class="ld-btn" data-l="L1">L1 기초</button>
+        <button class="ld-btn" data-l="L2">L2 실무</button>
+        <button class="ld-btn" data-l="L3">L3 심화</button>
+      </div>
+      <div class="callout" id="ldOut"></div>
+    </div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <h2 style="margin:0;border:none;padding:0;">핵심 개념 확인 퀴즈 (4문항)</h2>
+        <button class="reset-btn" id="quizReset">퀴즈 초기화</button>
+      </div>
+      <div id="quizWrap" style="margin-top:10px;"></div>
+    </div>
+  </section>
+  <section id="track-lab" class="panel">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <h2 style="margin:0;border:none;padding:0;">Financial Lab · 변동성 표면 보간(총분산 vs IV) 및 표면 동학 비교기</h2>
+        <button class="reset-btn" id="labReset">기준값 복원</button>
+      </div>
+      
+        <div class="lab-grid">
+          <div class="fld"><label for="c7T1">단기 만기 T₁ (년)</label><input type="number" id="c7T1" value="0.5" step="0.1" min="0.05" max="5"></div>
+          <div class="fld"><label for="c7V1">단기 ATM IV σ₁ (%)</label><input type="number" id="c7V1" value="20" step="0.5" min="1" max="150"></div>
+          <div class="fld"><label for="c7T2">장기 만기 T₂ (년)</label><input type="number" id="c7T2" value="1.0" step="0.1" min="0.1" max="10"></div>
+          <div class="fld"><label for="c7V2">장기 ATM IV σ₂ (%)</label><input type="number" id="c7V2" value="21" step="0.5" min="1" max="150"></div>
+          <div class="fld"><label for="c7Tm">보간 만기 T_mid (년)</label><input type="number" id="c7Tm" value="0.75" step="0.05" min="0.06" max="9.9"></div>
+          <div class="fld"><label for="c7Sk">스큐 기울기 ∂_k σ (소수)</label><input type="number" id="c7Sk" value="-0.15" step="0.05" min="-2" max="2"></div>
+        </div>
+        <div class="err-msg" id="labErr"></div>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="k-lbl">총분산 보간 IV / w(T_mid)</div><div class="k-val" id="k1">—</div></div>
+          <div class="kpi"><div class="k-lbl">단순 IV 보간 / w_lin</div><div class="k-val" id="k2">—</div></div>
+          <div class="kpi"><div class="k-lbl">Sticky Strike Δ_model</div><div class="k-val" id="k3">—</div></div>
+          <div class="kpi"><div class="k-lbl">Sticky Log-Moneyness Δ_tot</div><div class="k-val" id="k4">—</div></div>
+        </div>
+        <p class="callout" id="c7Note">※ 제한된 2노드 보간 비교이며 전체 표면의 전역 무차익(Butterfly/Wing)을 자동 증명하지 않습니다. Sticky Delta는 Delta Quote 정의와 재매핑에 따라 별도 계산됩니다.</p>
+        
+    </div>
+  </section>
+  <section id="track-ref" class="panel">
+    <div class="card">
+      <h2>핵심 산식 및 검증 규약 색인</h2>
+      <table><thead><tr><th>번호</th><th>명칭</th><th>산식 / 조건</th></tr></thead><tbody><tr><td>(7.1)</td><td>표면 좌표·무차익</td><td style="font-family:Consolas,monospace;text-align:left;">k=ln(K/F), w=sigma^2*T, C_KK=D*f_Q(K)>=0</td></tr><tr><td>(7.2a/b)</td><td>SVI / SABR</td><td style="font-family:Consolas,monospace;text-align:left;">w(k)=a+b(rho(k-m)+sqrt((k-m)^2+eta^2))</td></tr><tr><td>(7.3)</td><td>표면 동학</td><td style="font-family:Consolas,monospace;text-align:left;">Sticky_k: Delta_tot = Delta_model - Vega*sigma_k/S (F proportional to S)</td></tr></tbody></table>
+      <div class="callout" style="margin-top:12px;"><strong>원천 및 검증 한계:</strong> 교육 참고자료-deep (제작 시 참조한 검토 자료). 학습 효과 미검증, 학습자 평가 미실시, 정식 접근성 감사 미실시 (교육용 공개판).</div>
+    </div>
+  </section>
+</main>
+<footer>V03-CH07 변동성 표면, 정적 무차익 및 모형 보정 v0.2.2 (교재 편집 기준 · 오프라인 file:// 독립 실행)</footer>
+<script>
+(() => {
+  
+const N = x => {
+  const z = Math.abs(x);
+  if (z > 37) return x < 0 ? 0 : 1;
+  const e = Math.exp(-0.5 * z * z);
+  let c;
+  if (z < 7.07106781186547) {
+    const b = 0.03526249659989109 * z + 0.7003830644436881;
+    const n = ((((((b * z + 6.37396220353165) * z + 33.912866078383) * z + 112.0792914978709) * z + 221.2135961699311) * z + 220.2068679123761) * e);
+    const d = (((((((0.08838834764831844 * z + 1.755667163182642) * z + 16.06417757920695) * z + 86.78073220294608) * z + 296.5642487796737) * z + 637.3336333788311) * z + 793.8265125199484) * z + 440.4137358247522);
+    c = n / d;
+  } else {
+    c = e / (z + 1 / (z + 2 / (z + 3 / (z + 4 / (z + 0.65))))) / 2.506628274631001;
+  }
+  return x < 0 ? c : 1 - c;
+};
+const phi = x => Math.exp(-0.5 * x * x) / Math.sqrt(2 * Math.PI);
+const parseStrict = (id, min, max, label) => {
+  const raw = document.getElementById(id).value.trim();
+  if (raw === '') return { ok: false, msg: `입력 오류: ${label}은(는) 빈 값일 수 없습니다(자동 0 변환 금지).` };
+  const v = Number(raw);
+  if (!Number.isFinite(v)) return { ok: false, msg: `입력 오류: ${label}에 유한한 숫자를 입력하세요.` };
+  if (v < min || v > max) return { ok: false, msg: `입력 오류: ${label} 허용 범위(${min} ~ ${max})를 벗어났습니다.` };
+  return { ok: true, val: v };
+};
+const setInvalid = (ids, errId, msg) => {
+  document.getElementById(errId).textContent = msg;
+  ids.forEach(id => { const el = document.getElementById(id); if (el) { el.textContent = '— (입력 오류)'; el.className = 'k-val'; } });
+};
+const bsmAll = (S, K, T, r, q, v) => {
+  if (T <= 0) {
+    const c = Math.max(S - K, 0), p = Math.max(K - S, 0);
+    return { C: c, P: p, d1: NaN, d2: NaN, A: S, B: K, dc: S > K ? 1 : 0, dp: S < K ? -1 : 0, g: 0, vega: 0, tc: 0, tp: 0, rc: 0, rp: 0, vanna: 0, volga: 0 };
+  }
+  const A = S * Math.exp(-q * T), B = K * Math.exp(-r * T);
+  if (v <= 0) {
+    const c = Math.max(A - B, 0), p = Math.max(B - A, 0);
+    return { C: c, P: p, d1: A > B ? Infinity : -Infinity, d2: A > B ? Infinity : -Infinity, A, B, dc: A > B ? Math.exp(-q*T) : 0, dp: A < B ? -Math.exp(-q*T) : 0, g: 0, vega: 0, tc: 0, tp: 0, rc: A > B ? T*B : 0, rp: A < B ? -T*B : 0, vanna: 0, volga: 0 };
+  }
+  const sq = Math.sqrt(T);
+  const d1 = (Math.log(S / K) + (r - q + 0.5 * v * v) * T) / (v * sq);
+  const d2 = d1 - v * sq;
+  const eq = Math.exp(-q * T);
+  const C = A * N(d1) - B * N(d2);
+  const P = B * N(-d2) - A * N(-d1);
+  const dc = eq * N(d1), dp = eq * (N(d1) - 1);
+  const g = eq * phi(d1) / (S * v * sq);
+  const vega = A * phi(d1) * sq;
+  const tc = -A * phi(d1) * v / (2 * sq) - r * B * N(d2) + q * A * N(d1);
+  const tp = -A * phi(d1) * v / (2 * sq) + r * B * N(-d2) - q * A * N(-d1);
+  const rc = T * B * N(d2), rp = T * B * (N(d2) - 1);
+  const vanna = -eq * phi(d1) * d2 / v;
+  const volga = vega * d1 * d2 / v;
+  return { C, P, d1, d2, A, B, dc, dp, g, vega, tc, tp, rc, rp, vanna, volga };
+};
+
+  const openTrack = t => {
+    document.querySelectorAll('.track-btn').forEach(x => x.classList.toggle('active', x.dataset.track === t));
+    document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'track-' + t));
+  };
+  document.querySelectorAll('.track-btn').forEach(b => b.addEventListener('click', () => openTrack(b.dataset.track)));
+  const LD = {"L0": "현실 시장의 IV는 행사가(Smile/Skew)와 만기(Term Structure)에 따라 휘어진 2차원 표면입니다.", "L1": "로그 선도 Moneyness k=ln(K/F)와 총분산 w=σ²T 좌표에서 만기 축은 총분산 선형 보간이 분산 가법성을 보존합니다.", "L2": "단순 IV 보간(20.5%)의 ATM 총분산 경로 0.02000→0.03151875→0.04410은 단조 증가하므로 이 수치만으로 Calendar Arbitrage를 단정하지 않습니다.", "L3": "Sticky Strike, Sticky Log-Moneyness(−Vega·σ_k/S, F∝S 가정), Sticky Delta(Delta Quote·재매핑 의존)는 서로 다른 동학으로 구분해야 합니다."};
+  const renderLD = k => { document.getElementById('ldOut').textContent = LD[k]; };
+  document.querySelectorAll('.ld-btn').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.ld-btn').forEach(x => x.classList.toggle('active', x === b));
+    renderLD(b.dataset.l);
+  }));
+  renderLD('L0');
+
+  const QS = [{"q": "1. T=0.5(20%)와 T=1.0(21%) 사이 T=0.75의 총분산 보간 IV와 단순 IV 보간 결과는?", "opts": ["20.6720% vs 20.5000%", "둘 다 20.5000%", "21.0000% vs 20.0000%"], "ans": 0, "fb": ["정답: 총분산 보간 w=0.03205 → 20.6720%, 단순 IV 20.5000%(w=0.03151875)로 0.1720%p 차이가 납니다.", "오답: 제곱근 변환 때문에 두 보간 결과가 다릅니다.", "오답: 중간 만기 보간값은 두 값 사이에 위치합니다."]}, {"q": "2. Sticky Log-Moneyness 보정항 −Vega·σ_k/S에 대한 정확한 설명은?", "opts": ["모든 Sticky Delta 시장의 일반 공식이다.", "F가 S에 비례하고 고정 k=ln(K/F) 표면을 유지한다는 가정 하의 공식이며, Sticky Delta와 동일시하지 않는다.", "Sticky Strike 공식이다."], "ans": 1, "fb": ["오답: Sticky Delta는 Delta Quote 정의와 좌표 재매핑에 영향을 받아 일반 공식이 다릅니다.", "정답: Sticky Strike, Sticky Log-Moneyness, Sticky Delta를 엄격히 구분해야 합니다.", "오답: Sticky Strike에서는 보정항이 0입니다."]}, {"q": "3. Breeden–Litzenberger 정리에 따른 Butterfly 무차익 조건은?", "opts": ["∂²C/∂K² = D(T)·f_Q(K) ≥ 0", "∂C/∂K ≥ 0", "σ(K)가 상수여야 한다"], "ans": 0, "fb": ["정답: 위험중립 밀도 f_Q(K)가 비음수여야 합니다.", "오답: 행사가가 높을수록 콜 가격은 낮아지므로 ∂C/∂K ≤ 0입니다.", "오답: 스마일이 있어도 볼록성만 지키면 무차익입니다."]}, {"q": "4. Calendar 무차익의 정확한 좌표 조건은?", "opts": ["동일 절대 K에서 IV 비감소", "동일 로그 선도 k에서 총분산 w(k,T)=σ²T 비감소", "만기가 길수록 항상 IV 감소"], "ans": 1, "fb": ["오답: 선도 정규화 좌표 k와 총분산 w 기준입니다.", "정답: 확정 carry와 일관된 선도 좌표에서 w(k,T)가 만기에 비감소해야 합니다.", "오답: 총분산 w의 비감소가 핵심입니다."]}];
+  const qWrap = document.getElementById('quizWrap');
+  const renderQuiz = () => {
+    qWrap.innerHTML = QS.map((item, qi) =>
+      `<div class="q-item"><div><strong>${item.q}</strong></div>` +
+      item.opts.map((opt, oi) => `<button class="q-opt" data-q="${qi}" data-o="${oi}">${opt}</button>`).join('') +
+      `<div class="q-fb" id="qfb-${qi}"></div></div>`
+    ).join('');
+    qWrap.querySelectorAll('.q-opt').forEach(btn => btn.addEventListener('click', () => {
+      const qi = +btn.dataset.q, oi = +btn.dataset.o, item = QS[qi];
+      qWrap.querySelectorAll(`.q-opt[data-q="${qi}"]`).forEach(s => s.classList.remove('correct','wrong'));
+      btn.classList.add(oi === item.ans ? 'correct' : 'wrong');
+      const fb = document.getElementById(`qfb-${qi}`);
+      fb.textContent = item.fb[oi]; fb.classList.add('show');
+    }));
+  };
+  document.getElementById('quizReset').addEventListener('click', renderQuiz);
+  renderQuiz();
+
+  
+        const kIds = ['k1','k2','k3','k4'];
+        const calc = () => {
+          const T1 = parseStrict('c7T1', 0.05, 5, '단기 만기 T₁'), V1 = parseStrict('c7V1', 1, 150, '단기 IV σ₁');
+          const T2 = parseStrict('c7T2', 0.1, 10, '장기 만기 T₂'), V2 = parseStrict('c7V2', 1, 150, '장기 IV σ₂');
+          const Tm = parseStrict('c7Tm', 0.06, 9.9, '보간 만기 T_mid'), Sk = parseStrict('c7Sk', -2, 2, '스큐 기울기');
+          for (const x of [T1, V1, T2, V2, Tm, Sk]) { if (!x.ok) { setInvalid(kIds, 'labErr', x.msg); return; } }
+          if (!(T1.val < Tm.val && Tm.val < T2.val)) { setInvalid(kIds, 'labErr', '보간 조건 위반: T₁ < T_mid < T₂ 이어야 합니다.'); return; }
+          document.getElementById('labErr').textContent = '';
+          const alpha = (Tm.val - T1.val) / (T2.val - T1.val);
+          const w1 = (V1.val/100)**2 * T1.val, w2 = (V2.val/100)**2 * T2.val;
+          const wm = (1 - alpha) * w1 + alpha * w2;
+          const sigW = Math.sqrt(wm / Tm.val) * 100;
+          const sigLin = (1 - alpha) * V1.val + alpha * V2.val;
+          const wLin = (sigLin / 100)**2 * Tm.val;
+          const b = bsmAll(100, 100, 1.0, 0.05, 0.02, 0.20);
+          const delStickK = b.dc - b.vega * Sk.val / 100.0;
+          document.getElementById('k1').textContent = `${sigW.toFixed(4)}% / ${wm.toFixed(6)}`;
+          document.getElementById('k2').textContent = `${sigLin.toFixed(4)}% / ${wLin.toFixed(6)}`;
+          document.getElementById('k3').textContent = b.dc.toFixed(6);
+          document.getElementById('k4').textContent = delStickK.toFixed(6);
+        };
+        ['c7T1','c7V1','c7T2','c7V2','c7Tm','c7Sk'].forEach(id => document.getElementById(id).addEventListener('input', calc));
+        document.getElementById('labReset').addEventListener('click', () => {
+          document.getElementById('c7T1').value=0.5; document.getElementById('c7V1').value=20; document.getElementById('c7T2').value=1.0;
+          document.getElementById('c7V2').value=21; document.getElementById('c7Tm').value=0.75; document.getElementById('c7Sk').value=-0.15; calc();
+        });
+        calc();
+        
+
+  const syncHash = () => { if (location.hash === '#track-lab') openTrack('lab'); else if (location.hash === '#track-ref') openTrack('ref'); else openTrack('core'); };
+  window.addEventListener('hashchange', syncHash); syncHash();
+})();
+</script><script data-v01-quiz-restore="true">
+(() => {
+  const legacyBox = document.getElementById('quizContainer') || document.getElementById('quizBox') || document.getElementById('quizWrap');
+  if (!legacyBox) return;
+  const legacyCard = legacyBox.closest('.card') || legacyBox.parentElement;
+  if (!legacyCard) return;
+
+  // 1. Extract exact original questions, options, correct answers & per-option feedback without altering any financial text
+  const itemEls = Array.from(legacyBox.querySelectorAll('.quiz-item, .q-item'));
+  if (!itemEls.length) return;
+  const extracted = itemEls.map((el, qi) => {
+    const qTextEl = el.querySelector('strong') || el.querySelector('div');
+    const qText = qTextEl ? qTextEl.textContent.trim() : `문항 ${qi + 1}`;
+    const optBtns = Array.from(el.querySelectorAll('.q-opt'));
+    const opts = optBtns.map(b => b.textContent.trim());
+    const fbEl = el.querySelector('.q-fb');
+    let ans = 0;
+    const fbs = optBtns.map((b, oi) => {
+      b.click();
+      // Check if clicking marked button or item as correct; if V02-CH01 needs grade button, check after grade
+      const isOkBtn = b.classList.contains('correct') || el.classList.contains('correct');
+      let fbText = fbEl ? fbEl.textContent.trim() : '';
+      if (!isOkBtn && !b.classList.contains('wrong') && !el.classList.contains('wrong')) {
+        const gradeBtn = document.getElementById('btnGradeQuiz');
+        if (gradeBtn) {
+          gradeBtn.click();
+          fbText = fbEl ? fbEl.textContent.trim() : fbText;
+        }
+      }
+      if (b.classList.contains('correct') || el.classList.contains('correct') || /^(정답|정확합니다)/.test(fbText)) ans = oi;
+      return fbText;
+    });
+    return { q: qText, opts, ans, fb: fbs };
+  });
+
+  // Reset legacy quiz cleanly before hiding
+  const legacyReset = document.getElementById('btnResetQuiz') || document.getElementById('quizReset');
+  if (legacyReset) legacyReset.click();
+  legacyBox.style.display = 'none';
+  ['btnGradeQuiz', 'btnResetQuiz', 'quizReset', 'quizScore', 'quizSummary'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el && legacyCard.contains(el)) {
+      if (el.parentElement && el.parentElement.children.length <= 3 && !el.parentElement.classList.contains('card')) {
+        el.style.display = 'none';
+      } else {
+        el.style.display = 'none';
+      }
+    }
+  });
+
+  // 2. Mount V01-parity semantic quiz section inside legacyCard
+  legacyCard.id = 'sec-quiz';
+  const host = document.createElement('div');
+  host.id = 'v01-quiz-host';
+  host.innerHTML = `
+    <div class="v01-quiz-head">
+      <div>
+        <strong id="quiz-score" aria-live="polite">응답 0 / ${extracted.length} · 정답 0 / ${extracted.length}</strong>
+        <div style="font-size:12px;color:#475569;">라디오 보기 클릭 또는 키보드(Tab + ↑/↓) 선택 시 정답 여부와 오개념 교정 해설이 즉시 표시됩니다.</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <progress id="quiz-progress" max="${extracted.length}" value="0" aria-label="퀴즈 응답 진행률"></progress>
+        <button type="button" class="v01-q-btn accent" id="quiz-retry">오답만 다시 풀기</button>
+        <button type="button" class="v01-q-btn" id="quiz-reset">전체 초기화</button>
+      </div>
+    </div>
+    <div id="quiz-container"></div>
+  `;
+  legacyBox.insertAdjacentElement('afterend', host);
+
+  let answers = {};
+  const renderV01Quiz = () => {
+    const cont = document.getElementById('quiz-container');
+    cont.innerHTML = extracted.map((item, i) => `
+      <fieldset class="v01-q-card">
+        <legend>${item.q}</legend>
+        ${item.opts.map((opt, j) => `
+          <label class="v01-q-opt">
+            <input type="radio" name="v01_q${i}" value="${j}" ${answers[i] === j ? 'checked' : ''}>
+            <span>${opt}</span>
+          </label>
+        `).join('')}
+        <div id="v01-qfb-${i}" class="v01-q-fb" aria-live="polite" hidden></div>
+      </fieldset>
+    `).join('');
+    cont.querySelectorAll('input[type="radio"]').forEach(r => r.addEventListener('change', e => {
+      const qi = Number(e.target.name.replace('v01_q', ''));
+      answers[qi] = Number(e.target.value);
+      updateV01Quiz();
+    }));
+    updateV01Quiz();
+  };
+
+  const updateV01Quiz = () => {
+    let ansCount = 0, okCount = 0;
+    extracted.forEach((item, i) => {
+      const box = document.getElementById('v01-qfb-' + i);
+      const ch = answers[i];
+      if (ch === undefined) { box.hidden = true; box.textContent = ''; return; }
+      ansCount++;
+      const ok = ch === item.ans;
+      if (ok) okCount++;
+      box.hidden = false;
+      box.className = 'v01-q-fb ' + (ok ? 'ok' : 'no');
+      const rawFb = item.fb[ch] || '';
+      const prefix = ok ? '✓ 정답입니다. ' : '✕ 다시 생각해 보세요. ';
+      box.textContent = prefix + rawFb;
+    });
+    document.getElementById('quiz-progress').value = ansCount;
+    document.getElementById('quiz-score').textContent = `응답 ${ansCount} / ${extracted.length} · 정답 ${okCount} / ${extracted.length}`;
+  };
+
+  document.getElementById('quiz-retry').addEventListener('click', () => {
+    extracted.forEach((q, i) => { if (answers[i] !== q.ans) delete answers[i]; });
+    renderV01Quiz();
+  });
+  document.getElementById('quiz-reset').addEventListener('click', () => {
+    answers = {};
+    renderV01Quiz();
+  });
+  renderV01Quiz();
+
+  // 3. Add visible Quiz jump button in track navigation bar + #sec-quiz hash support
+  const navRow = document.querySelector('.track-row, .track-nav-inner, .nav-in');
+  const jumpToQuiz = () => {
+    const coreBtn = document.querySelector('.track-btn[data-track="core"]');
+    if (coreBtn) coreBtn.click();
+    const sec = document.getElementById('sec-quiz');
+    if (sec) sec.scrollIntoView({ behavior: 'auto', block: 'start' });
+  };
+  if (navRow && !document.getElementById('btnJumpQuiz')) {
+    const jb = document.createElement('button');
+    jb.type = 'button'; jb.id = 'btnJumpQuiz'; jb.className = 'v01-quiz-jump';
+    jb.textContent = `이해도 퀴즈 (${extracted.length}문항)`;
+    jb.addEventListener('click', jumpToQuiz);
+    const navLinks = navRow.querySelector('.nav-links');
+    if (navLinks) navRow.insertBefore(jb, navLinks); else navRow.appendChild(jb);
+  }
+  const checkQuizHash = () => { if (location.hash === '#sec-quiz') jumpToQuiz(); };
+  window.addEventListener('hashchange', checkQuizHash);
+  checkQuizHash();
+})();
+</script>
+</body></html>

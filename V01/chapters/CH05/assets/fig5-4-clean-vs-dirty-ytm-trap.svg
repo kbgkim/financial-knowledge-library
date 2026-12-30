@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 248" width="760" height="248" role="img" aria-labelledby="t d">
+  <title id="t">Clean vs Dirty YTM 역산 비교</title><desc id="d">2027-04-15 Clean Price 직접 역산 시 +24.98bp 오류와 Dirty 복원 정상 역산 비교</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", sans-serif; fill: #1D2B3A; }
+    .mono { font-family: "DejaVu Sans Mono", "Cascadia Mono", Consolas, monospace; }
+    .title { font-size: 13.5px; font-weight: 700; fill: #162A45; }
+    .sub { font-size: 10.5px; fill: #556575; }
+    .label { font-size: 11px; font-weight: 600; }
+    .small { font-size: 10px; fill: #556575; }
+    .axis { font-size: 10.5px; fill: #556575; }
+    .inv { fill: #FFFFFF !important; }
+    .c-teal { fill: #0E6B6E !important; }
+    .c-amber { fill: #A65E14 !important; }
+    .c-crimson { fill: #9E2A2B !important; }
+    .c-slate { fill: #3A5A78 !important; }
+    .c-navy { fill: #162A45 !important; }
+    .halo { paint-order: stroke; stroke: #FAFBFD; stroke-width: 4.5px; stroke-linejoin: round; }
+  </style>
+  <rect x="0.5" y="0.5" width="759" height="247" rx="6" fill="#FAFBFD" stroke="#DCE4EC"/>
+  <text x="24" y="27" class="title">그림 5.4 쿠폰 지급일 사이(2027-04-15) Clean Price 직접 역산 오류 (+24.97bp 왜곡)</text>
+  <text x="24" y="44" class="sub">YTM은 실제 결제 대금인 Dirty Price를 재현하는 내부수익률이므로 Clean 입력 시 경과이자(AI)를 반드시 복원해야 한다</text>
+  <rect x="24" y="64" width="346" height="128" rx="6" fill="#FCECEC" stroke="#9E2A2B" stroke-width="1.4"/>
+  <rect x="24" y="64" width="346" height="25" rx="6" fill="#9E2A2B"/>
+  <text x="197" y="81" text-anchor="middle" class="small inv" font-weight="700">✕ 오류 경로: Clean Price를 YTM 역산에 직접 입력</text>
+  <text x="36" y="111" class="small" style="">• 입력 Clean Price: 95,844,614.42원 (AI 100만 누락)</text>
+  <text x="36" y="131" class="small" style="">• 잔존 만기 t = 0.75, 1.75, 2.75, 3.75, 4.75년 적용</text>
+  <text x="36" y="151" class="small" style="">• 역산 결과 YTM = 5.249740% (실제 5.000000%)</text>
+  <text x="36" y="171" class="small" style="fill:#9E2A2B;font-weight:700">• 치명적 수익률 왜곡: +24.97bp 과대 산출!</text>
+  <rect x="390" y="64" width="346" height="128" rx="6" fill="#E9F4F4" stroke="#0E6B6E" stroke-width="1.4"/>
+  <rect x="390" y="64" width="346" height="25" rx="6" fill="#0E6B6E"/>
+  <text x="563" y="81" text-anchor="middle" class="small inv" font-weight="700">✓ 정상 경로: Dirty = Clean + AI 복원 후 역산</text>
+  <text x="402" y="111" class="small" style="">• Clean 95,844,614.42 + AI 1,000,000.00 (30E/360)</text>
+  <text x="402" y="131" class="small" style="">• 복원된 Dirty Price = 96,844,614.42원</text>
+  <text x="402" y="151" class="small" style="fill:#0E6B6E;font-weight:700">• 잔존 만기 0.75~4.75년 역산 → YTM = 5.00000000%</text>
+  <text x="402" y="171" class="small" style="">• 정밀도 참고: 표시 반올림 가격 역산 = 4.999999999905%</text>
+  <rect x="24" y="206" width="712" height="28" rx="4" fill="#FFFFFF" stroke="#162A45"/>
+  <text x="380" y="224" text-anchor="middle" class="small c-navy" font-weight="700">전산 필수 통제: YTM API는 price_type(CLEAN | DIRTY)과 accrual_day_count를 필수 인자로 받아 내부에서 Dirty Price로 정규화</text>
+</svg>

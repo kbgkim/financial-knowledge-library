@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:;">
+<title>Financial Knowledge Academy · V02-CH01 금리 위험의 기초 v0.3.1</title>
+<style>
+:root {
+  --navy: #13294B; --navy-2: #1E3A5F; --teal: #0E7490; --teal-bg: #F0F9FF;
+  --amber: #B45309; --amber-bg: #FFFBEB; --crimson: #B91C1C; --crimson-bg: #FEF2F2;
+  --green: #15803D; --green-bg: #F0FDF4; --purple: #6D28D9;
+  --ink: #0F172A; --slate: #334155; --muted: #64748B; --line: #CBD5E1; --bg: #F8FAFC; --card: #FFFFFF;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Noto Sans KR', 'Malgun Gothic', -apple-system, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.65; }
+header { background: linear-gradient(135deg, #0F223D 0%, var(--navy-2) 100%); color: #fff; padding: 26px 24px 20px; border-bottom: 4px solid var(--amber); }
+.hdr-inner { max-width: 1140px; margin: 0 auto; }
+.badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; font-size: 12px; }
+.badge { background: rgba(255,255,255,0.14); padding: 3px 10px; border-radius: 999px; font-weight: 600; }
+h1 { margin: 0 0 6px; font-size: 26px; letter-spacing: -0.3px; }
+.subtitle { margin: 0 0 14px; color: #CBD5E1; font-size: 14px; }
+.prog-wrap { display: flex; align-items: center; gap: 12px; background: rgba(0,0,0,0.22); padding: 8px 14px; border-radius: 8px; font-size: 13px; }
+.prog-bar { flex: 1; height: 8px; background: rgba(255,255,255,0.2); border-radius: 4px; overflow: hidden; }
+.prog-fill { height: 100%; background: #FBBF24; width: 0%; transition: width .3s; }
+nav.track-nav { background: var(--card); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; }
+.track-nav-inner { max-width: 1140px; margin: 0 auto; display: flex; gap: 6px; padding: 10px 24px; flex-wrap: wrap; }
+.track-btn { border: 1px solid var(--line); background: var(--card); color: var(--slate); padding: 8px 16px; border-radius: 8px; font-weight: 700; font-size: 14px; cursor: pointer; }
+.track-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+main { max-width: 1140px; margin: 22px auto 60px; padding: 0 24px; }
+.track-pane { display: none; }
+.track-pane.active { display: block; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 20px 22px; margin-bottom: 18px; }
+.card h2 { margin: 0 0 10px; font-size: 19px; color: var(--navy); border-bottom: 2px solid #E2E8F0; padding-bottom: 6px; }
+.card h3 { margin: 12px 0 8px; font-size: 15.5px; color: var(--navy-2); }
+.ctrl-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+.pill { border: 1px solid var(--line); background: #fff; color: var(--slate); padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.pill.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+.concept-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin-bottom: 14px; }
+.c-tab { text-align: left; border: 1px solid var(--line); background: var(--bg); padding: 10px 12px; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 13.5px; color: var(--navy); }
+.c-tab.active { background: var(--teal-bg); border-color: var(--teal); color: var(--teal); }
+.concept-box { background: var(--bg); border-left: 4px solid var(--teal); padding: 14px 16px; border-radius: 6px; }
+.callout { padding: 12px 14px; border-radius: 8px; font-size: 13.5px; margin: 10px 0; border-left: 4px solid var(--teal); background: var(--teal-bg); }
+.callout.warn { border-left-color: var(--amber); background: var(--amber-bg); }
+.callout.err { border-left-color: var(--crimson); background: var(--crimson-bg); }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 10px 0; }
+.kpi { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+.kpi .k-lbl { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+.kpi .k-val { font-size: 16.5px; font-weight: 800; color: var(--navy); font-family: 'DejaVu Sans Mono', Consolas, monospace; margin-top: 2px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 10px 0; }
+th { background: var(--navy); color: #fff; text-align: right; padding: 7px 10px; font-weight: 600; }
+th:first-child, td:first-child { text-align: left; }
+td { border-bottom: 1px solid #E2E8F0; padding: 7px 10px; text-align: right; font-variant-numeric: tabular-nums; }
+tr:nth-child(even) td { background: #F8FAFC; }
+.mono { font-family: 'DejaVu Sans Mono', Consolas, monospace; }
+.slider-group { margin: 8px 0; }
+.slider-group label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; color: var(--slate); }
+input[type=range] { width: 100%; accent-color: var(--teal); }
+.lab-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.lab-tab { border: 1px solid var(--line); background: #fff; padding: 8px 14px; border-radius: 8px; font-size: 13.5px; font-weight: 700; cursor: pointer; color: var(--navy); }
+.lab-tab.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+.lab-pane { display: none; }
+.lab-pane.active { display: block; }
+.quiz-item { border: 1px solid var(--line); border-radius: 8px; padding: 14px; margin-bottom: 12px; background: #fff; }
+.quiz-item.correct { border-color: var(--green); background: var(--green-bg); }
+.quiz-item.wrong { border-color: var(--crimson); background: var(--crimson-bg); }
+.q-opts { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.q-opt { text-align: left; border: 1px solid var(--line); background: var(--bg); padding: 8px 12px; border-radius: 6px; cursor: pointer; font-size: 13.5px; }
+.q-opt.selected { background: var(--navy); color: #fff; border-color: var(--navy); }
+.q-fb { margin-top: 8px; font-size: 13px; padding: 8px 10px; border-radius: 6px; background: rgba(255,255,255,0.9); display: none; }
+.btn { background: var(--navy); color: #fff; border: none; padding: 9px 16px; border-radius: 7px; font-weight: 700; font-size: 13.5px; cursor: pointer; }
+.btn.outline { background: #fff; color: var(--navy); border: 1px solid var(--navy); }
+svg.chart { width: 100%; height: auto; display: block; background: #fff; border: 1px solid #E2E8F0; border-radius: 8px; }
+footer { text-align: center; font-size: 12px; color: var(--muted); padding: 18px; border-top: 1px solid var(--line); background: #fff; }
+
+@media (max-width: 600px) {
+  body, html { overflow-x: hidden; max-width: 100%; }
+  main, .wrap, .card, .panel, header, nav.tracks { max-width: 100%; overflow-x: hidden; }
+  table { display: block; width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .slider-row { grid-template-columns: 1fr; gap: 4px; }
+  .ld-controls { flex-direction: column; align-items: flex-start; }
+  pre, code { overflow-wrap: anywhere; word-break: break-word; }
+}
+.portal-back { display:inline-block; text-decoration:none; font-size:11.5px; font-weight:700; color:#fff; background:rgba(255,255,255,0.2); border:1px solid rgba(255,255,255,0.4); padding:3px 10px; border-radius:999px; }
+.portal-back:hover, .portal-back:focus-visible { background:rgba(255,255,255,0.34); outline:2px solid #FDE68A; }
+</style>
+</head>
+<body>
+<header>
+  <div class="hdr-inner">
+    <div class="badge-row">
+      <a class="portal-back" href="../../academy/index.html">← C02 과정 홈</a>
+      <span class="badge">Financial Knowledge Academy · V02-CH01 (C02-L01 후보)</span>
+      <span class="badge">v0.3.1 · 교재 편집 기준</span>
+      <span class="badge">교재 편집 기준 L0–L3 × D1–D3 · 오프라인 독립 실행</span>
+    </div>
+    <h1>V02 제1장. 금리 위험의 기초</h1>
+    <p class="subtitle">금리 +100bp 급등으로 발생한 −4,095,250.90원 평가손실에서 출발해, 위험요인, EVE vs NII, 상승·하락 비대칭, 1차·2차 근사 오차를 직접 실험합니다.</p>
+    <div class="prog-wrap">
+      <span>학습 진행률</span>
+      <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+      <span id="progText" class="mono">0% (0/3 트랙 · 퀴즈 0/7)</span>
+    </div>
+  </div>
+</header>
+
+<nav class="track-nav" aria-label="학습 트랙 선택">
+  <div class="track-nav-inner">
+    <button class="track-btn active" data-track="core" id="btnTrackCore">1. 핵심 학습 (Core · 시나리오·L×D·퀴즈)</button>
+    <button class="track-btn" data-track="lab" id="btnTrackLab">2. Financial Lab (4종 금리 위험 실험실)</button>
+    <button class="track-btn" data-track="ref" id="btnTrackRef">3. 전문 참고 (Reference · 산식·규약·V02 로드맵)</button>
+  </div>
+</nav>
+
+<main>
+  <!-- ==================== TRACK 1: CORE ==================== -->
+  <section id="track-core" class="track-pane active">
+    <div class="card">
+      <h2>오프닝 사례 · “이자 한 푼 떼이지 않았는데 왜 409.5만 원 손실인가?”</h2>
+      <p>교육 참고자료 공통 기준채(액면 <strong>1억 원</strong>, 연 쿠폰 <strong>4%</strong>, 5년, 연 1회 지급, 30E/360)의 기준 YTM <strong>5.00%</strong> 가격은 <strong><code>95,670,523.33원</code></strong>입니다. 시장 금리가 <strong>+100bp(6.00%)</strong> 오르면 약정 현금흐름(총 1억 2,000만 원)은 그대로인데도 할인계수가 줄어들어 평가가격이 <strong><code>91,575,272.43원</code></strong>(손익 <strong><code>−4,095,250.90원</code></strong>)으로 떨어집니다.</p>
+      <div class="callout warn">
+        <strong>단위·부호 핵심 규율:</strong> <code>1bp = 0.0001 = 0.01%p</code> · 양수 DV01(<code>+42,097.97원/bp</code>) ≠ 미분 기반 <code>+1bp</code> 손익(<code>−42,097.97원</code>) ≠ 실제 유한 <code>+1bp</code> 재평가 손익(<code>−42,086.26원</code>) · 단일 YTM 충격 ≠ Spot 커브 평행 충격(<code>42,211.48원/bp</code>).
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>교재 편집 기준 통합 개념 탐색기 (L0~L3 학습 수준 × D1~D3 설명 깊이)</h2>
+      <div class="concept-tabs">
+        <button class="c-tab active" data-cid="c1">개념 1. 금리 위험과 7대 위험요인</button>
+        <button class="c-tab" data-cid="c2">개념 2. EVE(가치) vs NII(이익) 관점</button>
+        <button class="c-tab" data-cid="c3">개념 3. 고정 CF vs 금리의존 CF · 단위·부호</button>
+        <button class="c-tab" data-cid="c4">개념 4. 비대칭(볼록성)과 1차·2차 근사</button>
+      </div>
+      <div class="ctrl-row">
+        <strong style="font-size:13px;">학습 수준:</strong>
+        <button class="pill" data-lvl="L0">L0 입문 직관</button>
+        <button class="pill active" data-lvl="L1">L1 금융 개념</button>
+        <button class="pill" data-lvl="L2">L2 산식·실무</button>
+        <button class="pill" data-lvl="L3">L3 전문·예외</button>
+        <strong style="font-size:13px;margin-left:12px;">설명 깊이:</strong>
+        <button class="pill" data-dep="D1">D1 핵심</button>
+        <button class="pill active" data-dep="D2">D2 원리·사례</button>
+        <button class="pill" data-dep="D3">D3 심화·한계</button>
+      </div>
+      <div class="concept-box" id="conceptOutput"></div>
+    </div>
+
+    <div class="card">
+      <h2>이해도 확인 퀴즈 (7문항 · 선택지별 즉각 해설)</h2>
+      <div id="quizContainer"></div>
+      <div class="ctrl-row" style="margin-top:12px;">
+        <button class="btn" id="btnGradeQuiz">전체 채점</button>
+        <button class="btn outline" id="btnResetQuiz">초기화</button>
+        <span id="quizSummary" style="font-weight:700;color:var(--navy);margin-left:8px;"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TRACK 2: FINANCIAL LAB ==================== -->
+  <section id="track-lab" class="track-pane">
+    <div class="card">
+      <h2>Financial Lab · 4대 금리 위험 인터랙티브 실험실</h2>
+      <div class="lab-tabs">
+        <button class="lab-tab active" data-lab="lab1" id="tabLab1">Lab 1. 금리 충격 &amp; 평가손익</button>
+        <button class="lab-tab" data-lab="lab2" id="tabLab2">Lab 2. 만기·쿠폰별 위험 비교</button>
+        <button class="lab-tab" data-lab="lab3" id="tabLab3">Lab 3. 상승·하락 비대칭</button>
+        <button class="lab-tab" data-lab="lab4" id="tabLab4">Lab 4. 완전 재평가 vs 1·2차 근사</button>
+      </div>
+
+      <!-- LAB 1 -->
+      <div id="lab1" class="lab-pane active">
+        <h3>Lab 1. 교육 참고자료 기준채 금리 충격(bp) → 재평가 가격 · 손익 · 단위·부호 확인</h3>
+        <div class="ctrl-row">
+          <button class="pill" data-shock="-100">−100bp (4.00%)</button>
+          <button class="pill" data-shock="-50">−50bp (4.50%)</button>
+          <button class="pill" data-shock="0">0bp (5.00% 기준)</button>
+          <button class="pill" data-shock="50">+50bp (5.50%)</button>
+          <button class="pill active" data-shock="100">+100bp (6.00%)</button>
+          <button class="pill" data-shock="300">+300bp (8.00%)</button>
+        </div>
+        <div class="slider-group">
+          <label><span>YTM 충격 Δy (bp · 1bp = 0.0001 = 0.01%p)</span><span id="l1BpLbl" class="mono">+100bp (+0.0100)</span></label>
+          <input type="range" id="l1Bp" min="-300" max="300" step="1" value="100">
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="k-lbl">기준 가격 (YTM 5%)</div><div class="k-val">95,670,523.33원</div></div>
+          <div class="kpi"><div class="k-lbl">충격 후 가격</div><div class="k-val" id="l1Price">-</div></div>
+          <div class="kpi"><div class="k-lbl">완전 재평가 손익 (ΔP)</div><div class="k-val" id="l1Pnl">-</div></div>
+          <div class="kpi"><div class="k-lbl">양수 DV01 / signed +1bp</div><div class="k-val" style="font-size:13px;">42,097.97 / −42,097.97</div></div>
+        </div>
+        <div class="callout" id="l1Note"></div>
+      </div>
+
+      <!-- LAB 2 -->
+      <div id="lab2" class="lab-pane">
+        <p style="font-size:12.5px;color:#475569;margin-bottom:8px;">적용 조건: 액면 1억 원 · 동일 YTM 5% · 연 1회 지급 · 만기 일시상환 · 30E/360 · 무옵션 고정 CF</p>
+        <h3>Lab 2. 만기·쿠폰별 금리 위험 비교 (상대 변동률 % vs 금액 DV01)</h3>
+        <div class="ctrl-row">
+          <strong style="font-size:13px;">충격 크기:</strong>
+          <input type="range" id="l2Bp" min="-200" max="200" step="25" value="100" style="max-width:240px;">
+          <span id="l2BpLbl" class="mono" style="font-weight:700;">+100bp</span>
+        </div>
+        <table>
+          <thead><tr><th>채권 (액면 1억 · YTM 5%)</th><th>기준 가격(원)</th><th>수정 듀레이션</th><th>양수 DV01(원/bp)</th><th>충격 손익(원)</th><th>변동률(%)</th></tr></thead>
+          <tbody id="l2Table"></tbody>
+        </table>
+        <div class="callout warn">
+          <strong>핵심 비교:</strong> +100bp 상승 시 <strong>5년 0% 무이표채의 변동률(−4.63%)</strong>은 5년 8% 고쿠폰채(−4.04%)보다 크지만, 기준 가격 차이 때문에 <strong>금액 DV01은 8% 고쿠폰채(46,885원/bp) &gt; 무이표채(37,311원/bp)</strong>입니다.
+        </div>
+      </div>
+
+      <!-- LAB 3 -->
+      <div id="lab3" class="lab-pane">
+        <h3>Lab 3. 대칭 금리 충격(−Δy vs +Δy) 상승·하락 비대칭 비교 (양의 볼록성)</h3>
+        <div class="ctrl-row">
+          <strong style="font-size:13px;">대칭 충격 크기 |Δy|:</strong>
+          <input type="range" id="l3AbsBp" min="10" max="300" step="10" value="100" style="max-width:260px;">
+          <span id="l3AbsLbl" class="mono" style="font-weight:700;">±100bp</span>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="k-lbl">−|Δy| 하락 이익</div><div class="k-val" id="l3Gain" style="color:var(--green);">-</div></div>
+          <div class="kpi"><div class="k-lbl">+|Δy| 상승 손실</div><div class="k-val" id="l3Loss" style="color:var(--crimson);">-</div></div>
+          <div class="kpi"><div class="k-lbl">비대칭 차이 (이익 − |손실|)</div><div class="k-val" id="l3Asym" style="color:var(--teal);">-</div></div>
+        </div>
+        <svg id="l3Svg" class="chart" viewBox="0 0 560 220"></svg>
+      </div>
+
+      <!-- LAB 4 -->
+      <div id="lab4" class="lab-pane">
+        <h3>Lab 4. 완전 재평가 vs 1차·2차 테일러 근사 오차 비교</h3>
+        <table>
+          <thead><tr><th>충격(bp)</th><th>완전 재평가 손익(원)</th><th>1차 근사(원)</th><th>2차 근사(원)</th><th>1차 오차(원)</th><th>2차 오차(원)</th></tr></thead>
+          <tbody id="l4Table"></tbody>
+        </table>
+        <div class="callout">
+          <strong>실무 시사점:</strong> ±1bp에서는 1차 근사 오차가 약 <code>11.7원</code>에 불과하지만, ±300bp 급변 시 <code>−98.8만 ~ −112.7만 원</code>까지 확대됩니다. 큰 충격에서는 2차 보정(볼록성) 또는 완전 재평가가 필수입니다.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TRACK 3: REFERENCE ==================== -->
+  <section id="track-ref" class="track-pane">
+    <div class="card">
+      <h2>전문 참고 · 핵심 산식 및 V02 로드맵</h2>
+      <table>
+        <thead><tr><th>식</th><th>항목</th><th>Plain Text 수식</th><th>적용 조건</th></tr></thead>
+        <tbody>
+          <tr><td>(1.1)</td><td>EVE / ΔEVE / NII</td><td class="mono">ΔEVE = EVE_shock − EVE_base</td><td>가치 수준(EVE)과 변화량(ΔEVE), 단기 이익(NII) 구분</td></tr>
+          <tr><td>(1.2)</td><td>일반 평가 1·2차 미분</td><td class="mono">V'(r), V''(r) = Σ(CF''D + 2CF'D' + CFD'')</td><td>고정 CF는 CF'=CF''=0, FRN/옵션은 CF'≠0</td></tr>
+          <tr><td>(1.3)</td><td>채권 1·2차 도함수</td><td class="mono">P'(y) = −SUM t_i CF_i (1+y)^(−t_i−1)</td><td>CF_i ≥ 0(최소 1개&gt;0), t_i &gt; 0, y &gt; −1</td></tr>
+          <tr><td>(1.4)</td><td>1·2차 테일러 근사</td><td class="mono">ΔP ≈ P'(y)Δy + 0.5 P''(y)(Δy)^2</td><td>소규모 충격 국소 근사 (옵션 일반화 금지)</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li><strong>원천 추적</strong>: <code>제작 시 참조한 검토 자료</code> (SHA-256 <code>404dc034…</code>) 및 <code>교육 참고자료 v1.0-deep M01</code> (SHA-256 <code>34cbebae…</code>), <code>V01 v0.2.1</code> 공통 기준채.</li>
+        <li><strong>후속 장 연결</strong>: CH02 Macaulay Duration → CH03 Modified Duration → CH04 DV01/PVBP → CH05 Convexity → CH06 커브 민감도 → CH07 산출 방법론 → CH08 통합 금리 위험.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Financial Knowledge Library · V02-CH01 금리 위험의 기초 v0.3.1 (교재 편집 기준 · 교육용 공개판)
+</footer>
+
+<script>
+(function() {
+  const visited = new Set(['core']);
+  let qOkCount = 0;
+  const normZero = x => Math.abs(x) < 0.005 ? 0 : x;
+  const fmtWon = x => normZero(x).toLocaleString('ko-KR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '원';
+  const fmtSWon = x => { const v = normZero(x); return (v >= 0 ? '+' : '') + fmtWon(v); };
+
+  function updateProg() {
+    const pct = Math.round((visited.size / 3) * 50 + (qOkCount / 7) * 50);
+    document.getElementById('progFill').style.width = pct + '%';
+    document.getElementById('progText').textContent = `${pct}% (${visited.size}/3 트랙 · 퀴즈 ${qOkCount}/7)`;
+  }
+  document.querySelectorAll('.track-btn').forEach(btn => btn.addEventListener('click', () => {
+    const tr = btn.dataset.track;
+    document.querySelectorAll('.track-btn').forEach(b => b.classList.toggle('active', b === btn));
+    document.querySelectorAll('.track-pane').forEach(p => p.classList.toggle('active', p.id === 'track-' + tr));
+    visited.add(tr); updateProg();
+  }));
+
+  // Bond math helper
+  const BENCH_CFS = [[1,4e6],[2,4e6],[3,4e6],[4,4e6],[5,104e6]];
+  function bondDeriv(cfs, y) {
+    let p = 0, p1 = 0, p2 = 0;
+    for (const [t, cf] of cfs) {
+      p += cf * Math.pow(1 + y, -t);
+      p1 -= t * cf * Math.pow(1 + y, -(t + 1));
+      p2 += t * (t + 1) * cf * Math.pow(1 + y, -(t + 2));
+    }
+    return { p, p1, p2, modD: -p1 / p, dv01: -p1 * 0.0001 };
+  }
+  const BASE = bondDeriv(BENCH_CFS, 0.05);
+
+  // 교재 편집 기준 L0-L3 x D1-D3
+  const CONCEPTS = {
+    c1: {
+      title: '금리 위험과 7대 위험요인',
+      L: {
+        L0: '채권 이자를 떼이지 않아도 시장 금리가 오르면 당장 팔 수 있는 가격은 떨어집니다. 이처럼 금리 변화로 가치가 흔들리는 불확실성이 금리 위험입니다.',
+        L1: '금리 위험은 Level(수준), Slope(기울기), Curvature(곡률), Basis(베이시스), Repricing(재가격), Reinvestment(재투자), Optionality(옵션성) 7대 요인으로 분류합니다.',
+        L2: '계약층·시장층·평가층·위험측정층을 분리해 어떤 입력 좌표가 어느 출력(EVE/NII/민감도)에 영향을 주는지 추적합니다.',
+        L3: '현재 가치가 0인 파 스왑에도 큰 금리 위험이 존재하므로 가격 자체는 위험의 대용치가 아니며, 신용스프레드 위험은 무위험 커브 변화와 분리합니다.'
+      },
+      D: {
+        D1: '핵심: 금리 상승이 매도 포지션이나 부채에는 이익이 될 수 있으므로 금리 위험은 양방향 노출입니다.',
+        D2: '사례: 기준채(5년 4%) +100bp 상승 시 약정 CF(1.2억)는 고정이나 현재가치가 −4,095,250.90원 하락합니다.',
+        D3: '한계: 7대 분류는 상호 배타적이지 않으며 규제 위험액 산정은 V05(TA-07) 범위입니다.'
+      }
+    },
+    c2: {
+      title: 'EVE(시장가치) vs NII(이자수익) 관점',
+      L: {
+        L0: '보유한 채권의 오늘 시가(장기 가치) 변화와 내년 1년간 벌어들일 순이자이익(단기 이익)은 다른 질문입니다.',
+        L1: 'EVE는 자산·부채 전체 현금흐름 할인 가치 수준, ΔEVE는 충격 전후 가치 변화량, NII는 특정 기간(예: 1년) 이자수익−이자비용을 측정합니다.',
+        L2: '예제: 5년 기준채 자산과 1년 확정채무 부채(9,270만) 평탄 5% 할인 시 +100bp에서 ΔEVE −3,262,366.80원. 별도 변동금리 조달(9,000만, +1%p) 시 1년 ΔNII −900,000원.',
+        L3: '어느 한쪽 지표만 낮춘다고 전체 금리 위험이 해소되지 않으며, 경제가치(EVE)는 회계 장부상 자기자본과 동일하지 않습니다.'
+      },
+      D: {
+        D1: '핵심: EVE는 장기 가치 위험, NII는 단기 재가격 갭 기반 이익 위험입니다.',
+        D2: '사례: 장기 자산(5년)의 할인 민감도가 단기 부채(1년)보다 커서 금리 상승 시 EVE가 하락합니다.',
+        D3: '한계: 실제 은행 ALM은 예금 베타·중도인출 행동 모형·신규 거래 가정을 추가해야 합니다.'
+      }
+    },
+    c3: {
+      title: '고정 CF vs 금리의존 CF · 단위·부호',
+      L: {
+        L0: '1bp는 0.01%p(소수 0.0001)입니다. 이 단위를 100배 틀리면 위험 숫자도 100배 틀립니다.',
+        L1: '고정금리채는 CF가 고정되어 할인계수만 변하지만, 변동금리채(FRN)와 옵션부 채권은 CF도 금리에 따라 변합니다.',
+        L2: '양수 DV01(+42,097.97원/bp)과 부호 있는 +1bp 손익(−42,097.97원)을 API 필드명 수준에서 분리합니다.',
+        L3: '단일 YTM 충격(42,097.97)과 Spot 커브 평행 충격(42,211.48원/bp), Par 호가 재부트스트랩은 서로 다른 좌표계입니다.'
+      },
+      D: {
+        D1: '핵심: 1bp = 0.0001 = 0.01%p 규율을 모든 입력 레이어에서 강제합니다.',
+        D2: '사례: 교육 참고자료 커브 단일 커브 파 FRN(원금 1억)은 이자 PV 21,647,383.35 + 원금 PV 78,352,616.65 = 1억 원입니다.',
+        D3: '한계: 스프레드·기존 fixing 고정·멀티 커브 환경에서는 FRN DV01이 0이 아닙니다.'
+      }
+    },
+    c4: {
+      title: '비대칭(볼록성)과 1차·2차 근사',
+      L: {
+        L0: '금리가 1% 내릴 때 버는 돈(+432.9만)이 1% 오를 때 잃는 돈(−409.5만)보다 23.4만 원 더 큽니다.',
+        L1: '양의 고정 현금흐름은 가격–수익률 곡선이 아래로 볼록(P″>0)하므로 항상 완전 재평가 손익이 1차 접선 근사 위에 있습니다.',
+        L2: '±1bp에서 1차 근사 오차는 11.7원이지만 ±300bp에서는 −98.8만 ~ −112.7만 원까지 확대되므로 2차 보정 또는 완전 재평가를 씁니다.',
+        L3: '콜옵션부 채권(발행자 조기상환·금리 하락 시 상방 제한), 풋옵션부 채권(투자자 조기상환·금리 상승 시 하방 보호), MBS(차입자 중도상환·상승 시 만기 연장)는 서로 다른 비대칭 현금흐름을 가지므로 일반화를 금지합니다.'
+      },
+      D: {
+        D1: '핵심: P′(y) < 0, P″(y) > 0 성질은 양의 고정 CF·t_i > 0·y > −1 조건에서 성립합니다.',
+        D2: '사례: +100bp에서 완전 재평가 −4,095,250.90원, 1차 근사 −4,209,796.73원, 2차 근사 −4,092,732.34원.',
+        D3: '한계: 혼합 부호 현금흐름이나 부채(매도 포지션)에서는 부호가 반전될 수 있습니다.'
+      }
+    }
+  };
+  let cid='c1', lvl='L1', dep='D2';
+  function renderConcept() {
+    const c = CONCEPTS[cid];
+    document.getElementById('conceptOutput').innerHTML =
+      `<div style="font-weight:800;color:var(--navy);margin-bottom:6px;">${c.title} · <span style="color:var(--teal);">${lvl} × ${dep}</span></div>` +
+      `<p style="margin:0 0 8px;">${c.L[lvl]}</p>` +
+      `<p style="margin:0;padding-top:8px;border-top:1px dashed var(--line);color:var(--slate);font-size:13.5px;"><strong>[${dep}]</strong> ${c.D[dep]}</p>`;
+  }
+  document.querySelectorAll('.c-tab').forEach(b => b.addEventListener('click', () => { cid=b.dataset.cid; document.querySelectorAll('.c-tab').forEach(x=>x.classList.toggle('active',x===b)); renderConcept(); }));
+  document.querySelectorAll('[data-lvl]').forEach(b => b.addEventListener('click', () => { lvl=b.dataset.lvl; document.querySelectorAll('[data-lvl]').forEach(x=>x.classList.toggle('active',x===b)); renderConcept(); }));
+  document.querySelectorAll('[data-dep]').forEach(b => b.addEventListener('click', () => { dep=b.dataset.dep; document.querySelectorAll('[data-dep]').forEach(x=>x.classList.toggle('active',x===b)); renderConcept(); }));
+  renderConcept();
+
+  // Lab tabs
+  document.querySelectorAll('.lab-tab').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.lab-tab').forEach(x=>x.classList.toggle('active',x===b));
+    document.querySelectorAll('.lab-pane').forEach(p=>p.classList.toggle('active',p.id===b.dataset.lab));
+  }));
+
+  // Lab 1
+  function updateLab1() {
+    const bp = parseInt(document.getElementById('l1Bp').value, 10);
+    const dy = bp * 0.0001;
+    const d = bondDeriv(BENCH_CFS, 0.05 + dy);
+    const pnl = d.p - BASE.p;
+    document.getElementById('l1BpLbl').textContent = `${bp>=0?'+':''}${bp}bp (${dy>=0?'+':''}${dy.toFixed(4)})`;
+    document.getElementById('l1Price').textContent = fmtWon(d.p);
+    document.getElementById('l1Pnl').textContent = fmtSWon(pnl);
+    document.getElementById('l1Pnl').style.color = pnl < 0 ? 'var(--crimson)' : (pnl > 0 ? 'var(--green)' : 'var(--navy)');
+    document.getElementById('l1Note').textContent = `YTM ${(5+bp/100).toFixed(2)}% 완전 재평가: 약정 현금흐름 1억 2,000만 원은 변함 없으나 할인율 변화로 기준 대비 ${fmtSWon(pnl)} (${(pnl/BASE.p*100).toFixed(2)}%) 변동합니다.`;
+  }
+  document.getElementById('l1Bp').addEventListener('input', updateLab1);
+  document.querySelectorAll('[data-shock]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-shock]').forEach(x=>x.classList.toggle('active',x===b));
+    document.getElementById('l1Bp').value = b.dataset.shock; updateLab1();
+  }));
+  updateLab1();
+
+  // Lab 2
+  function makeCfs(cRate, mat) { return Array.from({length: mat}, (_, i) => [i+1, i+1<mat ? 1e8*cRate : 1e8*(1+cRate)]); }
+  const COMP = [
+    ['2년 4% 이표채', makeCfs(0.04, 2)],
+    ['5년 4% 기준채', BENCH_CFS],
+    ['5년 0% 무이표채', makeCfs(0.00, 5)],
+    ['5년 8% 고쿠폰채', makeCfs(0.08, 5)],
+    ['10년 4% 장기채', makeCfs(0.04, 10)]
+  ];
+  function updateLab2() {
+    const bp = parseInt(document.getElementById('l2Bp').value, 10);
+    document.getElementById('l2BpLbl').textContent = `${bp>=0?'+':''}${bp}bp`;
+    document.getElementById('l2Table').innerHTML = COMP.map(([nm, cfs]) => {
+      const b0 = bondDeriv(cfs, 0.05), bs = bondDeriv(cfs, 0.05 + bp * 0.0001);
+      const pnl = bs.p - b0.p;
+      return `<tr><td><strong>${nm}</strong></td><td class="mono">${fmtWon(b0.p)}</td><td class="mono">${b0.modD.toFixed(4)}</td>` +
+        `<td class="mono">${b0.dv01.toLocaleString('ko-KR',{minimumFractionDigits:2,maximumFractionDigits:2})}</td>` +
+        `<td class="mono" style="color:${pnl<0?'var(--crimson)':(pnl>0?'var(--green)':'inherit')};">${fmtSWon(pnl)}</td>` +
+        `<td class="mono">${(pnl/b0.p*100).toFixed(2)}%</td></tr>`;
+    }).join('');
+  }
+  document.getElementById('l2Bp').addEventListener('input', updateLab2);
+  updateLab2();
+
+  // Lab 3: Asymmetry
+  function updateLab3() {
+    const ab = parseInt(document.getElementById('l3AbsBp').value, 10);
+    const dy = ab * 0.0001;
+    const gain = bondDeriv(BENCH_CFS, 0.05 - dy).p - BASE.p;
+    const loss = bondDeriv(BENCH_CFS, 0.05 + dy).p - BASE.p;
+    const asym = gain - Math.abs(loss);
+    document.getElementById('l3AbsLbl').textContent = `±${ab}bp`;
+    document.getElementById('l3Gain').textContent = fmtSWon(gain);
+    document.getElementById('l3Loss').textContent = fmtSWon(loss);
+    document.getElementById('l3Asym').textContent = fmtSWon(asym);
+
+    const maxV = Math.max(gain, Math.abs(loss), 1);
+    const bg = (gain / maxV) * 320, bl = (Math.abs(loss) / maxV) * 320;
+    document.getElementById('l3Svg').innerHTML =
+      `<text x="20" y="28" font-size="13" font-weight="700" fill="#13294B">±${ab}bp 대칭 충격 비대칭 비교 (기준채 YTM 5%)</text>` +
+      `<text x="20" y="72" font-size="12" fill="#15803D" font-weight="700">−${ab}bp 하락 이익</text>` +
+      `<rect x="130" y="55" width="${bg.toFixed(1)}" height="28" fill="#15803D" rx="4"/>` +
+      `<text x="${(138+bg).toFixed(1)}" y="74" font-size="11.5" font-weight="700" fill="#15803D">${fmtSWon(gain)}</text>` +
+      `<text x="20" y="128" font-size="12" fill="#B91C1C" font-weight="700">+${ab}bp 상승 손실</text>` +
+      `<rect x="130" y="111" width="${bl.toFixed(1)}" height="28" fill="#B91C1C" rx="4"/>` +
+      `<text x="${(138+bl).toFixed(1)}" y="130" font-size="11.5" font-weight="700" fill="#B91C1C">${fmtWon(Math.abs(loss))}</text>` +
+      `<rect x="20" y="162" width="520" height="36" fill="#F0F9FF" stroke="#0E7490" rx="4"/>` +
+      `<text x="280" y="185" text-anchor="middle" font-size="12" font-weight="700" fill="#0E7490">양의 볼록성(P″&gt;0) 비대칭: 하락 이익이 상승 손실보다 ${fmtWon(asym)} 더 큽니다.</text>`;
+  }
+  document.getElementById('l3AbsBp').addEventListener('input', updateLab3);
+  updateLab3();
+
+  // Lab 4: Shock table
+  const SHOCKS = [-300,-100,-50,-1,0,1,50,100,300];
+  document.getElementById('l4Table').innerHTML = SHOCKS.map(bp => {
+    const dy = bp * 0.0001;
+    const act = bondDeriv(BENCH_CFS, 0.05 + dy).p - BASE.p;
+    const a1 = BASE.p1 * dy, a2 = BASE.p1 * dy + 0.5 * BASE.p2 * dy * dy;
+    return `<tr><td><strong>${bp>=0?'+':''}${bp}bp</strong></td><td class="mono">${fmtSWon(act)}</td>` +
+      `<td class="mono">${fmtSWon(a1)}</td><td class="mono">${fmtSWon(a2)}</td>` +
+      `<td class="mono" style="color:var(--amber);">${fmtSWon(a1-act)}</td><td class="mono" style="color:var(--teal);">${fmtSWon(a2-act)}</td></tr>`;
+  }).join('');
+
+  // 7-Q Quiz with choice-by-choice accurate feedback
+  const QUIZ = [
+    { q: '1. 교육 참고자료 기준채의 약정 현금흐름이 그대로인데도 YTM +100bp 상승 시 −4,095,250.90원 손실이 발생하는 이유는?',
+      opts: ['발행자가 이자를 떼어먹었기 때문이다', '할인율 상승으로 미래 현금흐름의 할인계수와 현재가치가 작아졌기 때문이다', '표면금리가 자동으로 하락했기 때문이다'],
+      ans: 1,
+      fb: ['고정금리 무부도 가정에서도 할인율 변화만으로 평가손실이 발생합니다.', '정확합니다! 약정 CF(1.2억)는 고정이나 5%→6% 할인율 상승으로 현재가치가 91,575,272.43원으로 낮아집니다.', '고정금리채의 표면금리(4%)는 시장 금리 변화와 무관하게 계약상 고정됩니다.'] },
+    { q: '2. 1bp와 기준채(YTM 5%)의 양수 DV01 및 부호 있는 +1bp 1차 손익의 올바른 조합은?',
+      opts: ['1bp=0.01, DV01=+4,209,796.73원', '1bp=0.0001(0.01%p), DV01=+42,097.97원/bp, signed +1bp=−42,097.97원', '1bp=0.001, DV01=−42,097.97원'],
+      ans: 1,
+      fb: ['0.01은 1%(100bp)이므로 100배 과대 오류입니다.', '정확합니다! 1bp=0.0001이며 양수 DV01(42,097.97), 미분 +1bp 손익(−42,097.97), 실제 유한 +1bp 재평가 손익(−42,086.26)을 구분합니다.', '0.001은 10bp이며 양수 DV01 규약과 부호가 섞여 있습니다.'] },
+    { q: '3. 단기 금리와 장기 금리의 상대적 변화(Steepener/Flattener)에 해당하는 위험요인은?',
+      opts: ['Slope(기울기)', 'Basis(베이시스)', 'Optionality(옵션성)'],
+      ans: 0,
+      fb: ['정확합니다! Slope는 장단기 금리 스프레드의 상대 변화입니다.', 'Basis는 동일·유사 만기의 서로 다른 기준지표(할인 vs 전망 커브 등) 스프레드 변화입니다.', 'Optionality는 콜·풋·중도상환 등 옵션 행사에 따른 비대칭 반응입니다.'] },
+    { q: '4. EVE(경제적 가치)·ΔEVE와 NII(순이자이익)의 관계로 옳은 것은?',
+      opts: ['EVE와 장부상 자기자본은 항상 동일하다', 'EVE는 가치 수준, ΔEVE는 장기 할인 가치 변화량, NII는 특정 기간 이자수익−비용을 측정하며 상호 대체되지 않는다', 'NII 위험만 관리하면 전체 금리 위험이 해소된다'],
+      ans: 1,
+      fb: ['경제가치(EVE)는 회계 장부상 자기자본과 정의 및 측정 기준이 다릅니다.', '정확합니다! 가치 수준(EVE)·변화량(ΔEVE)과 기간 이익(NII)은 서로 다른 질문에 답하므로 별도로 측정·관리해야 합니다.', '단기 NII 위험이 작아도 장기 고정금리 채권의 ΔEVE 위험은 클 수 있습니다.'] },
+    { q: '5. 교육 참고자료 기준채에서 −100bp 하락 이익(+4,329,476.67원)이 +100bp 상승 손실(−4,095,250.90원)보다 234,225.77원 큰 이유는?',
+      opts: ['양의 고정 현금흐름의 볼록성(P″(y) > 0) 때문이다', '표면금리가 변동했기 때문이다', '계산 반올림 오차 때문이다'],
+      ans: 0,
+      fb: ['정확합니다! 양의 고정 CF·t_i>0·y>−1 조건에서 P″(y)>0이므로 상승·하락이 비대칭입니다.', '표면금리는 고정되어 있습니다.', '23.4만 원은 반올림 오차가 아닌 볼록성에서 비롯된 정확한 수학적 비대칭입니다.'] },
+    { q: '6. 액면 1억 원·YTM 5%인 5년 무이표채와 5년 8% 고쿠폰채 중 +100bp 상승 시 변동률(%)과 DV01(원/bp)이 더 큰 채권은?',
+      opts: ['변동률·DV01 모두 무이표채가 크다', '변동률은 무이표채(−4.63%), 금액 DV01은 8% 고쿠폰채(46,885원/bp)가 크다', '둘 다 동일하다'],
+      ans: 1,
+      fb: ['금액 DV01은 기준가(P₀)를 곱하므로 기준가가 높은 8% 고쿠폰채가 더 큽니다.', '정확합니다! 상대 위험(변동률)과 절대 금액 위험(DV01)의 순위가 달라질 수 있습니다.', '현금흐름 시점 분포와 기준 가격이 다르므로 두 지표 모두 다릅니다.'] },
+    { q: '7. “모든 채권은 금리가 내리면 이익이고 볼록성이 항상 양수다”라는 주장에 대한 평가로 옳은 것은?',
+      opts: ['모든 금융상품에 항상 성립하는 절대 법칙이다', '양의 고정 CF 조건에서만 성립하며 내재옵션부 채권·혼합 부호 CF·매도 포지션에는 일반화할 수 없다', '변동금리채의 DV01은 항상 0이다'],
+      ans: 1,
+      fb: ['콜옵션부 채권(발행자 행사), 풋옵션부 채권(투자자 행사), MBS(차입자 중도상환) 등 옵션별 특성과 매도 포지션 반례가 존재합니다.', '정확합니다! 가정과 적용 조건을 반드시 확인해야 합니다.', '스프레드·기존 fixing 고정·멀티 커브 조건에서는 FRN DV01이 0이 아닙니다.'] }
+  ];
+  const userAns = new Array(QUIZ.length).fill(-1);
+  const qBox = document.getElementById('quizContainer');
+  function buildQuiz() {
+    qBox.innerHTML = QUIZ.map((item, qi) => `<div class="quiz-item" id="qi-${qi}">
+      <div style="font-weight:700;">${item.q}</div>
+      <div class="q-opts">${item.opts.map((o, oi) => `<button class="q-opt" data-qi="${qi}" data-oi="${oi}">${oi+1}) ${o}</button>`).join('')}</div>
+      <div class="q-fb" id="qfb-${qi}"></div></div>`).join('');
+    qBox.querySelectorAll('.q-opt').forEach(btn => btn.addEventListener('click', () => {
+      const qi = +btn.dataset.qi, oi = +btn.dataset.oi;
+      userAns[qi] = oi;
+      document.querySelectorAll(`.q-opt[data-qi="${qi}"]`).forEach(x => x.classList.toggle('selected', +x.dataset.oi === oi));
+      const box = document.getElementById('qi-'+qi), fb = document.getElementById('qfb-'+qi);
+      box.classList.remove('correct','wrong'); box.classList.add(oi === QUIZ[qi].ans ? 'correct' : 'wrong');
+      fb.style.display = 'block';
+      fb.innerHTML = (oi === QUIZ[qi].ans ? '<strong style="color:#15803D;">정답!</strong> ' : '<strong style="color:#B91C1C;">오답.</strong> ') + QUIZ[qi].fb[oi];
+      qOkCount = QUIZ.filter((it, idx) => userAns[idx] === it.ans).length;
+      updateProg();
+    }));
+  }
+  buildQuiz();
+  document.getElementById('btnGradeQuiz').addEventListener('click', () => {
+    qOkCount = QUIZ.filter((it, idx) => userAns[idx] === it.ans).length;
+    document.getElementById('quizSummary').textContent = `채점 결과: ${qOkCount} / ${QUIZ.length} 정답`;
+    updateProg();
+  });
+  document.getElementById('btnResetQuiz').addEventListener('click', () => {
+    userAns.fill(-1); qOkCount = 0; document.getElementById('quizSummary').textContent = ''; buildQuiz(); updateProg();
+  });
+  updateProg();
+
+  function applyHash() {
+    const h = (location.hash || '').replace('#', '');
+    if (h === 'track-lab' || h === 'track-ref' || h === 'track-core') {
+      const btn = document.querySelector('.track-btn[data-track="' + h.replace('track-', '') + '"]');
+      if (btn) btn.click();
+    }
+  }
+  applyHash();
+  window.addEventListener('hashchange', applyHash);
+})();
+</script>
+</body>
+</html>

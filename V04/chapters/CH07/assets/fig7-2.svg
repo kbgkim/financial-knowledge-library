@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 255" width="680" height="255" role="img" aria-label="그림 7.2 MC 표준오차 수렴">
+  <title>그림 7.2 MC 표준오차 수렴</title>
+  <desc>그림 7.2 MC 표준오차 수렴</desc>
+  <defs>
+    <pattern id="hatchTeal" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#0E6B6E" stroke-width="1.4" stroke-opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchAmber" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B56A1C" stroke-width="1.4" stroke-opacity="0.5"/>
+    </pattern>
+    <pattern id="hatchRed" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#A62626" stroke-width="1.5" stroke-opacity="0.45"/>
+    </pattern>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13.5px; font-weight:700; fill:#162A45; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:10px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:9.3px; font-weight:700; fill:#162A45; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:10px; font-weight:600; fill:#162A45; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.8px; font-weight:700; fill:#FFFFFF !important; }
+      .halo { paint-order:stroke fill; stroke:#FFFFFF; stroke-width:3px; stroke-linejoin:round; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="680" height="255" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="64" y="22" class="t-title">그림 7.2 · 표본 수(N)에 따른 97.5% VaR 상대 표준오차 수렴 (1/√N 법칙)</text>
+<text x="64" y="37" class="t-sub">로그 x축 · 표준오차를 절반으로 줄이려면 표본 수를 4배로 확대해야 함 (모형 편향은 N 증가로 해소 불가)</text>
+<line x1="64" y1="209.0" x2="650" y2="209.0" stroke="#DCE4EC"/>
+<text x="56" y="212.0" text-anchor="end" class="t-ax">0.0%</text>
+<line x1="64" y1="174.0" x2="650" y2="174.0" stroke="#DCE4EC"/>
+<text x="56" y="177.0" text-anchor="end" class="t-ax">1.0%</text>
+<line x1="64" y1="139.0" x2="650" y2="139.0" stroke="#DCE4EC"/>
+<text x="56" y="142.0" text-anchor="end" class="t-ax">2.0%</text>
+<line x1="64" y1="104.0" x2="650" y2="104.0" stroke="#DCE4EC"/>
+<text x="56" y="107.0" text-anchor="end" class="t-ax">3.0%</text>
+<line x1="64" y1="69.0" x2="650" y2="69.0" stroke="#DCE4EC"/>
+<text x="56" y="72.0" text-anchor="end" class="t-ax">4.0%</text>
+<text x="64.0" y="225" text-anchor="middle" class="t-ax">1k</text>
+<text x="215.8" y="225" text-anchor="middle" class="t-ax">5k</text>
+<text x="281.1" y="225" text-anchor="middle" class="t-ax">10k</text>
+<text x="432.9" y="225" text-anchor="middle" class="t-ax">50k</text>
+<text x="563.6" y="225" text-anchor="middle" class="t-ax">200k</text>
+<text x="650.0" y="225" text-anchor="middle" class="t-ax">500k</text>
+<polyline points="64.0,58.2 150.4,113.6 215.8,141.5 281.1,161.3 367.5,178.8 432.9,187.7 498.2,193.9 563.6,198.3 650.0,202.3" fill="none" stroke="#0E6B6E" stroke-width="2.6"/>
+<circle cx="64.0" cy="58.2" r="4.5" fill="#B56A1C" stroke="#fff" stroke-width="1.3"/>
+<text x="64.0" y="49.2" text-anchor="start" class="t-val halo" fill="#B56A1C">4.31%</text>
+<circle cx="281.1" cy="161.3" r="4.5" fill="#B56A1C" stroke="#fff" stroke-width="1.3"/>
+<text x="281.1" y="152.3" text-anchor="middle" class="t-val halo" fill="#B56A1C">1.36%</text>
+<circle cx="563.6" cy="198.3" r="4.5" fill="#B56A1C" stroke="#fff" stroke-width="1.3"/>
+<text x="563.6" y="189.3" text-anchor="middle" class="t-val halo" fill="#B56A1C">0.30%</text>
+<line x1="64" y1="48" x2="64" y2="209" stroke="#162A45" stroke-width="1.2"/>
+<line x1="64" y1="209" x2="650" y2="209" stroke="#162A45" stroke-width="1.2"/>
+<text x="357.0" y="243" text-anchor="middle" class="t-lbl">시뮬레이션 표본 수 N (로그 스케일)</text>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 252" width="760" height="252" font-family="Noto Sans KR, Malgun Gothic, sans-serif">
+<rect width="760" height="252" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="380" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="#0F2B46">그림 6.4 · 시장 호가 민감도와 Calibration Jacobian 연쇄법칙 파이프라인</text>
+<text x="380" y="48" text-anchor="middle" font-size="10.6" fill="#475569">F(θ(q), q) = 0  →  내부 파라미터(Spot) 위험을 거래 가능한 시장 호가(Par) 위험으로 변환</text>
+<rect x="36" y="84" width="152" height="86" rx="10" fill="#EFF6FF" stroke="#0F2B46" stroke-width="1.8"/>
+<rect x="36" y="84" width="152" height="8" rx="4" fill="#0F2B46"/>
+<text x="112.0" y="116" text-anchor="middle" font-size="11.6" font-weight="800" fill="#0F2B46">시장 호가 q</text>
+<text x="112.0" y="136" text-anchor="middle" font-size="10.0" fill="#475569">Par · 스왑 · 선물</text>
+<text x="112.0" y="155" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0F2B46">Market Quote DV01</text>
+<line x1="192" y1="127" x2="216" y2="127" stroke="#0F2B46" stroke-width="2.4"/>
+<polygon points="220,127 212,121 212,133" fill="#0F2B46"/>
+<rect x="224" y="84" width="156" height="86" rx="10" fill="#F0FDFA" stroke="#0D7377" stroke-width="1.8"/>
+<rect x="224" y="84" width="156" height="8" rx="4" fill="#0D7377"/>
+<text x="302.0" y="116" text-anchor="middle" font-size="11.6" font-weight="800" fill="#0F2B46">Calibration Jacobian</text>
+<text x="302.0" y="136" text-anchor="middle" font-size="10.0" fill="#475569">J = dθ / dq = −A⁻¹B_q</text>
+<text x="302.0" y="155" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0D7377">재부트스트랩 연쇄법칙</text>
+<line x1="384" y1="127" x2="408" y2="127" stroke="#0F2B46" stroke-width="2.4"/>
+<polygon points="412,127 404,121 404,133" fill="#0F2B46"/>
+<rect x="416" y="84" width="152" height="86" rx="10" fill="#FFFBEB" stroke="#B45309" stroke-width="1.8"/>
+<rect x="416" y="84" width="152" height="8" rx="4" fill="#B45309"/>
+<text x="492.0" y="116" text-anchor="middle" font-size="11.6" font-weight="800" fill="#0F2B46">커브 파라미터 θ</text>
+<text x="492.0" y="136" text-anchor="middle" font-size="10.0" fill="#475569">Zero 노드 / DF / 보간</text>
+<text x="492.0" y="155" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B45309">Parameter DV01</text>
+<line x1="572" y1="127" x2="596" y2="127" stroke="#0F2B46" stroke-width="2.4"/>
+<polygon points="600,127 592,121 592,133" fill="#0F2B46"/>
+<rect x="604" y="84" width="124" height="86" rx="10" fill="#F0FDF4" stroke="#15803D" stroke-width="1.8"/>
+<rect x="604" y="84" width="124" height="8" rx="4" fill="#15803D"/>
+<text x="666.0" y="116" text-anchor="middle" font-size="11.6" font-weight="800" fill="#0F2B46">평가 함수 V</text>
+<text x="666.0" y="136" text-anchor="middle" font-size="10.0" fill="#475569">g_q = Jᵀ · g_θ</text>
+<text x="666.0" y="155" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803D">지급별 PV 합계</text>
+<rect x="78" y="196" width="604" height="38" rx="8" fill="#F1F5F9" stroke="#CBD5E1"/>
+<text x="380" y="219" text-anchor="middle" font-size="10.6" font-weight="700" fill="#0F2B46">주의: 직접 역행렬 대신 선형 시스템(A·J = −B_q)을 풀며, 단기 Par 제약 때문에 부호가 반전될 수 있다.</text>
+</svg>

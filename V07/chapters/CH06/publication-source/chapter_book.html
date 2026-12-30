@@ -1,0 +1,842 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>CH06 외환상품 및 FX 계산 규약 (FX Conventions, Forward Pricing and Corporate Actions) — 금융 전문 교재</title>
+  <style>
+/* Editorial Design System v0.2 — Financial Professional Textbook (Financial Knowledge Library) */
+@page {
+  size: A4;
+  margin: 21mm 19mm 21mm 19mm;
+  @top-left {
+    content: "V01 금융상품 평가의 기초";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8pt;
+    color: #5A6B7B;
+    border-bottom: 0.5pt solid #CBD6E2;
+    padding-bottom: 4pt;
+    margin-bottom: 8pt;
+    vertical-align: bottom;
+  }
+  @top-right {
+    content: "제1장 · 금융의 시간가치 (Time Value of Money)";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8pt;
+    color: #5A6B7B;
+    border-bottom: 0.5pt solid #CBD6E2;
+    padding-bottom: 4pt;
+    margin-bottom: 8pt;
+    vertical-align: bottom;
+  }
+  @bottom-left {
+    content: "V01 CH01 주 제작 기준선 v0.2 (내부 검토용)";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 7.8pt;
+    color: #708090;
+    border-top: 0.5pt solid #DCE4EC;
+    padding-top: 5pt;
+    vertical-align: top;
+  }
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8.6pt;
+    font-weight: 700;
+    color: #162A45;
+    border-top: 0.5pt solid #DCE4EC;
+    padding-top: 5pt;
+    vertical-align: top;
+  }
+}
+
+@page :first {
+  margin: 17mm 19mm 19mm 19mm;
+  @top-left { content: none; border: none; }
+  @top-right { content: none; border: none; }
+  @bottom-left {
+    content: "Financial Knowledge Library · 교재 시리즈 금융상품 평가 및 리스크 지식 체계";
+    font-size: 7.8pt; color: #708090; border-top: 0.5pt solid #DCE4EC; padding-top: 5pt;
+  }
+  @bottom-right {
+    content: "1 / " counter(pages);
+    font-size: 8.6pt; font-weight: 700; color: #162A45; border-top: 0.5pt solid #DCE4EC; padding-top: 5pt;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  color: #182532;
+  background: #FFFFFF;
+  font-family: "Noto Serif KR", "Batang", serif;
+  font-size: 10.3pt;
+  line-height: 1.72;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ==================== CHAPTER OPENER ==================== */
+.chapter-opener {
+  page-break-after: always;
+}
+
+.series-bar {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 8.2pt;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  color: #0E6B6E;
+  text-transform: uppercase;
+  border-bottom: 1.5pt solid #162A45;
+  padding-bottom: 4pt;
+  margin-bottom: 10pt;
+  display: flex;
+  justify-content: space-between;
+}
+
+.opener-hero {
+  background: linear-gradient(135deg, #162A45 0%, #23436B 100%);
+  color: #FFFFFF;
+  padding: 17pt 21pt 15pt 21pt;
+  border-radius: 6pt;
+  margin-bottom: 11pt;
+}
+
+.opener-num {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 10.5pt;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #9ED8D6;
+  margin-bottom: 4pt;
+}
+
+.opener-title {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 24pt;
+  font-weight: 800;
+  line-height: 1.18;
+  margin: 0 0 4pt 0;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+
+.opener-en {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 11.5pt;
+  font-weight: 400;
+  color: #D2E1EE;
+  margin: 0 0 10pt 0;
+}
+
+.opener-meta {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.2pt;
+  color: #C7D8E8;
+  border-top: 0.6pt solid rgba(255,255,255,0.25);
+  padding-top: 7pt;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5pt;
+}
+
+.key-question {
+  background: #F4F7FA;
+  border-left: 3.5pt solid #0E6B6E;
+  padding: 9pt 13pt;
+  margin-bottom: 9.5pt;
+  border-radius: 0 4pt 4pt 0;
+}
+
+.key-question .kq-label {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  letter-spacing: 0.06em;
+  margin-bottom: 2.5pt;
+}
+
+.key-question p {
+  margin: 0;
+  font-size: 9.8pt;
+  font-weight: 600;
+  color: #162A45;
+  line-height: 1.54;
+  text-align: left;
+}
+
+.reader-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9pt;
+  margin-bottom: 9.5pt;
+}
+
+.reader-card {
+  border: 0.7pt solid #D4DEE8;
+  border-radius: 4pt;
+  padding: 7.5pt 10pt;
+  background: #FAFBFD;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.3pt;
+  line-height: 1.48;
+}
+
+.reader-card h4 {
+  margin: 0 0 3pt 0;
+  font-size: 8.7pt;
+  color: #162A45;
+  font-weight: 700;
+}
+
+.objectives-box {
+  border: 0.8pt solid #C8D6E3;
+  border-top: 2.5pt solid #162A45;
+  border-radius: 0 0 4pt 4pt;
+  padding: 8.5pt 12pt 8pt 12pt;
+  margin-bottom: 9.5pt;
+}
+
+.objectives-box h3 {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.6pt;
+  font-weight: 700;
+  color: #162A45;
+  margin: 0 0 5.5pt 0;
+}
+
+.objectives-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5pt 12pt;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.1pt;
+  line-height: 1.42;
+}
+
+.objectives-grid li {
+  padding-left: 15pt;
+  position: relative;
+}
+
+.objectives-grid li .obj-n {
+  position: absolute;
+  left: 0;
+  top: 0.5pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 7.8pt;
+}
+
+.toc-strip {
+  background: #F8FAFC;
+  border: 0.6pt solid #DCE4EC;
+  border-radius: 4pt;
+  padding: 7.5pt 10pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 7.9pt;
+  color: #3A5A78;
+  break-inside: avoid;
+}
+
+.toc-strip strong {
+  color: #162A45;
+  display: block;
+  margin-bottom: 3.5pt;
+  font-size: 8.3pt;
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2pt 9pt;
+}
+
+/* ==================== HEADINGS & BODY ==================== */
+h2 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 14.5pt;
+  font-weight: 800;
+  color: #162A45;
+  margin: 18pt 0 8.5pt 0;
+  padding-bottom: 4pt;
+  border-bottom: 1.5pt solid #162A45;
+  break-after: avoid;
+  page-break-after: avoid;
+  letter-spacing: -0.015em;
+}
+
+h2 .sec-num {
+  color: #0E6B6E;
+  margin-right: 5pt;
+}
+
+h3 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 11.3pt;
+  font-weight: 700;
+  color: #1E3A5F;
+  margin: 12pt 0 5pt 0;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+h4 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 10.2pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  margin: 9pt 0 4pt 0;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+p {
+  margin: 0 0 7pt 0;
+  orphans: 3;
+  widows: 3;
+  text-align: justify;
+}
+
+ul, ol {
+  margin: 3.5pt 0 8pt 0;
+  padding-left: 16pt;
+}
+
+li {
+  margin-bottom: 3.5pt;
+  orphans: 2;
+  widows: 2;
+}
+
+code {
+  font-family: "DejaVu Sans Mono", Consolas, monospace;
+  font-size: 8.8pt;
+  background: #F0F4F8;
+  color: #162A45;
+  padding: 0.8pt 3.2pt;
+  border-radius: 2.5pt;
+}
+
+/* ==================== EQUATIONS ==================== */
+.eq-group {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.eq-block {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #F6F9FC;
+  border: 0.7pt solid #D4E0EA;
+  border-left: 3pt solid #162A45;
+  border-radius: 0 4pt 4pt 0;
+  padding: 8.5pt 14pt;
+  margin: 8pt 0 9pt 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.eq-content {
+  flex: 1;
+  text-align: center;
+  font-size: 11.6pt;
+  color: #112233;
+}
+
+.eq-content math {
+  font-size: 12pt;
+}
+
+.eq-num {
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 8.8pt;
+  color: #5A6B7B;
+  margin-left: 12pt;
+  white-space: nowrap;
+}
+
+.eq-notes {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.8pt;
+  color: #36495B;
+  margin: -4pt 0 9pt 0;
+  padding: 5.5pt 10pt;
+  background: #FAFBFD;
+  border-left: 2.2pt solid #CBD6E2;
+  line-height: 1.56;
+  break-inside: avoid;
+}
+
+/* ==================== CALLOUTS & EXAMPLES ==================== */
+.callout {
+  border-radius: 4pt;
+  padding: 9pt 12pt;
+  margin: 9.5pt 0;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.1pt;
+  line-height: 1.62;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.callout p { text-align: left; margin-bottom: 4.5pt; }
+.callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+.callout ul { margin: 4pt 0; padding-left: 15pt; }
+
+.callout-title {
+  font-weight: 700;
+  font-size: 9.4pt;
+  margin-bottom: 4pt;
+  display: block;
+}
+
+.callout.core {
+  background: #EDF6F6;
+  border: 0.7pt solid #B5D9D9;
+  border-left: 3.2pt solid #0E6B6E;
+}
+.callout.core .callout-title { color: #0B5558; }
+
+.callout.warn {
+  background: #FDF5EC;
+  border: 0.7pt solid #E7C7A3;
+  border-left: 3.2pt solid #B56A1C;
+}
+.callout.warn .callout-title { color: #8F4F0F; }
+
+.callout.pro {
+  background: #F3F5F9;
+  border: 0.7pt solid #C5D2E0;
+  border-left: 3.2pt solid #162A45;
+}
+.callout.pro .callout-title { color: #162A45; }
+
+.example-box {
+  border: 0.8pt solid #B8D4D5;
+  border-radius: 5pt;
+  margin: 10pt 0;
+  overflow: hidden;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.1pt;
+  line-height: 1.62;
+}
+
+.example-header {
+  background: #0E6B6E;
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 9.5pt;
+  padding: 6pt 12pt;
+}
+
+.example-body {
+  padding: 9pt 12pt;
+  background: #F9FCFC;
+}
+
+.example-body p {
+  text-align: left;
+  margin-bottom: 5pt;
+}
+.example-body p:last-child { margin-bottom: 0; }
+
+/* ==================== TABLES (Natural Flow, Larger Text) ==================== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8.5pt 0 10pt 0;
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 8.8pt;
+  line-height: 1.48;
+  font-variant-numeric: tabular-nums;
+}
+
+thead {
+  display: table-header-group;
+}
+
+tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+table.compact-table {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+th {
+  background: #162A45;
+  color: #FFFFFF;
+  font-weight: 600;
+  padding: 5.5pt 7pt;
+  text-align: left;
+  border: 0.5pt solid #162A45;
+}
+
+th code {
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+}
+
+th.num, td.num {
+  text-align: right;
+  font-family: "DejaVu Sans Mono", "Noto Sans KR", monospace;
+  font-size: 8.4pt;
+}
+
+td {
+  padding: 5pt 7pt;
+  border-bottom: 0.5pt solid #D4DEE8;
+  vertical-align: top;
+}
+
+tbody tr:nth-child(even) {
+  background: #F7F9FB;
+}
+
+tr.total-row td {
+  background: #EBF2F7;
+  font-weight: 700;
+  border-top: 1pt solid #162A45;
+  border-bottom: 1.2pt solid #162A45;
+}
+
+tr.highlight-row td {
+  background: #EDF6F6;
+  font-weight: 600;
+}
+
+.table-note {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.2pt;
+  color: #506273;
+  margin: -6pt 0 9.5pt 0;
+  line-height: 1.48;
+  text-align: left;
+}
+
+/* ==================== FIGURES ==================== */
+figure {
+  margin: 10pt 0 11pt 0;
+  padding: 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  text-align: center;
+}
+
+figure svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+figcaption {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.4pt;
+  color: #46596C;
+  margin-top: 5pt;
+  text-align: left;
+  line-height: 1.48;
+}
+
+figcaption strong {
+  color: #162A45;
+}
+
+/* ==================== EXERCISES & SUMMARY ==================== */
+.exercise-item {
+  border-left: 2.3pt solid #3A5A78;
+  padding: 3.5pt 0 3.5pt 10pt;
+  margin-bottom: 7pt;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  font-size: 9.7pt;
+  line-height: 1.62;
+}
+
+.ex-badge {
+  display: inline-block;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 7.8pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  background: #E9F4F4;
+  border: 0.5pt solid #B5D9D9;
+  border-radius: 3pt;
+  padding: 0.5pt 5pt;
+  margin-right: 5pt;
+}
+
+.solution-item {
+  background: #F8FAFC;
+  border: 0.6pt solid #DCE4EC;
+  border-radius: 4pt;
+  padding: 6.5pt 10pt;
+  margin-bottom: 6pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.9pt;
+  line-height: 1.56;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.solution-item strong { color: #162A45; }
+
+.summary-box {
+  background: #162A45;
+  color: #FFFFFF;
+  border-radius: 5pt;
+  padding: 13pt 15pt;
+  margin: 11pt 0;
+  break-inside: avoid;
+}
+
+.summary-box h3 {
+  color: #9ED8D6;
+  margin: 0 0 7pt 0;
+  font-size: 10.8pt;
+}
+
+.summary-box ul {
+  margin: 0;
+  padding-left: 15pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9pt;
+  line-height: 1.62;
+  color: #EEF4F9;
+}
+
+.summary-box li strong { color: #FFFFFF; }
+.summary-box code { background: rgba(255, 255, 255, 0.16); color: #FFFFFF; }
+
+
+@page {
+  @top-left { content: "V07 금융 전산 및 위험관리 실무"; }
+  @top-right { content: "제6장 · 외환상품 및 FX 계산 규약 (FX Conventions, Forward Pricing and Corporate Actions)"; }
+  @bottom-left { content: "V07 CH06 v0.2.1 (교육용 공개판)"; }
+}
+@page :first {
+  @bottom-left { content: "Financial Knowledge Library · V07 금융 전산 및 위험관리 실무 · 교육용 공개판"; }
+}
+.eq-box math { font-size: 10.1pt; }
+mtable mtd { padding: 1.5pt 5pt; text-align: center; }
+th code, .summary-box code { color: #E2F1F1 !important; background: rgba(255,255,255,0.16) !important; }
+.svg-wrap svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+.eq-box { overflow-x: visible; }
+table { table-layout: auto; word-break: normal; }
+td { word-break: keep-all; }
+td.num { text-align: right; font-family: "DejaVu Sans Mono", Consolas, monospace; font-size: 8.1pt; font-variant-numeric: tabular-nums; white-space: nowrap; }
+pre code { font-size: 8.1pt; line-height: 1.48; }
+
+  </style>
+</head>
+<body>
+<!-- AUTO-GENERATED FROM chapter.md BY md_to_book.py — DO NOT EDIT MANUALLY -->
+<section class="chapter-opener">
+  <div class="series-bar">
+    <span>금융상품 평가와 리스크 관리 실무 시리즈 · V07</span>
+    <span>V07 금융 전산 및 위험관리 실무</span>
+  </div>
+  <div class="opener-hero">
+    <div class="opener-num">CHAPTER 06</div>
+    <h1 class="opener-title">외환상품 및 FX 계산 규약</h1>
+    <p class="opener-en">FX Conventions, Forward Pricing and Corporate Actions</p>
+    <div class="opener-meta">
+      <span>도서: V07 금융 전산 및 위험관리 실무 (Financial Computing &amp; Risk Operations)</span>
+      <span>연계 Academy: C07-L06 · 판본 v0.2.1 · 기준일 2026-12-30</span>
+    </div>
+  </div>
+  <div class="key-question">
+    <div class="kq-label">핵심 질문 · OPENING QUESTION</div>
+    <p>KRW/USD 환율이 1,300 → 1,320으로 상승할 때 역환율(USD/KRW)에 같은 산식을 적용하면 왜 단위와 부호가 붕괴하며, FX Forward Points·외화 3단 손익 교차항·선물 정산·기업행사는 전산에서 어떻게 원자적으로 관리하는가?</p>
+  </div>
+  <div class="reader-box">
+    <div class="reader-card">
+      <h4>주요 대상 독자</h4>
+      FX·파생 트레이딩 지원·평가·결제 개발자, 글로벌 포지션 리스크 및 백오피스 실무자
+    </div>
+    <div class="reader-card">
+      <h4>선수 지식 및 범위</h4>
+      V06 CH06(외화 환산 손익 기초), CH02(달력·결제일)
+    </div>
+  </div>
+  <div class="objectives-box">
+    <h3>이 장의 학습 목표 (Learning Objectives)</h3>
+    <ol class="objectives-grid">
+      <li><span class="obj-n">01</span>FX 호가 방향(Base/Quote 통화)과 기준 통화 전환 시 원천 통화·기초/기말 환율 보존 데이터 계약을 수립한다.</li>
+      <li><span class="obj-n">02</span>무마찰 CIP 관계로 FX Forward Outright(1,293.658537), Forward Points(−6.341463), Forward PV(+358,680.06원)를 단계별로 계산하고 검산한다.</li>
+      <li><span class="obj-n">03</span>3단 외화 손익 브리지(+3,320,000원), 선물 일별정산(+1,500,000원), 옵션 프리미엄 승수, 주식 분할(2:1)·배당 이벤트의 원자적 처리를 구현한다.</li>
+    </ol>
+  </div>
+  <div class="toc-strip">
+    <strong>이 장의 구성 (Contents)</strong>
+    <div class="toc-grid">
+      <span>6.1 업무 질문: 외환·해외 파생 사고의 절반은 &#x27;방향·단위·이벤트&#x27;다</span>
+      <span>6.2 FX 호가 방향 데이터 계약과 현물환 손익</span>
+      <span>6.3 FX Forward 가격 결정, Forward Points 및 MTM 평가</span>
+      <span>6.4 외화 3단 손익 브리지 (Local · FX · Cross Decomposition)</span>
+      <span>6.5 선물 일별정산, 옵션 승수 및 기업행사의 원자적 처리</span>
+      <span>6.6 연습문제 및 해설</span>
+    </div>
+  </div>
+</section>
+<h2><span class="sec-num">6.1</span>업무 질문: 외환·해외 파생 사고의 절반은 &#x27;방향·단위·이벤트&#x27;다</h2>
+<p>해외 주식, 외환선도(FX Forward), 해외 선물·옵션을 다루는 금융 전산에서 가장 빈번하게 발생하는 치명적 장애는 난해한 확률미적분 오류가 아니다. 실무 장애의 상당수는 ① <strong>호가 방향 역전(<code>KRW/USD</code> vs <code>USD/KRW</code>)</strong>, ② <strong>Forward Points 배수(<code>×100</code> vs <code>×10,000</code>) 오인</strong>, ③ <strong>선물·옵션 계약 승수 누락</strong>, ④ <strong>주식분할·배당락과 주가 피드의 시점 불일치</strong>에서 발생한다.</p>
+<h2><span class="sec-num">6.2</span>FX 호가 방향 데이터 계약과 현물환 손익</h2>
+<p>외환 데이터 계약에서는 환율 숫자(<code>1300</code>)만 저장하지 않고 반드시 <strong>기준통화(Base Currency)</strong>와 <strong>표시통화(Quote/Domestic Currency)</strong>의 방향을 명시한다.</p>
+<ul><li><strong>표기 규약 (<code>S = KRW/USD</code>)</strong>: 본 교재에서는 <code>1 USD</code>당 <code>KRW</code> 금액(<code>국내통화 KRW / 외국통화 USD</code>)을 <code>S</code>로 표기한다. (시장 단말기에서는 <code>USDKRW</code>로 표기하므로, 시스템 내부 필드 <code>fx_direction = &quot;QUOTE_PER_BASE&quot;</code>와 <code>base_ccy = &quot;USD&quot;</code>, <code>quote_ccy = &quot;KRW&quot;</code>를 분리 저장해야 혼동을 막는다.)</li><li><strong>현물환 환산손익</strong>: <code>USD 100,000</code> 매수 포지션, <code>S: 1,300 → 1,320 KRW/USD</code> →</li></ul>
+<p><code>PnL_KRW = 100,000 × (1,320 − 1,300)</code> = <strong><code>+2,000,000 KRW</code></strong>.</p>
+<ul><li><strong>역환율 혼용 차단</strong>: 만약 벤더 피드가 <code>USD/KRW ≈ 0.00076923</code>으로 들어왔는데 이를 <code>KRW/USD</code> 산식에 그대로 대입하면 단위와 부호가 모두 붕괴한다. 기준 통화 전환(Reporting Currency Conversion) 시에는 원천 거래 통화(<code>orig_ccy</code>), 기초 환율(<code>S₀</code>), 기말 환율(<code>S₁</code>), 고시 시각(<code>fx_fixing_ts</code>)을 원장에 함께 보존한다.</li></ul>
+<figure>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 245" width="760" height="245" role="img" aria-label="FX 현물 선도 CIP 관계">
+  <title>FX 현물 선도 CIP 관계</title>
+  <desc>FX 현물 선도 CIP 관계</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111D2E"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4E89"/>
+    </marker>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13px; font-weight:700; fill:#111D2E; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:8.8px; font-weight:700; fill:#111D2E; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; font-weight:600; fill:#111D2E; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.1px; font-weight:700; fill:#FFFFFF !important; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="760" height="245" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="22" y="25" class="t-title">그림 6.1 · FX 호가 방향(KRW/USD) 및 선도환(FX Forward) CIP 관계 (S05)</text><text x="22" y="40" class="t-sub">S=1,300 KRW/USD · r_dom=4%, r_for=5%, T=0.5년 → F=1,293.658537 (Points −6.341463)</text><line x1="20" y1="48" x2="740" y2="48" stroke="#DCE4EC" stroke-width="1"/><rect x="28" y="72" width="210" height="108" rx="6" fill="#EFF6FF" stroke="#1D4E89" stroke-width="1.3"/><text x="133.0" y="121.0" text-anchor="middle" class="t-lbl">현물환 (Spot)</text><text x="133.0" y="137.0" text-anchor="middle" class="t-ax">USD 100,000 매수
+1,300→1,320: +2,000,000원</text><rect x="274" y="72" width="210" height="108" rx="6" fill="#E6F4F4" stroke="#0D7377" stroke-width="1.3"/><text x="379.0" y="121.0" text-anchor="middle" class="t-lbl">선도환 (Outright)</text><text x="379.0" y="137.0" text-anchor="middle" class="t-ax">F = 1,293.658537
+Points = −6.341463</text><rect x="520" y="72" width="210" height="108" rx="6" fill="#FFFBEB" stroke="#B45309" stroke-width="1.3"/><text x="625.0" y="121.0" text-anchor="middle" class="t-lbl">FX Forward PV (K=1290)</text><text x="625.0" y="137.0" text-anchor="middle" class="t-ax">V = +358,680.06원
+(무마찰·동일담보 가정)</text><line x1="238" y1="126" x2="274" y2="126" stroke="#111D2E" stroke-width="1.3" marker-end="url(#arr)"/><line x1="484" y1="126" x2="520" y2="126" stroke="#111D2E" stroke-width="1.3" marker-end="url(#arr)"/><text x="22" y="235" class="t-ax">출처: v07_data.py (S05) · 역환율(USD/KRW)에 동일 식 적용 금지 · 실제 FX Swap/NDF는 Basis·Spot Lag 별도</text>
+</svg>
+<figcaption><strong>그림 6.1</strong> FX 호가 방향 및 선도환 CIP 관계</figcaption>
+</figure>
+<h2><span class="sec-num">6.3</span>FX Forward 가격 결정, Forward Points 및 MTM 평가</h2>
+<p>동일 만기 단순 연율, 무마찰·FX Basis 없음·동일 담보 조건을 가정한 교육용 이자율 평가(Covered Interest Parity, CIP) 관계와 선도환 매수 계약(만기 <code>T</code>에 약정환율 <code>K</code>로 <code>N_for</code> 외화를 매수)의 국내통화 현재가치(<code>V_dom</code>)는 다음과 같다.</p>
+<div class="eq-block"><div class="eq-content"><math display="block"><mrow><mi>F</mi><mo>=</mo><mi>S</mi><mfrac><mrow><mn>1</mn><mo>+</mo><msub><mi>r</mi><mtext>dom</mtext></msub><mi>T</mi></mrow><mrow><mn>1</mn><mo>+</mo><msub><mi>r</mi><mtext>for</mtext></msub><mi>T</mi></mrow></mfrac><mo>,</mo><mspace width="1.8em"/><msub><mi>V</mi><mtext>dom</mtext></msub><mo>=</mo><msub><mi>N</mi><mtext>for</mtext></msub><mrow><mo stretchy="false">(</mo><mrow><mi>S</mi><mspace width="0.18em"/><msub><mtext>DF</mtext><mtext>for</mtext></msub><mo>−</mo><mi>K</mi><mspace width="0.18em"/><msub><mtext>DF</mtext><mtext>dom</mtext></msub></mrow><mo stretchy="false">)</mo></mrow></mrow></math></div><div class="eq-num">(6.1)</div></div>
+<ul><li><strong>변수·단위·부호·정의역</strong>:</li><li><code>S &gt; 0</code>: 현물환율(<code>KRW/USD</code>), <code>K &gt; 0</code>: 약정 선도환율(<code>KRW/USD</code>), <code>T &gt; 0</code>: 만기 연분수(년).</li><li><code>r<sub>dom</sub></code>, <code>r<sub>for</sub></code>: 국내·외국 단순 연율 금리(<code>1 + r<sub>dom</sub>·T &gt; 0</code>, <code>1 + r<sub>for</sub>·T &gt; 0</code> 정의역 필수).</li><li><code>N_for</code>: 외화 명목금액(매수 <code>+</code>, 매도 <code>−</code>).</li><li><strong>경제적 의미</strong>: 국내금리가 외국금리보다 낮으면(<code>r<sub>dom</sub> &lt; r<sub>for</sub></code>) 선도환율이 현물환율보다 낮아져 <code>Forward Points &lt; 0</code>(할인, Discount)이 된다. 반대로 <code>r<sub>dom</sub> &gt; r<sub>for</sub></code>이면 <code>Forward Points &gt; 0</code>(할증, Premium)이 된다.</li></ul>
+<h3>재현 가능한 사례 1: <code>USD 100,000</code> 6개월 FX Forward 평가</h3>
+<p><em>입력 조건</em>: <code>S = 1,300 KRW/USD</code>, <code>r<sub>dom</sub> = 4.0%</code>, <code>r<sub>for</sub> = 5.0%</code>, <code>T = 0.5년</code>, <code>N_for = 100,000 USD</code> 매수, 약정환율 <code>K = 1,290 KRW/USD</code>.</p>
+<ol><li><strong>할인계수</strong>: <code>DF<sub>dom</sub> = 1 / 1.02 = 50/51 ≈ 0.980392</code>, <code>DF<sub>for</sub> = 1 / 1.025 = 40/41 ≈ 0.975610</code>.</li><li><strong>Outright 선도환율 (<code>F</code>)</strong>: <code>1,300 × (1.02 / 1.025) = 53,040 / 41</code> ≈ <strong><code>1,293.658537 KRW/USD</code></strong>.</li><li><strong>Forward Points</strong>: <code>F − S = −260 / 41</code> ≈ <strong><code>−6.341463 KRW/USD</code></strong>. (실무 시장 호가에서는 통화쌍별 pip 배수, 예: <code>×100</code> 또는 <code>×10,000</code>으로 표기하므로 벤더 배수 메타데이터를 반드시 분리한다.)</li><li><strong>현재가치 (<code>V_dom</code>)</strong>:</li></ol>
+<ul><li>현금흐름 할인법: <code>100,000 × (1,300 × 40/41 − 1,290 × 50/51) = 100,000 × (52,000/41 − 64,500/51)</code> = <strong><code>+358,680.06 KRW</code></strong>.</li><li><strong>검산 (선도차액 할인법)</strong>: <code>100,000 × (1,293.65853659 − 1,290) × (50/51) = 100,000 × 3.65853659 × 0.98039216 = +358,680.06 KRW ✓</code>.</li></ul>
+<ul><li><strong>실무 확장 경계</strong>: <code>FX Swap</code>은 근월물(<code>near leg</code>)과 원월물(<code>far leg</code>)의 결제일·매매 방향·명목을 별도 레코드로 관리한다. 실제 운영 평가에서는 담보 통화, <code>FX Basis</code> 스프레드, <code>Spot Lag(T+2)</code>, 양국 통화 공휴일 달력, <code>NDF Fixing</code> 및 차액결제 규약을 모두 반영해야 한다.</li></ul>
+<h2><span class="sec-num">6.4</span>외화 3단 손익 브리지 (Local · FX · Cross Decomposition)</h2>
+<p>외화 자산의 기준통화(KRW) 손익을 분해할 때, 로컬 자산가치 변동(<code>ΔV</code>)과 환율 변동(<code>ΔS</code>)이 동시에 발생하면 <strong>교차항(<code>ΔV · ΔS</code>)</strong>이 반드시 생긴다. 교차항을 누락하면 합계 대사가 닫히지 않는다.</p>
+<div class="eq-block"><div class="eq-content"><math display="block"><mrow><mo>Δ</mo><mrow><mo stretchy="false">(</mo><mrow><mi>V</mi><mi>S</mi></mrow><mo stretchy="false">)</mo></mrow><mo>=</mo><msub><mi>S</mi><mn>0</mn></msub><mo>Δ</mo><mi>V</mi><mo>+</mo><msub><mi>V</mi><mn>0</mn></msub><mo>Δ</mo><mi>S</mi><mo>+</mo><mo>Δ</mo><mi>V</mi><mo>Δ</mo><mi>S</mi></mrow></math></div><div class="eq-num">(6.2)</div></div>
+<h3>재현 가능한 사례 2: 외화 포지션 3단 손익 분해</h3>
+<p><em>조건</em>: 기초 외화 가치 <code>V₀ = 100,000 USD</code>, 기말 <code>V₁ = 101,000 USD</code>(<code>ΔV = +1,000 USD</code>), 환율 <code>S₀ = 1,300 → S₁ = 1,320 KRW/USD</code>(<code>ΔS = +20</code>).</p>
+<table class="compact-table">
+  <thead><tr><th>분해 항목</th><th>산식</th><th>계산</th><th class="num">금액 (KRW)</th></tr></thead>
+  <tbody>
+    <tr><td><strong>1. 로컬 평가손익</strong></td><td><code>S₀ · ΔV</code></td><td><code>1,300 × (+1,000)</code></td><td class="num"><strong><code>+1,300,000</code></strong></td></tr>
+    <tr><td><strong>2. 기초 가치 환율손익</strong></td><td><code>V₀ · ΔS</code></td><td><code>100,000 × (+20)</code></td><td class="num"><strong><code>+2,000,000</code></strong></td></tr>
+    <tr><td><strong>3. 교차항 (Cross)</strong></td><td><code>ΔV · ΔS</code></td><td><code>(+1,000) × (+20)</code></td><td class="num"><strong><code>+20,000</code></strong></td></tr>
+    <tr class="total-row"><td><strong>총 원화 손익</strong></td><td><code>V₁ S₁ − V₀ S₀</code></td><td><code>101,000×1,320 − 100,000×1,300</code></td><td class="num"><strong><code>+3,320,000 ✓</code></strong></td></tr>
+  </tbody>
+</table>
+<p><em>운용 원칙</em>: 내부 보고 정책에 따라 교차항(<code>+20,000원</code>)을 환율손익 또는 로컬손익에 귀속할 수는 있으나, <strong>원천 계산 단계에서는 3개 항을 분리 산출</strong>하고 총합 불변(<code>+3,320,000원</code>)을 먼저 검증해야 한다.</p>
+<figure>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" width="760" height="250" role="img" aria-label="FX 3단 손익 브리지">
+  <title>FX 3단 손익 브리지</title>
+  <desc>FX 3단 손익 브리지</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111D2E"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4E89"/>
+    </marker>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13px; font-weight:700; fill:#111D2E; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:8.8px; font-weight:700; fill:#111D2E; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; font-weight:600; fill:#111D2E; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.1px; font-weight:700; fill:#FFFFFF !important; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="760" height="250" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="22" y="25" class="t-title">그림 6.2 · FX 3단 손익 브리지 (V: 100k→101k USD, S: 1,300→1,320 KRW/USD)</text><text x="22" y="40" class="t-sub">총 변화 +3,320,000 KRW = 로컬 평가 +1,300,000 + 환율 효과 +2,000,000 + 교차항 +20,000</text><line x1="20" y1="48" x2="740" y2="48" stroke="#DCE4EC" stroke-width="1"/><text x="196" y="83" text-anchor="end" class="t-lbl">로컬 평가 (S₀ΔV)</text><rect x="206" y="66" width="141.1" height="22" fill="#0D7377" rx="3"/><text x="355.1" y="82" class="t-val">1,300,000 KRW</text><text x="196" y="119" text-anchor="end" class="t-lbl">환율 효과 (V₀ΔS)</text><rect x="206" y="102" width="217.1" height="22" fill="#1D4E89" rx="3"/><text x="431.1" y="118" class="t-val">2,000,000 KRW</text><text x="196" y="155" text-anchor="end" class="t-lbl">교차항 (ΔVΔS)</text><rect x="206" y="138" width="4.0" height="22" fill="#B45309" rx="3"/><text x="218.0" y="154" class="t-val">20,000 KRW</text><text x="196" y="191" text-anchor="end" class="t-lbl">총 원화 손익</text><rect x="206" y="174" width="360.5" height="22" fill="#111D2E" rx="3"/><text x="574.5" y="190" class="t-val">3,320,000 KRW</text><text x="22" y="240" class="t-ax">출처: v07_data.py (S05) · 교차항 귀속 정책이 달라도 총합은 불변</text>
+</svg>
+<figcaption><strong>그림 6.2</strong> FX 3단 손익 브리지</figcaption>
+</figure>
+<h2><span class="sec-num">6.5</span>선물 일별정산, 옵션 승수 및 기업행사의 원자적 처리</h2>
+<table class="compact-table">
+  <thead><tr><th>상품 / 이벤트</th><th>핵심 전산 규약</th><th>합성 예시</th><th>대표 장애 및 방어 원칙</th></tr></thead>
+  <tbody>
+    <tr><td><strong>선물 일별정산 (VM)</strong></td><td><code>VM = 수량 × 승수 × (P_settle − P_prev)</code></td><td><code>3계약 × 250,000원/pt × (+2pt) = +1,500,000원</code></td><td>정산 확정 현금(VM)과 미정산 평가액 이중 가산 금지; 신규 체결분은 <code>P_settle − P_trade</code> 적용</td></tr>
+    <tr><td><strong>옵션 프리미엄</strong></td><td>호가 단위(<code>PER_CONTRACT</code> vs <code>PER_UNIT</code>) 및 승수 분리</td><td>계약 승수(<code>100</code>, <code>250,000</code> 등) 필수 메타데이터</td><td>승수 누락 시 평가액·손익 <code>100배~25만 배</code> 폭증</td></tr>
+    <tr><td><strong>주식 분할 (<code>2:1</code>)</strong></td><td><code>effective_date</code>에 수량 <code>×2</code>, 단가 <code>÷2</code> 원자적 반영</td><td><code>100주 × 50원 = 5,000</code> → <code>200주 × 25원 = 5,000</code></td><td>수량만 갱신하고 분할 전 주가 피드를 쓰면 허위 <code>+100%</code> 평가이익 발생</td></tr>
+    <tr><td><strong>현금 배당</strong></td><td>배당락일(<code>Ex-Date</code>): 주가 하락 + 배당채권 인식&lt;br&gt;지급일(<code>Pay-Date</code>): 배당채권 → 현금 전환</td><td>배당락일 수익 1회만 인식</td><td>배당락일과 지급일에 수익을 중복 인식하는 이중 계상 금지</td></tr>
+  </tbody>
+</table>
+<pre class="code-block"><code>function apply_corporate_action_split(position, quote, event, as_of_date):
+    key = (event.id, position.id, event.effective_date)
+    if as_of_date &lt; event.effective_date:
+        return value_from_unadjusted_as_of_inputs(position, quote)
+    q_done = position.applied_events.contains(key)
+    p_done = quote.adjusted_events.contains(key)
+    if q_done != p_done:
+        return { status: &quot;DATA_SYNC_MISMATCH&quot;, reason: &quot;QTY_PRICE_SPLIT_DESYNC&quot; }
+    if q_done:
+        return valuation(position.current_qty, quote.adjusted_price_for(key))
+    qty = position.current_qty * event.ratio
+    price = quote.raw_pre_split_price / event.ratio
+    # 원천 가격은 별도 보존. 현재 수량·조정 가격·적용 키를 원자적으로 저장.
+    return persist_split_once(key, qty, price)</code></pre>
+<p>같은 이벤트의 수량·가격 조정이 이미 끝났다면 기존 200주 × 25원을 반환한다. 가격 피드가 이미 분할을 반영한 경우에는 해당 가격을 조정 가격 필드로 정규화해 이벤트 키를 남긴다. 원천·조정 상태가 엇갈린 경우 대사를 먼저 수행한다.</p>
+<figure>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 240" width="760" height="240" role="img" aria-label="선물 및 기업행사 규약">
+  <title>선물 및 기업행사 규약</title>
+  <desc>선물 및 기업행사 규약</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111D2E"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4E89"/>
+    </marker>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13px; font-weight:700; fill:#111D2E; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:8.8px; font-weight:700; fill:#111D2E; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; font-weight:600; fill:#111D2E; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.1px; font-weight:700; fill:#FFFFFF !important; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="760" height="240" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="22" y="25" class="t-title">그림 6.3 · 선물 일별정산(VM) · 옵션 프리미엄 단위 · 주식분할(2:1) 불변성</text><text x="22" y="40" class="t-sub">계약 승수·호가 단위·기업행사(Corporate Action) 처리 누락 방지</text><line x1="20" y1="48" x2="740" y2="48" stroke="#DCE4EC" stroke-width="1"/><rect x="24" y="68" width="224" height="118" rx="6" fill="#EFF6FF" stroke="#1D4E89" stroke-width="1.4"/><rect x="24" y="68" width="224" height="27" rx="5" fill="#1D4E89"/><text x="136.0" y="86" text-anchor="middle" class="t-inv">선물 변동정산 (VM)</text><text x="136" y="124" text-anchor="middle" class="t-val">3계약 × 250,000 × (+2pt)</text><text x="136" y="148" text-anchor="middle" class="t-val" fill="#15803D">= +1,500,000 KRW</text><rect x="268" y="68" width="224" height="118" rx="6" fill="#E6F4F4" stroke="#0D7377" stroke-width="1.4"/><rect x="268" y="68" width="224" height="27" rx="5" fill="#0D7377"/><text x="380.0" y="86" text-anchor="middle" class="t-inv">주식 분할 (2:1)</text><text x="380" y="124" text-anchor="middle" class="t-ax">100주 × 50 → 200주 × 25</text><text x="380" y="148" text-anchor="middle" class="t-val">가치 5,000 불변 ✓</text><rect x="512" y="68" width="224" height="118" rx="6" fill="#FFFBEB" stroke="#B45309" stroke-width="1.4"/><rect x="512" y="68" width="224" height="27" rx="5" fill="#B45309"/><text x="624.0" y="86" text-anchor="middle" class="t-inv">옵션·배당 이벤트</text><text x="624" y="124" text-anchor="middle" class="t-ax">프리미엄 단위(계약/주) 확인</text><text x="624" y="148" text-anchor="middle" class="t-ax">배당락·수취 이중계상 금지</text><text x="22" y="230" class="t-ax">출처: v07_data.py (S05) · 실제 거래소별 정산·증거금 규약은 미확인(NOT_VERIFIED)</text>
+</svg>
+<figcaption><strong>그림 6.3</strong> 선물 변동정산 및 주식분할 불변성</figcaption>
+</figure>
+<h2><span class="sec-num">6.6</span>연습문제 및 해설</h2>
+<ol><li><strong>[FX Forward 부호]</strong> <code>S = 1,300</code>, <code>r<sub>dom</sub> = 5.0%</code>, <code>r<sub>for</sub> = 4.0%</code>, <code>T = 0.5년</code>으로 국내금리가 외국금리보다 높아졌다. Outright 선도환율 <code>F</code>와 <code>Forward Points</code>를 계산하고 부호 변화를 설명하라.</li><li><strong>[FX 3단 브리지]</strong> 기초 외화 가치 <code>100,000 USD</code>, 기말 <code>99,000 USD</code>(<code>ΔV = −1,000</code>), 환율 <code>1,300 → 1,320 KRW/USD</code>일 때 로컬·환율·교차항과 총 원화 손익을 구하라.</li><li><strong>[선물 신규 체결]</strong> 주가지수 선물 <code>3계약</code>(승수 <code>250,000원/pt</code>)을 장중 <code>351.0pt</code>에 신규 매수했고, 당일 정산가가 <code>352.0pt</code>, 전일 정산가가 <code>350.0pt</code>이다. 올바른 당일 변동증거금(VM)은 얼마인가?</li><li><strong>[Forward Points 배수]</strong> 시장 벤더가 <code>KRW/USD</code> 6개월 Forward Points를 <code>-634</code>(배수 <code>×100</code> 표기)로 전송했는데, 시스템이 <code>×10,000</code>으로 나눠 <code>-0.0634</code>만 더했다. 이 오류가 <code>USD 1,000만</code> 포지션 평가에 미치는 영향은?</li><li><strong>[배당 이중 인식]</strong> 배당락일에 배당채권 <code>+100원</code>을 손익으로 인식한 뒤, 2주 후 배당 지급일에 현금 유입 <code>+100원</code>을 다시 수익으로 회계 처리했다. 어떤 대사 불일치가 발생하는가?</li><li><strong>[전산 버그 진단]</strong> <code>2:1</code> 주식분할 유효일 아침에 백오피스 원장은 수량을 <code>100주 → 200주</code>로 갱신했으나, 마켓 데이터 피드가 아직 분할 전 종가 <code>50원</code>을 송신해 평가가치가 <code>5,000 → 10,000</code>으로 뛰었다. 이를 차단하는 데이터 계약 게이트를 설계하라.</li></ol>
+<h3>해설</h3>
+<ol><li><code>F = 1,300 × (1 + 0.05×0.5) / (1 + 0.04×0.5) = 1,300 × 1.025 / 1.02</code> = <strong><code>1,306.372549 KRW/USD</code></strong>, <code>Forward Points</code> = <strong><code>+6.372549 KRW/USD</code></strong>(양수·할증). 국내금리가 높으므로 무차익 조건상 미래 외화 가치가 높아져야 한다.</li><li>로컬 <code>1,300 × (−1,000) = −1,300,000</code>, 환율 <code>100,000 × (+20) = +2,000,000</code>, 교차항 <code>(−1,000) × (+20) = −20,000</code> → 총 <strong><code>+680,000 KRW</code></strong> (<code>99,000×1,320 − 100,000×1,300 = 130,680,000 − 130,000,000 = +680,000 ✓</code>).</li><li>신규 체결 포지션은 전일 정산가(<code>350.0</code>)가 아니라 <strong>체결가(<code>351.0</code>) 기준</strong>으로 정산하므로 <code>3 × 250,000 × (352.0 − 351.0)</code> = <strong><code>+750,000원</code></strong>이다.</li><li>실제 Points(<code>−6.34</code>) 대신 <code>−0.0634</code>만 반영되어 선도환율이 약 <code>6.28 KRW/USD</code> 왜곡되고, <code>USD 1,000만</code> 포지션에서 약 <strong><code>6,200만 원</code></strong> 규모의 평가 오차가 발생한다.</li><li>배당 수익 <code>100원</code>이 이중 계상되어 경제적 손익 대비 회계/평가 손익이 <code>+100원</code> 과대 보고된다. 지급일에는 <code>현금(+100) / 배당채권(−100)</code> 자산 대체만 처리해야 한다.</li><li>포지션 원장의 <code>corp_action_applied_flag</code>와 마켓 데이터 피드의 <code>price_adjusted_flag</code> 및 <code>effective_date</code>를 대조해 불일치 시 <strong><code>DATA_SYNC_MISMATCH</code></strong> 상태로 평가를 차단·격리해야 한다.</li></ol>
+<div class="summary-box"><h3>제6장 핵심 요약 및 다음 학습 연결</h3><ul><li>FX 호가 방향 메타데이터 고정, CIP 선도환·Points 배수 관리, 외화 3단 손익 교차항 분리, 선물 승수·신규체결 정산, 기업행사 원자적 동기화가 글로벌·파생 전산의 핵심 규율이다.</li><li><strong>다음 장 연결</strong>: 제7장 <strong>금융 수치 계산 및 모델 검증 실무</strong>에서 부동소수점 반올림·상쇄 오차, 6종 정밀도 분리, 반복해법 수렴성, 선형대수 조건수, 9종 결과 상태 격리 및 독립 검산 실무를 다룬다.</li></ul></div>
+<div class="callout pro"><span class="callout-title">원천 및 검증 상태</span><ul><li>주 원천: <code>교재 시리즈-practical-supplement-v1.0.zip</code> (<code>S05</code>, SHA-256 <code>4769ff8486bd...</code>) · <code>v07_data.py</code></li><li>적용 프로파일: 교재 <strong>VP1</strong> · Academy <code>C07-L06</code> Financial Lab <strong>VP2</strong> · 실제 거래소·NDF·FX Basis 규약 <strong><code>NOT_VERIFIED</code></strong>, 교육용 공개판.</li></ul></div>
+</body>
+</html>

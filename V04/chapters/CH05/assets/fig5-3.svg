@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 260" width="680" height="260" role="img" aria-label="그림 5.3 스트레스 근사 오차 비교">
+  <title>그림 5.3 스트레스 근사 오차 비교</title>
+  <desc>그림 5.3 스트레스 근사 오차 비교</desc>
+  <defs>
+    <pattern id="hatchTeal" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#0E6B6E" stroke-width="1.4" stroke-opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchAmber" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B56A1C" stroke-width="1.4" stroke-opacity="0.5"/>
+    </pattern>
+    <pattern id="hatchRed" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#A62626" stroke-width="1.5" stroke-opacity="0.45"/>
+    </pattern>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13.5px; font-weight:700; fill:#162A45; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:10px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:9.3px; font-weight:700; fill:#162A45; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:10px; font-weight:600; fill:#162A45; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.8px; font-weight:700; fill:#FFFFFF !important; }
+      .halo { paint-order:stroke fill; stroke:#FFFFFF; stroke-width:3px; stroke-linejoin:round; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="680" height="260" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="74" y="22" class="t-title">그림 5.3 · 복합 스트레스 충격에서 선형·이차·전체 재평가 P&amp;L 비교</text>
+<text x="74" y="37" class="t-sub">좌표 (YTM bp, 주식 log %, vol pt) · 단위: 원 (이익 +, 손실 −) · 큰 충격에서 선형 근사 오차 확대</text>
+<line x1="74" y1="193.5" x2="652" y2="193.5" stroke="#DCE4EC" stroke-width="1"/>
+<text x="66" y="196.5" text-anchor="end" class="t-ax">-600만</text>
+<line x1="74" y1="164.4" x2="652" y2="164.4" stroke="#DCE4EC" stroke-width="1"/>
+<text x="66" y="167.4" text-anchor="end" class="t-ax">-400만</text>
+<line x1="74" y1="135.3" x2="652" y2="135.3" stroke="#DCE4EC" stroke-width="1"/>
+<text x="66" y="138.3" text-anchor="end" class="t-ax">-200만</text>
+<line x1="74" y1="106.2" x2="652" y2="106.2" stroke="#162A45" stroke-width="1.3"/>
+<text x="66" y="109.2" text-anchor="end" class="t-ax">0만</text>
+<line x1="74" y1="77.1" x2="652" y2="77.1" stroke="#DCE4EC" stroke-width="1"/>
+<text x="66" y="80.1" text-anchor="end" class="t-ax">200만</text>
+<line x1="74" y1="48.0" x2="652" y2="48.0" stroke="#DCE4EC" stroke-width="1"/>
+<text x="66" y="51.0" text-anchor="end" class="t-ax">400만</text>
+<rect x="110.3" y="106.2" width="36" height="90.9" rx="2" fill="#A62626"/>
+<text x="128.3" y="208.1" text-anchor="middle" class="t-val halo">-625만</text>
+<rect x="152.3" y="106.2" width="36" height="87.6" rx="2" fill="#B56A1C"/>
+<text x="170.3" y="204.7" text-anchor="middle" class="t-val halo">-602만</text>
+<rect x="194.3" y="106.2" width="36" height="87.7" rx="2" fill="#0E6B6E"/>
+<text x="212.3" y="204.9" text-anchor="middle" class="t-val halo">-603만</text>
+<text x="170.3" y="226" text-anchor="middle" class="t-lbl">[100, −10, 5]</text>
+<rect x="303.0" y="60.8" width="36" height="45.4" rx="2" fill="#A62626"/>
+<text x="321.0" y="56.8" text-anchor="middle" class="t-val halo">312만</text>
+<rect x="345.0" y="59.9" width="36" height="46.3" rx="2" fill="#B56A1C"/>
+<text x="363.0" y="55.9" text-anchor="middle" class="t-val halo">318만</text>
+<rect x="387.0" y="59.9" width="36" height="46.3" rx="2" fill="#0E6B6E"/>
+<text x="405.0" y="55.9" text-anchor="middle" class="t-val halo">318만</text>
+<text x="363.0" y="226" text-anchor="middle" class="t-lbl">[−50, 5, −3]</text>
+<rect x="495.7" y="106.2" width="36" height="59.3" rx="2" fill="#A62626"/>
+<text x="513.7" y="176.5" text-anchor="middle" class="t-val halo">-408만</text>
+<rect x="537.7" y="106.2" width="36" height="52.8" rx="2" fill="#B56A1C"/>
+<text x="555.7" y="170.0" text-anchor="middle" class="t-val halo">-363만</text>
+<rect x="579.7" y="106.2" width="36" height="53.4" rx="2" fill="#0E6B6E"/>
+<text x="597.7" y="170.6" text-anchor="middle" class="t-val halo">-367만</text>
+<text x="555.7" y="226" text-anchor="middle" class="t-lbl">[0, −20, 10]</text>
+<rect x="86" y="238" width="11" height="11" rx="2" fill="#A62626"/><text x="102" y="247" class="t-ax">선형 P&amp;L</text>
+<rect x="192" y="238" width="11" height="11" rx="2" fill="#B56A1C"/><text x="208" y="247" class="t-ax">이차(Delta-Gamma)</text>
+<rect x="342" y="238" width="11" height="11" rx="2" fill="#0E6B6E"/><text x="358" y="247" class="t-ax">전체 재평가 P&amp;L</text>
+</svg>

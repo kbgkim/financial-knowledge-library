@@ -1,0 +1,1740 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="knowledge-type" content="concept, formula, implementation">
+<meta name="explanation-format" content="guided-learning, technical-reference">
+<meta name="language-profile" content="learning-ko">
+<meta name="explanation-depth" content="D1 / D2 / D3">
+<meta name="learning-level" content="L0 / L1 / L2 / L3">
+<meta name="presentation" content="interactive-html">
+<meta name="verification" content="V1 / V2 / V3 / V4">
+<title>C01-L01 금융의 시간가치 (Time Value of Money) v0.2 | Financial Knowledge Academy</title>
+<style>
+:root {
+  color-scheme: light;
+  --navy: #162A45;
+  --navy-mid: #23436B;
+  --teal: #0E6B6E;
+  --teal-soft: #E9F4F4;
+  --amber: #A65E14;
+  --amber-soft: #FDF3E7;
+  --crimson: #9E2A2B;
+  --crimson-soft: #FCECEC;
+  --slate: #3A5A78;
+  --ink: #172533;
+  --muted: #4D6072;
+  --line: #CFDCE6;
+  --paper: #F4F7FA;
+  --card: #FFFFFF;
+  --mono: "DejaVu Sans Mono", "Cascadia Mono", Consolas, monospace;
+  --sans: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
+  --serif: "Noto Serif KR", "Batang", Georgia, serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.7;
+  word-break: keep-all;
+}
+a { color: var(--teal); text-underline-offset: 0.22em; }
+a:hover { color: var(--navy); }
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; border-radius: 3px; }
+[hidden] { display: none !important; }
+
+.skip-link {
+  position: absolute; left: 12px; top: -60px;
+  background: var(--navy); color: #fff; padding: 8px 14px;
+  border-radius: 6px; z-index: 1000; font-weight: 700; text-decoration: none;
+}
+.skip-link:focus { top: 10px; }
+
+.wrap { max-width: 1120px; margin: 0 auto; padding-inline: clamp(16px, 3.5vw, 36px); }
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+  color: #fff;
+  padding: 32px 0 28px;
+  border-bottom: 4px solid var(--teal);
+}
+.hero-kicker {
+  font-size: 0.82rem; font-weight: 700; letter-spacing: 0.08em;
+  color: #9EE0DC; text-transform: uppercase; margin-bottom: 6px;
+}
+.hero h1 {
+  margin: 0 0 8px; font-size: clamp(1.75rem, 4vw, 2.5rem);
+  line-height: 1.22; letter-spacing: -0.02em;
+}
+.hero-sub { color: #D8E6F2; margin: 0 0 16px; max-width: 70ch; font-size: 1rem; }
+.hero-tracks {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px; margin-top: 14px;
+}
+.track-pill {
+  display: block; text-decoration: none;
+  background: rgba(255,255,255,0.11); border: 1px solid rgba(255,255,255,0.26);
+  border-radius: 10px; padding: 11px 14px; color: #fff;
+  transition: background 0.15s, border-color 0.15s;
+}
+.track-pill:hover { background: rgba(255,255,255,0.2); border-color: #9EE0DC; color: #fff; }
+.track-pill strong { display: block; font-size: 0.94rem; color: #9EE0DC; margin-bottom: 2px; }
+.track-pill span { font-size: 0.82rem; color: #E5EFF7; display: block; }
+
+/* Sticky Nav */
+.toc-bar {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(255,255,255,0.97); backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--line);
+}
+.toc-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; overflow-x: auto; padding: 9px 0; scrollbar-width: thin;
+}
+.toc-links { display: flex; align-items: center; gap: 5px; }
+.toc-links a {
+  white-space: nowrap; text-decoration: none; font-size: 0.85rem; font-weight: 600;
+  color: var(--slate); padding: 5px 10px; border-radius: 7px; border: 1px solid transparent;
+}
+.toc-links a:hover, .toc-links a:focus-visible {
+  background: var(--teal-soft); color: var(--teal); border-color: #B4D8D8;
+}
+.toc-links a.track-badge-lab { color: var(--amber); background: var(--amber-soft); border-color: #E7C7A3; }
+.toc-links a.track-badge-lab:hover { background: #F7E1C4; }
+
+main { padding: 22px 0 46px; }
+.track-divider {
+  display: flex; align-items: center; gap: 12px; margin: 30px 0 12px;
+  scroll-margin-top: 66px;
+}
+.track-divider .td-chip {
+  font-family: var(--mono); font-size: 0.78rem; font-weight: 800;
+  padding: 4px 11px; border-radius: 999px; letter-spacing: 0.04em; white-space: nowrap;
+}
+.td-core .td-chip { background: var(--teal); color: #fff; }
+.td-lab .td-chip { background: var(--amber); color: #fff; }
+.td-ref .td-chip { background: var(--navy); color: #fff; }
+.track-divider .td-title { font-size: 1.05rem; font-weight: 800; color: var(--navy); }
+.track-divider .td-line { flex: 1; height: 1.5px; background: var(--line); }
+
+section.panel {
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  padding: clamp(18px, 3vw, 28px); margin: 16px 0;
+  box-shadow: 0 2px 10px rgba(22, 42, 69, 0.04);
+  scroll-margin-top: 66px;
+}
+.sec-head {
+  display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
+  border-bottom: 2px solid var(--navy); padding-bottom: 8px; margin-bottom: 14px;
+}
+.sec-tag {
+  font-family: var(--mono); font-size: 0.8rem; font-weight: 700;
+  color: #fff; background: var(--teal); padding: 2px 8px; border-radius: 5px;
+}
+.sec-tag.lab { background: var(--amber); }
+.sec-tag.ref { background: var(--navy); }
+h2 { margin: 0; font-size: clamp(1.22rem, 2.4vw, 1.5rem); color: var(--navy); line-height: 1.3; }
+h3 { margin: 16px 0 8px; font-size: 1.06rem; color: var(--navy-mid); }
+p { margin: 0 0 11px; }
+p:last-child { margin-bottom: 0; }
+code, .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+code {
+  font-size: 0.88em; background: #EEF3F8; color: var(--navy);
+  padding: 1px 5px; border-radius: 4px;
+}
+
+/* Hook & Objectives */
+.hook-box {
+  background: linear-gradient(90deg, var(--teal-soft), #F7FBFB);
+  border-left: 4px solid var(--teal); padding: 15px 19px; border-radius: 0 10px 10px 0;
+  margin-bottom: 16px;
+}
+.hook-box strong { display: block; color: var(--teal); font-size: 0.83rem; margin-bottom: 4px; }
+.hook-q { font-family: var(--serif); font-size: 1.1rem; font-weight: 700; color: var(--navy); margin: 0; }
+
+.obj-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+  gap: 10px; margin: 12px 0 0; padding: 0; list-style: none;
+}
+.obj-grid li {
+  background: #F8FAFC; border: 1px solid var(--line); border-radius: 9px;
+  padding: 9px 12px; font-size: 0.89rem;
+}
+.obj-grid li b { color: var(--teal); font-family: var(--mono); margin-right: 6px; }
+
+/* Adaptive Level x Depth Controls */
+.selector-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px; margin: 14px 0 14px;
+}
+fieldset.seg {
+  border: 1px solid var(--line); border-radius: 10px; padding: 11px 13px;
+  margin: 0; background: #FAFBFD;
+}
+fieldset.seg legend { font-weight: 700; color: var(--navy); font-size: 0.88rem; padding: 0 6px; }
+.seg-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.seg-opt { position: relative; }
+.seg-opt input { position: absolute; opacity: 0; pointer-events: none; }
+.seg-opt span {
+  display: inline-block; cursor: pointer; padding: 5px 10px; border-radius: 7px;
+  border: 1px solid #B5C6D4; background: #fff; font-size: 0.85rem; font-weight: 600;
+  color: var(--slate);
+}
+.seg-opt input:checked + span { background: var(--navy); color: #fff; border-color: var(--navy); }
+.seg-opt input:focus-visible + span { outline: 3px solid var(--amber); outline-offset: 2px; }
+
+.concept-banner {
+  background: #EEF4F9; border: 1px solid #C5D6E5; border-radius: 9px;
+  padding: 9px 13px; font-size: 0.87rem; color: var(--navy); margin-bottom: 13px;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+}
+.concept-cards {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 13px;
+}
+.c-card {
+  border: 1px solid var(--line); border-top: 3px solid var(--teal); border-radius: 10px;
+  padding: 14px 15px; background: #fff;
+}
+.c-card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 7px; }
+.c-card h3 { margin: 0; font-size: 0.99rem; color: var(--navy); }
+.c-id { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); background: #EEF3F8; padding: 1px 6px; border-radius: 4px; white-space: nowrap; }
+.c-card p { font-size: 0.92rem; color: #243647; }
+.c-card .depth-extra {
+  margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line);
+  font-size: 0.88rem; color: var(--slate);
+}
+.c-card .depth-pro {
+  margin-top: 8px; padding: 8px 10px; border-radius: 7px;
+  background: #F4F7FA; border-left: 3px solid var(--navy);
+  font-size: 0.85rem; color: var(--navy);
+}
+
+/* Lab Tabs */
+.lab-nav {
+  display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 14px;
+  background: #FAFBFD; border: 1px solid var(--line); border-radius: 11px; padding: 10px;
+}
+.lab-tab {
+  font: inherit; font-size: 0.85rem; font-weight: 700; cursor: pointer;
+  padding: 7px 12px; border-radius: 8px; border: 1.5px solid #B5C6D4;
+  background: #fff; color: var(--navy);
+}
+.lab-tab:hover { background: var(--teal-soft); border-color: var(--teal); color: var(--teal); }
+.lab-tab[aria-selected="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
+.lab-tab.show-all { margin-left: auto; border-color: var(--amber); color: var(--amber); background: var(--amber-soft); }
+.lab-tab.show-all[aria-pressed="true"] { background: var(--amber); color: #fff; }
+
+/* Controls & Inputs */
+.controls-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 13px; margin: 13px 0;
+}
+.ctrl {
+  background: #FAFBFD; border: 1px solid var(--line); border-radius: 10px; padding: 11px 13px;
+}
+.ctrl label { display: flex; justify-content: space-between; align-items: baseline; font-weight: 700; font-size: 0.89rem; color: var(--navy); margin-bottom: 5px; }
+.ctrl .val-pill { font-family: var(--mono); color: var(--teal); font-size: 0.95rem; }
+input[type="text"], input[type="number"], select {
+  width: 100%; padding: 8px 10px; font: inherit; font-family: var(--mono);
+  border: 1.5px solid #96ADC0; border-radius: 7px; color: var(--ink); background: #fff;
+}
+input[aria-invalid="true"] { border-color: var(--crimson); background: var(--crimson-soft); }
+input[type="range"] { width: 100%; accent-color: var(--teal); margin: 5px 0 2px; cursor: pointer; }
+.help { font-size: 0.8rem; color: var(--muted); display: block; margin-top: 4px; }
+
+.btn-row { display: flex; flex-wrap: wrap; gap: 7px; margin: 11px 0; }
+button {
+  font: inherit; font-size: 0.85rem; font-weight: 700; cursor: pointer;
+  padding: 7px 12px; border-radius: 8px; border: 1.5px solid var(--slate);
+  background: #fff; color: var(--navy);
+}
+button:hover { background: var(--teal-soft); border-color: var(--teal); color: var(--teal); }
+button.primary { background: var(--navy); color: #fff; border-color: var(--navy); }
+button.primary:hover { background: var(--teal); border-color: var(--teal); color: #fff; }
+button.accent { border-color: var(--amber); color: var(--amber); background: var(--amber-soft); }
+button.accent:hover { background: #F7E1C4; }
+button.active-tab { background: var(--teal); color: #fff; border-color: var(--teal); }
+
+.alert-err {
+  background: var(--crimson-soft); border: 1px solid #E5A5A5; border-left: 4px solid var(--crimson);
+  color: var(--crimson); padding: 10px 14px; border-radius: 8px; font-weight: 700; margin: 10px 0;
+}
+
+/* Metrics */
+.metrics-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px; margin: 13px 0;
+}
+.metric {
+  background: #F8FAFC; border: 1px solid var(--line); border-top: 3.5px solid var(--teal);
+  border-radius: 9px; padding: 10px 12px;
+}
+.metric.amber { border-top-color: var(--amber); background: #FFFCF8; }
+.metric.navy { border-top-color: var(--navy); }
+.metric .m-lbl { font-size: 0.79rem; color: var(--muted); font-weight: 600; display: block; }
+.metric output {
+  display: block; font-family: var(--mono); font-size: 1.2rem; font-weight: 800;
+  color: var(--navy); margin-top: 3px; font-variant-numeric: tabular-nums;
+}
+.metric .m-sub { font-size: 0.76rem; color: var(--muted); display: block; margin-top: 2px; font-family: var(--mono); }
+
+.econ-note {
+  background: var(--teal-soft); border-left: 4px solid var(--teal);
+  padding: 11px 14px; border-radius: 0 9px 9px 0; margin: 11px 0;
+  font-size: 0.92rem; color: var(--ink);
+}
+.warn-note {
+  background: var(--amber-soft); border-left: 4px solid var(--amber);
+  padding: 11px 14px; border-radius: 0 9px 9px 0; margin: 11px 0;
+  font-size: 0.9rem; color: var(--ink);
+}
+.steps-box {
+  background: #F7F9FC; border: 1px solid var(--line); border-radius: 9px;
+  padding: 11px 14px; margin: 11px 0; font-size: 0.87rem;
+}
+
+/* Charts & Tables */
+.viz-box {
+  border: 1px solid var(--line); border-radius: 10px; background: #FAFBFD;
+  padding: 11px; margin: 12px 0; overflow-x: auto;
+}
+.viz-box svg { display: block; width: 100%; min-width: 500px; height: auto; }
+.viz-legend {
+  display: flex; flex-wrap: wrap; gap: 9px 16px; font-size: 0.82rem;
+  color: var(--muted); margin-top: 8px;
+}
+.leg-item { display: inline-flex; align-items: center; gap: 6px; }
+.swatch { width: 14px; height: 10px; border-radius: 2px; display: inline-block; }
+.swatch-line { width: 22px; height: 0; border-top: 3px solid var(--teal); display: inline-block; }
+.swatch-dash { width: 22px; height: 0; border-top: 2.5px dashed var(--slate); display: inline-block; }
+
+.table-wrap { overflow-x: auto; margin: 10px 0; border: 1px solid var(--line); border-radius: 9px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.86rem; font-variant-numeric: tabular-nums; }
+th, td { padding: 7.5px 10px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+thead th { background: var(--navy); color: #fff; font-weight: 700; }
+tbody tr:nth-child(even) { background: #F7F9FB; }
+tbody tr.hi { background: var(--teal-soft); font-weight: 700; }
+tbody tr.tot td { background: #E9F0F6; font-weight: 800; border-top: 2px solid var(--navy); }
+
+details.fold {
+  border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px;
+  background: #FAFBFD; margin: 11px 0;
+}
+details.fold summary { cursor: pointer; font-weight: 700; color: var(--navy); }
+details.fold[open] summary { margin-bottom: 9px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+
+/* DEF-001 Comparison */
+.compare-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 13px; margin: 12px 0;
+}
+.cmp-card { border-radius: 10px; padding: 13px 15px; border: 1.5px solid var(--line); }
+.cmp-card.bad { background: var(--crimson-soft); border-color: #DF9E9E; }
+.cmp-card.good { background: var(--teal-soft); border-color: #9ACCCC; }
+.cmp-card h3 { margin: 0 0 6px; font-size: 0.96rem; }
+.cmp-card.bad h3 { color: var(--crimson); }
+.cmp-card.good h3 { color: var(--teal); }
+.big-val { font-family: var(--mono); font-size: 1.4rem; font-weight: 800; margin: 4px 0; }
+
+/* Quiz */
+.quiz-head {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 10px; margin-bottom: 12px;
+}
+progress { width: 210px; height: 14px; accent-color: var(--teal); }
+.q-card {
+  border: 1px solid var(--line); border-radius: 10px; padding: 13px 15px;
+  margin: 11px 0; background: #FAFBFD;
+}
+.q-card legend { font-weight: 700; color: var(--navy); padding: 0 4px; font-size: 0.95rem; }
+.q-tag {
+  display: inline-block; font-size: 0.73rem; font-weight: 700; padding: 1px 7px;
+  border-radius: 4px; background: #E3EDF5; color: var(--navy); margin-right: 6px;
+}
+.q-opt {
+  display: flex; align-items: flex-start; gap: 8px; padding: 6px 8px;
+  margin: 4px 0; border-radius: 7px; cursor: pointer;
+}
+.q-opt:hover { background: #EDF3F8; }
+.q-opt input { margin-top: 4px; accent-color: var(--teal); }
+.q-fb { margin-top: 8px; padding: 9px 12px; border-radius: 8px; font-size: 0.89rem; }
+.q-fb.ok { background: var(--teal-soft); border-left: 3.5px solid var(--teal); color: #0B4D50; }
+.q-fb.no { background: var(--crimson-soft); border-left: 3.5px solid var(--crimson); color: #7C1D1E; }
+
+/* Summary & Footer */
+.summary-panel {
+  background: var(--navy); color: #EEF5FA; border-radius: 14px;
+  padding: clamp(18px, 3vw, 26px); margin: 18px 0;
+}
+.summary-panel h2 { color: #9EE0DC; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 8px; margin-bottom: 11px; }
+.summary-panel ul { margin: 0 0 13px; padding-left: 20px; }
+.summary-panel li { margin-bottom: 6px; }
+.next-links {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+  border-top: 1px solid rgba(255,255,255,0.2); padding-top: 11px; font-size: 0.89rem;
+}
+
+footer {
+  border-top: 1px solid var(--line); padding: 18px 0 34px;
+  font-size: 0.82rem; color: var(--muted);
+}
+
+@media (max-width: 600px) {
+  .metric output { font-size: 1.05rem; }
+  .viz-box svg { min-width: 430px; }
+  .lab-tab.show-all { margin-left: 0; }
+}
+@media print {
+  .toc-bar, .btn-row, .lab-nav, input[type="range"], .skip-link { display: none !important; }
+  body { background: #fff; }
+  section.panel { box-shadow: none; break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-kicker">Financial Knowledge Academy · Course C01 / Lesson L01 · V01 CH01 주 제작 기준선 v0.2</div>
+    <h1>금융의 시간가치 (Time Value of Money)</h1>
+    <p class="hero-sub">핵심 개념을 10분 내로 빠르게 익히는 <strong>핵심 학습</strong>, 변수를 직접 조작하며 원리를 탐색하는 선택적 <strong>Financial Lab</strong>, 그리고 실무·검증 기준을 담은 <strong>전문 참고</strong>로 구성되어 있습니다.</p>
+    <div class="hero-tracks" aria-label="세 가지 학습 경로 안내">
+      <a class="track-pill" href="#track-core">
+        <strong>① 핵심 학습 · 약 10~12분</strong>
+        <span>핵심 질문 · 4개 공통 개념(L0~L3) · 대표 시간축 · 퀴즈 · 요약</span>
+      </a>
+      <a class="track-pill" href="#track-labs">
+        <strong>② Financial Lab · 선택적 심화 실험</strong>
+        <span>시간가치(양/0/음) · 단리/복리 분해 · 복리 규약 A/B · 기준채 · DEF-001</span>
+      </a>
+      <a class="track-pill" href="#track-ref">
+        <strong>③ 전문 참고 · 실무·검증 기준</strong>
+        <span>산식 도출 · 정의역/음금리 · 정밀도 계층 · 원천 및 교재 편집 기준 프로필</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<nav class="toc-bar" aria-label="강의 섹션 탐색">
+  <div class="wrap toc-inner">
+    <div class="toc-links">
+      <a href="#sec-concepts">핵심 개념(L×D)</a>
+      <a href="#sec-core-viz">대표 시각화·계산</a>
+      <a href="#sec-quiz">이해도 퀴즈</a>
+      <a href="#track-labs" class="track-badge-lab">Financial Lab (5종)</a>
+      <a href="#track-ref">전문 참고</a>
+    </div>
+    <span class="mono" style="font-size:0.78rem;color:var(--muted);white-space:nowrap;">오프라인 단독 실행 · v0.2</span>
+  </div>
+</nav>
+
+<main id="main-content" class="wrap">
+<noscript>
+  <div class="alert-err">이 인터랙티브 학습 페이지의 계산 실습, 동적 그래프, 퀴즈 기능을 사용하려면 브라우저에서 JavaScript를 활성화하세요.</div>
+</noscript>
+
+<!-- ====================================================================== -->
+<!-- TRACK A: CORE LEARNING (5-15 MIN)                                      -->
+<!-- ====================================================================== -->
+<div id="track-core" class="track-divider td-core">
+  <span class="td-chip">CORE TRACK · 약 10~12분</span>
+  <span class="td-title">핵심 학습 — 필수 개념, 대표 시각화, 이해도 확인</span>
+  <span class="td-line"></span>
+</div>
+
+<section id="sec-concepts" class="panel">
+  <div class="sec-head">
+    <span class="sec-tag">핵심 01</span>
+    <h2>핵심 질문과 4개 공통 금융 개념 (L0~L3 × D1~D3)</h2>
+  </div>
+
+  <div class="hook-box">
+    <strong>OPENING QUESTION · 오늘의 금융 질문</strong>
+    <p class="hook-q">“오늘 즉시 받는 100만 원과 5년 뒤에 받는 100만 원은 어떤 조건에서 가치가 달라질까? 그리고 항상 오늘 받는 돈이 더 가치 있을까?”</p>
+  </div>
+
+  <ul class="obj-grid" aria-label="핵심 학습 목표">
+    <li><b>LO1</b> 시간선호·기회비용·시장 금리·물가상승·불확실성을 구분하고 양·0·음 할인율의 시간가치를 설명한다.</li>
+    <li><b>LO2</b> 단리·복리 미래가치(FV), 현재가치(PV), 증가계수(AF)·할인계수(DF)의 역관계를 계산한다.</li>
+    <li><b>LO3</b> 명목 연율 vs 유효 연율(EAR) 환산과 채권 현금흐름 할인(단일 YTM vs Spot)의 차이를 이해한다.</li>
+    <li><b>LO4</b> 금리 단위(%·%p·bp), 음의 금리(DF&gt;1), 부동소수점 반올림 오류(DEF-001)를 진단한다.</li>
+  </ul>
+
+  <div class="selector-grid">
+    <fieldset class="seg">
+      <legend>학습 수준 (Learning Level — 4개 공통 개념 유지)</legend>
+      <div class="seg-row" role="radiogroup" aria-label="학습 수준 선택">
+        <label class="seg-opt"><input type="radio" name="level" value="L0"><span>L0 입문 직관</span></label>
+        <label class="seg-opt"><input type="radio" name="level" value="L1" checked><span>L1 금융 개념</span></label>
+        <label class="seg-opt"><input type="radio" name="level" value="L2"><span>L2 산식·실무</span></label>
+        <label class="seg-opt"><input type="radio" name="level" value="L3"><span>L3 전문·검증</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="seg">
+      <legend>설명 깊이 (Explanation Depth — 수준과 독립 선택)</legend>
+      <div class="seg-row" role="radiogroup" aria-label="설명 깊이 선택">
+        <label class="seg-opt"><input type="radio" name="depth" value="D1"><span>D1 핵심 요점</span></label>
+        <label class="seg-opt"><input type="radio" name="depth" value="D2" checked><span>D2 원리·사례</span></label>
+        <label class="seg-opt"><input type="radio" name="depth" value="D3"><span>D3 심화·한계</span></label>
+      </div>
+    </fieldset>
+  </div>
+
+  <div class="concept-banner" id="profile-banner" aria-live="polite"></div>
+  <div class="concept-cards" id="concept-cards" aria-live="polite"></div>
+</section>
+
+<!-- CORE QUICK VISUALIZER -->
+<section id="sec-core-viz" class="panel">
+  <div class="sec-head">
+    <span class="sec-tag">핵심 02</span>
+    <h2>대표 시각화: 할인율 부호(양·0·음)에 따른 시간축과 현재가치</h2>
+  </div>
+  <p>기준 사례(<strong>1,000,000원, 5년, 연복리</strong>)에서 할인율이 <strong>양수(+5%)</strong>, <strong>0%</strong>, <strong>음수(−2%)</strong>일 때 미래 지급액의 현재가치(PV)와 할인계수(DF)가 어떻게 달라지는지 즉시 확인해 보세요. 상세 변수 조작은 아래 <strong>Financial Lab</strong>에서 이어서 탐색할 수 있습니다.</p>
+
+  <div class="btn-row" role="group" aria-label="할인율 부호별 대표 시나리오">
+    <button type="button" class="active-tab" data-regime="pos">양의 금리 (+5% · 일반 시장)</button>
+    <button type="button" data-regime="zero">영 금리 (0% · 시점 이동 효과 없음)</button>
+    <button type="button" data-regime="neg">음의 금리 (−2% · DF &gt; 1, PV &gt; FV)</button>
+  </div>
+
+  <div class="metrics-grid" aria-live="polite">
+    <div class="metric">
+      <span class="m-lbl">오늘 100만 원 → 5년 후 FV</span>
+      <output id="core-fv">1,276,282원</output>
+      <span class="m-sub" id="core-af">AF = 1.27628156</span>
+    </div>
+    <div class="metric amber">
+      <span class="m-lbl">5년 후 100만 원 → 오늘 PV</span>
+      <output id="core-pv">783,526원</output>
+      <span class="m-sub" id="core-df">DF = 0.78352617</span>
+    </div>
+    <div class="metric navy">
+      <span class="m-lbl">PV vs 명목 금액(100만 원)</span>
+      <output id="core-rel">PV &lt; FV</output>
+      <span class="m-sub" id="core-rel-sub">할인 적용 (r &gt; 0)</span>
+    </div>
+  </div>
+
+  <div class="viz-box">
+    <svg id="svg-core-timeline" viewBox="0 0 760 220" role="img" aria-label="할인율 부호에 따른 5년 시간축과 현재가치 변화"></svg>
+  </div>
+  <div class="econ-note" id="core-regime-note" aria-live="polite"></div>
+</section>
+
+<!-- CORE QUIZ -->
+<section id="sec-quiz" class="panel">
+  <div class="sec-head">
+    <span class="sec-tag">핵심 03</span>
+    <h2>이해도 확인 퀴즈 (7문항 · 오개념 교정 즉시 피드백)</h2>
+  </div>
+  <div class="quiz-head">
+    <div>
+      <strong id="quiz-score" aria-live="polite">응답 0 / 7 · 정답 0 / 7</strong>
+      <div class="help">보기를 선택하면 정답 여부와 함께 흔한 오개념을 교정하는 해설이 즉시 표시됩니다.</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap;">
+      <progress id="quiz-progress" max="7" value="0" aria-label="퀴즈 응답 진행률"></progress>
+      <button type="button" id="quiz-retry">오답만 다시 풀기</button>
+      <button type="button" id="quiz-reset">전체 초기화</button>
+    </div>
+  </div>
+  <div id="quiz-container"></div>
+</section>
+
+<!-- CORE SUMMARY -->
+<div class="summary-panel">
+  <h2>핵심 학습 요약 (5~15분 트랙 완료)</h2>
+  <ul>
+    <li><strong>시간가치의 일반 원리</strong>: 시간선호·기회비용·시장 금리·물가상승·지급 불확실성을 구분하며, 양의 할인율에서는 <code>PV &lt; FV</code>, 0%에서는 <code>PV = FV</code>, 음의 할인율에서는 <code>PV &gt; FV</code>가 성립합니다.</li>
+    <li><strong>누적과 할인의 대칭</strong>: 동일 규약에서 <code>FV = PV × AF</code>, <code>PV = FV × DF</code>, <code>AF × DF = 1</code>이며, 복리는 누적 이자에도 이자가 붙어 장기적으로 큰 격차를 만듭니다.</li>
+    <li><strong>실무 연결</strong>: 명목 연율 vs 유효 연율(EAR), 단일 YTM vs Spot 커브, 원시 정밀도 vs 표시 반올림(DEF-001)을 구분하는 것이 금융 전산 품질의 핵심입니다.</li>
+  </ul>
+  <div class="next-links">
+    <span>심화 실습: 아래 <strong>Financial Lab 5종</strong>에서 직접 변수를 조작해 보세요.</span>
+    <span>다음 학습: <strong>V01 CH02 채권 계약과 현금흐름</strong> · <strong>C01-L02 현재가치와 할인계수</strong></span>
+  </div>
+</div>
+
+<!-- ====================================================================== -->
+<!-- TRACK B: OPTIONAL FINANCIAL LAB (5 FOCUSED MODULES)                    -->
+<!-- ====================================================================== -->
+<div id="track-labs" class="track-divider td-lab">
+  <span class="td-chip">FINANCIAL LAB · 선택적 심화 실험</span>
+  <span class="td-title">금융 개념별 인터랙티브 실험실 (필요한 모듈을 선택해 탐색하세요)</span>
+  <span class="td-line"></span>
+</div>
+
+<div class="lab-nav" role="tablist" aria-label="Financial Lab 모듈 선택">
+  <button type="button" class="lab-tab" role="tab" id="tab-lab1" aria-selected="true" aria-controls="panel-lab1" data-lab="lab1">Lab 1 · 시간가치·시간축</button>
+  <button type="button" class="lab-tab" role="tab" id="tab-lab2" aria-selected="false" aria-controls="panel-lab2" data-lab="lab2">Lab 2 · 단리·복리 분해</button>
+  <button type="button" class="lab-tab" role="tab" id="tab-lab3" aria-selected="false" aria-controls="panel-lab3" data-lab="lab3">Lab 3 · 복리 규약 A/B</button>
+  <button type="button" class="lab-tab" role="tab" id="tab-lab4" aria-selected="false" aria-controls="panel-lab4" data-lab="lab4">Lab 4 · 기준채 YTM·Spot</button>
+  <button type="button" class="lab-tab" role="tab" id="tab-lab5" aria-selected="false" aria-controls="panel-lab5" data-lab="lab5">Lab 5 · 전산 정밀도·DEF-001</button>
+  <button type="button" class="lab-tab show-all" id="btn-show-all-labs" aria-pressed="false">전체 실험실 펼치기</button>
+</div>
+
+<!-- LAB 1: TVM TIMELINE & EXACT CALCULATOR -->
+<section id="panel-lab1" class="panel lab-panel" role="tabpanel" aria-labelledby="tab-lab1">
+  <div class="sec-head">
+    <span class="sec-tag lab">LAB 01</span>
+    <h2>시간가치 실험실 (BigInt 정확 유리수 엔진 + 음금리 비교)</h2>
+  </div>
+  <p>교육용 정확 계산 범위(정수 원금 <code>0~1조 원</code>, 연 이자율 <code>0~15%</code> 0.5%p 단위, 정수 <code>1~30년</code>)에서 <strong>중간 무반올림·최종 원 단위 half-up</strong>으로 계산합니다. 기준 금액은 FV에서는 현재 원금, PV에서는 미래 수취액으로 적용됩니다.</p>
+
+  <div class="btn-row" role="group" aria-label="Lab 1 대표 시나리오 프리셋">
+    <button type="button" class="primary" data-preset="base">기준 사례 (100만 원 · 5% · 5년)</button>
+    <button type="button" data-preset="long">장기 30년 (100만 원 · 5% · 30년)</button>
+    <button type="button" data-preset="zero">경계: 0% 금리</button>
+    <button type="button" data-preset="one">경계: 1년 기간</button>
+    <button type="button" class="accent" data-preset="def001">DEF-001 회귀 (50원 · 15% · 1년)</button>
+    <button type="button" id="btn-reset-tvm">초기화</button>
+  </div>
+
+  <div class="controls-grid">
+    <div class="ctrl">
+      <label for="tvm-amount">기준 금액 (원) <span class="val-pill" id="tvm-amount-fmt">1,000,000원</span></label>
+      <input id="tvm-amount" type="text" inputmode="numeric" value="1000000" aria-describedby="tvm-amount-help tvm-error">
+      <span class="help" id="tvm-amount-help">정수 0 ~ 1,000,000,000,000원 (소수·음수·범위 초과 차단)</span>
+    </div>
+    <div class="ctrl">
+      <label for="tvm-rate">연 이자율 / 할인율 (r) <span class="val-pill" id="tvm-rate-val">5.0%</span></label>
+      <input id="tvm-rate" type="range" min="0" max="15" step="0.5" value="5" aria-describedby="tvm-rate-help">
+      <span class="help" id="tvm-rate-help">교육 범위: 0.0% ~ 15.0% (0.5%p 단위 · 소수 0.000 ~ 0.150)</span>
+    </div>
+    <div class="ctrl">
+      <label for="tvm-years">기간 (t) <span class="val-pill" id="tvm-years-val">5년</span></label>
+      <input id="tvm-years" type="range" min="1" max="30" step="1" value="5" aria-describedby="tvm-years-help">
+      <span class="help" id="tvm-years-help">정수 1 ~ 30년 (연복리 기준)</span>
+    </div>
+  </div>
+
+  <div id="tvm-error" class="alert-err" role="alert" hidden></div>
+
+  <div id="tvm-output">
+    <div class="metrics-grid" role="group" aria-label="시간가치 계산 결과" aria-live="polite">
+      <div class="metric">
+        <span class="m-lbl">연복리 미래가치 (FV)</span>
+        <output id="out-comp-fv">—</output>
+        <span class="m-sub" id="out-comp-raw">원시값</span>
+      </div>
+      <div class="metric navy">
+        <span class="m-lbl">단리 미래가치</span>
+        <output id="out-simple-fv">—</output>
+        <span class="m-sub" id="out-diff-fv">복리 초과분</span>
+      </div>
+      <div class="metric amber">
+        <span class="m-lbl">연복리 현재가치 (PV)</span>
+        <output id="out-comp-pv">—</output>
+        <span class="m-sub" id="out-pv-raw">원시값</span>
+      </div>
+      <div class="metric">
+        <span class="m-lbl">할인계수 (DF) / 증가계수 (AF)</span>
+        <output id="out-df">—</output>
+        <span class="m-sub" id="out-af">AF</span>
+      </div>
+    </div>
+
+    <div class="viz-box">
+      <svg id="svg-timeline" viewBox="0 0 760 265" role="img" aria-label="시간축 누적과 할인 역관계 도식"></svg>
+    </div>
+
+    <div class="econ-note" id="tvm-econ-note" aria-live="polite"></div>
+    <div class="steps-box" id="tvm-steps"></div>
+  </div>
+</section>
+
+<!-- LAB 2: SIMPLE VS COMPOUND DECOMPOSITION -->
+<section id="panel-lab2" class="panel lab-panel" role="tabpanel" aria-labelledby="tab-lab2" hidden>
+  <div class="sec-head">
+    <span class="sec-tag lab">LAB 02</span>
+    <h2>단리·복리 실험실: 이자에 대한 이자 분해 및 장기 효과</h2>
+  </div>
+  <p>Lab 1의 원금·금리·기간 설정과 연동되어 잔액을 <strong>① 최초 원금</strong>, <strong>② 원금에 대한 이자(단리)</strong>, <strong>③ 이자에 대한 추가 이자(복리 초과분)</strong>로 분해합니다.</p>
+  <div class="btn-row">
+    <button type="button" data-lab2-yr="5">5년 비교 (기준)</button>
+    <button type="button" data-lab2-yr="10">10년 비교</button>
+    <button type="button" class="primary" data-lab2-yr="30">30년 장기 복리 효과</button>
+  </div>
+  <div class="viz-box">
+    <svg id="svg-decomp" viewBox="0 0 760 305" role="img" aria-label="단리와 복리 잔액 분해 및 기간별 추이 그래프"></svg>
+    <div class="viz-legend" aria-hidden="true">
+      <span class="leg-item"><i class="swatch" style="background:#162A45"></i> 최초 원금</span>
+      <span class="leg-item"><i class="swatch" style="background:#8AA4BC"></i> 원금에 대한 이자 (단리)</span>
+      <span class="leg-item"><i class="swatch" style="background:#B56A1C"></i> 이자에 대한 이자 (복리 초과분)</span>
+      <span class="leg-item"><i class="swatch-line"></i> 연복리 추이</span>
+      <span class="leg-item"><i class="swatch-dash"></i> 단리 추이</span>
+    </div>
+  </div>
+  <p id="decomp-summary" class="econ-note"></p>
+  <details class="fold">
+    <summary>연도별 단리·연복리 잔액 및 복리 초과분 전체 표 보기 (원 단위)</summary>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="연도별 단리 복리 수치표">
+      <table>
+        <thead>
+          <tr><th>연도(t)</th><th>단리 FV (원)</th><th>연복리 FV (원)</th><th>원금 이자 (원)</th><th>복리 초과분 (원)</th><th>미래 기준금액 PV (원)</th><th>할인계수 DF</th></tr>
+        </thead>
+        <tbody id="decomp-rows"></tbody>
+      </table>
+    </div>
+  </details>
+</section>
+
+<!-- LAB 3: COMPOUNDING CONVENTIONS A/B -->
+<section id="panel-lab3" class="panel lab-panel" role="tabpanel" aria-labelledby="tab-lab3" hidden>
+  <div class="sec-head">
+    <span class="sec-tag lab">LAB 03</span>
+    <h2>복리 규약 실험실: 실험 A (동일 명목 연율) vs 실험 B (동일 유효 연율 환산)</h2>
+  </div>
+  <p>표시 금리(명목 연율)와 실제 연간 실질 증가율(유효 연율, EAR)을 혼동하지 않도록 두 실험을 명확히 구분해 비교합니다. (지수·로그·비정수 거듭제곱을 포함하므로 IEEE-754 배정밀도 수치 계산을 사용합니다.)</p>
+
+  <div class="btn-row" role="group" aria-label="복리 비교 실험 선택">
+    <button type="button" id="mode-nominal" class="active-tab">실험 A: 동일 명목 연율(j) → EAR 상승 비교</button>
+    <button type="button" id="mode-ear">실험 B: 동일 유효 연율(EAR) → 등가 금리 환산</button>
+  </div>
+
+  <div class="controls-grid">
+    <div class="ctrl">
+      <label for="conv-rate"><span id="conv-rate-lbl">기준 명목 연율 (j)</span> <span class="val-pill" id="conv-rate-val">5.0%</span></label>
+      <input id="conv-rate" type="range" min="1" max="15" step="0.5" value="5">
+      <span class="help">1.0% ~ 15.0% (0.5%p 단위)</span>
+    </div>
+    <div class="ctrl">
+      <label for="conv-years">비교 기간 (t) <span class="val-pill" id="conv-years-val">5년</span></label>
+      <input id="conv-years" type="range" min="1" max="20" step="1" value="5">
+      <span class="help">1 ~ 20년 (기준 원금 1,000,000원 기준)</span>
+    </div>
+  </div>
+
+  <div class="viz-box">
+    <svg id="svg-conv" viewBox="0 0 760 245" role="img" aria-label="복리 규약별 유효 연율 또는 등가 환산 금리 비교 차트"></svg>
+  </div>
+  <div class="econ-note" id="conv-note" aria-live="polite"></div>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="복리 규약 비교표">
+    <table>
+      <thead id="conv-thead"></thead>
+      <tbody id="conv-tbody"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- LAB 4: BENCHMARK BOND DISCOUNTING -->
+<section id="panel-lab4" class="panel lab-panel" role="tabpanel" aria-labelledby="tab-lab4" hidden>
+  <div class="sec-head">
+    <span class="sec-tag lab">LAB 04</span>
+    <h2>채권 평가 실험실: 교육 참고자료 기준채 현금흐름 할인 (단일 YTM vs Spot 커브)</h2>
+  </div>
+  <p>교육 참고자료 가상 기준채(<strong>액면 1억 원, 연 쿠폰 4%, 5년 만기, 연 1회 지급, 쿠폰 직후, 세금·비용 제외</strong>)의 전체 계약상 명목 지급액은 <strong>1~4년 차 쿠폰 400만 원(총 1,600만 원) + 5년 차 쿠폰·원금 1억 400만 원 = 1억 2,000만 원</strong>입니다. 각 지급액을 할인해 합산한 채권 가격을 확인하세요.</p>
+
+  <div class="btn-row" role="group" aria-label="채권 YTM 프리셋">
+    <button type="button" data-ytm="4">YTM 4% (액면가)</button>
+    <button type="button" class="primary" data-ytm="5">YTM 5% (교육 참고자료 기준)</button>
+    <button type="button" data-ytm="6">YTM 6% (할인 확대)</button>
+    <button type="button" data-ytm="-1">YTM −1% (음금리 · DF&gt;1)</button>
+  </div>
+
+  <div class="controls-grid">
+    <div class="ctrl">
+      <label for="bond-ytm">단일 유효 연 YTM <span class="val-pill" id="bond-ytm-val">5.00%</span></label>
+      <input id="bond-ytm" type="range" min="-2" max="10" step="0.25" value="5">
+      <span class="help">−2.00% ~ 10.00% (0.25%p = 25bp 단위)</span>
+    </div>
+    <div class="ctrl" style="display:flex;flex-direction:column;justify-content:center;">
+      <label style="justify-content:flex-start;gap:10px;cursor:pointer;margin:0;">
+        <input id="bond-spot-toggle" type="checkbox" checked style="width:18px;height:18px;accent-color:var(--amber);">
+        <span>상승 Spot 커브 (3 / 3.5 / 4 / 4.5 / 5%) 비교 함께 보기</span>
+      </label>
+      <span class="help">단일 YTM 할인과 만기별 할인 커브는 서로 다른 평가 개념입니다.</span>
+    </div>
+  </div>
+
+  <div class="metrics-grid" aria-live="polite">
+    <div class="metric">
+      <span class="m-lbl">단일 YTM 총 평가액 (PV)</span>
+      <output id="bond-total">—</output>
+      <span class="m-sub" id="bond-par-state">액면 대비 상태</span>
+    </div>
+    <div class="metric navy">
+      <span class="m-lbl">쿠폰 PV 합계 (1~5년)</span>
+      <output id="bond-coupon-pv">—</output>
+      <span class="m-sub">명목 쿠폰 합계 20,000,000원</span>
+    </div>
+    <div class="metric amber">
+      <span class="m-lbl">만기 원금 PV (5년)</span>
+      <output id="bond-prin-pv">—</output>
+      <span class="m-sub">명목 원금 100,000,000원</span>
+    </div>
+    <div class="metric" id="bond-spot-card">
+      <span class="m-lbl">참고: Spot 커브(3~5%) 평가액</span>
+      <output id="bond-spot-val">96,014,490.07원</output>
+      <span class="m-sub" id="bond-spot-diff">YTM 5% 대비 +343,966.74원</span>
+    </div>
+  </div>
+
+  <div class="viz-box">
+    <svg id="svg-bond" viewBox="0 0 760 275" role="img" aria-label="채권 연도별 명목 현금흐름과 할인 현재가치 비교 그래프"></svg>
+    <div class="viz-legend" aria-hidden="true">
+      <span class="leg-item"><i class="swatch" style="background:#9AB0C4"></i> 명목 현금흐름 CF<sub>i</sub></span>
+      <span class="leg-item"><i class="swatch" style="background:#0E6B6E"></i> 단일 YTM 할인 PV<sub>i</sub></span>
+      <span class="leg-item"><i class="swatch" style="background:#B56A1C"></i> 상승 Spot 커브(3~5%) 할인 PV<sub>i</sub></span>
+    </div>
+  </div>
+  <div class="econ-note" id="bond-note"></div>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="기준채 현금흐름 할인표">
+    <table>
+      <thead>
+        <tr><th>지급 연도</th><th>명목 CF<sub>i</sub>(원)</th><th>YTM DF<sub>i</sub></th><th>YTM PV<sub>i</sub>(원)</th><th>Spot 3~5% DF<sub>i</sub></th><th>Spot PV<sub>i</sub>(원)</th></tr>
+      </thead>
+      <tbody id="bond-rows"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- LAB 5: FINANCIAL IT PRECISION & DEF-001 -->
+<section id="panel-lab5" class="panel lab-panel" role="tabpanel" aria-labelledby="tab-lab5" hidden>
+  <div class="sec-head">
+    <span class="sec-tag lab">LAB 05</span>
+    <h2>금융 전산 정밀도 실험실: IEEE-754 표현 오차(DEF-001)와 반올림 규약</h2>
+  </div>
+  <p>기존 Academy 개발에서 발견된 <strong>DEF-001 회귀 사례(50원 · 연 15% · 1년)</strong>를 통해 이진 부동소수점 표현 오차와 최종 반올림 규약을 구분하여 확인합니다.</p>
+
+  <div class="btn-row">
+    <button type="button" class="accent" data-def="50,15,1">DEF-001 사례 (50원 · 15% · 1년)</button>
+    <button type="button" data-def="150,15,1">유사 경계 (150원 · 15% · 1년)</button>
+    <button type="button" data-def="1000000,5,5">기준 사례 (100만 원 · 5% · 5년)</button>
+  </div>
+
+  <div class="compare-grid" id="def-compare" aria-live="polite">
+    <div class="cmp-card bad">
+      <h3>IEEE-754 이진 부동소수점 (JavaScript Number)</h3>
+      <div class="big-val" id="def-float-round">57원</div>
+      <p class="mono" id="def-float-raw">내부값: 57.49999999999999289...</p>
+      <p id="def-float-msg" style="font-size:0.86rem;"></p>
+    </div>
+    <div class="cmp-card good">
+      <h3>정확 유리수 (BigInt N/D + Half-Up 정수식)</h3>
+      <div class="big-val" id="def-exact-round">58원</div>
+      <p class="mono" id="def-exact-raw">정확 분수: 11500 / 200 = 57.5</p>
+      <p id="def-exact-msg" style="font-size:0.86rem;"></p>
+    </div>
+  </div>
+
+  <div class="warn-note">
+    <strong>실무 정밀도 선택 원칙 (과도한 일반화 주의):</strong> 모든 부동소수점 계산이 금융 업무에 부적합한 것은 아닙니다. <strong>계산 방법은 요구 정밀도, 산식의 특성, 성능 및 업무 규약에 따라 선택</strong>합니다. 원장 결제 금액·이자 정산·<code>.5</code> 경계 반올림 민감 출력에는 <code>Decimal</code>/정확 유리수가 적합하고, 지수·로그·비정수 거듭제곱·YTM 수치 역산·대규모 몬테카를로 시뮬레이션에서는 IEEE-754 <code>binary64</code>에 명시적 허용 오차 관리를 결합하는 것이 실무 표준입니다. 또한 원 단위 half-up은 본 교육용 계산기의 표시 규약이며, 실제 상품은 계약·규정(절사, half-to-even 등)에 따라 달라집니다.
+  </div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- TRACK C: PROFESSIONAL REFERENCE                                        -->
+<!-- ====================================================================== -->
+<div id="track-ref" class="track-divider td-ref">
+  <span class="td-chip">REFERENCE TRACK · 전문 참고</span>
+  <span class="td-title">산식 도출 · 정의역 · 정밀도 계층 · 원천 및 교재 편집 기준 프로필</span>
+  <span class="td-line"></span>
+</div>
+
+<section id="sec-ref" class="panel">
+  <div class="sec-head">
+    <span class="sec-tag ref">전문 참고</span>
+    <h2>산식·정의역·정밀도 구분 및 원천 추적</h2>
+  </div>
+
+  <details class="fold">
+    <summary>1. 핵심 산식 도출 요약 및 정의역·음의 금리(DF &gt; 1)</summary>
+    <ul>
+      <li><strong>단리·연복리</strong>: 단리는 <code>FV = PV(1 + rt)</code>, 연복리는 매년 <code>(1+r)</code>배 반복 곱으로 <code>FV = PV(1 + r)<sup>t</sup></code>, 역관계로 <code>PV = FV / (1 + r)<sup>t</sup></code>.</li>
+      <li><strong>복리 환산 및 연속복리</strong>: <code>1 + R<sub>eff</sub> = (1 + q<sub>m</sub>)<sup>m</sup> = (1 + j<sub>m</sub>/m)<sup>m</sup> = e<sup>c</sup></code>. <code>m → ∞</code> 극한에서 <code>DF = e<sup>−ct</sup></code>.</li>
+      <li><strong>정의역 vs 교육 범위</strong>: 수학적 정의역은 <code>1 + r &gt; 0</code>(<code>r &gt; −1</code>), <code>1 + rt &gt; 0</code>입니다. 음의 금리 <code>r = −2%</code>, 5년에서는 <code>DF = 0.98<sup>−5</sup> ≈ 1.10629162 &gt; 1</code>이 정상이므로 <code>DF &lt;= 1</code>을 일괄 오류로 차단해서는 안 됩니다.</li>
+    </ul>
+  </details>
+
+  <details class="fold">
+    <summary>2. 정밀도 계층 구분 (원시 · 내부 · 표시 · 허용 오차 · 반올림 규약)</summary>
+    <ul>
+      <li><strong>원시 계산 정밀도</strong>: 수학적 정확값(예: 기준채 정확분수 <code>390,728,080,000,000 / 4,084,101</code>, DEF-001 <code>57.5원</code>).</li>
+      <li><strong>내부 계산 정밀도</strong>: Lab 1·2·5는 <code>BigInt</code> 정확 유리수(오차 0), Lab 3·4의 초월함수/소수 지수는 <code>binary64</code>(약 15~17 유효숫자)를 유지하며 중간 반올림하지 않음.</li>
+      <li><strong>최종 표시 정밀도 및 반올림</strong>: KRW 금액은 원 단위 half-up(채권은 소수 2자리), 할인계수는 소수 8~10자리 표시. 표의 각 행을 독립 반올림하면 합계와 1원 또는 0.01원 차이가 날 수 있음.</li>
+    </ul>
+  </details>
+
+  <details class="fold">
+    <summary>3. 교재 편집 기준 7개 관리 속성 및 금융 연구 원천 추적 정보</summary>
+    <div class="table-wrap" tabindex="0">
+      <table>
+        <thead><tr><th>항목</th><th>적용 내용</th></tr></thead>
+        <tbody>
+          <tr><td>교재 편집 기준 Knowledge Type / Format</td><td><code>concept, formula, implementation</code> · <code>guided-learning + technical-reference</code></td></tr>
+          <tr><td>교재 편집 기준 Language / Level / Depth</td><td><code>learning-ko</code> · 공통 4개념(<code>TVM-TIME-VALUE/INTEREST/PV-FV/DISCOUNT</code>) <code>L0–L3</code> × <code>D1–D3</code></td></tr>
+          <tr><td>연구 원천</td><td><code>제작 시 참조한 검토 자료</code> (SHA-256 일치 검증) M01(<code>RECONSTRUCTED</code>)·M02·M03(<code>RECONSTRUCTED</code>)·M05·M07(<code>PARTIALLY_RECOVERED+CONSOLIDATED</code>), TA-10, 보강 S01·S06</td></tr>
+          <tr><td>검증 상태</td><td>V1 금융 검토 · V2 독립 Python Fraction/Decimal 검산 · V3 실제 Edge 브라우저 검증 · V4 교육 설계 검토 완료 (실제 학습자 평가 <code>NOT_RUN</code>, 객관적 학습 효과 <code>NOT_VERIFIED</code>)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    V01-CH01 / C01-L01 AGY 주 제작 기준선 v0.2 (기준일 2026-12-28) · 기존 공식 자산 및 v0.1 ZIP 보존 · 외부 네트워크 요청 및 서드파티 라이브러리 0건 · 교육용 공개판
+  </div>
+</footer>
+
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const fmtInt = n => BigInt(n).toLocaleString('ko-KR');
+  const fmtDec = (x, d = 2) => Number(x).toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+
+  /* ==================== EXACT RATIONAL ARITHMETIC (BigInt) ==================== */
+  const RATE_SCALE = 200n;
+  function roundHalfUp(N, D, scale = 1n) {
+    return (2n * N * scale + D) / (2n * D);
+  }
+  function fmtFactor(numBig, denBig, digits = 8) {
+    const scale = 10n ** BigInt(digits);
+    const scaled = roundHalfUp(numBig, denBig, scale);
+    const str = scaled.toString().padStart(digits + 1, '0');
+    return `${BigInt(str.slice(0, -digits)).toLocaleString('ko-KR')}.${str.slice(-digits)}`;
+  }
+  function exactDecimalString(N, D, maxFrac = 4) {
+    const scale = 10n ** BigInt(maxFrac);
+    const scaled = roundHalfUp(N, D, scale);
+    const s = scaled.toString().padStart(maxFrac + 1, '0');
+    return `${BigInt(s.slice(0, -maxFrac)).toLocaleString('ko-KR')}.${s.slice(-maxFrac)}`;
+  }
+  function calcTVM(amountBig, rateStepsBig, years) {
+    const g = RATE_SCALE + rateStepsBig;
+    const rows = [];
+    for (let y = 0; y <= years; y++) {
+      const e = BigInt(y);
+      const base = RATE_SCALE ** e;
+      const powG = g ** e;
+      const simpleN = amountBig * (RATE_SCALE + rateStepsBig * e);
+      const simpleD = RATE_SCALE;
+      const compN = amountBig * powG;
+      const compD = base;
+      const pvN = amountBig * base;
+      const pvD = powG;
+      const diffN = compN * simpleD - simpleN * compD;
+      const diffD = compD * simpleD;
+      rows.push({
+        y,
+        simple: [simpleN, simpleD],
+        compound: [compN, compD],
+        pv: [pvN, pvD],
+        af: [powG, base],
+        df: [base, powG],
+        diff: [diffN, diffD],
+        simpleNum: Number(simpleN) / Number(simpleD),
+        compNum: Number(compN) / Number(compD),
+      });
+    }
+    return rows;
+  }
+
+  /* ==================== 1. UNIFIED 4-CONCEPT ADAPTIVE EXPLORER (AGY-F06) ==================== */
+  const LEVEL_META = {
+    L0: { name: 'L0 입문 직관', desc: '일상 사례와 직관적 비유로 4개 공통 개념의 감각을 잡습니다.' },
+    L1: { name: 'L1 금융 개념', desc: '4개 공통 개념의 경제적 원리와 금융적 의미를 체계적으로 이해합니다.' },
+    L2: { name: 'L2 산식·실무', desc: '산식, 단위(%·%p·bp), 복리 환산, 금융 전산 구현 규약으로 연결합니다.' },
+    L3: { name: 'L3 전문·검증', desc: '정의역, 음의 금리(DF>1), YTM vs Spot 커브, 정밀도·독립 검산을 다룹니다.' },
+  };
+  const DEPTH_META = {
+    D1: 'D1 핵심 요점',
+    D2: 'D2 원리·수치 사례',
+    D3: 'D3 심화·경계·한계',
+  };
+
+  // Fixed 4 shared concepts across ALL levels (internal IDs, NOT P05 Canonical IDs)
+  const SHARED_CONCEPTS = [
+    {
+      id: 'TVM-TIME-VALUE',
+      title: '1. 금융의 시간가치',
+      levels: {
+        L0: {
+          d1: '같은 100만 원이라도 오늘 받는 것과 5년 뒤에 받는 것은 가치가 다릅니다. 오늘 받은 돈은 지금 바로 쓰거나 예금에 넣어 이자를 받을 수 있기 때문입니다.',
+          d2: '연 5% 예금에 넣을 수 있다면 오늘 100만 원은 5년 뒤 약 127만 6천 원이 됩니다. 반대로 5년 뒤 받을 100만 원은 오늘 약 78만 4천 원과 같은 가치입니다.',
+          d3: '물가가 0%로 오르지 않아도 돈을 굴릴 기회(기회비용)가 있으므로 시간가치는 존재합니다. 다만 드물게 마이너스 금리 환경에서는 미래 돈이 오늘 돈보다 비쌀 수도 있습니다.'
+        },
+        L1: {
+          d1: '시간가치(TVM)는 개인의 시간선호, 자금 사용 가능성(기회비용), 시장 금리, 물가상승, 지급 불확실성이 결합하여 시점에 따라 금액의 가치가 달라지는 원리입니다.',
+          d2: '확정 현금흐름에서 양의 할인율이면 PV < FV, 0%이면 PV = FV, 음의 할인율이면 PV > FV가 됩니다. “오늘 돈이 항상 크다”는 양의 금리 환경에서의 규칙입니다.',
+          d3: '순수한 시간가치(무위험 시점 이동)와 위험 조정 평가(지급 불확실성 반영)를 구분해야 하며, 시간가치를 물가상승만으로 축소해서는 안 됩니다.'
+        },
+        L2: {
+          d1: '금융 시스템에서 현금흐름은 금액 단독이 아니라 평가 기준일(t=0), 지급일, 통화, 수취(+)/지급(−) 부호, 일수 계산 규약이 함께 정의되어야 평가할 수 있습니다.',
+          d2: '서로 다른 시점의 금액은 동일 기준일로 환산한 뒤 합산해야 합니다. 예컨대 1~4년 차 쿠폰 400만 원과 5년 차 1억 400만 원의 단순합 1억 2,000만 원은 명목 총액일 뿐 오늘 가치가 아닙니다.',
+          d3: '실제 두 날짜 간 연분수는 ACT/365F, ACT/360, 30E/360에 따라 달라집니다(예: 2027-01-15~04-15 90일 발생액이 규약에 따라 986,301.37원 vs 1,000,000원).'
+        },
+        L3: {
+          d1: '시간가치 모형의 일반 조건은 양의 할인계수(DF > 0)와 일관된 평가 기준일·결제일 정합성입니다. 양·0·음의 할인율 모두 동일한 수학 구조에서 처리됩니다.',
+          d2: '연 −2%, 5년 뒤 100만 원의 현재가치는 약 1,106,292원(DF = 1.10629162)으로 명목 금액을 초과합니다. 위험 조정 할인율은 무위험 기간구조에 스프레드를 별도 모델링해 분리합니다.',
+          d3: '평가일과 결제일이 다르거나 쿠폰일 사이에 평가할 때는 경과이자(AI)와 Clean/Dirty 가격 구분, 휴일 달력 버전 관리가 필수적입니다.'
+        }
+      }
+    },
+    {
+      id: 'TVM-INTEREST',
+      title: '2. 이자율과 복리',
+      levels: {
+        L0: {
+          d1: '이자율은 원금에 대해 붙는 이자의 비율입니다. 단리는 원금에만 이자가 붙고, 복리는 이미 쌓인 이자에도 다시 이자가 붙습니다.',
+          d2: '100만 원에 연 5%를 적용하면 1년 뒤에는 둘 다 105만 원이지만, 5년 뒤에는 복리가 단리보다 26,282원 더 많고 30년 뒤에는 182만 원 이상 차이 납니다.',
+          d3: '같은 “연 5%”라도 이자를 1년에 한 번 계산할 때보다 반기·월 단위로 자주 복리하면 실제 연간 이자율이 더 높아집니다.'
+        },
+        L1: {
+          d1: '이자율은 현재 금액을 미래로 누적하는 비율이고 할인율은 미래 금액을 오늘로 환산하는 비율입니다. 단리는 선형, 복리는 지수적으로 잔액이 변합니다.',
+          d2: 'r = 0%이거나 기간이 1년일 때는 단리와 연복리가 일치합니다. 채권에서는 계약 쿠폰율(예: 4%)이 지급액을, 시장 할인율(예: 5%)이 현재가치를 결정합니다.',
+          d3: '복리 빈도가 다른 금리를 비교하려면 연 1회 복리 기준의 유효 연율(EAR)로 환산해야 하며, 복리 표시의 명목 연율은 물가 문맥의 명목금리와 다른 개념입니다.'
+        },
+        L2: {
+          d1: '금리는 산식 내부에서 반드시 소수(5% → 0.05)로 변환합니다. 5% → 6% 변화는 +1%p = +100bp이지만 상대 변화율은 +20%입니다.',
+          d2: '명목 연율 jₘ, 연 m회 복리의 유효 연율은 EAR = (1 + jₘ/m)ᵐ − 1입니다. 명목 5% 반기복리의 EAR은 5.0625%이며, 유효 5%와 동등한 반기 기간율은 2.5%가 아니라 약 2.46950766%입니다.',
+          d3: '데이터 스키마에 rate_unit(DECIMAL/PERCENT/BP)과 compounding 규약을 분리 저장하지 않으면 5%를 5(500%)로 오입력하는 사고가 발생합니다.'
+        },
+        L3: {
+          d1: '등가 환산식 1 + R_eff = (1 + qₘ)ᵐ = (1 + jₘ/m)ᵐ = eᶜ는 동일 기간의 AF/DF를 보존하는 필요충분조건입니다. 유효 5% ↔ 연속복리 c = ln(1.05) ≈ 4.87901642%.',
+          d2: '연속복리(m → ∞)는 지수 가법성(e^(ct₁)·e^(ct₂) = e^(c(t₁+t₂))) 때문에 커브·파생 모형에서 표준으로 쓰이며, 5% 연속복리의 5년 DF는 0.7788007831입니다.',
+          d3: '비정수 기간(stub period)에 거듭제곱 지수를 기계적으로 적용하는 것은 ISDA/ICMA 계약 관행과 다를 수 있으므로 상품 규약을 별도 확인해야 합니다.'
+        }
+      }
+    },
+    {
+      id: 'TVM-PV-FV',
+      title: '3. 현재가치와 미래가치',
+      levels: {
+        L0: {
+          d1: '미래가치(FV)는 오늘의 돈을 미래로 불린 금액이고, 현재가치(PV)는 미래에 받을 돈을 오늘 가치로 환산(할인)한 금액입니다.',
+          d2: '오늘 100만 원을 연 5% 복리로 5년 굴리면 1,276,282원(FV)이 되고, 5년 뒤 받을 100만 원을 오늘 가치로 가져오면 783,526원(PV)이 됩니다.',
+          d3: '금리가 높아질수록 오늘 돈을 굴린 FV는 커지지만, 반대로 미래에 받을 돈의 오늘 가치(PV)는 더 작아집니다.'
+        },
+        L1: {
+          d1: 'FV와 PV는 동일한 금리 규약 아래에서 서로 정반대 방향의 역연산입니다. 누적은 곱셈, 할인은 나눗셈으로 연결됩니다.',
+          d2: '반올림 전 PV 원시값(783,526.1665…원)을 다시 5년 누적하면 정확히 1,000,000원으로 복원됩니다. 그러나 연복리 FV를 단리 PV로 역산하면 원래 원금이 나오지 않습니다.',
+          d3: '미래가치 산식은 수익률 예측 모형이 아니라 주어진 금리와 재투자 가정에 따른 조건부 환산 결과입니다. 기간별 금리가 변하면 각 기간 배수를 순차 곱해야 합니다.'
+        },
+        L2: {
+          d1: '단리 FV = PV(1 + rt), 연복리 FV = PV(1 + r)ᵗ, 연복리 PV = FV / (1 + r)ᵗ. 중간 계산은 반올림하지 않고 최종 표시 시점에만 통화 규약을 적용합니다.',
+          d2: 'DEF-001 회귀 사례: 50원·15%·1년의 정확값은 57.5원(원 단위 half-up 58원)이지만 IEEE-754 float는 57.49999999999999로 표현되어 57원이 될 수 있습니다.',
+          d3: '교육용 계산기는 정수 원금(0~1조)·0~15%(0.5%p)·정수 1~30년에서 BigInt 유리수 floor((2N+D)/(2D))로 정확 반올림을 보장하며, 오류 입력은 임의 절삭 없이 차단합니다.'
+        },
+        L3: {
+          d1: '정의역은 연복리 1 + r > 0 (r > −1), 단리 역산 1 + rt > 0입니다. 원시 계산 정밀도, 내부 정밀도, 최종 표시 정밀도, 허용 오차를 계층적으로 분리해야 합니다.',
+          d2: '원장 결제·반올림 경계 민감 계산은 Decimal/유리수를, 초월함수(exp/ln)·YTM 수치 역산·시뮬레이션은 binary64 + 허용 오차 관리를 선택하는 것이 합리적입니다.',
+          d3: '독립 검산에서는 항등식 확인에 그치지 않고 별도 정밀 구현(Python Fraction/Decimal)으로 기준값, 경계값, 역산, DEF-001 회귀를 교차 검증해야 합니다.'
+        }
+      }
+    },
+    {
+      id: 'TVM-DISCOUNT',
+      title: '4. 할인계수와 금융상품 평가',
+      levels: {
+        L0: {
+          d1: '할인계수(DF)는 “미래의 1원이 오늘 얼마인가”를 나타내는 비율입니다. 미래에 받을 금액에 이 비율을 곱하면 곧바로 오늘 가치가 됩니다.',
+          d2: '5년 동안 매년 400만 원씩 이자를 주고 마지막에 1억 원을 돌려주는 채권(총 1억 2,000만 원)도 각 연도 할인계수를 곱해 더하면 오늘 가치는 약 9,567만 원입니다.',
+          d3: '채권이 약속한 이자율(4%)보다 시장 요구수익률(5%)이 높으면 채권 가격은 액면(1억 원)보다 낮게 거래됩니다.'
+        },
+        L1: {
+          d1: '증가계수 AF = (1 + r)ᵗ, 할인계수 DF = (1 + r)⁻ᵗ는 통화 단위가 없는 무차원 계수이며, 동일 규약에서 AF × DF = 1이 성립합니다.',
+          d2: '확정 현금흐름 상품의 가격은 P = Σ CFᵢ × DF(0, tᵢ)로 구합니다. 교육 참고자료 기준채(1억, 4%, 5년, YTM 5%)는 쿠폰 PV 17,317,906.68원 + 원금 PV 78,352,616.65원 = 95,670,523.33원입니다.',
+          d3: '단일 YTM 5% 평가와 만기별 현물금리(Spot 3~5%) 커브 평가는 서로 다른 개념이며, 우상향 Spot 커브에서는 96,014,490.07원(+343,966.74원)으로 더 높게 평가됩니다.'
+        },
+        L2: {
+          d1: 'DF(0, t)는 금액과 독립이므로 평가 엔진이 커브로부터 DF 테이블을 먼저 생성하고 동일 지급일의 모든 현금흐름에 재사용하는 구조가 가능합니다.',
+          d2: '기준채 5개 지급 행의 소수 2자리 표시값 합계는 95,670,523.32원으로 내부 합계 표시값(95,670,523.33원)과 0.01원 차이가 나므로 표시 반올림 주석이 필요합니다.',
+          d3: '전산 QA에서 DF ≤ 1을 하드코딩하면 음의 금리 환경에서 정상 거래를 차단하는 오류가 발생하므로 일반 검증은 DF > 0을 기준으로 설계합니다.'
+        },
+        L3: {
+          d1: '기준채의 정확 유리수 가격은 390,728,080,000,000 / 4,084,101원이며, Spot 커브 평가액 96,014,490.07원의 역산 단일 YTM은 4.91847887%입니다.',
+          d2: '모든 만기의 현물금리(Spot Rate)가 양수여도 구간 선도금리(Forward Rate)가 음수면 DF(0, t)가 단조감소하지 않을 수 있으므로 무차익 조건은 선도금리 부호로 점검합니다.',
+          d3: '본 장의 채권 예제는 교육 참고자료 M02/M03/M07의 기준채(사례 A/B)를 연결한 기초이며, Clean/Dirty 가격·경과이자·부트스트래핑은 V01 CH04~CH07에서 확장합니다.'
+        }
+      }
+    }
+  ];
+
+  function renderConcepts() {
+    const lv = document.querySelector('input[name="level"]:checked').value;
+    const dp = document.querySelector('input[name="depth"]:checked').value;
+    const lm = LEVEL_META[lv];
+    $('profile-banner').innerHTML = `<span><strong>현재 프로필: ${lm.name} × ${DEPTH_META[dp]}</strong> — ${lm.desc}</span><span class="mono" style="color:var(--teal);font-weight:700;">교재 편집 기준: ${lv}-${dp}</span>`;
+    $('concept-cards').innerHTML = SHARED_CONCEPTS.map(c => {
+      const data = c.levels[lv];
+      let html = `<article class="c-card"><div class="c-card-head"><h3>${c.title}</h3><span class="c-id">${c.id}</span></div><p>${data.d1}</p>`;
+      if (dp === 'D2' || dp === 'D3') html += `<div class="depth-extra"><strong>원리 및 사례:</strong> ${data.d2}</div>`;
+      if (dp === 'D3') html += `<div class="depth-pro"><strong>심화 · 경계 · 실무 주의:</strong> ${data.d3}</div>`;
+      html += '</article>';
+      return html;
+    }).join('');
+  }
+  document.querySelectorAll('input[name="level"], input[name="depth"]').forEach(el => el.addEventListener('change', renderConcepts));
+
+  /* ==================== 2. CORE TRACK QUICK REGIME VISUALIZER (POS / ZERO / NEG) ==================== */
+  const REGIMES = {
+    pos: {
+      r: 0.05, label: '+5.0%', af: '1.27628156', df: '0.78352617',
+      fv: '1,276,282원', pv: '783,526원', rel: 'PV < FV', relSub: '양의 할인율 (r > 0)',
+      note: '<strong>양의 할인율(+5%):</strong> 오늘 100만 원을 운용해 수익을 얻을 기회비용이 존재하므로 5년 뒤 100만 원의 현재가치는 <strong>783,526원</strong>으로 할인됩니다(DF = 0.78352617 < 1).',
+      col: '#0E6B6E'
+    },
+    zero: {
+      r: 0.00, label: '0.0%', af: '1.00000000', df: '1.00000000',
+      fv: '1,000,000원', pv: '1,000,000원', rel: 'PV = FV', relSub: '영 할인율 (r = 0)',
+      note: '<strong>영 할인율(0%):</strong> 이자가 발생하지 않아 <code>AF = DF = 1.00000000</code>이며, 5년 뒤 100만 원과 오늘 100만 원의 가치가 정확히 같습니다.',
+      col: '#3A5A78'
+    },
+    neg: {
+      r: -0.02, label: '−2.0%', af: '0.90392080', df: '1.10629162',
+      fv: '903,921원', pv: '1,106,292원', rel: 'PV > FV', relSub: '음의 할인율 (−1 < r < 0)',
+      note: '<strong>음의 할인율(−2%):</strong> 마이너스 금리 환경에서는 오늘 돈을 예치하면 오히려 줄어들어(5년 FV 903,921원), 5년 뒤 확정 100만 원의 현재가치가 <strong>1,106,292원</strong>으로 명목 금액보다 커집니다(<code>DF = 1.10629162 > 1</code>).',
+      col: '#9E2A2B'
+    }
+  };
+
+  function renderCoreRegime(key) {
+    const d = REGIMES[key];
+    document.querySelectorAll('[data-regime]').forEach(b => b.classList.toggle('active-tab', b.dataset.regime === key));
+    $('core-fv').textContent = d.fv;
+    $('core-af').textContent = `AF = ${d.af}`;
+    $('core-pv').textContent = d.pv;
+    $('core-df').textContent = `DF = ${d.df}`;
+    $('core-rel').textContent = d.rel;
+    $('core-rel-sub').textContent = d.relSub;
+    $('core-regime-note').innerHTML = d.note;
+
+    const pvHeight = key === 'pos' ? 88 : (key === 'zero' ? 112 : 124);
+    const fvHeight = 112;
+    $('svg-core-timeline').innerHTML = `
+      <defs>
+        <marker id="cr-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1.5L9 5L1 8.5z" fill="${d.col}"/></marker>
+      </defs>
+      <text x="24" y="24" font-size="12.5" font-weight="700" fill="#162A45">5년 뒤 확정 수취액 1,000,000원 → 연복리 ${d.label} 할인 시 오늘의 현재가치(PV) 비교</text>
+      <line x1="90" y1="184" x2="670" y2="184" stroke="#162A45" stroke-width="2"/>
+      <rect x="140" y="${184 - pvHeight}" width="110" height="${pvHeight}" rx="4" fill="${d.col}"/>
+      <text x="195" y="${184 - pvHeight - 8}" text-anchor="middle" font-size="12" font-weight="800" font-family="monospace" fill="${d.col}">${d.pv}</text>
+      <text x="195" y="203" text-anchor="middle" font-size="11.5" font-weight="700" fill="#162A45">t = 0 (오늘 PV)</text>
+      <rect x="510" y="${184 - fvHeight}" width="110" height="${fvHeight}" rx="4" fill="#8AA4BC"/>
+      <text x="565" y="${184 - fvHeight - 8}" text-anchor="middle" font-size="12" font-weight="800" font-family="monospace" fill="#162A45">1,000,000원</text>
+      <text x="565" y="203" text-anchor="middle" font-size="11.5" font-weight="700" fill="#162A45">t = 5 (미래 FV)</text>
+      <path d="M 500 102 C 420 52, 340 52, 262 102" fill="none" stroke="${d.col}" stroke-width="2.6" stroke-dasharray="6 3" marker-end="url(#cr-arr)"/>
+      <rect x="285" y="84" width="190" height="44" rx="6" fill="#FFFFFF" stroke="${d.col}" stroke-width="1.3"/>
+      <text x="380" y="102" text-anchor="middle" font-size="11.5" font-weight="700" fill="${d.col}">할인 × DF (${d.label}, 5년)</text>
+      <text x="380" y="119" text-anchor="middle" font-size="11" font-family="monospace" fill="#162A45">DF = ${d.df} (${d.rel})</text>
+    `;
+  }
+  document.querySelectorAll('[data-regime]').forEach(btn => btn.addEventListener('click', () => renderCoreRegime(btn.dataset.regime)));
+
+  /* ==================== LAB TAB NAVIGATION (AGY-F07) ==================== */
+  let showAllLabs = false;
+  let activeLab = 'lab1';
+  const LAB_IDS = ['lab1', 'lab2', 'lab3', 'lab4', 'lab5'];
+
+  function syncLabVisibility() {
+    LAB_IDS.forEach(id => {
+      const panel = $('panel-' + id);
+      const tab = $('tab-' + id);
+      const isSelected = showAllLabs || id === activeLab;
+      panel.hidden = !isSelected;
+      tab.setAttribute('aria-selected', String(!showAllLabs && id === activeLab));
+    });
+    const allBtn = $('btn-show-all-labs');
+    allBtn.setAttribute('aria-pressed', String(showAllLabs));
+    allBtn.textContent = showAllLabs ? '선택 탭 모드로 접기' : '전체 실험실 펼치기';
+  }
+  LAB_IDS.forEach(id => {
+    $('tab-' + id).addEventListener('click', () => {
+      showAllLabs = false;
+      activeLab = id;
+      syncLabVisibility();
+    });
+  });
+  $('btn-show-all-labs').addEventListener('click', () => {
+    showAllLabs = !showAllLabs;
+    syncLabVisibility();
+  });
+
+  /* ==================== LAB 1 & LAB 2 ENGINE ==================== */
+  function validateAmountStr(s) {
+    const trimmed = s.trim();
+    if (!/^\d{1,13}$/.test(trimmed)) return null;
+    const v = BigInt(trimmed);
+    if (v < 0n || v > 1000000000000n) return null;
+    return v;
+  }
+
+  function renderTimelineSVG(amountBig, ratePct, years, term) {
+    const x0 = 96, xEnd = 664, yAxis = 132;
+    const afStr = fmtFactor(term.af[0], term.af[1], 6);
+    const dfStr = fmtFactor(term.df[0], term.df[1], 6);
+    const pvWon = fmtInt(roundHalfUp(term.pv[0], term.pv[1])) + '원';
+    const fvWon = fmtInt(roundHalfUp(term.compound[0], term.compound[1])) + '원';
+    const amtWon = fmtInt(amountBig) + '원';
+
+    let ticks = '';
+    const tickSet = years <= 6 ? Array.from({length: years + 1}, (_, i) => i)
+      : [...new Set([0, Math.round(years * 0.25), Math.round(years * 0.5), Math.round(years * 0.75), years])];
+    for (const yr of tickSet) {
+      const xi = x0 + (xEnd - x0) * (yr / years);
+      ticks += `<line x1="${xi.toFixed(1)}" y1="${yAxis-7}" x2="${xi.toFixed(1)}" y2="${yAxis+7}" stroke="#162A45" stroke-width="1.8"/>`;
+      ticks += `<text x="${xi.toFixed(1)}" y="${yAxis+22}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#162A45">t = ${yr}</text>`;
+      if (yr === 0) ticks += `<text x="${xi.toFixed(1)}" y="${yAxis+36}" text-anchor="middle" font-size="10" fill="#4D6072">평가 기준일</text>`;
+      if (yr === years) ticks += `<text x="${xi.toFixed(1)}" y="${yAxis+36}" text-anchor="middle" font-size="10" fill="#4D6072">${years}년 만기</text>`;
+    }
+
+    $('svg-timeline').innerHTML = `
+      <defs>
+        <marker id="tl-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1.5L9 5L1 8.5z" fill="#0E6B6E"/></marker>
+        <marker id="tl-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1.5L9 5L1 8.5z" fill="#A65E14"/></marker>
+        <marker id="tl-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1.5L9 5L1 8.5z" fill="#162A45"/></marker>
+      </defs>
+      <line x1="${x0-24}" y1="${yAxis}" x2="${xEnd+26}" y2="${yAxis}" stroke="#162A45" stroke-width="2.2" marker-end="url(#tl-navy)"/>
+      ${ticks}
+      <path d="M ${x0} ${yAxis-16} C ${x0+130} 34, ${xEnd-130} 34, ${xEnd} ${yAxis-16}" fill="none" stroke="#0E6B6E" stroke-width="2.6" marker-end="url(#tl-teal)"/>
+      <rect x="235" y="16" width="290" height="44" rx="6" fill="#FFFFFF" stroke="#0E6B6E" stroke-width="1.3"/>
+      <text x="380" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="#0E6B6E">누적 (Compounding): × (1 + ${(ratePct/100).toFixed(3)})^${years}</text>
+      <text x="380" y="51" text-anchor="middle" font-size="11" font-family="monospace" fill="#162A45">증가계수 AF = ${afStr}</text>
+      <rect x="${x0-74}" y="${yAxis-56}" width="148" height="36" rx="5" fill="#E9F4F4" stroke="#0E6B6E"/>
+      <text x="${x0}" y="${yAxis-41}" text-anchor="middle" font-size="10" fill="#0E6B6E">오늘 원금 (PV)</text>
+      <text x="${x0}" y="${yAxis-26}" text-anchor="middle" font-size="11.5" font-weight="700" font-family="monospace" fill="#162A45">${amtWon}</text>
+      <rect x="${xEnd-78}" y="${yAxis-56}" width="156" height="36" rx="5" fill="#E9F4F4" stroke="#0E6B6E"/>
+      <text x="${xEnd}" y="${yAxis-41}" text-anchor="middle" font-size="10" fill="#0E6B6E">${years}년 후 미래가치 (FV)</text>
+      <text x="${xEnd}" y="${yAxis-26}" text-anchor="middle" font-size="11.5" font-weight="700" font-family="monospace" fill="#0E6B6E">${fvWon}</text>
+      <path d="M ${xEnd} ${yAxis+44} C ${xEnd-130} 248, ${x0+130} 248, ${x0} ${yAxis+44}" fill="none" stroke="#A65E14" stroke-width="2.6" stroke-dasharray="6 3" marker-end="url(#tl-amber)"/>
+      <rect x="235" y="204" width="290" height="44" rx="6" fill="#FFFFFF" stroke="#A65E14" stroke-width="1.3"/>
+      <text x="380" y="222" text-anchor="middle" font-size="12" font-weight="700" fill="#A65E14">할인 (Discounting): ÷ (1 + ${(ratePct/100).toFixed(3)})^${years}</text>
+      <text x="380" y="239" text-anchor="middle" font-size="11" font-family="monospace" fill="#162A45">할인계수 DF = ${dfStr} (AF × DF = 1)</text>
+      <rect x="${x0-74}" y="${yAxis+46}" width="148" height="36" rx="5" fill="#FDF3E7" stroke="#A65E14"/>
+      <text x="${x0}" y="${yAxis+61}" text-anchor="middle" font-size="10" fill="#A65E14">오늘의 현재가치 (PV)</text>
+      <text x="${x0}" y="${yAxis+76}" text-anchor="middle" font-size="11.5" font-weight="700" font-family="monospace" fill="#A65E14">${pvWon}</text>
+      <rect x="${xEnd-78}" y="${yAxis+46}" width="156" height="36" rx="5" fill="#FDF3E7" stroke="#A65E14"/>
+      <text x="${xEnd}" y="${yAxis+61}" text-anchor="middle" font-size="10" fill="#A65E14">${years}년 후 수취액 (FV)</text>
+      <text x="${xEnd}" y="${yAxis+76}" text-anchor="middle" font-size="11.5" font-weight="700" font-family="monospace" fill="#162A45">${amtWon}</text>
+    `;
+  }
+
+  function renderDecompSVG(rows, amountBig, years) {
+    const term = rows[years];
+    const maxV = Math.max(term.compNum, 1);
+    const [unit, div] = maxV >= 1e9 ? ['억원', 1e8] : maxV >= 1e5 ? ['만원', 1e4] : ['원', 1];
+    const prinNum = Number(amountBig);
+
+    const lx = 68, ly = 40, lw = 295, lh = 222;
+    let sampleYrs = [];
+    if (years <= 6) {
+      for (let i = 1; i <= years; i++) sampleYrs.push(i);
+    } else {
+      for (let k = 1; k <= 6; k++) sampleYrs.push(Math.max(1, Math.round(years * k / 6)));
+      sampleYrs = [...new Set(sampleYrs)];
+    }
+
+    let g = `<text x="${lx + lw/2}" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="#162A45">(a) 연복리 잔액 3단 구조 분해 (${unit})</text>`;
+    for (let t = 0; t <= 4; t++) {
+      const val = maxV * t / 4;
+      const yy = ly + lh - lh * t / 4;
+      g += `<line x1="${lx}" y1="${yy.toFixed(1)}" x2="${lx+lw}" y2="${yy.toFixed(1)}" stroke="#DCE4EC"/>`;
+      g += `<text x="${lx-7}" y="${(yy+4).toFixed(1)}" text-anchor="end" font-size="10.5" font-family="monospace" fill="#4D6072">${(val/div).toLocaleString('ko-KR',{maximumFractionDigits:1})}</text>`;
+    }
+    g += `<line x1="${lx}" y1="${ly+lh}" x2="${lx+lw}" y2="${ly+lh}" stroke="#162A45"/><line x1="${lx}" y1="${ly}" x2="${lx}" y2="${ly+lh}" stroke="#162A45"/>`;
+
+    const bw = Math.min(34, (lw - 24) / (sampleYrs.length * 1.45));
+    const gap = (lw - sampleYrs.length * bw) / (sampleYrs.length + 1);
+    sampleYrs.forEach((yr, idx) => {
+      const r = rows[yr];
+      const simpleInt = Math.max(0, r.simpleNum - prinNum);
+      const compExtra = Math.max(0, r.compNum - r.simpleNum);
+      const hp = (prinNum / maxV) * lh;
+      const hs = (simpleInt / maxV) * lh;
+      const hc = (compExtra / maxV) * lh;
+      const bx = lx + gap * (idx + 1) + bw * idx;
+      const yp = ly + lh - hp, ys = yp - hs, yc = ys - hc;
+      g += `<rect x="${bx.toFixed(1)}" y="${yp.toFixed(1)}" width="${bw.toFixed(1)}" height="${hp.toFixed(1)}" fill="#162A45"/>`;
+      if (hs > 0.2) g += `<rect x="${bx.toFixed(1)}" y="${ys.toFixed(1)}" width="${bw.toFixed(1)}" height="${hs.toFixed(1)}" fill="#8AA4BC"/>`;
+      if (hc > 0.2) g += `<rect x="${bx.toFixed(1)}" y="${yc.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(hc, 2).toFixed(1)}" fill="#B56A1C"/>`;
+      g += `<text x="${(bx+bw/2).toFixed(1)}" y="${(yc-5).toFixed(1)}" text-anchor="middle" font-size="9.5" font-family="monospace" fill="#162A45">${(r.compNum/div).toLocaleString('ko-KR',{maximumFractionDigits:1})}</text>`;
+      g += `<text x="${(bx+bw/2).toFixed(1)}" y="${ly+lh+16}" text-anchor="middle" font-size="10.5" fill="#4D6072">${yr}년</text>`;
+    });
+
+    const rx = 438, ry = 40, rw = 296, rh = 222;
+    g += `<text x="${rx + rw/2}" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="#162A45">(b) 전체 기간(0~${years}년) 단리 vs 연복리 추이 (${unit})</text>`;
+    for (let t = 0; t <= 4; t++) {
+      const val = maxV * t / 4;
+      const yy = ry + rh - rh * t / 4;
+      g += `<line x1="${rx}" y1="${yy.toFixed(1)}" x2="${rx+rw}" y2="${yy.toFixed(1)}" stroke="#DCE4EC"/>`;
+      g += `<text x="${rx-7}" y="${(yy+4).toFixed(1)}" text-anchor="end" font-size="10.5" font-family="monospace" fill="#4D6072">${(val/div).toLocaleString('ko-KR',{maximumFractionDigits:1})}</text>`;
+    }
+    g += `<line x1="${rx}" y1="${ry+rh}" x2="${rx+rw}" y2="${ry+rh}" stroke="#162A45"/><line x1="${rx}" y1="${ry}" x2="${rx}" y2="${ry+rh}" stroke="#162A45"/>`;
+
+    const ptsC = rows.map(r => `${(rx + rw * r.y / years).toFixed(1)},${(ry + rh - (r.compNum / maxV) * rh).toFixed(1)}`);
+    const ptsS = rows.map(r => `${(rx + rw * r.y / years).toFixed(1)},${(ry + rh - (r.simpleNum / maxV) * rh).toFixed(1)}`);
+    g += `<polygon points="${ptsC.concat([...ptsS].reverse()).join(' ')}" fill="#F6DFC6" opacity="0.55"/>`;
+    g += `<polyline points="${ptsS.join(' ')}" fill="none" stroke="#3A5A78" stroke-width="2.4" stroke-dasharray="6 4"/>`;
+    g += `<polyline points="${ptsC.join(' ')}" fill="none" stroke="#0E6B6E" stroke-width="3"/>`;
+    for (const xt of [...new Set([0, Math.round(years/2), years])]) {
+      g += `<text x="${(rx + rw * xt / years).toFixed(1)}" y="${ry+rh+16}" text-anchor="middle" font-size="10.5" fill="#4D6072">${xt}년</text>`;
+    }
+    $('svg-decomp').innerHTML = g;
+  }
+
+  function updateTVM() {
+    const rawStr = $('tvm-amount').value;
+    const ratePct = Number($('tvm-rate').value);
+    const years = Number($('tvm-years').value);
+
+    $('tvm-rate-val').textContent = `${ratePct.toFixed(1)}%`;
+    $('tvm-years-val').textContent = `${years}년`;
+    $('tvm-rate').setAttribute('aria-valuetext', `${ratePct.toFixed(1)}퍼센트`);
+    $('tvm-years').setAttribute('aria-valuetext', `${years}년`);
+
+    const amountBig = validateAmountStr(rawStr);
+    const invalidAmt = amountBig === null;
+    const invalidRate = !Number.isFinite(ratePct) || !Number.isInteger(Math.round(ratePct * 2)) || ratePct < 0 || ratePct > 15;
+    const invalidYrs = !Number.isInteger(years) || years < 1 || years > 30;
+
+    $('tvm-amount').setAttribute('aria-invalid', String(invalidAmt));
+    if (invalidAmt || invalidRate || invalidYrs) {
+      $('tvm-amount-fmt').textContent = '입력 오류';
+      $('tvm-error').textContent = invalidAmt
+        ? '입력 오류: 기준 금액은 0원부터 1,000,000,000,000원(1조 원) 사이의 정수만 입력하세요. (소수·음수·문자 불가, 임의 절삭하지 않음)'
+        : invalidRate ? '입력 오류: 연 이자율은 0% ~ 15% (0.5%p 단위) 범위여야 합니다.'
+        : '입력 오류: 기간은 1 ~ 30년 정수여야 합니다.';
+      $('tvm-error').hidden = false;
+      $('tvm-output').hidden = true;
+      return;
+    }
+
+    $('tvm-error').hidden = true;
+    $('tvm-output').hidden = false;
+    $('tvm-amount-fmt').textContent = `${fmtInt(amountBig)}원`;
+
+    const rateSteps = BigInt(Math.round(ratePct * 2));
+    const rows = calcTVM(amountBig, rateSteps, years);
+    const term = rows[years];
+
+    const compWon = roundHalfUp(term.compound[0], term.compound[1]);
+    const simpWon = roundHalfUp(term.simple[0], term.simple[1]);
+    const pvWon = roundHalfUp(term.pv[0], term.pv[1]);
+    const diffWon = roundHalfUp(term.diff[0], term.diff[1]);
+
+    $('out-comp-fv').textContent = `${fmtInt(compWon)}원`;
+    $('out-comp-raw').textContent = `원시 ${exactDecimalString(term.compound[0], term.compound[1], 4)}원`;
+    $('out-simple-fv').textContent = `${fmtInt(simpWon)}원`;
+    $('out-diff-fv').textContent = `복리 초과분 +${fmtInt(diffWon)}원`;
+    $('out-comp-pv').textContent = `${fmtInt(pvWon)}원`;
+    $('out-pv-raw').textContent = `원시 ${exactDecimalString(term.pv[0], term.pv[1], 4)}원`;
+    $('out-df').textContent = fmtFactor(term.df[0], term.df[1], 8);
+    $('out-af').textContent = `AF = ${fmtFactor(term.af[0], term.af[1], 8)}`;
+
+    let econMsg = '';
+    if (amountBig === 0n) {
+      econMsg = '원금이 0원이므로 FV와 PV 모두 0원입니다. 단, 무차원 계수 AF와 DF는 원금과 독립적으로 산출됩니다.';
+    } else if (ratePct === 0) {
+      econMsg = `금리가 0.0%이므로 AF = DF = 1.00000000이며, 단리 FV·복리 FV·PV가 모두 ${fmtInt(amountBig)}원으로 정확히 같습니다.`;
+    } else if (years === 1) {
+      econMsg = `기간이 1년일 때는 이자가 재투자될 후속 기간이 없어 단리 FV와 연복리 FV가 모두 ${fmtInt(compWon)}원으로 같습니다. 한편 1년 뒤 ${fmtInt(amountBig)}원의 현재가치는 ${fmtInt(pvWon)}원입니다.`;
+    } else {
+      const extraShare = term.compNum > Number(amountBig)
+        ? ((term.compNum - term.simpleNum) / (term.compNum - Number(amountBig)) * 100).toFixed(1) : '0.0';
+      econMsg = `오늘 ${fmtInt(amountBig)}원을 연 ${ratePct.toFixed(1)}% 연복리로 ${years}년 운용하면 단리(${fmtInt(simpWon)}원)보다 <strong>+${fmtInt(diffWon)}원</strong> 더 많은 <strong>${fmtInt(compWon)}원</strong>이 됩니다(전체 복리 이자의 <strong>${extraShare}%</strong>가 ‘이자에 대한 이자’). 반대로 ${years}년 뒤 ${fmtInt(amountBig)}원의 오늘 가치는 <strong>${fmtInt(pvWon)}원</strong>입니다.`;
+    }
+    $('tvm-econ-note').innerHTML = `<strong>경제적 의미 해석:</strong> ${econMsg}`;
+
+    const rDec = (ratePct / 100).toFixed(3);
+    $('tvm-steps').innerHTML = `
+      <strong>단계별 계산 과정 (정확 유리수 엔진):</strong><br>
+      ① 연복리 FV = <code>${fmtInt(amountBig)} × (1 + ${rDec})<sup>${years}</sup></code> = 원시 <code>${exactDecimalString(term.compound[0], term.compound[1], 4)}원</code> → half-up <strong>${fmtInt(compWon)}원</strong><br>
+      ② 연복리 PV = <code>${fmtInt(amountBig)} ÷ (1 + ${rDec})<sup>${years}</sup></code> = 원시 <code>${exactDecimalString(term.pv[0], term.pv[1], 4)}원</code> → half-up <strong>${fmtInt(pvWon)}원</strong><br>
+      ③ 단리 FV = <code>${fmtInt(amountBig)} × (1 + ${rDec} × ${years})</code> = <strong>${fmtInt(simpWon)}원</strong> · 역수 검증: <code>AF × DF = 1</code>
+    `;
+
+    renderTimelineSVG(amountBig, ratePct, years, term);
+    renderDecompSVG(rows, amountBig, years);
+
+    const prinIntWon = roundHalfUp(term.simple[0] - amountBig * RATE_SCALE, RATE_SCALE);
+    $('decomp-summary').innerHTML = `<strong>${years}년 차 잔액 구성:</strong> 최초 원금 <code>${fmtInt(amountBig)}원</code> + 원금에 대한 단리 이자 <code>${fmtInt(prinIntWon)}원</code> + 이자에 대한 복리 초과분 <code>${fmtInt(diffWon)}원</code> ≈ 연복리 잔액 <strong><code>${fmtInt(compWon)}원</code></strong>.`;
+
+    $('decomp-rows').innerHTML = rows.map(r => {
+      const sW = roundHalfUp(r.simple[0], r.simple[1]);
+      const cW = roundHalfUp(r.compound[0], r.compound[1]);
+      const piW = roundHalfUp(r.simple[0] - amountBig * RATE_SCALE, RATE_SCALE);
+      const exW = roundHalfUp(r.diff[0], r.diff[1]);
+      const pW = roundHalfUp(r.pv[0], r.pv[1]);
+      return `<tr${r.y === years ? ' class="hi"' : ''}><td>${r.y}년</td><td>${fmtInt(sW)}</td><td>${fmtInt(cW)}</td><td>${fmtInt(piW)}</td><td>${fmtInt(exW)}</td><td>${fmtInt(pW)}</td><td>${fmtFactor(r.df[0], r.df[1], 8)}</td></tr>`;
+    }).join('');
+  }
+
+  $('tvm-amount').addEventListener('input', updateTVM);
+  $('tvm-rate').addEventListener('input', updateTVM);
+  $('tvm-years').addEventListener('input', updateTVM);
+
+  const PRESETS = { base: ['1000000', 5, 5], long: ['1000000', 5, 30], zero: ['1000000', 0, 5], one: ['1000000', 5, 1], def001: ['50', 15, 1] };
+  document.querySelectorAll('[data-preset]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const [a, r, y] = PRESETS[btn.dataset.preset];
+      $('tvm-amount').value = a; $('tvm-rate').value = r; $('tvm-years').value = y;
+      updateTVM();
+    });
+  });
+  $('btn-reset-tvm').addEventListener('click', () => {
+    $('tvm-amount').value = '1000000'; $('tvm-rate').value = 5; $('tvm-years').value = 5;
+    updateTVM();
+  });
+  document.querySelectorAll('[data-lab2-yr]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      $('tvm-amount').value = '1000000'; $('tvm-rate').value = 5; $('tvm-years').value = Number(btn.dataset.lab2Yr);
+      updateTVM();
+    });
+  });
+
+  /* ==================== LAB 3: COMPOUNDING CONVENTIONS A/B ==================== */
+  let convMode = 'nominal';
+  function updateCompounding() {
+    const pct = Number($('conv-rate').value);
+    const r = pct / 100;
+    const t = Number($('conv-years').value);
+    const P = 1000000;
+    $('conv-rate-val').textContent = `${pct.toFixed(1)}%`;
+    $('conv-years-val').textContent = `${t}년`;
+    $('conv-rate-lbl').textContent = convMode === 'nominal' ? '기준 명목 연율 (j)' : '기준 유효 연율 (EAR)';
+
+    let bars = [];
+    if (convMode === 'nominal') {
+      const list = [
+        { name: '단리', m: '—', q: '—', ear: null, df: 1 / (1 + r * t), fv: P * (1 + r * t), col: '#5A6B7B' },
+        { name: '연복리 (m=1)', m: '1', q: pct, ear: pct, df: Math.pow(1 + r, -t), fv: P * Math.pow(1 + r, t), col: '#3A5A78' },
+        { name: '반기복리 (m=2)', m: '2', q: pct / 2, ear: (Math.pow(1 + r / 2, 2) - 1) * 100, df: Math.pow(1 + r / 2, -2 * t), fv: P * Math.pow(1 + r / 2, 2 * t), col: '#0E6B6E', hi: true },
+        { name: '분기복리 (m=4)', m: '4', q: pct / 4, ear: (Math.pow(1 + r / 4, 4) - 1) * 100, df: Math.pow(1 + r / 4, -4 * t), fv: P * Math.pow(1 + r / 4, 4 * t), col: '#0E6B6E' },
+        { name: '월복리 (m=12)', m: '12', q: pct / 12, ear: (Math.pow(1 + r / 12, 12) - 1) * 100, df: Math.pow(1 + r / 12, -12 * t), fv: P * Math.pow(1 + r / 12, 12 * t), col: '#162A45' },
+        { name: '연속복리 (m→∞)', m: '∞', q: '—', ear: (Math.exp(r) - 1) * 100, df: Math.exp(-r * t), fv: P * Math.exp(r * t), col: '#A65E14' },
+      ];
+      $('conv-thead').innerHTML = `<tr><th>복리 규약</th><th>횟수(m)</th><th>기간율(q<sub>m</sub>)</th><th>유효 연율(EAR)</th><th>${t}년 DF</th><th>100만 원 ${t}년 FV(원)</th></tr>`;
+      $('conv-tbody').innerHTML = list.map(x => `<tr${x.hi ? ' class="hi"' : ''}><td>${x.name}</td><td>${x.m}</td><td>${typeof x.q === 'number' ? x.q.toFixed(6)+'%' : x.q}</td><td>${x.ear !== null ? x.ear.toFixed(6)+'%' : '—'}</td><td>${x.df.toFixed(8)}</td><td>${fmtDec(x.fv, 2)}</td></tr>`).join('');
+      bars = list.filter(x => x.ear !== null).map(x => ({ label: x.name, val: x.ear, col: x.col, sub: `DF ${x.df.toFixed(6)}` }));
+      const semi = list[2], cont = list[5];
+      $('conv-note').innerHTML = `<strong>실험 A 해석 (명목 연율 ${pct.toFixed(1)}% 고정):</strong> 반기복리의 유효 연율은 <strong>${semi.ear.toFixed(4)}%</strong>이며, 복리 빈도가 무한대에 가까워질수록 <strong>${cont.ear.toFixed(4)}%</strong>(연속복리)로 수렴하고 ${t}년 DF는 더 작아집니다.`;
+    } else {
+      const dfCommon = Math.pow(1 + r, -t);
+      const fvCommon = P * Math.pow(1 + r, t);
+      const q2 = (Math.pow(1 + r, 1/2) - 1) * 100;
+      const q4 = (Math.pow(1 + r, 1/4) - 1) * 100;
+      const q12 = (Math.pow(1 + r, 1/12) - 1) * 100;
+      const rc = Math.log(1 + r) * 100;
+      const list = [
+        { name: '연복리 (m=1)', q: pct, ann: pct, col: '#162A45' },
+        { name: '반기복리 (m=2)', q: q2, ann: 2 * q2, col: '#0E6B6E', hi: true },
+        { name: '분기복리 (m=4)', q: q4, ann: 4 * q4, col: '#0E6B6E' },
+        { name: '월복리 (m=12)', q: q12, ann: 12 * q12, col: '#3A5A78' },
+        { name: '연속복리 (m→∞)', q: null, ann: rc, col: '#A65E14' },
+      ];
+      $('conv-thead').innerHTML = `<tr><th>복리 규약</th><th>동등 기간율(q<sub>m</sub>)</th><th>동등 표시 연율(j<sub>m</sub> 또는 c)</th><th>${t}년 DF (공통)</th><th>100만 원 ${t}년 FV (공통)</th></tr>`;
+      $('conv-tbody').innerHTML = list.map(x => `<tr${x.hi ? ' class="hi"' : ''}><td>${x.name}</td><td>${x.q !== null ? x.q.toFixed(8)+'%' : '—'}</td><td>${x.ann.toFixed(8)}%</td><td>${dfCommon.toFixed(8)}</td><td>${fmtDec(fvCommon, 2)}</td></tr>`).join('');
+      bars = list.map(x => ({ label: x.name, val: x.ann, col: x.col, sub: x.q !== null ? `기간율 ${x.q.toFixed(4)}%` : `c = ln(1+R)` }));
+      $('conv-note').innerHTML = `<strong>실험 B 해석 (유효 연율 ${pct.toFixed(1)}% 유지):</strong> 경제적으로 동일한 반기 기간율은 단순 2등분(${(pct/2).toFixed(2)}%)이 아니라 <strong>${q2.toFixed(8)}%</strong>(명목 연율 ${(2*q2).toFixed(6)}%)이며, 위 5개 금리는 모두 동일한 ${t}년 DF(<strong>${dfCommon.toFixed(8)}</strong>)를 산출합니다.`;
+    }
+
+    const minVal = Math.min(...bars.map(b => b.val)), maxVal = Math.max(...bars.map(b => b.val));
+    const pad = Math.max((maxVal - minVal) * 0.35, 0.04);
+    const lo = Math.max(0, minVal - pad), hi = maxVal + pad * 0.4;
+    const xStart = 155, barMaxW = 390;
+    let svg = `<text x="20" y="23" font-size="13" font-weight="700" fill="#162A45">${convMode === 'nominal' ? `실험 A: 동일 명목 연율 ${pct.toFixed(1)}% → 유효 연율(EAR) 상승` : `실험 B: 동일 유효 연율 ${pct.toFixed(1)}% → 등가 표시 연율`}</text>`;
+    svg += `<text x="20" y="40" font-size="10.5" fill="#4D6072">※ 차이를 명확히 보기 위해 가로축 시작점을 ${lo.toFixed(2)}%로 확대 표시했습니다.</text>`;
+    bars.forEach((b, i) => {
+      const yy = 58 + i * 35;
+      const w = Math.max(12, ((b.val - lo) / (hi - lo)) * barMaxW);
+      svg += `<text x="${xStart-10}" y="${yy+15}" text-anchor="end" font-size="11.5" font-weight="600" fill="#162A45">${b.label}</text>`;
+      svg += `<rect x="${xStart}" y="${yy}" width="${w.toFixed(1)}" height="21" rx="4" fill="${b.col}"/>`;
+      svg += `<text x="${(xStart+w+8).toFixed(1)}" y="${yy+15}" font-size="11.5" font-weight="700" font-family="monospace" fill="#162A45">${b.val.toFixed(4)}%</text>`;
+      svg += `<text x="742" y="${yy+15}" text-anchor="end" font-size="10.5" font-family="monospace" fill="#4D6072">${b.sub}</text>`;
+    });
+    $('svg-conv').innerHTML = svg;
+  }
+  $('mode-nominal').addEventListener('click', () => { convMode = 'nominal'; $('mode-nominal').classList.add('active-tab'); $('mode-ear').classList.remove('active-tab'); updateCompounding(); });
+  $('mode-ear').addEventListener('click', () => { convMode = 'ear'; $('mode-ear').classList.add('active-tab'); $('mode-nominal').classList.remove('active-tab'); updateCompounding(); });
+  $('conv-rate').addEventListener('input', updateCompounding);
+  $('conv-years').addEventListener('input', updateCompounding);
+
+  /* ==================== LAB 4: 교육 참고자료 BENCHMARK BOND ==================== */
+  const BOND_CFS = [4000000, 4000000, 4000000, 4000000, 104000000];
+  const SPOT_RATES = [0.03, 0.035, 0.04, 0.045, 0.05];
+
+  function updateBond() {
+    const ytmPct = Number($('bond-ytm').value);
+    const ytm = ytmPct / 100;
+    const showSpot = $('bond-spot-toggle').checked;
+    $('bond-ytm-val').textContent = `${ytmPct.toFixed(2)}%`;
+    $('bond-spot-card').hidden = !showSpot;
+
+    let totalPV = 0, couponPV = 0, prinPV = 0, spotTotal = 0;
+    const rowData = BOND_CFS.map((cf, i) => {
+      const yr = i + 1;
+      const dfY = Math.pow(1 + ytm, -yr);
+      const pvY = cf * dfY;
+      totalPV += pvY;
+      couponPV += 4000000 * dfY;
+      if (yr === 5) prinPV = 100000000 * dfY;
+      const dfS = Math.pow(1 + SPOT_RATES[i], -yr);
+      const pvS = cf * dfS;
+      spotTotal += pvS;
+      return { yr, cf, dfY, pvY, dfS, pvS };
+    });
+
+    $('bond-total').textContent = `${fmtDec(totalPV, 2)}원`;
+    $('bond-coupon-pv').textContent = `${fmtDec(couponPV, 2)}원`;
+    $('bond-prin-pv').textContent = `${fmtDec(prinPV, 2)}원`;
+    const diffPar = totalPV - 100000000;
+    $('bond-par-state').textContent = Math.abs(diffPar) < 0.01 ? '액면가 (Par, 쿠폰율 = YTM)'
+      : diffPar < 0 ? `할인 (액면 대비 ${fmtDec(diffPar, 2)}원)` : `할증 (액면 대비 +${fmtDec(diffPar, 2)}원)`;
+    const spotDiff = spotTotal - totalPV;
+    $('bond-spot-val').textContent = `${fmtDec(spotTotal, 2)}원`;
+    $('bond-spot-diff').textContent = `단일 YTM 대비 ${spotDiff >= 0 ? '+' : ''}${fmtDec(spotDiff, 2)}원`;
+
+    const x0 = 66, y0 = 30, cw = 666, ch = 192;
+    const maxM = Math.max(120, Math.ceil(Math.max(...rowData.map(d => Math.max(d.cf, d.pvY, d.pvS))) / 1e6 / 20) * 20);
+    let svg = `<text x="${x0}" y="17" font-size="11.5" font-weight="700" fill="#162A45">연도별 명목 현금흐름 vs 할인된 현재가치 (단위: 백만원)</text>`;
+    for (let k = 0; k <= 5; k++) {
+      const val = maxM * k / 5;
+      const yy = y0 + ch - (val / maxM) * ch;
+      svg += `<line x1="${x0}" y1="${yy.toFixed(1)}" x2="${x0+cw}" y2="${yy.toFixed(1)}" stroke="#DCE4EC"/>`;
+      svg += `<text x="${x0-8}" y="${(yy+4).toFixed(1)}" text-anchor="end" font-size="10.5" font-family="monospace" fill="#4D6072">${val.toFixed(0)}</text>`;
+    }
+    svg += `<line x1="${x0}" y1="${y0+ch}" x2="${x0+cw}" y2="${y0+ch}" stroke="#162A45"/><line x1="${x0}" y1="${y0}" x2="${x0}" y2="${y0+ch}" stroke="#162A45"/>`;
+
+    const gw = cw / 5, bw = showSpot ? 22 : 30;
+    rowData.forEach((d, idx) => {
+      const cx = x0 + gw * (idx + 0.5);
+      const hCF = (d.cf / 1e6 / maxM) * ch, hPV = (d.pvY / 1e6 / maxM) * ch, hSP = (d.pvS / 1e6 / maxM) * ch;
+      const xCF = showSpot ? cx - bw * 1.5 - 3 : cx - bw - 2;
+      const xPV = showSpot ? cx - bw * 0.5 : cx + 2;
+      const xSP = cx + bw * 0.5 + 3;
+      svg += `<rect x="${xCF.toFixed(1)}" y="${(y0+ch-hCF).toFixed(1)}" width="${bw}" height="${hCF.toFixed(1)}" fill="#9AB0C4"/>`;
+      svg += `<rect x="${xPV.toFixed(1)}" y="${(y0+ch-hPV).toFixed(1)}" width="${bw}" height="${hPV.toFixed(1)}" fill="#0E6B6E"/>`;
+      if (showSpot) svg += `<rect x="${xSP.toFixed(1)}" y="${(y0+ch-hSP).toFixed(1)}" width="${bw}" height="${hSP.toFixed(1)}" fill="#B56A1C" opacity="0.9"/>`;
+      svg += `<text x="${(xPV+bw/2).toFixed(1)}" y="${(y0+ch-hPV-5).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" font-family="monospace" fill="#0E6B6E">${(d.pvY/1e6).toFixed(2)}</text>`;
+      svg += `<text x="${cx.toFixed(1)}" y="${y0+ch+16}" text-anchor="middle" font-size="11" font-weight="600" fill="#162A45">${d.yr}년 말</text>`;
+      svg += `<text x="${cx.toFixed(1)}" y="${y0+ch+31}" text-anchor="middle" font-size="9.5" font-family="monospace" fill="#4D6072">DF ${d.dfY.toFixed(4)}</text>`;
+    });
+    $('svg-bond').innerHTML = svg;
+
+    $('bond-rows').innerHTML = rowData.map(d => `
+      <tr>
+        <td>${d.yr}년 말${d.yr===5 ? ' (쿠폰+원금)' : ' (쿠폰)'}</td>
+        <td>${fmtDec(d.cf, 0)}</td>
+        <td>${d.dfY.toFixed(10)}</td>
+        <td>${fmtDec(d.pvY, 2)}</td>
+        <td>${d.dfS.toFixed(10)}</td>
+        <td>${fmtDec(d.pvS, 2)}</td>
+      </tr>
+    `).join('') + `
+      <tr class="tot">
+        <td>합계 (내부 합산 후 반올림)</td>
+        <td>120,000,000</td><td>—</td><td>${fmtDec(totalPV, 2)}</td><td>—</td><td>${fmtDec(spotTotal, 2)}</td>
+      </tr>
+    `;
+
+    $('bond-note').innerHTML = ytmPct < 0
+      ? `<strong>음의 금리(${ytmPct.toFixed(2)}%) 관찰:</strong> 모든 만기의 할인계수가 1보다 크므로 현재가치 합계(<strong>${fmtDec(totalPV, 2)}원</strong>)가 계약상 총 명목 지급액(1억 2,000만 원)보다 높습니다.`
+      : `<strong>채권 평가 해석:</strong> 쿠폰율(4%)과 YTM(${ytmPct.toFixed(2)}%)의 차이에 따라 액면 1억 원 대비 ${diffPar < -0.01 ? '할인' : diffPar > 0.01 ? '할증' : '동일'} 평가됩니다. 단일 YTM 할인과 만기별 현물금리(Spot 3~5%, 96,014,490.07원)는 서로 다른 평가 구조입니다.`;
+  }
+  $('bond-ytm').addEventListener('input', updateBond);
+  $('bond-spot-toggle').addEventListener('change', updateBond);
+  document.querySelectorAll('[data-ytm]').forEach(btn => btn.addEventListener('click', () => { $('bond-ytm').value = btn.dataset.ytm; updateBond(); }));
+
+  /* ==================== LAB 5: DEF-001 PRECISION INSPECTOR ==================== */
+  function runDefInspector(a, rPct, t) {
+    const floatRaw = a * Math.pow(1 + rPct / 100, t);
+    const floatRound = Math.round(floatRaw);
+    const A = BigInt(a), k = BigInt(Math.round(rPct * 2)), T = BigInt(t);
+    const N = A * ((200n + k) ** T), D = 200n ** T;
+    const exactRound = roundHalfUp(N, D);
+    const mismatch = BigInt(floatRound) !== exactRound;
+
+    $('def-float-round').textContent = `${floatRound.toLocaleString('ko-KR')}원${mismatch ? ' (오류!)' : ''}`;
+    $('def-float-raw').textContent = `내부 binary64: ${floatRaw.toPrecision(17)}`;
+    $('def-float-msg').textContent = mismatch
+      ? `이진 부동소수점 표현 오차로 .5 경계보다 미세하게 작아져 Math.round()가 ${Number(exactRound) - floatRound}원 낮게 반올림했습니다.`
+      : `이 입력에서는 이진 부동소수점 반올림이 정확값과 일치하지만, .5 경계값(50원·15%·1년 등)에서는 오차가 발생합니다.`;
+    $('def-exact-round').textContent = `${fmtInt(exactRound)}원 (정답)`;
+    $('def-exact-raw').textContent = `정확 유리수: ${N.toString()} / ${D.toString()} = ${exactDecimalString(N, D, 4)}`;
+    $('def-exact-msg').textContent = `BigInt 정수 유리수 연산과 floor((2N + D) / (2D))로 중간 표현 오차 없이 원 단위 half-up 결과를 산출합니다.`;
+  }
+  document.querySelectorAll('[data-def]').forEach(btn => btn.addEventListener('click', () => {
+    const [a, r, t] = btn.dataset.def.split(',').map(Number);
+    runDefInspector(a, r, t);
+  }));
+
+  /* ==================== CORE QUIZ (7 QUESTIONS — WITH LAB INTERPRETATION) ==================== */
+  const QUESTIONS = [
+    {
+      tag: '개념',
+      q: '확정 현금흐름과 동일 할인 규약 아래, 할인율의 부호에 따른 미래 지급액의 현재가치(PV)와 명목 금액(FV)의 관계로 옳은 것은?',
+      opts: [
+        '물가가 오르지 않으면 어떤 금리에서도 항상 PV = FV이다.',
+        '양의 할인율에서는 PV < FV, 0%에서는 PV = FV, 음의 할인율에서는 PV > FV가 될 수 있다.',
+        '합리적 시장에서는 금리 부호와 무관하게 예외 없이 PV < FV이다.'
+      ],
+      ans: 1,
+      fb: [
+        '오개념입니다. 물가가 0%라도 기회비용·시장 금리가 양수이면 PV < FV가 성립합니다.',
+        '정확합니다! “오늘 돈이 더 크다”는 양의 할인율 조건이며, 음의 할인율(예: −2%)에서는 DF > 1이므로 PV > FV가 성립합니다.',
+        '과도한 일반화입니다. 실제 유럽·일본 마이너스 금리 국채처럼 음의 할인율에서는 PV가 명목 금액보다 클 수 있습니다.'
+      ]
+    },
+    {
+      tag: '계산',
+      q: '원금 1,000,000원을 연 5%로 5년간 운용할 때, 연복리 미래가치(원 단위 half-up)와 단리 미래가치의 차이는 얼마인가요?',
+      opts: [
+        '0원 (둘 다 1,250,000원)',
+        '26,282원 (연복리 1,276,282원 − 단리 1,250,000원)',
+        '50,000원 (1년 치 이자만큼 차이)'
+      ],
+      ans: 1,
+      fb: [
+        '단리와 연복리가 같은 경우는 r = 0%이거나 기간이 1년일 때뿐입니다.',
+        '정확합니다! 단리는 1,250,000원, 연복리는 1,276,281.5625원(표시 1,276,282원)으로 26,282원 차이가 납니다.',
+        '이자에 대한 이자는 1년 치 원금 이자(50,000원)가 아니라 누적 이자에 5%씩 복리로 붙어 26,281.5625원이 됩니다.'
+      ]
+    },
+    {
+      tag: '계산',
+      q: '5년 뒤에 확정적으로 받을 1,000,000원을 연복리 5%로 할인한 현재가치(PV)와 할인계수(DF)로 옳은 것은?',
+      opts: [
+        'PV 783,526원 · DF 0.78352617',
+        'PV 800,000원 · DF 0.80000000',
+        'PV 1,276,282원 · DF 1.27628156'
+      ],
+      ans: 0,
+      fb: [
+        '정확합니다! DF = 1 / 1.05⁵ = 0.7835261665…, PV = 783,526.17원 → 원 단위 표시 783,526원입니다.',
+        '0.80000000은 연복리가 아니라 단리 할인계수 1 / (1 + 0.05×5)입니다.',
+        '1.27628156은 할인계수(DF)가 아니라 미래가치로 불리는 증가계수(AF)입니다.'
+      ]
+    },
+    {
+      tag: '복리 규약',
+      q: '유효 연율(EAR) 5% 조건을 반기(연 2회) 복리로 환산해 적용하려 합니다. 올바른 반기 유효 기간율은?',
+      opts: [
+        '2.50000000% (5%를 단순히 2로 나눔)',
+        '약 2.46950766% (√1.05 − 1)',
+        '5.06250000% ((1 + 0.05/2)² − 1)'
+      ],
+      ans: 1,
+      fb: [
+        '반기율 2.5%를 연 2회 복리하면 유효 연율이 5.0625%가 되어 원래 조건(5%)보다 과대 적용됩니다.',
+        '정확합니다! (1 + q₂)² = 1.05를 만족하는 q₂ = √1.05 − 1 ≈ 2.46950766%를 써야 동일한 5년 DF(0.78352617)가 유지됩니다.',
+        '5.0625%는 명목 연율 5% 반기복리의 연간 유효 연율(EAR)이지 반기 기간율이 아닙니다.'
+      ]
+    },
+    {
+      tag: '채권·실험 해석',
+      q: '교육 참고자료 기준채(액면 1억 원, 연 쿠폰 4%, 5년)를 단일 YTM 5%로 평가하면 95,670,523.33원입니다. 1~5년 Spot 커브가 3/3.5/4/4.5/5%일 때 평가액이 96,014,490.07원으로 높아지는 이유는?',
+      opts: [
+        '5년 만기 원금의 할인계수가 더 커졌기 때문이다.',
+        '1~4년 차 쿠폰이 5%보다 낮은 현물금리(3~4.5%)로 덜 할인되어 쿠폰 현재가치가 +343,966.74원 커졌기 때문이다.',
+        '계약상 총 명목 지급액이 1억 2,000만 원에서 늘어났기 때문이다.'
+      ],
+      ans: 1,
+      fb: [
+        '5년 차 현물금리는 5%로 동일하므로 만기 원금의 PV(78,352,616.65원)는 두 경우 모두 완전히 같습니다.',
+        '정확합니다! 단일 YTM과 만기별 Spot 커브는 서로 다른 평가 구조이며, 차이(+343,966.74원)는 전액 1~4년 차 쿠폰 할인 차이에서 발생합니다.',
+        '할인 커브가 바뀌어도 계약상 명목 현금흐름(1~4년 차 400만 원 + 5년 차 1억 400만 원 = 1억 2,000만 원)은 변하지 않습니다.'
+      ]
+    },
+    {
+      tag: '전산 오류',
+      q: '50원·연 15%·1년의 미래가치가 JavaScript Math.round(50 * 1.15)에서 57원으로 출력된 현상(DEF-001)에 대한 올바른 진단과 실무 대응은?',
+      opts: [
+        '정확값은 57.5원(원 단위 half-up 58원)이며, 이진 부동소수점 표현 오차 때문이다. 정산·반올림 경계 민감 계산은 Decimal/정확 유리수로 처리한다.',
+        '57원이 수학적으로 정확한 값이며 부동소수점에는 문제가 없다.',
+        '모든 금융 계산에서 부동소수점 사용을 전면 금지해야 한다.'
+      ],
+      ans: 0,
+      fb: [
+        '정확합니다! 표현 오차와 반올림 규약을 구분하고, 정산·경계 민감 업무에는 Decimal/유리수를, 초월함수·시뮬레이션에는 허용 오차를 관리하는 binary64를 목적에 맞게 선택합니다.',
+        '50 × 1.15의 수학적 정확값은 57.5원이며 원 단위 half-up 기대값은 58원입니다.',
+        '과도한 일반화입니다. 로그·지수·몬테카를로 등에서는 요구 정밀도와 허용 오차 관리 아래 binary64가 실무 표준으로 사용됩니다.'
+      ]
+    },
+    {
+      tag: '검증 설계',
+      q: '할인계수 QA 모듈에 if (df > 1.0) throw Error() 규칙을 넣었을 때의 문제점으로 옳은 것은?',
+      opts: [
+        '문제없다. 모든 금융시장에서 할인계수는 수학적으로 1을 넘을 수 없다.',
+        '음의 금리(−1 < r < 0) 환경에서는 DF > 1이 정상(예: −2%, 5년 → 1.1063)이므로, 일반 정의역 검증은 DF > 0으로 두고 음의 금리 정책에 따라 분리해야 한다.',
+        '할인계수는 음수일 수도 있으므로 DF < 0도 정상 허용해야 한다.'
+      ],
+      ans: 1,
+      fb: [
+        '음의 금리에서는 (1 + r)⁻ᵗ > 1이 성립합니다. 대표 시각화(핵심 02)에서 −2%를 눌러 직접 확인해 보세요.',
+        '정확합니다! 일반 정의역 조건은 DF > 0(유한수)이며, DF > 1은 통화·시장의 음의 금리 허용 정책에 따라 경고나 정책 분기로 다뤄야 합니다.',
+        '양의 누적계수 모형(1 + r > 0)에서 할인계수는 항상 양수(DF > 0)입니다.'
+      ]
+    }
+  ];
+
+  let quizAnswers = {};
+  function renderQuiz() {
+    $('quiz-container').innerHTML = QUESTIONS.map((item, i) => `
+      <fieldset class="q-card">
+        <legend><span class="q-tag">${item.tag}</span>${i + 1}. ${item.q}</legend>
+        ${item.opts.map((opt, j) => `
+          <label class="q-opt">
+            <input type="radio" name="q${i}" value="${j}" ${quizAnswers[i] === j ? 'checked' : ''}>
+            <span>${opt}</span>
+          </label>
+        `).join('')}
+        <div id="qfb-${i}" class="q-fb" aria-live="polite" hidden></div>
+      </fieldset>
+    `).join('');
+    $('quiz-container').querySelectorAll('input[type="radio"]').forEach(radio => {
+      radio.addEventListener('change', e => {
+        quizAnswers[Number(e.target.name.slice(1))] = Number(e.target.value);
+        updateQuizFeedback();
+      });
+    });
+    updateQuizFeedback();
+  }
+  function updateQuizFeedback() {
+    let answered = 0, correct = 0;
+    QUESTIONS.forEach((item, i) => {
+      const box = $('qfb-' + i), chosen = quizAnswers[i];
+      if (chosen === undefined) { box.hidden = true; box.textContent = ''; return; }
+      answered++;
+      const isOk = chosen === item.ans;
+      if (isOk) correct++;
+      box.hidden = false;
+      box.className = 'q-fb ' + (isOk ? 'ok' : 'no');
+      box.textContent = (isOk ? '✓ 정답입니다. ' : '✕ 다시 생각해 보세요. ') + item.fb[chosen];
+    });
+    $('quiz-progress').value = answered;
+    $('quiz-score').textContent = `응답 ${answered} / ${QUESTIONS.length} · 정답 ${correct} / ${QUESTIONS.length}`;
+  }
+  $('quiz-retry').addEventListener('click', () => {
+    QUESTIONS.forEach((item, i) => { if (quizAnswers[i] !== item.ans) delete quizAnswers[i]; });
+    renderQuiz();
+  });
+  $('quiz-reset').addEventListener('click', () => { quizAnswers = {}; renderQuiz(); });
+
+  /* ==================== INIT ==================== */
+  renderConcepts();
+  renderCoreRegime('pos');
+  syncLabVisibility();
+  updateTVM();
+  updateCompounding();
+  updateBond();
+  runDefInspector(50, 15, 1);
+  renderQuiz();
+})();
+</script>
+</body>
+</html>

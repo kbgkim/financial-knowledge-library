@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 245" width="760" height="245" role="img" aria-label="일별 6단계 대사 체계">
+  <title>일별 6단계 대사 체계</title>
+  <desc>일별 6단계 대사 체계</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111D2E"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4E89"/>
+    </marker>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13px; font-weight:700; fill:#111D2E; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:8.8px; font-weight:700; fill:#111D2E; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; font-weight:600; fill:#111D2E; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.1px; font-weight:700; fill:#FFFFFF !important; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="760" height="245" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="22" y="25" class="t-title">그림 8.1 · 일별 6단계 대사(Reconciliation) 및 차이 6분류 체계 (S06)</text><text x="22" y="40" class="t-sub">차이를 상계하여 숨기지 않고 절대차·건수·원천 키·승인자·재처리 이력을 보존</text><line x1="20" y1="48" x2="740" y2="48" stroke="#DCE4EC" stroke-width="1"/><rect x="22" y="68" width="108" height="72" rx="6" fill="#EFF6FF" stroke="#1D4E89" stroke-width="1.4"/><rect x="22" y="68" width="108" height="27" rx="5" fill="#1D4E89"/><text x="76.0" y="86" text-anchor="middle" class="t-inv">1. 거래이벤트</text><text x="76" y="118" text-anchor="middle" class="t-ax">원천 키 대사</text><line x1="130" y1="104" x2="143" y2="104" stroke="#111D2E" stroke-width="1.2" marker-end="url(#arr)"/><rect x="143" y="68" width="108" height="72" rx="6" fill="#EFF6FF" stroke="#1D4E89" stroke-width="1.4"/><rect x="143" y="68" width="108" height="27" rx="5" fill="#1D4E89"/><text x="197.0" y="86" text-anchor="middle" class="t-inv">2. 평가</text><text x="197" y="118" text-anchor="middle" class="t-ax">원천 키 대사</text><line x1="251" y1="104" x2="264" y2="104" stroke="#111D2E" stroke-width="1.2" marker-end="url(#arr)"/><rect x="264" y="68" width="108" height="72" rx="6" fill="#EFF6FF" stroke="#1D4E89" stroke-width="1.4"/><rect x="264" y="68" width="108" height="27" rx="5" fill="#1D4E89"/><text x="318.0" y="86" text-anchor="middle" class="t-inv">3. 손익</text><text x="318" y="118" text-anchor="middle" class="t-ax">원천 키 대사</text><line x1="372" y1="104" x2="385" y2="104" stroke="#111D2E" stroke-width="1.2" marker-end="url(#arr)"/><rect x="385" y="68" width="108" height="72" rx="6" fill="#E6F4F4" stroke="#0D7377" stroke-width="1.4"/><rect x="385" y="68" width="108" height="27" rx="5" fill="#0D7377"/><text x="439.0" y="86" text-anchor="middle" class="t-inv">4. 위험</text><text x="439" y="118" text-anchor="middle" class="t-ax">원천 키 대사</text><line x1="493" y1="104" x2="506" y2="104" stroke="#111D2E" stroke-width="1.2" marker-end="url(#arr)"/><rect x="506" y="68" width="108" height="72" rx="6" fill="#E6F4F4" stroke="#0D7377" stroke-width="1.4"/><rect x="506" y="68" width="108" height="27" rx="5" fill="#0D7377"/><text x="560.0" y="86" text-anchor="middle" class="t-inv">5. 자본</text><text x="560" y="118" text-anchor="middle" class="t-ax">원천 키 대사</text><line x1="614" y1="104" x2="627" y2="104" stroke="#111D2E" stroke-width="1.2" marker-end="url(#arr)"/><rect x="627" y="68" width="108" height="72" rx="6" fill="#E6F4F4" stroke="#0D7377" stroke-width="1.4"/><rect x="627" y="68" width="108" height="27" rx="5" fill="#0D7377"/><text x="681.0" y="86" text-anchor="middle" class="t-inv">6. 보고</text><text x="681" y="118" text-anchor="middle" class="t-ax">원천 키 대사</text><rect x="22" y="160" width="716" height="48" rx="6" fill="#FFFBEB" stroke="#B45309" stroke-width="1.2"/><text x="380.0" y="179.0" text-anchor="middle" class="t-lbl">차이 6분류: ① 거래  ② 시장데이터  ③ 계산  ④ 규제매핑  ⑤ 회계정책  ⑥ 시점(Cutoff) 차이</text><text x="380.0" y="195.0" text-anchor="middle" class="t-ax">원인 불명 차이를 기타손익으로 임의 조정 금지 · 절대차(|Δ|) 및 건수 동시 관리</text><text x="22" y="235" class="t-ax">출처: practical-supplement S06 · 실제 원장·회사 회계정책 대사(G02/G08)는 미수행(NOT_VERIFIED)</text>
+</svg>

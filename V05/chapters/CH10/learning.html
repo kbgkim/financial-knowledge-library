@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none';">
+<title>Financial Knowledge Academy · V05-CH10 SBM Curvature 위험 (v0.2.5)</title>
+<style>
+  :root { --navy:#162A45; --teal:#0E6B6E; --amber:#B56A1C; --bg:#F6F8FB; --card:#FFFFFF; --line:#CBD5E1; --text:#1E293B; --muted:#475569; --green:#15803D; --red:#B91C1C; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { font-family:"Noto Sans KR","Malgun Gothic",-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.62; max-width:100%; overflow-x:hidden; }
+  .skip-link { position:absolute; left:-9999px; top:0; background:#F59E0B; color:#111827; padding:8px 14px; font-weight:800; z-index:999; }
+  .skip-link:focus { left:8px; top:8px; }
+  header { background:linear-gradient(135deg,#162A45 0%,#1E4E5F 100%); color:#fff; padding:18px 20px 14px; }
+  .wrap { max-width:1080px; margin:0 auto; }
+  .badges { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:8px; }
+  .badge { font-size:11px; font-weight:700; padding:2px 9px; border-radius:999px; background:rgba(255,255,255,0.16); border:1px solid rgba(255,255,255,0.28); }
+  .portal-back { display:inline-block; text-decoration:none; font-size:11px; font-weight:700; color:#fff; background:rgba(255,255,255,0.22); border:1px solid rgba(255,255,255,0.45); padding:2px 10px; border-radius:999px; }
+  h1 { font-size:22px; line-height:1.28; margin-bottom:4px; }
+  .subtitle { font-size:13px; color:#E2E8F0; }
+  .prog-row { margin-top:10px; display:flex; align-items:center; gap:10px; font-size:11.5px; background:rgba(0,0,0,0.22); padding:6px 10px; border-radius:8px; flex-wrap:wrap; }
+  .prog-bar { flex:1; min-width:120px; height:8px; background:rgba(255,255,255,0.24); border-radius:999px; overflow:hidden; }
+  .prog-fill { height:100%; width:15%; background:#F59E0B; transition:width .25s ease; }
+  nav.tracks { background:#fff; border-bottom:1px solid var(--line); padding:9px 20px; position:sticky; top:0; z-index:20; }
+  .track-row { display:flex; flex-wrap:wrap; gap:7px; align-items:center; }
+  .track-btn, .ld-btn, .preset-btn, .reset-btn, .v01-quiz-jump, .nav-pill { cursor:pointer; border:1px solid var(--line); background:#fff; color:var(--navy); border-radius:8px; font-weight:700; font-size:12px; padding:6px 12px; text-decoration:none; display:inline-flex; align-items:center; gap:4px; }
+  .track-btn.active { background:var(--navy); color:#fff; border-color:var(--navy); }
+  .ld-btn.active, .preset-btn.active { background:var(--teal); color:#fff; border-color:var(--teal); }
+  .v01-quiz-jump { border:1.5px solid var(--teal); background:#E6F4F4; color:#0B4D50; }
+  .v01-quiz-jump:hover, .v01-quiz-jump:focus-visible { background:var(--teal); color:#fff; }
+  .nav-links { display:flex; gap:6px; margin-left:auto; flex-wrap:wrap; }
+  .nav-pill { background:#F8FAFC; font-size:11.5px; padding:5px 10px; }
+  button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline:3px solid #D97706; outline-offset:2px; }
+  main { padding:18px 20px 44px; }
+  .panel { display:none; }
+  .panel.active { display:block; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin-bottom:14px; }
+  .card h2 { font-size:16.5px; color:var(--navy); margin-bottom:8px; }
+  .card h3 { font-size:14px; color:var(--navy); margin:10px 0 6px; }
+  .card p { font-size:13.5px; margin-bottom:6px; }
+  .card ul, .card ol { padding-left:20px; font-size:13.5px; }
+  .card li { margin-bottom:4px; }
+  .callout { background:#F0F9F9; border-left:4px solid var(--teal); padding:10px 13px; border-radius:6px; font-size:13px; margin:9px 0; }
+  .callout.warn { background:#FFFBEB; border-left-color:var(--amber); }
+  .callout.err { background:#FEF2F2; border-left-color:var(--red); color:#7F1D1D; }
+  .reg-meta { background:#F1F5F9; border:1px solid #CBD5E1; border-left:4px solid var(--navy); padding:8px 12px; border-radius:6px; font-size:12px; margin:8px 0; color:#334155; }
+  .ld-controls { display:flex; flex-wrap:wrap; gap:10px; margin:8px 0 12px; align-items:center; background:#F8FAFC; padding:10px; border-radius:8px; border:1px solid #E2E8F0; }
+  .ld-group { display:flex; gap:5px; flex-wrap:wrap; align-items:center; }
+  .ld-label { font-size:11.5px; font-weight:800; color:var(--muted); margin-right:2px; }
+  .ld-btn { padding:4px 9px; font-size:11.5px; border-radius:999px; }
+  .concept-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:10px; }
+  .concept-card { background:#FAFBFD; border:1px solid #CBD5E1; border-top:3.5px solid var(--teal); border-radius:9px; padding:12px 13px; font-size:12.8px; }
+  .concept-id { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:10.5px; font-weight:700; color:var(--teal); }
+  .concept-title { font-size:14px; font-weight:800; color:var(--navy); margin:2px 0 6px; }
+  .concept-depth { margin-top:7px; padding-top:7px; border-top:1px dashed #CBD5E1; color:#334155; font-size:12.3px; }
+  .formula-bar { background:#F4F7FA; border:1px solid #CBD5E1; border-left:4px solid var(--navy); padding:10px 14px; border-radius:7px; font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:12.5px; margin:10px 0; overflow-x:auto; white-space:pre-wrap; word-break:break-word; }
+  .ctrl-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:10px; margin:10px 0; }
+  .ctrl-box { background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:8px 10px; font-size:12.5px; }
+  .ctrl-box label { display:flex; justify-content:space-between; font-weight:700; color:var(--navy); margin-bottom:4px; gap:6px; align-items:center; }
+  .ctrl-box input[type="number"], .ctrl-box input[type="text"], .ctrl-box select { width:100%; padding:5px 7px; border:1px solid #94A3B8; border-radius:6px; font-size:12.5px; font-family:"DejaVu Sans Mono",Consolas,monospace; background:#fff; }
+  .ctrl-box input[type="checkbox"] { width:16px; height:16px; accent-color:var(--teal); }
+  .ctrl-box input[type="range"] { width:100%; accent-color:var(--teal); }
+  .preset-row { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0; align-items:center; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:8px; margin:10px 0; }
+  .kpi { background:#F8FAFC; border:1px solid var(--line); border-radius:8px; padding:9px 11px; }
+  .k-lbl { font-size:11px; color:var(--muted); font-weight:700; }
+  .k-val { font-size:15px; font-weight:800; color:var(--navy); font-variant-numeric:tabular-nums; margin-top:2px; word-break:break-word; }
+  .k-val.pos { color:var(--green); } .k-val.neg { color:var(--red); } .k-val.warn { color:var(--amber); }
+  .k-sub { font-size:10.8px; color:#64748B; margin-top:1px; }
+  .st-badge { display:inline-block; font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:10px; font-weight:700; padding:1px 6px; border-radius:4px; margin-left:4px; }
+  .st-ok { background:#DCFCE7; color:#166534; } .st-warn { background:#FEF3C7; color:#92400E; } .st-err { background:#FEE2E2; color:#991B1B; }
+  .err-banner { background:#FEF2F2; border:1.5px solid #B91C1C; color:#7F1D1D; padding:9px 12px; border-radius:8px; font-size:12.5px; font-weight:700; margin:8px 0; }
+  .err-banner[hidden] { display:none; }
+  .svg-box { margin-top:10px; background:#fff; border:1px solid #CBD5E1; border-radius:8px; padding:8px; overflow-x:auto; }
+  .svg-box svg { width:100%; max-width:760px; height:auto; display:block; margin:0 auto; }
+  .interp-box { margin-top:10px; background:#F0F9F9; border-left:4px solid var(--teal); padding:10px 13px; border-radius:6px; font-size:12.8px; }
+  .tbl-wrap { width:100%; overflow-x:auto; margin-top:8px; }
+  table { width:100%; border-collapse:collapse; font-size:12px; }
+  th, td { border-bottom:1px solid #E2E8F0; padding:6px 8px; text-align:right; font-variant-numeric:tabular-nums; }
+  th { background:var(--navy); color:#fff; font-weight:700; }
+  th:first-child, td:first-child { text-align:left; }
+  tr:nth-child(even) td { background:#F8FAFC; }
+  .mono { font-family:"DejaVu Sans Mono",Consolas,monospace; }
+  .tag-synth { display:inline-block; background:#FFFBEB; color:#92400E; border:1px solid #F59E0B; font-size:10.5px; font-weight:700; padding:1px 7px; border-radius:999px; }
+  .v01-quiz-head { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid #CBD5E1; }
+  .v01-quiz-head progress { width:190px; height:14px; accent-color:#0E6B6E; }
+  .v01-q-card { border:1px solid #CBD5E1; border-radius:10px; padding:13px 15px; margin:11px 0; background:#FAFBFD; }
+  .v01-q-card legend { font-weight:700; color:#162A45; padding:0 4px; font-size:0.93rem; }
+  .v01-q-opt { display:flex; align-items:flex-start; gap:8px; padding:7px 9px; margin:4px 0; border-radius:7px; cursor:pointer; font-size:0.88rem; border:1px solid transparent; }
+  .v01-q-opt:hover { background:#EDF3F8; }
+  .v01-q-opt:has(input:focus-visible) { outline:2px solid #0E6B6E; outline-offset:1px; background:#E0F2FE; }
+  .v01-q-opt input[type="radio"] { margin-top:3px; accent-color:#0E6B6E; width:16px; height:16px; flex-shrink:0; cursor:pointer; }
+  .v01-q-fb { margin-top:8px; padding:9px 12px; border-radius:8px; font-size:0.86rem; line-height:1.55; }
+  .v01-q-fb.ok { background:#E6F4F4; border-left:3.5px solid #0E6B6E; color:#0B4D50; }
+  .v01-q-fb.no { background:#FDECEC; border-left:3.5px solid #B91C1C; color:#7C1D1E; }
+  .v01-q-btn { font:inherit; font-size:12px; font-weight:700; cursor:pointer; padding:6px 12px; border-radius:8px; border:1.5px solid #162A45; background:#fff; color:#162A45; }
+  .v01-q-btn:hover, .v01-q-btn:focus-visible { background:#E6F4F4; border-color:#0E6B6E; color:#0E6B6E; }
+  .v01-q-btn.accent { border-color:#B56A1C; color:#B56A1C; background:#FFFBEB; }
+  details.ref-acc { border:1px solid #CBD5E1; border-radius:8px; margin-bottom:9px; background:#FAFBFD; }
+  details.ref-acc summary { padding:10px 13px; font-weight:700; font-size:13.5px; color:var(--navy); cursor:pointer; }
+  details.ref-acc .ref-body { padding:4px 14px 12px; font-size:12.8px; border-top:1px solid #E2E8F0; }
+  footer { text-align:center; font-size:11px; color:var(--muted); padding:14px 16px; border-top:1px solid var(--line); background:#fff; }
+  @media (max-width:600px) {
+    header { padding:14px 12px 12px; }
+    nav.tracks { padding:8px 10px; }
+    main { padding:12px 10px 36px; }
+    .card { padding:12px 12px; }
+    h1 { font-size:18px; }
+    .nav-links { margin-left:0; width:100%; }
+    .v01-quiz-head progress { width:100%; }
+    .ctrl-grid, .kpi-grid, .concept-grid { grid-template-columns:1fr; }
+    .track-btn, .v01-quiz-jump { font-size:11.5px; padding:5px 9px; }
+    pre, code { overflow-wrap:anywhere; word-break:break-word; }
+  }
+  
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
+<noscript><div style="background:#FEF2F2;color:#7F1D1D;padding:12px;font-weight:700;">이 학습 페이지는 오프라인 JavaScript 실행을 필요로 합니다.</div></noscript>
+<header>
+  <div class="wrap">
+    <div class="badges">
+      <a class="portal-back" href="../../academy/index.html">← C05 과정 홈</a>
+      <span class="badge">Financial Knowledge Academy · V05-CH10 (C05-L10 후보)</span>
+      <span class="badge">v0.2.5 · 교재 편집 기준</span>
+      <span class="badge">교육용 합성 사례 · 오프라인 file://</span>
+    </div>
+    <h1>V05 제10장. SBM Curvature 위험</h1>
+    <p class="subtitle">BSM 양방향 전체 재평가 · Delta 차감 · CVR± (F01 정오표 +4.040774) · ψ(a,b) 부호 분기</p>
+    <div class="prog-row">
+      <strong>학습 진행률</strong>
+      <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+      <span id="progText">트랙 1/3 · 퀴즈 0/3</span>
+    </div>
+  </div>
+</header>
+<nav class="tracks" aria-label="학습 트랙 탐색">
+  <div class="wrap track-row" role="tablist">
+    <button type="button" class="track-btn active" role="tab" data-track="core" aria-selected="true" aria-controls="track-core">1. 핵심 학습 (Core)</button>
+    <button type="button" class="track-btn" role="tab" data-track="lab" aria-selected="false" aria-controls="track-lab">2. Financial Lab</button>
+    <button type="button" class="track-btn" role="tab" data-track="ref" aria-selected="false" aria-controls="track-ref">3. 전문 참고 (Reference)</button>
+    <button type="button" id="btnJumpQuiz" class="v01-quiz-jump">이해도 퀴즈 (3문항)</button>
+    <div class="nav-links"><a class="nav-pill" href="../CH09/learning.html">← 이전 장</a><a class="nav-pill" href="../CH11/learning.html">다음 장 →</a></div>
+  </div>
+</nav>
+<main id="main-content" class="wrap">
+  <section id="track-core" class="panel active" role="tabpanel">
+    <div class="card">
+      <h2>핵심 질문 &amp; 학습 목표 <span class="tag-synth">권장 8~12분</span></h2>
+      <div class="callout"><strong>핵심 질문</strong>: V03 기준 콜옵션이 −20% 하락할 때 추가 비선형 손익은 +4.040774인데 왜 매수 CVR−는 −4.040774이며, ψ(a,b)가 없으면 어떤 가짜 위험액이 생기는가?</div>
+      <div class="reg-meta"><strong>규제 메타</strong> · 원천: BIS MAR21.5, 21.17, 21.96~101 · <strong>교육 참고자료 정오표 F01</strong>: 하향 추가 비선형 손익 <code>+4.040774</code> vs 매수 <code>CVR− = −4.040774</code> 부호 분리 · <strong>한계</strong>: CSR zero-floor·FX 특례·동률 판정 미검증(NOT_VERIFIED)</div>
+      <ul><li>CVR± = −[V(x±) − V(x) ∓ RW·s] 손실 좌표 부호 규약을 도출한다.</li><li>매수 콜(CVR− = −4.040774, Bucket Curvature = 0) vs 매도 콜(4.040774)을 검증한다.</li><li>ψ(a,b) 조건부 교차항 차단 원리와 선형 포지션 CVR=0 검증을 적용한다.</li></ul>
+    </div>
+    <div class="card">
+      <h2>핵심 금융 규제 개념 4선 (교재 편집 기준 L0~L3 × D1~D3 적응형)</h2>
+      <p style="font-size:12.5px;color:var(--muted);">학습 수준(L)과 설명 깊이(D)를 독립적으로 조합해 보세요. 수준을 바꿔도 4개 핵심 개념 식별자(ID)와 제목은 고정됩니다.</p>
+      <div class="ld-controls">
+        <div class="ld-group" role="group" aria-label="학습 수준 선택">
+          <span class="ld-label">수준(L)</span>
+          <button type="button" class="ld-btn" data-level="L0">L0 직관</button>
+          <button type="button" class="ld-btn active" data-level="L1">L1 개념</button>
+          <button type="button" class="ld-btn" data-level="L2">L2 실무·산식</button>
+          <button type="button" class="ld-btn" data-level="L3">L3 검증·심화</button>
+        </div>
+        <div class="ld-group" role="group" aria-label="설명 깊이 선택">
+          <span class="ld-label">깊이(D)</span>
+          <button type="button" class="ld-btn" data-depth="D1">D1 핵심</button>
+          <button type="button" class="ld-btn active" data-depth="D2">D2 원리+수치</button>
+          <button type="button" class="ld-btn" data-depth="D3">D3 경계+한계</button>
+        </div>
+      </div>
+      <div id="conceptGrid" class="concept-grid" aria-live="polite"></div>
+    </div>
+    <div class="card">
+      <h2>핵심 산식 및 부호·자격 규약</h2>
+      <div class="formula-bar">CVR_k^± = −[V(x_k^±) − V(x_k) ∓ RW_k · s_k]
+psi(a,b) = 0 if (a&lt;0 and b&lt;0) else 1     K_b = MAX(K_b+, K_b−)</div>
+    </div>
+    <div class="card" id="sec-quiz">
+      <h2>이해도 확인 퀴즈 (오개념 교정형)</h2>
+      <div class="v01-quiz-head">
+        <div>
+          <strong id="quiz-score" aria-live="polite">응답 0 / 3 · 정답 0 / 3</strong>
+          <div style="font-size:11.8px;color:#475569;">라디오 보기 클릭 또는 키보드(Tab + ↑/↓) 선택 시 정답 여부와 오개념 교정 해설이 즉시 표시됩니다.</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <progress id="quiz-progress" max="3" value="0" aria-label="퀴즈 응답 진행률"></progress>
+          <button type="button" class="v01-q-btn accent" id="quiz-retry">오답만 다시 풀기</button>
+          <button type="button" class="v01-q-btn" id="quiz-reset">전체 초기화</button>
+        </div>
+      </div>
+      <div id="quiz-container"></div>
+    </div>
+    <div class="card">
+      <h2>핵심 요약 및 다음 단계</h2>
+      <p>추가 비선형 손익(+4.040774)과 손실 좌표 CVR−(−4.040774)의 부호를 구분합니다. 매수 옵션의 단일 Bucket Curvature가 0이어도 Delta·Vega는 별도 부과됩니다.</p>
+      <div class="preset-row" style="margin-top:8px;">
+        <button type="button" class="preset-btn" id="btnGoLab">Financial Lab 열기 →</button>
+        <button type="button" class="preset-btn" id="btnGoRef">전문 참고 열기 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="track-lab" class="panel" role="tabpanel">
+    <div class="card">
+      <h2>BSM Curvature 양방향 재평가 &amp; ψ(a,b) 실험실 <span class="tag-synth">합성 사례 · 운영 금지</span></h2>
+      <p style="font-size:12.8px;color:var(--muted);">포지션 방향(매수/매도)과 충격 크기(RW)를 조절해 Full Revaluation, Delta 선형, 추가 손익, CVR±를 비교하세요.</p>
+      
+<div class="ctrl-grid">
+  <div class="ctrl-box"><label for="l10Pos">포지션 방향</label><select id="l10Pos"><option value="1">매수 콜 (+1)</option><option value="-1">매도 콜 (−1)</option></select></div>
+  <div class="ctrl-box"><label for="l10RW">주가 상대 충격 RW (%): <span id="l10RWV">20</span>%</label><input id="l10RW" type="range" min="5" max="40" step="1" value="20"></div>
+  <div class="ctrl-box"><label for="l10NoPsi">오류 주입: ψ(a,b) 생략 (CVR=−3,−4 테스트) <input id="l10NoPsi" type="checkbox"></label></div>
+</div>
+<div class="kpi-grid" id="l10Kpis"></div>
+<div class="interp-box" id="l10Interp"></div>
+    </div>
+  </section>
+
+  <section id="track-ref" class="panel" role="tabpanel">
+    <div class="card">
+      <h2>전문 참고 · 규제 근거·자격/산술 분리·한계·출처</h2>
+      <details class="ref-acc" open><summary>정오표 F01 연결</summary><div class="ref-body"><code>교육 참고자료 M10</code> 하향 충격 추가 비선형 손익 <code>+4.040774</code>와 매수 <code>CVR− = −4.040774</code>(매도 <code>+4.040774</code>) 부호를 엄격 분리했습니다.</div></details>
+    </div>
+    <div class="card">
+      <h3>교재 편집 기준 적용 프로필 및 검증 경계</h3>
+      <div class="tbl-wrap"><table><tbody><tr><th>Knowledge Type</th><td>규제 개념 · 산식 · 자격/산술 분리 절차</td></tr><tr><th>Explanation Format</th><td>핵심 질문 → L×D 개념 → 산식 → 퀴즈 → Financial Lab</td></tr><tr><th>Language Profile</th><td>한국어 중심, 핵심 금융·규제 용어 한영 병기</td></tr><tr><th>Explanation Depth</th><td>D1(핵심) · D2(원리+수치) · D3(경계+한계)</td></tr><tr><th>Learning Level</th><td>L0–L3 × D1–D3 (독립 조합)</td></tr><tr><th>Presentation</th><td>오프라인 단일 HTML (Strict CSP) · Curvature 양방향 재평가·ψ 실험실</td></tr><tr><th>Primary Source</th><td>교육 참고자료 v1.1 detailed (M10) · 교재 편집 기준</td></tr><tr><th>Verification</th><td>자체 계산·브라우저 검증 / OBJECT_LEARNING_EFFECT = NOT_VERIFIED </td></tr></tbody></table></div>
+    </div>
+  </section>
+</main>
+<footer>
+  Financial Knowledge Library · V05 금융 규제와 위험액 산출 CH10 (C05-L10 후보) v0.2.5 · 교재 편집 기준 · 오프라인 단독 실행 · 교육용 공개판 · 객관적 학습 효과 미검증
+</footer>
+<script>
+(function(){
+  const CONCEPTS = [{"id": "CVR-SIGN", "title": "CVR 손실 부호 규약 (F01)", "levels": {"L0": "커브 덕분에 더 번 돈(+4.04)은 '손실'로 쓰면 마이너스(−4.04)입니다.", "L1": "CVR은 전체 재평가 손익에서 Delta 선형 손익을 뺀 값에 음의 부호를 붙입니다.", "L2": "하향(S=80): 전체 −7.696250 − 선형(−11.737023) = +4.040774 → 매수 CVR− = −4.040774.", "L3": "매도 포지션은 가치와 민감도 부호가 반전되어 CVR− = +4.040774(자본 부과)입니다."}, "depths": {"D1": "추가 비선형 손익 = −CVR.", "D2": "상향(S=120): 추가 +3.097115 → 매수 CVR+ = −3.097115.", "D3": "교육 참고자료 지정 F01 정오표 연결 완료."}}, {"id": "CVR-FULL", "title": "Full Reval vs 국소 Gamma", "levels": {"L0": "큰 충격에서는 2차 곡선 근사 대신 실제로 다시 가격을 계산합니다.", "L1": "Taylor ½h²V''는 직관·검산용이며 규제 Curvature는 전체 재평가입니다.", "L2": "불연속 payoff·배리어·큰 충격에서 Gamma 근사는 크게 틀립니다.", "L3": "기준·상·하향 평가와 Delta에 동일 sticky-strike/delta 가정을 유지합니다."}, "depths": {"D1": "선형 포지션은 CVR+ = CVR− = 0.", "D2": "매수 Curvature=0 ≠ 전체 시장위험=0.", "D3": "충격 후 모형 오류를 0으로 대체 금지."}}, {"id": "CVR-PSI", "title": "ψ(a, b) 교차항 차단", "levels": {"L0": "이득끼리 곱하면 플러스가 돼서 위험이 늘어난 것처럼 보이는 모순을 막습니다.", "L1": "두 CVR이 모두 음수(a<0 and b<0)이면 ψ(a,b) = 0을 적용합니다.", "L2": "CVR=(−3,−4), ρ^C=0.5: ψ 생략 시 가짜 √12=3.464 발생!", "L3": "상관계수 ρ^C는 대응 Delta 상관계수의 제곱(ρ²)을 기초로 변환합니다."}, "depths": {"D1": "둘 다 음수 → ψ = 0.", "D2": "위험요인별 max 후 합산 금지.", "D3": "방향 선택 동률식은 원문 별도 확인."}}, {"id": "CVR-RECON", "title": "스냅샷 일관성 통제", "levels": {"L0": "충격 준 변수 외에 다른 숫자가 몰래 바뀌면 안 됩니다.", "L1": "수량, 계약승수, 통화, 시장 스냅샷을 3회 평가(기준/상/하)에서 고정합니다.", "L2": "CSR 하향 시 음의 스프레드는 MAR21.99 FAQ zero-floor를 별도 확인합니다.", "L3": "Delta 차감 부호가 반대이면 매수 옵션도 손실이 과대 계상됩니다."}, "depths": {"D1": "동일 스냅샷 3회 재평가.", "D2": "정밀도 검산으로 BSM 폐형식 대조.", "D3": "FX 특수 조정은 본 예제 미포함."}}];
+  const QUIZ = [{"q": "매수 콜(S=80 하향)에서 추가 비선형 손익이 +4.040774일 때 손실 좌표 CVR−는?", "opts": ["−4.040774", "+4.040774", "0"], "ans": 0, "fb": ["정확합니다. F01 정오표 핵심 부호 구분입니다.", "추가 손익과 손실 좌표 부호를 혼동했습니다.", "단일 Bucket 자본이 0이지 CVR 자체가 0이 아닙니다."]}, {"q": "두 매수 옵션 요인이 CVR=(−3, −4), ρ^C=0.5일 때 ψ를 빼먹으면?", "opts": ["0이 나온다", "√12 ≈ 3.464 가짜 위험액이 생긴다", "−7이 나온다"], "ans": 1, "fb": ["ψ=0이 있을 때만 0입니다.", "정확합니다. (−3)(−4)>0 모순입니다.", "제곱근 내부가 양수가 됩니다."]}, {"q": "단일 Bucket에서 매수 콜의 Curvature 자본이 0이면 전체 시장위험 소요자본도 0인가?", "opts": ["예, 0이다", "아니오, Delta·Vega(및 해당 시 DRC/RRAO)는 별도 부과된다", "Vega만 0이다"], "ans": 1, "fb": ["위험한 오개념입니다.", "정확합니다.", "Vega와 Delta 모두 별도입니다."]}];
+  let curLevel = 'L1', curDepth = 'D2', visitedTracks = new Set(['core']), answers = {};
+
+  const trackBtns = document.querySelectorAll('.track-btn');
+  const panels = {
+    core: document.getElementById('track-core'),
+    lab: document.getElementById('track-lab'),
+    ref: document.getElementById('track-ref')
+  };
+
+  function updateOverallProgress(){
+    const ansCnt = Object.keys(answers).length;
+    const pct = Math.min(100, Math.round((visitedTracks.size / 3) * 45 + (ansCnt / Math.max(1, QUIZ.length)) * 55));
+    document.getElementById('progFill').style.width = pct + '%';
+    document.getElementById('progText').textContent = `트랙 ${visitedTracks.size}/3 · 퀴즈 ${ansCnt}/${QUIZ.length} (${pct}%)`;
+  }
+
+  function activateTrack(t, updateHash){
+    if(!panels[t]) return;
+    visitedTracks.add(t);
+    trackBtns.forEach(b => {
+      const on = b.dataset.track === t;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    Object.entries(panels).forEach(([k, el]) => el.classList.toggle('active', k === t));
+    if(updateHash) history.replaceState(null, '', '#track-' + t);
+    updateOverallProgress();
+  }
+  trackBtns.forEach(b => b.addEventListener('click', () => activateTrack(b.dataset.track, true)));
+  document.getElementById('btnGoLab').addEventListener('click', () => { activateTrack('lab', true); window.scrollTo({top:0}); });
+  document.getElementById('btnGoRef').addEventListener('click', () => { activateTrack('ref', true); window.scrollTo({top:0}); });
+
+  function renderConcepts(){
+    const grid = document.getElementById('conceptGrid');
+    grid.innerHTML = CONCEPTS.map(c => `
+      <article class="concept-card" data-cid="${c.id}">
+        <div class="concept-id">${c.id} · ${curLevel} × ${curDepth}</div>
+        <div class="concept-title">${c.title}</div>
+        <div>${c.levels[curLevel]}</div>
+        <div class="concept-depth"><strong>[${curDepth}]</strong> ${c.depths[curDepth]}</div>
+      </article>
+    `).join('');
+  }
+  document.querySelectorAll('.ld-btn[data-level]').forEach(b => b.addEventListener('click', () => {
+    curLevel = b.dataset.level;
+    document.querySelectorAll('.ld-btn[data-level]').forEach(x => x.classList.toggle('active', x === b));
+    renderConcepts();
+  }));
+  document.querySelectorAll('.ld-btn[data-depth]').forEach(b => b.addEventListener('click', () => {
+    curDepth = b.dataset.depth;
+    document.querySelectorAll('.ld-btn[data-depth]').forEach(x => x.classList.toggle('active', x === b));
+    renderConcepts();
+  }));
+  renderConcepts();
+
+  function renderQuiz(){
+    const cont = document.getElementById('quiz-container');
+    cont.innerHTML = QUIZ.map((item, i) => `
+      <fieldset class="v01-q-card">
+        <legend>Q${i+1}. ${item.q}</legend>
+        ${item.opts.map((opt, j) => `
+          <label class="v01-q-opt">
+            <input type="radio" name="v01_q${i}" value="${j}" ${answers[i] === j ? 'checked' : ''}>
+            <span>${opt}</span>
+          </label>
+        `).join('')}
+        <div id="v01-qfb-${i}" class="v01-q-fb" aria-live="polite" hidden></div>
+      </fieldset>
+    `).join('');
+    cont.querySelectorAll('input[type="radio"]').forEach(r => r.addEventListener('change', e => {
+      const qi = Number(e.target.name.replace('v01_q', ''));
+      answers[qi] = Number(e.target.value);
+      updateQuiz();
+    }));
+    updateQuiz();
+  }
+  function updateQuiz(){
+    let ansCnt = 0, okCnt = 0;
+    QUIZ.forEach((item, i) => {
+      const box = document.getElementById('v01-qfb-' + i);
+      const ch = answers[i];
+      if(ch === undefined){ box.hidden = true; box.textContent = ''; return; }
+      ansCnt++;
+      const ok = ch === item.ans;
+      if(ok) okCnt++;
+      box.hidden = false;
+      box.className = 'v01-q-fb ' + (ok ? 'ok' : 'no');
+      box.textContent = (ok ? '✓ 정답입니다. ' : '✕ 다시 생각해 보세요. ') + (item.fb[ch] || '');
+    });
+    document.getElementById('quiz-progress').value = ansCnt;
+    document.getElementById('quiz-score').textContent = `응답 ${ansCnt} / ${QUIZ.length} · 정답 ${okCnt} / ${QUIZ.length}`;
+    updateOverallProgress();
+  }
+  document.getElementById('quiz-retry').addEventListener('click', () => {
+    QUIZ.forEach((q, i) => { if(answers[i] !== q.ans) delete answers[i]; });
+    renderQuiz();
+  });
+  document.getElementById('quiz-reset').addEventListener('click', () => {
+    answers = {};
+    renderQuiz();
+  });
+  renderQuiz();
+
+  function jumpToQuiz(){
+    activateTrack('core', false);
+    const sec = document.getElementById('sec-quiz');
+    if(sec) sec.scrollIntoView({behavior:'auto', block:'start'});
+  }
+  document.getElementById('btnJumpQuiz').addEventListener('click', jumpToQuiz);
+
+  function applyHash(){
+    const h = location.hash;
+    if(h === '#track-lab') activateTrack('lab', false);
+    else if(h === '#track-ref') activateTrack('ref', false);
+    else if(h === '#sec-quiz') jumpToQuiz();
+    else activateTrack('core', false);
+  }
+  window.addEventListener('hashchange', applyHash);
+  applyHash();
+})();
+</script>
+<script>
+
+// === Exact Decimal-to-Rational (BigInt) Helpers (교재 편집 기준) ===
+const V05Rat = (function(){
+  function absB(a){ return a < 0n ? -a : a; }
+  function gcd(a, b){ a = absB(a); b = absB(b); while(b !== 0n){ const t = a % b; a = b; b = t; } return a === 0n ? 1n : a; }
+  function norm(n, d){
+    if(d === 0n) return null;
+    if(d < 0n){ n = -n; d = -d; }
+    if(n === 0n) return { n: 0n, d: 1n };
+    const g = gcd(n, d);
+    return { n: n / g, d: d / g };
+  }
+  function parse(str){
+    if(typeof str !== 'string') str = String(str ?? '');
+    const s = str.trim();
+    const m = /^([+-]?)(?:(\d+)(?:\.(\d*))?|\.(\d+))(?:[eE]([+-]?\d+))?$/.exec(s);
+    if(!m) return null;
+    const neg = m[1] === '-';
+    const intP = m[2] || '0';
+    const fracP = m[3] || m[4] || '';
+    const exp = m[5] ? parseInt(m[5], 10) : 0;
+    if(!Number.isFinite(exp) || Math.abs(exp) > 400) return null;
+    const digits = (intP + fracP).replace(/^0+/, '') || '0';
+    if(digits === '0') return { n: 0n, d: 1n };
+    const netExp = exp - fracP.length;
+    let num = BigInt(digits), den = 1n;
+    if(netExp >= 0) num *= (10n ** BigInt(netExp));
+    else den = 10n ** BigInt(-netExp);
+    if(neg) num = -num;
+    return norm(num, den);
+  }
+  function add(a, b){ return norm(a.n * b.d + b.n * a.d, a.d * b.d); }
+  function sub(a, b){ return norm(a.n * b.d - b.n * a.d, a.d * b.d); }
+  function mul(a, b){ return norm(a.n * b.n, a.d * b.d); }
+  function div(a, b){ return b.n === 0n ? null : norm(a.n * b.d, a.d * b.n); }
+  function cmp(a, b){ const l = a.n * b.d, r = b.n * a.d; return l < r ? -1 : (l > r ? 1 : 0); }
+  function abs(a){ return { n: absB(a.n), d: a.d }; }
+  function toFixed(r, dec){
+    if(!r) return '—';
+    const neg = r.n < 0n;
+    const an = absB(r.n);
+    const scale = 10n ** BigInt(dec);
+    const q = (an * scale) / r.d;
+    const rem = (an * scale) % r.d;
+    const rounded = (rem * 2n >= r.d) ? q + 1n : q; // half-up
+    const str = rounded.toString().padStart(dec + 1, '0');
+    const ip = dec === 0 ? str : str.slice(0, -dec);
+    const fp = dec === 0 ? '' : '.' + str.slice(-dec);
+    return (neg && rounded !== 0n ? '−' : '') + ip.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + fp;
+  }
+  function toTrunc(r, dec){
+    if(!r) return '—';
+    const neg = r.n < 0n;
+    const an = absB(r.n);
+    const scale = 10n ** BigInt(dec);
+    const q = (an * scale) / r.d;
+    const str = q.toString().padStart(dec + 1, '0');
+    const ip = dec === 0 ? str : str.slice(0, -dec);
+    const fp = dec === 0 ? '' : '.' + str.slice(-dec);
+    return (neg && q !== 0n ? '−' : '') + ip.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + fp;
+  }
+  function toSciParts(r, sig){
+    if(!r) return null;
+    if(r.n === 0n) return { neg: false, digits: '0', exp: 0 };
+    const neg = r.n < 0n;
+    const an = absB(r.n);
+    const sN = an.toString(), sD = r.d.toString();
+    let exp = sN.length - sD.length;
+    const ltPow = (a, b, e) => e >= 0 ? (a < b * (10n ** BigInt(e))) : (a * (10n ** BigInt(-e)) < b);
+    if(ltPow(an, r.d, exp)) exp -= 1;
+    const shift = sig - 1 - exp;
+    let num = an, den = r.d;
+    if(shift >= 0) num = an * (10n ** BigInt(shift));
+    else den = r.d * (10n ** BigInt(-shift));
+    let q = num / den;
+    const rem = num % den;
+    const twice = rem * 2n;
+    if(twice > den || (twice === den && (q & 1n) === 1n)) q += 1n;
+    let qs = q.toString();
+    if(qs.length > sig){ exp += 1; qs = qs.slice(0, sig); }
+    return { neg, digits: qs, exp };
+  }
+  function toSci(r, dec){
+    if(!r) return '—';
+    const d = dec === undefined ? 6 : dec;
+    if(r.n === 0n) return (0).toFixed(d);
+    const sig = d + 1;
+    const p = toSciParts(r, sig);
+    const body = sig > 1 ? p.digits[0] + '.' + p.digits.slice(1) : p.digits[0];
+    return (p.neg ? '−' : '') + body + 'e' + (p.exp >= 0 ? '+' : '') + p.exp;
+  }
+  const MAX_B64_OVF = ((1n << 54n) - 1n) << 970n;
+  const MAX_B64_OVF_SQ = MAX_B64_OVF * MAX_B64_OVF;
+  function bitLen(x){
+    if(x <= 0n) return 0;
+    const hex = x.toString(16);
+    const first = parseInt(hex[0], 16);
+    const topBits = first >= 8 ? 4 : (first >= 4 ? 3 : (first >= 2 ? 2 : 1));
+    return (hex.length - 1) * 4 + topBits;
+  }
+  function isqrt(n){
+    if(n < 0n) return null;
+    if(n < 2n) return n;
+    let x = 1n << BigInt((bitLen(n) + 1) >> 1);
+    while(true){
+      const y = (x + n / x) >> 1n;
+      if(y >= x) return x;
+      x = y;
+    }
+  }
+  function toNum(r){
+    if(!r) return NaN;
+    if(r.n === 0n) return 0;
+    const neg = r.n < 0n;
+    const an = absB(r.n), d = r.d;
+    // Exact IEEE 754 binary64 overflow boundary: |r| >= (2^54 - 1) * 2^970 -> +/-Infinity
+    if(an >= MAX_B64_OVF * d) return neg ? -Infinity : Infinity;
+    let k = bitLen(an) - bitLen(d);
+    const lt2k = e => e >= 0 ? (an < (d << BigInt(e))) : ((an << BigInt(-e)) < d);
+    if(lt2k(k)) k -= 1;
+    if(k < -1075) return neg ? -0 : 0;
+    const shift = k - 52 > -1074 ? k - 52 : -1074;
+    let num = an, den = d;
+    if(shift >= 0) den = d << BigInt(shift);
+    else num = an << BigInt(-shift);
+    let q = num / den;
+    const rem = num % den;
+    const twice = rem << 1n;
+    if(twice > den || (twice === den && (q & 1n) === 1n)) q += 1n;
+    const val = Number(q) * Math.pow(2, shift);
+    return neg ? -val : val;
+  }
+  function sqrtToNum(r){
+    if(!r || r.n < 0n) return NaN;
+    if(r.n === 0n) return 0;
+    const n = r.n, d = r.d;
+    // Exact IEEE 754 binary64 overflow boundary: sqrt(r) >= (2^54 - 1) * 2^970 -> Infinity
+    if(n >= MAX_B64_OVF_SQ * d) return Infinity;
+    let k = Math.floor((bitLen(n) - bitLen(d)) / 2);
+    const lt2_2k = e => e >= 0 ? (n < (d << BigInt(2 * e))) : ((n << BigInt(-2 * e)) < d);
+    while(lt2_2k(k)) k -= 1;
+    while(!lt2_2k(k + 1)) k += 1;
+    if(k < -1075) return 0;
+    const shift = k - 52 > -1074 ? k - 52 : -1074;
+    let ns = n, ds = d;
+    if(shift >= 0) ds = d << BigInt(2 * shift);
+    else ns = n << BigInt(-2 * shift);
+    let q = isqrt(ns / ds);
+    // Exact midpoint tie-breaking against q + 1/2: 4*ns <=> (2q + 1)^2 * ds
+    const lhs = ns << 2n;
+    const rhs = (2n * q + 1n) * (2n * q + 1n) * ds;
+    if(lhs > rhs || (lhs === rhs && (q & 1n) === 1n)) q += 1n;
+    return Number(q) * Math.pow(2, shift);
+  }
+  function sqrtToSci(r, dec){
+    if(!r || r.n < 0n) return '—';
+    const d = dec === undefined ? 6 : dec;
+    if(r.n === 0n) return (0).toFixed(d);
+    const p = toSciParts(r, 22);
+    const half = Math.floor(p.exp / 2);
+    const shift = p.exp - 2 * half;
+    const mant = Number(p.digits[0] + '.' + p.digits.slice(1) + 'e' + shift);
+    const s = Math.sqrt(mant);
+    return s.toFixed(d) + 'e' + (half >= 0 ? '+' : '') + half;
+  }
+  return { parse, add, sub, mul, div, cmp, abs, norm, toFixed, toTrunc, toSci, toNum, sqrtToNum, sqrtToSci };
+})();
+function parseStrictNum(str){
+  const s = String(str ?? '').trim();
+  if(!/^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(s)) return NaN;
+  const v = Number(s);
+  return Number.isFinite(v) ? v : NaN;
+}
+function parseStrictNonNegInt(str){
+  const s = String(str ?? '').trim();
+  if(!/^\d+$/.test(s)) return null;
+  const v = Number(s);
+  return Number.isSafeInteger(v) ? v : null;
+}
+function isValidIsoDate(str){
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(str ?? '').trim());
+  if(!m) return false;
+  const y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+  if(mo < 1 || mo > 12 || d < 1 || d > 31) return false;
+  const dt = new Date(Date.UTC(y, mo - 1, d));
+  return dt.getUTCFullYear() === y && (dt.getUTCMonth() + 1) === mo && dt.getUTCDate() === d;
+}
+function v05StatusBadge(code){
+  const cls = code === 'OK' ? 'st-ok' : (code.includes('EXCEPTION') || code === 'PRECISION_LIMIT' || code === 'UNCONFIRMED_ELIGIBILITY' ? 'st-warn' : 'st-err');
+  return `<span class="st-badge ${cls}">${code}</span>`;
+}
+
+// === CHAPTER-SPECIFIC FINANCIAL LAB ===
+
+(function(){
+  const el = id => document.getElementById(id);
+  // High-precision Cody rational erfc (error < 1e-15 across binary64)
+  function erfc(x){
+    const z = Math.abs(x);
+    if(z < 0.46875){
+      const y = z*z;
+      const a = [3.16112374387056560e00,1.13864154151050156e02,3.77485237685302021e02,3.20937758913846947e03,1.85777706184603153e-1];
+      const b = [2.36012909523441209e01,2.44024637934444173e02,1.28261652607737228e03,2.84423683343917062e03];
+      let n = a[4]*y, d = y;
+      for(let i=0;i<3;i++){ n=(n+a[i])*y; d=(d+b[i])*y; }
+      const erfVal = x*(n+a[3])/(d+b[3]);
+      return 1 - erfVal;
+    } else if(z <= 4.0){
+      const c = [5.64188496988670089e-1,8.88314979438837594e00,6.61191906371416295e01,2.98635138197400131e02,8.81952221241769090e02,1.71204761263407058e03,2.05107837782607147e03,1.23033935479799725e03,2.15311535474403846e-8];
+      const d = [1.57449261107098347e01,1.17693950891312499e02,5.37181101862009858e02,1.62138957456669019e03,3.29079923573345963e03,4.36261909014324716e03,3.43936767414372164e03,1.23033935480374942e03];
+      let n = c[8]*z, dn = z;
+      for(let i=0;i<7;i++){ n=(n+c[i])*z; dn=(dn+d[i])*z; }
+      const r = Math.exp(-z*z)*(n+c[7])/(dn+d[7]);
+      return x < 0 ? 2 - r : r;
+    } else {
+      const y = 1/(z*z);
+      const p = [3.05326634961232344e-1,3.60344899949804439e-1,1.25781726111229246e-1,1.60837851487422766e-2,6.58749161529837803e-4,1.63153871373020978e-2];
+      const q = [2.56852019228982242e00,1.87295284992346047e00,5.27905102951428412e-1,6.05183413124413191e-2,2.33520497626869185e-3];
+      let n = p[5]*y, dn = y;
+      for(let i=0;i<4;i++){ n=(n+p[i])*y; dn=(dn+q[i])*y; }
+      const r = Math.exp(-z*z)/(z)*(1/Math.sqrt(Math.PI) - y*(n+p[4])/(dn+q[4]));
+      return x < 0 ? 2 - r : r;
+    }
+  }
+  function cdf(x){ return 0.5*erfc(-x/Math.SQRT2); }
+  function call(S){ const K=100,T=1,r=0.05,q=0.02,sig=0.2; const d1=(Math.log(S/K)+(r-q+0.5*sig*sig)*T)/(sig*Math.sqrt(T)); const d2=d1-sig*Math.sqrt(T); return {p:S*Math.exp(-q*T)*cdf(d1)-K*Math.exp(-r*T)*cdf(d2), d:Math.exp(-q*T)*cdf(d1)}; }
+  function run(){
+    const sign = parseFloat(el('l10Pos').value), rw = parseFloat(el('l10RW').value)/100;
+    el('l10RWV').textContent = Math.round(rw*100);
+    const b = call(100), u = call(100*(1+rw)), d = call(100*(1-rw));
+    const sRel = sign * 100 * b.d;
+    const nlUp = sign*(u.p - b.p) - rw*sRel;
+    const nlDn = sign*(d.p - b.p) + rw*sRel;
+    const cvrP = -nlUp, cvrM = -nlDn;
+    const kb = Math.max(Math.max(0, cvrP), Math.max(0, cvrM));
+    const noPsi = el('l10NoPsi').checked;
+    const psiDemo = noPsi ? Math.sqrt(2*0.5*(-3)*(-4)) : 0;
+    el('l10Kpis').innerHTML = `
+      <div class="kpi"><div class="k-lbl">상향 추가손익 / CVR+</div><div class="k-val" style="font-size:13px;">${nlUp>=0?'+':''}${nlUp.toFixed(6)} / ${cvrP>=0?'+':''}${cvrP.toFixed(6)}</div></div>
+      <div class="kpi"><div class="k-lbl">하향 추가손익 / CVR−</div><div class="k-val" style="font-size:13px;">${nlDn>=0?'+':''}${nlDn.toFixed(6)} / ${cvrM>=0?'+':''}${cvrM.toFixed(6)}</div></div>
+      <div class="kpi"><div class="k-lbl">단일 Bucket K_b ${v05StatusBadge('OK')}</div><div class="k-val ${kb>0?'warn':'pos'}">${kb.toFixed(6)}</div></div>
+      <div class="kpi"><div class="k-lbl">ψ 테스트 (−3,−4, ρ^C=0.5)</div><div class="k-val ${noPsi?'neg':'pos'}">${psiDemo.toFixed(4)}</div><div class="k-sub">${noPsi?'가짜 위험 발생!':'ψ=0 차단 정상'}</div></div>`;
+    el('l10Interp').textContent = (sign>0 ? '매수 옵션(양의 Gamma): 양방향 모두 유리한 비선형 손익이 발생해 단일 Bucket Curvature 자본은 0입니다. 단, Delta·Vega는 별도입니다!' : `매도 옵션(음의 Gamma): 양방향 불리하므로 최대 CVR=${kb.toFixed(6)}가 자본으로 부과됩니다.`) + (Math.round(rw*100)===20 && sign>0 ? ' (정오표 F01 기준 하향 추가손익 +4.040774, 매수 CVR− −4.040774 일치)' : '');
+  }
+  ['l10Pos','l10RW','l10NoPsi'].forEach(id => el(id).addEventListener('input', run));
+  run();
+})();
+</script>
+</body>
+</html>

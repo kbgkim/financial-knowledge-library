@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" width="760" height="250" role="img" aria-label="목적 비례 모델 검증 계층">
+  <title>목적 비례 모델 검증 계층</title>
+  <desc>목적 비례 모델 검증 계층</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111D2E"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4E89"/>
+    </marker>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13px; font-weight:700; fill:#111D2E; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:8.8px; font-weight:700; fill:#111D2E; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; font-weight:600; fill:#111D2E; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.1px; font-weight:700; fill:#FFFFFF !important; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="760" height="250" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="22" y="25" class="t-title">그림 7.2 · 목적 비례 모델 검증 계층 (콘텐츠 · 계산 도구 · 고급 수치)</text><text x="22" y="40" class="t-sub">금융 정확성은 엄격히 유지하되 산출물 목적과 지원 범위에 비례해 검증 깊이를 조율</text><line x1="20" y1="48" x2="740" y2="48" stroke="#DCE4EC" stroke-width="1"/><rect x="26" y="68" width="224" height="134" rx="6" fill="#EFF6FF" stroke="#1D4E89" stroke-width="1.4"/><rect x="26" y="68" width="224" height="27" rx="5" fill="#1D4E89"/><text x="138.0" y="86" text-anchor="middle" class="t-inv">Tier 1 · 콘텐츠·대표 사례</text><text x="138" y="116" text-anchor="middle" class="t-ax">대상: 교재·보고서·도식·퀴즈</text><text x="138" y="138" text-anchor="middle" class="t-ax">산식·규약·대표 수치 독립 검산</text><text x="138" y="160" text-anchor="middle" class="t-val" fill="#1D4E89">기본 필수</text><rect x="268" y="68" width="224" height="134" rx="6" fill="#E6F4F4" stroke="#0D7377" stroke-width="1.4"/><rect x="268" y="68" width="224" height="27" rx="5" fill="#0D7377"/><text x="380.0" y="86" text-anchor="middle" class="t-inv">Tier 2 · 교육·업무 계산</text><text x="380" y="116" text-anchor="middle" class="t-ax">대상: 인터랙티브 계산기·Lab</text><text x="380" y="138" text-anchor="middle" class="t-ax">금융 경계·상태 격리·범위 차단</text><text x="380" y="160" text-anchor="middle" class="t-val" fill="#0D7377">계산 도구 필수</text><rect x="510" y="68" width="224" height="134" rx="6" fill="#F1F5F9" stroke="#475569" stroke-width="1.4"/><rect x="510" y="68" width="224" height="27" rx="5" fill="#475569"/><text x="622.0" y="86" text-anchor="middle" class="t-inv">Tier 3 · 선택 고급 수치</text><text x="622" y="116" text-anchor="middle" class="t-ax">대상: 전문 수치 연구·별도 지정</text><text x="622" y="138" text-anchor="middle" class="t-ax">비트 단위 반올림·극단 지수 전수</text><text x="622" y="160" text-anchor="middle" class="t-val" fill="#475569">선택 적용</text><text x="22" y="240" class="t-ax">독립 검산 원천 분리 원칙: 제작 함수 재호출 금지, 별도 유도식/Fraction/Decimal 오라클로 대조</text>
+</svg>

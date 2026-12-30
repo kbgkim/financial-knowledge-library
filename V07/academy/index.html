@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none';">
+<title>Financial Knowledge Academy · V07 금융 전산 및 위험관리 실무 (C07)</title>
+<style>
+  :root { --navy:#111D2E; --blue:#1D4E89; --teal:#0D7377; --bg:#F4F6F9; --line:#CBD5E1; --text:#1E293B; --muted:#475569; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"Noto Sans KR","Malgun Gothic",-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.58; }
+  header { background:linear-gradient(135deg,#111D2E 0%,#1D4E89 55%,#0D7377 100%); color:#fff; padding:32px 20px 26px; }
+  .wrap { max-width:1080px; margin:0 auto; }
+  .badges { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+  .badge { font-size:11px; font-weight:700; padding:2px 10px; border-radius:999px; background:rgba(255,255,255,0.18); border:1px solid rgba(255,255,255,0.32); }
+  h1 { font-size:26px; margin-bottom:6px; }
+  .sub { font-size:14px; color:#E2E8F0; max-width:760px; }
+  main { padding:24px 20px 44px; }
+  .notice { background:#fff; border:1px solid var(--line); border-left:4px solid var(--blue); border-radius:8px; padding:12px 15px; font-size:12.8px; margin-bottom:18px; color:#334155; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:14px; }
+  a.card { display:flex; flex-direction:column; text-decoration:none; color:inherit; background:#fff; border:1px solid var(--line); border-top:4px solid var(--blue); border-radius:10px; padding:16px 17px; transition:transform .12s ease, box-shadow .12s ease; }
+  a.card:hover, a.card:focus-visible { transform:translateY(-2px); box-shadow:0 6px 16px rgba(17,29,46,.10); border-top-color:var(--teal); outline:3px solid #D97706; outline-offset:1px; }
+  .meta { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+  .lid { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:11px; font-weight:700; color:var(--blue); background:#EFF6FF; padding:2px 7px; border-radius:5px; }
+  .vp { font-size:10.5px; font-weight:700; color:#312E81; background:#E0E7FF; padding:2px 7px; border-radius:999px; }
+  h3 { font-size:15.5px; color:var(--navy); margin-bottom:6px; }
+  p { font-size:12.8px; color:var(--muted); flex:1; }
+  .cta { margin-top:12px; font-size:12.2px; font-weight:700; color:var(--teal); }
+  footer { text-align:center; font-size:11.5px; color:var(--muted); padding:16px; border-top:1px solid var(--line); background:#fff; }
+  @media (max-width:600px) { .grid { grid-template-columns:1fr; } h1 { font-size:21px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="badges">
+      <span class="badge">Financial Knowledge Academy · C07 (V07)</span>
+      <span class="badge">v0.2.1 · 전문 편집판</span>
+      <span class="badge">9 Lessons · 36 Quizzes · 9 Financial Labs</span>
+      <span class="badge">오프라인 file:// 단독 실행</span>
+    </div>
+    <h1>V07. 금융 전산 및 위험관리 실무</h1>
+    <p class="sub">V01~V06 금융 지식을 Front-to-Back 데이터 계약, 일정·커브·CCR·FX 규약, 수치 안정성, 손익·자본 대사 및 통합 야간 배치 운영으로 연결하는 종합 실무 과정</p>
+  </div>
+</header>
+<main class="wrap">
+  <div class="notice">
+    <strong>학습 안내 및 보호 경계:</strong> 각 Lesson은 수준·깊이별 적응형 핵심 개념, 직관→계산→실무 연결 브리지, 오개념 교정 퀴즈(총 36문항), 직접 변수를 조작하는 Financial Lab(9종)으로 구성됩니다. 모든 사례는 교육용 합성 데이터입니다. 실제 학습자를 대상으로 한 학습 효과는 검증되지 않았습니다.
+  </div>
+  <div class="grid">
+      <a class="card" href="../chapters/CH01/learning.html">
+        <div class="meta"><span class="lid">C07-L01</span><span class="vp">VP1 + VP2</span></div>
+        <h3>CH01. 금융 전산 및 위험관리 업무 체계</h3>
+        <p>Front-to-Back 7단계 · 데이터 계약 5요소 · Silent Exclusion 탐지</p>
+        <div class="cta">학습 및 Financial Lab 열기 →</div>
+      </a>
+      <a class="card" href="../chapters/CH02/learning.html">
+        <div class="meta"><span class="lid">C07-L02</span><span class="vp">VP1 + VP2</span></div>
+        <h3>CH02. 금융상품 현금흐름과 일정 처리</h3>
+        <p>BDC 조정 · ACT/365F·ACT/360·30E/360 · 스터브 · Clean/Dirty</p>
+        <div class="cta">학습 및 Financial Lab 열기 →</div>
+      </a>
+      <a class="card" href="../chapters/CH03/learning.html">
+        <div class="meta"><span class="lid">C07-L03</span><span class="vp">VP1 + VP2</span></div>
+        <h3>CH03. 시장 데이터 및 위험 데이터 관리</h3>
+        <p>수익률/bp 변환 · 이산 VaR/ES 분위 적분 · 결측 편향</p>
+        <div class="cta">학습 및 Financial Lab 열기 →</div>
+      </a>
+      <a class="card" href="../chapters/CH04/learning.html">
+        <div class="meta"><span class="lid">C07-L04</span><span class="vp">VP1 + VP2</span></div>
+        <h3>CH04. 금리 커브·멀티커브·담보부 평가</h3>
+        <p>할인/투영 분리 · 공정 고정금리 · Fixing 잠금 · +1bp 범프</p>
+        <div class="cta">학습 및 Financial Lab 열기 →</div>
+      </a>
+      <a class="card" href="../chapters/CH05/learning.html">
+        <div class="meta"><span class="lid">C07-L05</span><span class="vp">VP1 + VP2</span></div>
+        <h3>CH05. 거래상대방 신용위험과 CVA·PFE</h3>
+        <p>네팅·담보 RC · EE/PFE · 단방향 CVA · MPD vs CumPD</p>
+        <div class="cta">학습 및 Financial Lab 열기 →</div>
+      </a>
+      <a class="card" href="../chapters/CH06/learning.html">
+        <div class="meta"><span class="lid">C07-L06</span><span class="vp">VP1 + VP2</span></div>
+        <h3>CH06. 외환상품 및 FX 계산 규약</h3>
+        <p>CIP 선물환 · MTM 평가 · 3원 FX 손익 분해 · 액면분할</p>
+        <div class="cta">학습 및 Financial Lab 열기 →</div>
+      </a>
+      <a class="card" href="../chapters/CH07/learning.html">
+        <div class="meta"><span class="lid">C07-L07</span><span class="vp">VP1 + VP2</span></div>
+        <h3>CH07. 금융 수치 계산 및 모델 검증 실무</h3>
+        <p>6종 정밀도 · DEF-001 · TA09-F01 교정 · 9상태 코드 · 독립 검산</p>
+        <div class="cta">학습 및 Financial Lab 열기 →</div>
+      </a>
+      <a class="card" href="../chapters/CH08/learning.html">
+        <div class="meta"><span class="lid">C07-L08</span><span class="vp">VP1 + VP2</span></div>
+        <h3>CH08. 손익·회계·위험·자본 대사</h3>
+        <p>주식 원장 5항 대사(+500) · 변동 분모 NCR 브리지(200→172%)</p>
+        <div class="cta">학습 및 Financial Lab 열기 →</div>
+      </a>
+      <a class="card" href="../chapters/CH09/learning.html">
+        <div class="meta"><span class="lid">C07-L09</span><span class="vp">VP1 + VP2</span></div>
+        <h3>CH09. 금융 위험관리 시스템 통합 사례</h3>
+        <p>5포지션 통합 사례(97,292,924.53원) · 10단계 배치 게이트 · 감사 매니페스트</p>
+        <div class="cta">학습 및 Financial Lab 열기 →</div>
+      </a>
+  </div>
+</main>
+<footer>
+  Financial Knowledge Library · V07 C07 Academy Portal v0.2.1 · 외부 요청 0 · Strict CSP
+</footer>
+</body>
+</html>

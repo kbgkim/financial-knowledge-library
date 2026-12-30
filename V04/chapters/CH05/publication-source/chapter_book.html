@@ -1,0 +1,957 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>CH05 모수적 VaR (Parametric VaR and Delta-Gamma Methods) — 금융 전문 교재</title>
+  <style>
+/* Editorial Design System v0.2 — Financial Professional Textbook (Financial Knowledge Library) */
+@page {
+  size: A4;
+  margin: 21mm 19mm 21mm 19mm;
+  @top-left {
+    content: "V01 금융상품 평가의 기초";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8pt;
+    color: #5A6B7B;
+    border-bottom: 0.5pt solid #CBD6E2;
+    padding-bottom: 4pt;
+    margin-bottom: 8pt;
+    vertical-align: bottom;
+  }
+  @top-right {
+    content: "제1장 · 금융의 시간가치 (Time Value of Money)";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8pt;
+    color: #5A6B7B;
+    border-bottom: 0.5pt solid #CBD6E2;
+    padding-bottom: 4pt;
+    margin-bottom: 8pt;
+    vertical-align: bottom;
+  }
+  @bottom-left {
+    content: "V01 CH01 주 제작 기준선 v0.2 (내부 검토용)";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 7.8pt;
+    color: #708090;
+    border-top: 0.5pt solid #DCE4EC;
+    padding-top: 5pt;
+    vertical-align: top;
+  }
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8.6pt;
+    font-weight: 700;
+    color: #162A45;
+    border-top: 0.5pt solid #DCE4EC;
+    padding-top: 5pt;
+    vertical-align: top;
+  }
+}
+
+@page :first {
+  margin: 17mm 19mm 19mm 19mm;
+  @top-left { content: none; border: none; }
+  @top-right { content: none; border: none; }
+  @bottom-left {
+    content: "Financial Knowledge Library · 교재 시리즈 금융상품 평가 및 리스크 지식 체계";
+    font-size: 7.8pt; color: #708090; border-top: 0.5pt solid #DCE4EC; padding-top: 5pt;
+  }
+  @bottom-right {
+    content: "1 / " counter(pages);
+    font-size: 8.6pt; font-weight: 700; color: #162A45; border-top: 0.5pt solid #DCE4EC; padding-top: 5pt;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  color: #182532;
+  background: #FFFFFF;
+  font-family: "Noto Serif KR", "Batang", serif;
+  font-size: 10.3pt;
+  line-height: 1.72;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ==================== CHAPTER OPENER ==================== */
+.chapter-opener {
+  page-break-after: always;
+}
+
+.series-bar {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 8.2pt;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  color: #0E6B6E;
+  text-transform: uppercase;
+  border-bottom: 1.5pt solid #162A45;
+  padding-bottom: 4pt;
+  margin-bottom: 10pt;
+  display: flex;
+  justify-content: space-between;
+}
+
+.opener-hero {
+  background: linear-gradient(135deg, #162A45 0%, #23436B 100%);
+  color: #FFFFFF;
+  padding: 17pt 21pt 15pt 21pt;
+  border-radius: 6pt;
+  margin-bottom: 11pt;
+}
+
+.opener-num {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 10.5pt;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #9ED8D6;
+  margin-bottom: 4pt;
+}
+
+.opener-title {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 24pt;
+  font-weight: 800;
+  line-height: 1.18;
+  margin: 0 0 4pt 0;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+
+.opener-en {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 11.5pt;
+  font-weight: 400;
+  color: #D2E1EE;
+  margin: 0 0 10pt 0;
+}
+
+.opener-meta {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.2pt;
+  color: #C7D8E8;
+  border-top: 0.6pt solid rgba(255,255,255,0.25);
+  padding-top: 7pt;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5pt;
+}
+
+.key-question {
+  background: #F4F7FA;
+  border-left: 3.5pt solid #0E6B6E;
+  padding: 9pt 13pt;
+  margin-bottom: 9.5pt;
+  border-radius: 0 4pt 4pt 0;
+}
+
+.key-question .kq-label {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  letter-spacing: 0.06em;
+  margin-bottom: 2.5pt;
+}
+
+.key-question p {
+  margin: 0;
+  font-size: 9.8pt;
+  font-weight: 600;
+  color: #162A45;
+  line-height: 1.54;
+  text-align: left;
+}
+
+.reader-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9pt;
+  margin-bottom: 9.5pt;
+}
+
+.reader-card {
+  border: 0.7pt solid #D4DEE8;
+  border-radius: 4pt;
+  padding: 7.5pt 10pt;
+  background: #FAFBFD;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.3pt;
+  line-height: 1.48;
+}
+
+.reader-card h4 {
+  margin: 0 0 3pt 0;
+  font-size: 8.7pt;
+  color: #162A45;
+  font-weight: 700;
+}
+
+.objectives-box {
+  border: 0.8pt solid #C8D6E3;
+  border-top: 2.5pt solid #162A45;
+  border-radius: 0 0 4pt 4pt;
+  padding: 8.5pt 12pt 8pt 12pt;
+  margin-bottom: 9.5pt;
+}
+
+.objectives-box h3 {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.6pt;
+  font-weight: 700;
+  color: #162A45;
+  margin: 0 0 5.5pt 0;
+}
+
+.objectives-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5pt 12pt;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.1pt;
+  line-height: 1.42;
+}
+
+.objectives-grid li {
+  padding-left: 15pt;
+  position: relative;
+}
+
+.objectives-grid li .obj-n {
+  position: absolute;
+  left: 0;
+  top: 0.5pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 7.8pt;
+}
+
+.toc-strip {
+  background: #F8FAFC;
+  border: 0.6pt solid #DCE4EC;
+  border-radius: 4pt;
+  padding: 7.5pt 10pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 7.9pt;
+  color: #3A5A78;
+  break-inside: avoid;
+}
+
+.toc-strip strong {
+  color: #162A45;
+  display: block;
+  margin-bottom: 3.5pt;
+  font-size: 8.3pt;
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2pt 9pt;
+}
+
+/* ==================== HEADINGS & BODY ==================== */
+h2 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 14.5pt;
+  font-weight: 800;
+  color: #162A45;
+  margin: 18pt 0 8.5pt 0;
+  padding-bottom: 4pt;
+  border-bottom: 1.5pt solid #162A45;
+  break-after: avoid;
+  page-break-after: avoid;
+  letter-spacing: -0.015em;
+}
+
+h2 .sec-num {
+  color: #0E6B6E;
+  margin-right: 5pt;
+}
+
+h3 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 11.3pt;
+  font-weight: 700;
+  color: #1E3A5F;
+  margin: 12pt 0 5pt 0;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+h4 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 10.2pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  margin: 9pt 0 4pt 0;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+p {
+  margin: 0 0 7pt 0;
+  orphans: 3;
+  widows: 3;
+  text-align: justify;
+}
+
+ul, ol {
+  margin: 3.5pt 0 8pt 0;
+  padding-left: 16pt;
+}
+
+li {
+  margin-bottom: 3.5pt;
+  orphans: 2;
+  widows: 2;
+}
+
+code {
+  font-family: "DejaVu Sans Mono", Consolas, monospace;
+  font-size: 8.8pt;
+  background: #F0F4F8;
+  color: #162A45;
+  padding: 0.8pt 3.2pt;
+  border-radius: 2.5pt;
+}
+
+/* ==================== EQUATIONS ==================== */
+.eq-group {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.eq-block {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #F6F9FC;
+  border: 0.7pt solid #D4E0EA;
+  border-left: 3pt solid #162A45;
+  border-radius: 0 4pt 4pt 0;
+  padding: 8.5pt 14pt;
+  margin: 8pt 0 9pt 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.eq-content {
+  flex: 1;
+  text-align: center;
+  font-size: 11.6pt;
+  color: #112233;
+}
+
+.eq-content math {
+  font-size: 12pt;
+}
+
+.eq-num {
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 8.8pt;
+  color: #5A6B7B;
+  margin-left: 12pt;
+  white-space: nowrap;
+}
+
+.eq-notes {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.8pt;
+  color: #36495B;
+  margin: -4pt 0 9pt 0;
+  padding: 5.5pt 10pt;
+  background: #FAFBFD;
+  border-left: 2.2pt solid #CBD6E2;
+  line-height: 1.56;
+  break-inside: avoid;
+}
+
+/* ==================== CALLOUTS & EXAMPLES ==================== */
+.callout {
+  border-radius: 4pt;
+  padding: 9pt 12pt;
+  margin: 9.5pt 0;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.1pt;
+  line-height: 1.62;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.callout p { text-align: left; margin-bottom: 4.5pt; }
+.callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+.callout ul { margin: 4pt 0; padding-left: 15pt; }
+
+.callout-title {
+  font-weight: 700;
+  font-size: 9.4pt;
+  margin-bottom: 4pt;
+  display: block;
+}
+
+.callout.core {
+  background: #EDF6F6;
+  border: 0.7pt solid #B5D9D9;
+  border-left: 3.2pt solid #0E6B6E;
+}
+.callout.core .callout-title { color: #0B5558; }
+
+.callout.warn {
+  background: #FDF5EC;
+  border: 0.7pt solid #E7C7A3;
+  border-left: 3.2pt solid #B56A1C;
+}
+.callout.warn .callout-title { color: #8F4F0F; }
+
+.callout.pro {
+  background: #F3F5F9;
+  border: 0.7pt solid #C5D2E0;
+  border-left: 3.2pt solid #162A45;
+}
+.callout.pro .callout-title { color: #162A45; }
+
+.example-box {
+  border: 0.8pt solid #B8D4D5;
+  border-radius: 5pt;
+  margin: 10pt 0;
+  overflow: hidden;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.1pt;
+  line-height: 1.62;
+}
+
+.example-header {
+  background: #0E6B6E;
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 9.5pt;
+  padding: 6pt 12pt;
+}
+
+.example-body {
+  padding: 9pt 12pt;
+  background: #F9FCFC;
+}
+
+.example-body p {
+  text-align: left;
+  margin-bottom: 5pt;
+}
+.example-body p:last-child { margin-bottom: 0; }
+
+/* ==================== TABLES (Natural Flow, Larger Text) ==================== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8.5pt 0 10pt 0;
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 8.8pt;
+  line-height: 1.48;
+  font-variant-numeric: tabular-nums;
+}
+
+thead {
+  display: table-header-group;
+}
+
+tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+table.compact-table {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+th {
+  background: #162A45;
+  color: #FFFFFF;
+  font-weight: 600;
+  padding: 5.5pt 7pt;
+  text-align: left;
+  border: 0.5pt solid #162A45;
+}
+
+th code {
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+}
+
+th.num, td.num {
+  text-align: right;
+  font-family: "DejaVu Sans Mono", "Noto Sans KR", monospace;
+  font-size: 8.4pt;
+}
+
+td {
+  padding: 5pt 7pt;
+  border-bottom: 0.5pt solid #D4DEE8;
+  vertical-align: top;
+}
+
+tbody tr:nth-child(even) {
+  background: #F7F9FB;
+}
+
+tr.total-row td {
+  background: #EBF2F7;
+  font-weight: 700;
+  border-top: 1pt solid #162A45;
+  border-bottom: 1.2pt solid #162A45;
+}
+
+tr.highlight-row td {
+  background: #EDF6F6;
+  font-weight: 600;
+}
+
+.table-note {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.2pt;
+  color: #506273;
+  margin: -6pt 0 9.5pt 0;
+  line-height: 1.48;
+  text-align: left;
+}
+
+/* ==================== FIGURES ==================== */
+figure {
+  margin: 10pt 0 11pt 0;
+  padding: 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  text-align: center;
+}
+
+figure svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+figcaption {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.4pt;
+  color: #46596C;
+  margin-top: 5pt;
+  text-align: left;
+  line-height: 1.48;
+}
+
+figcaption strong {
+  color: #162A45;
+}
+
+/* ==================== EXERCISES & SUMMARY ==================== */
+.exercise-item {
+  border-left: 2.3pt solid #3A5A78;
+  padding: 3.5pt 0 3.5pt 10pt;
+  margin-bottom: 7pt;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  font-size: 9.7pt;
+  line-height: 1.62;
+}
+
+.ex-badge {
+  display: inline-block;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 7.8pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  background: #E9F4F4;
+  border: 0.5pt solid #B5D9D9;
+  border-radius: 3pt;
+  padding: 0.5pt 5pt;
+  margin-right: 5pt;
+}
+
+.solution-item {
+  background: #F8FAFC;
+  border: 0.6pt solid #DCE4EC;
+  border-radius: 4pt;
+  padding: 6.5pt 10pt;
+  margin-bottom: 6pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.9pt;
+  line-height: 1.56;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.solution-item strong { color: #162A45; }
+
+.summary-box {
+  background: #162A45;
+  color: #FFFFFF;
+  border-radius: 5pt;
+  padding: 13pt 15pt;
+  margin: 11pt 0;
+  break-inside: avoid;
+}
+
+.summary-box h3 {
+  color: #9ED8D6;
+  margin: 0 0 7pt 0;
+  font-size: 10.8pt;
+}
+
+.summary-box ul {
+  margin: 0;
+  padding-left: 15pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9pt;
+  line-height: 1.62;
+  color: #EEF4F9;
+}
+
+.summary-box li strong { color: #FFFFFF; }
+.summary-box code { background: rgba(255, 255, 255, 0.16); color: #FFFFFF; }
+
+
+@page {
+  @top-left { content: "V04 포트폴리오 리스크 관리"; }
+  @top-right { content: "제5장 · 모수적 VaR (Parametric VaR and Delta-Gamma Methods)"; }
+  @bottom-left { content: "V04 CH05 제작본 v0.2 (전문 편집본)"; }
+}
+@page :first {
+  @bottom-left { content: "Financial Knowledge Library · V04 포트폴리오 리스크 관리"; }
+}
+/* V04 small polish for wide math / matrices / code tables */
+.eq-box math { font-size: 10.6pt; }
+mtable mtd { padding: 1.5pt 5pt; text-align: center; }
+th code, .summary-box code { color: #E2F1F1 !important; background: rgba(255,255,255,0.16) !important; }
+.svg-wrap svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+.eq-box { overflow-x: visible; }
+table { table-layout: auto; word-break: normal; }
+td { word-break: keep-all; }
+td.num { text-align: right; font-family: "DejaVu Sans Mono", Consolas, monospace; font-size: 8.3pt; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  </style>
+</head>
+<body>
+<!-- AUTO-GENERATED FROM chapter.md BY md_to_book.py — DO NOT EDIT MANUALLY -->
+<section class="chapter-opener">
+  <div class="series-bar">
+    <span>금융상품 평가와 리스크 관리 실무 시리즈 · VOLUME V04</span>
+    <span>V04 포트폴리오 리스크 관리</span>
+  </div>
+  <div class="opener-hero">
+    <div class="opener-num">CHAPTER 05</div>
+    <h1 class="opener-title">모수적 VaR</h1>
+    <p class="opener-en">Parametric VaR and Delta-Gamma Methods</p>
+    <div class="opener-meta">
+      <span>도서: V04 포트폴리오 리스크 관리 — 공분산·위험요인 매핑에서 VaR·ES·배분·백테스팅과 통합 리스크까지</span>
+      <span>연계 Academy: C04-L05 (V04 연계 후보) · 판본 v0.2 · 기준일 2026-12-29</span>
+    </div>
+  </div>
+  <div class="key-question">
+    <div class="kq-label">핵심 질문 · OPENING QUESTION</div>
+    <p>“Delta-Normal 닫힌식 VaR는 정규성·선형성·보유기간 환산 가정 아래 어떻게 유도되며, 포트폴리오 분산의 교차 공분산 효과와 Delta-Gamma 이차형식·비정규(Student-t, Cornish–Fisher) 확장은 어떤 한계를 가지는가?”</p>
+  </div>
+  <div class="reader-box">
+    <div class="reader-card">
+      <h4>주요 대상 독자</h4>
+      리스크 관리 실무자, 파생상품 데스크 지원 IT 개발자, 정량 분석 담당자
+    </div>
+    <div class="reader-card">
+      <h4>선수 지식 및 범위</h4>
+      제1~4장, 다변량 정규분포, Taylor 2차 전개, 트레이스(<code>tr</code>) 연산 기초를 전제한다.
+    </div>
+  </div>
+  <div class="objectives-box">
+    <h3>이 장의 학습 목표 (Learning Objectives)</h3>
+    <ol class="objectives-grid">
+      <li><span class="obj-n">01</span>다변량 정규분포에서 Delta-Normal 선형 손실 분포와 닫힌식 VaR(<code>m + z_α s</code>), <code>s = 0</code> 경계 조건을 단계별로 유도한다.</li>
+      <li><span class="obj-n">02</span>포트폴리오 선형 분산 <code>gᵀΣg</code>를 요인별 분산과 교차 공분산 항으로 분해해 부호와 헤지 효과를 해석한다.</li>
+      <li><span class="obj-n">03</span>보유기간 환산(<code>h m</code>, <code>√h s</code>)이 성립하는 5가지 조건과 실패 사례를 구분한다.</li>
+      <li><span class="obj-n">04</span>Delta-Gamma 2차 Taylor 근사의 정확한 평균(<code>−½tr(HΣ)</code>)과 분산(<code>gᵀΣg + ½tr(HΣHΣ)</code>)을 계산한다.</li>
+      <li><span class="obj-n">05</span>Student-t 분산 보정(<code>√((ν−2)/ν)</code>, <code>ν &gt; 2</code>)과 Cornish–Fisher 단조성 붕괴 조건을 진단하고 교육 참고자료 수치를 대조한다.</li>
+    </ol>
+  </div>
+  <div class="toc-strip">
+    <strong>이 장의 구성 (Contents)</strong>
+    <div class="toc-grid">
+      <span>5.1 Delta-Normal 모수적 VaR의 유도 및 정규성 가정</span>
+      <span>5.2 Delta-Gamma 2차 Taylor 근사와 정확한 모멘트</span>
+      <span>5.3 이차형식의 분포, Student-t 및 Cornish–Fisher 확장</span>
+      <span>5.4 실무 적용, 모형 위험과 전산 통제</span>
+      <span>5.5 연습문제 및 해설</span>
+      <span>5.6 원천 및 검증 경계</span>
+    </div>
+  </div>
+</section>
+<h2><span class="sec-num">5.1</span>Delta-Normal 모수적 VaR의 유도 및 정규성 가정</h2>
+<p>수만 건의 거래로 구성된 금융기관 포트폴리오를 장중에 수시로 재평가하기 어렵다면, <strong>① 위험요인 충격 벡터 <code>x</code>가 다변량 정규분포 <code>N(μ, Σ)</code>를 따르고</strong>, <strong>② 포트폴리오 손익이 1차 선형 근사(<code>ΔV ≈ gᵀx</code>)로 충분히 표현된다</strong>는 두 가정 아래 닫힌식(Closed-Form)으로 VaR를 산출할 수 있다.</p>
+<h3>단계별 유도</h3>
+<ol><li><strong>선형 손실 분포</strong>: 다변량 정규분포의 선형결합은 여전히 정확히 단변량 정규분포를 따른다. 손실 <code>L = −ΔV = −gᵀx</code>의 평균과 분산은 다음과 같다.</li></ol>
+<ul><li><code>m = E[L] = −gᵀμ</code>, <code>s² = Var(L) = gᵀΣg</code> (<code>s = √(gᵀΣg) ≥ 0</code>)</li></ul>
+<ol><li><strong>표준화 및 분위수 역산</strong>: <code>s &gt; 0</code>일 때 <code>Z = (L − m) / s ~ N(0, 1)</code>이므로, <code>Pr(L ≤ l) = Pr(Z ≤ (l − m)/s) = Φ((l − m)/s) = α</code>를 <code>l</code>에 대해 풀면 식 (5.1)의 닫힌식 VaR를 얻는다.</li></ol>
+<div class="eq-group"><div class="eq-block"><div class="eq-content"><math display="block"><mrow><mi>L</mi><mo>=</mo><mo>−</mo><msup><mi>g</mi><mo>⊤</mo></msup><mi>x</mi><mo>,</mo><mspace width="1.0em"/><mi>m</mi><mo>=</mo><mo>−</mo><msup><mi>g</mi><mo>⊤</mo></msup><mi>μ</mi><mo>,</mo><mspace width="1.0em"/><mi>s</mi><mo>=</mo><msqrt><mrow><msup><mi>g</mi><mo>⊤</mo></msup><mo>Σ</mo><mi>g</mi></mrow></msqrt><mo>,</mo><mspace width="1.0em"/><msub><mi mathvariant="normal">VaR</mi><mi>α</mi></msub><mo>=</mo><mi>m</mi><mo>+</mo><msub><mi>z</mi><mi>α</mi></msub><mi>s</mi></mrow></math></div><div class="eq-num">(5.1)</div></div><div class="eq-notes">- <code>z_α = Φ⁻¹(α)</code>: 표준정규 누적분포의 역함수 (<code>α = 95% → 1.644854</code>, <code>97.5% → 1.959964</code>, <code>99% → 2.326348</code>).<br>- <strong><code>s = 0</code> 경계 조건</strong>: 완전 헤지 등으로 선형 손실 표준편차가 <code>0</code>이면 손실은 확률이 1인 상수 <code>m</code>이며 <code>VaR = ES = m</code>이다. 이 경우 제9장의 <code>1/s</code>를 포함하는 Euler 미분 기여도는 <strong>정의 불가</strong>로 분기해야 한다.<br>- <strong>평균 <code>μ = 0</code> 가정의 의미</strong>: 일별 단기 위험측정에서는 기대수익 <code>μ</code>의 크기보다 표준편차 <code>s</code>가 훨씬 크고 추정 오차가 커서 흔히 <code>μ = 0</code>으로 중심화한다. 이는 계산 편의를 위한 모형 가정이지, 실제 시장의 기대수익률이 항상 <code>0</code>이라는 뜻이 아니다.</div></div>
+<h3>포트폴리오 분산 <code>gᵀΣg</code>의 요인별 분해와 부호 해석 (<code>TA-06</code> 기준 사례)</h3>
+<p>선형 분산 <code>gᵀΣg = Σ_i g_i² Σ_ii + Σ_{i&lt;j} 2 g_i g_j Σ_ij</code>를 직접 뜯어보면, 상관관계가 항상 위험을 줄이는 것이 아니라 <strong>민감도 부호(<code>g_i g_j</code>)와 공분산 부호(<code>Σ_ij</code>)의 곱</strong>이 위험 증폭·완충을 결정한다는 사실을 명확히 알 수 있다.</p>
+<table class="compact-table">
+  <thead><tr><th>분산 구성 항</th><th>산식</th><th class="num">수치 (<code>원²</code>)</th><th class="num">전체 분산 비중</th><th>금융적 해석</th></tr></thead>
+  <tbody>
+    <tr><td>YTM 단독 분산</td><td><code>g₁² Σ₁₁</code></td><td class="num"><code>63,800,598,723.72</code></td><td class="num"><code>41.17%</code></td><td>채권 금리 위험 (<code>σ₁ = 252,588원</code>)</td></tr>
+    <tr><td>주식 단독 분산</td><td><code>g₂² Σ₂₂</code></td><td class="num"><code>61,029,855,376.29</code></td><td class="num"><code>39.38%</code></td><td>주식·콜 Delta 위험 (<code>σ₂ = 247,042원</code>)</td></tr>
+    <tr><td>변동성 단독 분산</td><td><code>g₃² Σ₃₃</code></td><td class="num"><code>9,193,585.54</code></td><td class="num"><code>0.01%</code></td><td>콜 Vega 단독 위험 (<code>σ₃ = 3,032원</code>)</td></tr>
+    <tr><td><strong>YTM–주식 교차항</strong></td><td><code>2 g₁ g₂ Σ₁₂</code></td><td class="num"><strong><code>+31,199,925,132.24</code></strong></td><td class="num"><strong><code>+20.13%</code></strong></td><td><code>g₁&lt;0, g₂&gt;0, Σ₁₂&lt;0</code> → <strong>금리↑·주가↓ 동시 손실 증폭!</strong></td></tr>
+    <tr><td>YTM–Vol 교차항</td><td><code>2 g₁ g₃ Σ₁₃</code></td><td class="num"><code>−229,760,883.46</code></td><td class="num"><code>−0.15%</code></td><td>금리↑·변동성↑ 시 콜 Vega가 소폭 완충</td></tr>
+    <tr><td><strong>주식–Vol 교차항</strong></td><td><code>2 g₂ g₃ Σ₂₃</code></td><td class="num"><strong><code>−823,960,355.25</code></strong></td><td class="num"><strong><code>−0.53%</code></strong></td><td>주가↓·변동성↑(<code>ρ₂₃=−0.55</code>) 시 콜 Vega 자연 헤지</td></tr>
+    <tr><td><strong>포트폴리오 총 분산</strong></td><td><strong><code>gᵀ Σ g</code></strong></td><td class="num"><strong><code>154,985,851,579.08</code></strong></td><td class="num"><strong><code>100.00%</code></strong></td><td><strong><code>s = 393,682.42원</code> (<code>VaR_97.5% = 771,603.37원</code>)</strong></td></tr>
+  </tbody>
+</table>
+<p>이 표는 매우 중요한 실무 통찰을 보여 준다. 채권의 금리 민감도(<code>g₁ &lt; 0</code>)와 주식의 주가 민감도(<code>g₂ &gt; 0</code>)는 부호가 반대이므로, 금리와 주가가 음의 상관(<code>ρ₁₂ = −0.25</code>)을 가지면 <strong>금리 상승(채권 손실)과 주가 하락(주식 손실)이 같은 날 겹쳐</strong> 오히려 총 분산이 <code>+20.13%</code> 증가한다. 반대로 주가와 변동성의 강한 음의 상관(<code>ρ₂₃ = −0.55</code>)은 주가 폭락 시 변동성이 급등해 콜옵션 Vega 이익이 손실을 일부 상쇄(<code>−8.24억 원²</code>)하는 자연 헤지 역할을 수행한다(CH09 음의 위험기여도의 직접 원인).</p>
+<h3>보유기간 환산 조건 (<code>h</code>-일 Delta-Normal VaR)</h3>
+<p>1일 모수 <code>(m, s)</code>를 <code>h</code>일 보유기간으로 단순 환산한 <code>VaR_h = h m + z_α √h s</code>가 성립하려면 다음 다섯 가지 조건이 동시에 만족되어야 한다.</p>
+<ol><li><strong>독립성(iid)</strong>: 일별 충격 간 자기상관이 <code>0</code>이어야 한다.</li><li><strong>정상성(일정 공분산)</strong>: <code>h</code>일 동안 <code>Σ</code>가 변하지 않아야 한다(변동성 군집 없음).</li><li><strong>선형성 유지</strong>: <code>h</code>일 누적 큰 충격에서도 <code>ΔV ≈ gᵀx</code>가 유효해야 한다(옵션 비선형·만기 소멸 없음).</li><li><strong>정적 포지션</strong>: 보유기간 동안 거래·리밸런싱·헤지 조정이 없어야 한다.</li><li><strong>평균의 선형 누적</strong>: 일별 평균 손실 <code>m</code>은 <code>h</code>에 선형 비례하고 표준편차는 <code>√h</code>에 비례한다.</li></ol>
+<figure>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 260" width="680" height="260" role="img" aria-label="그림 5.1 모수적 근사별 VaR ES 비교">
+  <title>그림 5.1 모수적 근사별 VaR ES 비교</title>
+  <desc>그림 5.1 모수적 근사별 VaR ES 비교</desc>
+  <defs>
+    <pattern id="hatchTeal" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#0E6B6E" stroke-width="1.4" stroke-opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchAmber" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B56A1C" stroke-width="1.4" stroke-opacity="0.5"/>
+    </pattern>
+    <pattern id="hatchRed" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#A62626" stroke-width="1.5" stroke-opacity="0.45"/>
+    </pattern>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13.5px; font-weight:700; fill:#162A45; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:10px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:9.3px; font-weight:700; fill:#162A45; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:10px; font-weight:600; fill:#162A45; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.8px; font-weight:700; fill:#FFFFFF !important; }
+      .halo { paint-order:stroke fill; stroke:#FFFFFF; stroke-width:3px; stroke-linejoin:round; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="680" height="260" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="68" y="22" class="t-title">그림 5.1 · 동일 정규 가정 하 VaR/ES 근사 비교 (97.5%, 1일, 단위: 원)</text>
+<text x="68" y="37" class="t-sub">확대 눈금(70만~96만 원) · 양의 감마·볼록성으로 이차/전체 재평가 VaR가 선형 대비 약 3,700~5,600원 낮음</text>
+<line x1="68" y1="208.0" x2="652" y2="208.0" stroke="#DCE4EC"/>
+<text x="60" y="211.0" text-anchor="end" class="t-ax">70만</text>
+<line x1="68" y1="177.2" x2="652" y2="177.2" stroke="#DCE4EC"/>
+<text x="60" y="180.2" text-anchor="end" class="t-ax">75만</text>
+<line x1="68" y1="146.5" x2="652" y2="146.5" stroke="#DCE4EC"/>
+<text x="60" y="149.5" text-anchor="end" class="t-ax">80만</text>
+<line x1="68" y1="115.7" x2="652" y2="115.7" stroke="#DCE4EC"/>
+<text x="60" y="118.7" text-anchor="end" class="t-ax">85만</text>
+<line x1="68" y1="84.9" x2="652" y2="84.9" stroke="#DCE4EC"/>
+<text x="60" y="87.9" text-anchor="end" class="t-ax">90만</text>
+<line x1="68" y1="54.2" x2="652" y2="54.2" stroke="#DCE4EC"/>
+<text x="60" y="57.2" text-anchor="end" class="t-ax">95만</text>
+<rect x="96.0" y="163.9" width="42" height="44.1" rx="2" fill="#0E6B6E"/>
+<text x="117.0" y="158.9" text-anchor="middle" class="t-val halo">772k</text>
+<rect x="144.0" y="72.4" width="42" height="135.6" rx="2" fill="#162A45"/>
+<text x="165.0" y="67.4" text-anchor="middle" class="t-val halo">920k</text>
+<text x="141.0" y="224" text-anchor="middle" class="t-lbl">Delta-Normal</text>
+<rect x="242.0" y="162.7" width="42" height="45.3" rx="2" fill="#0E6B6E"/>
+<text x="263.0" y="157.7" text-anchor="middle" class="t-val halo">774k</text>
+<rect x="290.0" y="70.2" width="42" height="137.8" rx="2" fill="#162A45"/>
+<text x="311.0" y="65.2" text-anchor="middle" class="t-val halo">924k</text>
+<text x="287.0" y="224" text-anchor="middle" class="t-lbl">MC Linear</text>
+<rect x="388.0" y="166.2" width="42" height="41.8" rx="2" fill="#0E6B6E"/>
+<text x="409.0" y="161.2" text-anchor="middle" class="t-val halo">768k</text>
+<rect x="436.0" y="75.1" width="42" height="132.9" rx="2" fill="#162A45"/>
+<text x="457.0" y="70.1" text-anchor="middle" class="t-val halo">916k</text>
+<text x="433.0" y="224" text-anchor="middle" class="t-lbl">MC Delta-Gamma</text>
+<rect x="534.0" y="166.2" width="42" height="41.8" rx="2" fill="#0E6B6E"/>
+<text x="555.0" y="161.2" text-anchor="middle" class="t-val halo">768k</text>
+<rect x="582.0" y="75.1" width="42" height="132.9" rx="2" fill="#162A45"/>
+<text x="603.0" y="70.1" text-anchor="middle" class="t-val halo">916k</text>
+<text x="579.0" y="224" text-anchor="middle" class="t-lbl">MC Full 재평가</text>
+<line x1="68" y1="208" x2="652" y2="208" stroke="#162A45" stroke-width="1.2"/>
+<rect x="80" y="238" width="11" height="11" rx="2" fill="#0E6B6E"/><text x="96" y="247" class="t-ax">VaR 97.5%</text>
+<rect x="190" y="238" width="11" height="11" rx="2" fill="#162A45"/><text x="206" y="247" class="t-ax">ES 97.5%</text>
+</svg>
+<figcaption>교육 참고자료 공통 포트폴리오의 선형 vs 이차(Delta-Gamma) 손실 근사 분포 비교</figcaption>
+</figure>
+<h2><span class="sec-num">5.2</span>Delta-Gamma 2차 Taylor 근사와 정확한 모멘트</h2>
+<p>옵션 매수·매도나 장기 채권 포트폴리오처럼 곡률(Gamma, Convexity)이 중요한 경우에는 1차 근사만으로 큰 충격의 손익 왜곡을 놓친다. <strong>Delta-Gamma 근사</strong>는 모든 교차 미분(Vanna 등)을 포함한 대칭 Hessian <code>H</code>까지 2차 전개한다.</p>
+<div class="eq-group"><div class="eq-block"><div class="eq-content"><math display="block"><mrow><mi>L</mi><mo>=</mo><mo>−</mo><msup><mi>g</mi><mo>⊤</mo></msup><mi>x</mi><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>x</mi><mo>⊤</mo></msup><mi>H</mi><mi>x</mi><mo>,</mo><mspace width="1.0em"/><mi>E</mi><mo>[</mo><mi>L</mi><mo>]</mo><mo>=</mo><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi mathvariant="normal">tr</mi><mrow><mo stretchy="false">(</mo><mrow><mi>H</mi><mo>Σ</mo></mrow><mo stretchy="false">)</mo></mrow><mo>,</mo><mspace width="1.0em"/><mi mathvariant="normal">Var</mi><mrow><mo stretchy="false">(</mo><mi>L</mi><mo stretchy="false">)</mo></mrow><mo>=</mo><msup><mi>g</mi><mo>⊤</mo></msup><mo>Σ</mo><mi>g</mi><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi mathvariant="normal">tr</mi><mrow><mo stretchy="false">(</mo><mrow><mi>H</mi><mo>Σ</mo><mi>H</mi><mo>Σ</mo></mrow><mo stretchy="false">)</mo></mrow></mrow></math></div><div class="eq-num">(5.2)</div></div><div class="eq-notes">- 정규 중심 충격(<code>μ = 0</code>)에서 홀수차 중심 적률이 모두 <code>0</code>이므로 <strong>선형항 <code>−gᵀx</code>와 이차항 <code>−½xᵀHx</code>의 공분산은 정확히 <code>0</code></strong>이다.<br>- Wick 공식에 의해 <code>Var(xᵀHx) = 2·tr(HΣHΣ)</code>이며 계수 <code>½</code>의 제곱(<code>¼</code>)을 곱해 <code>½·tr(HΣHΣ)</code>가 된다.<br>- <strong>평균 이동 주의</strong>: <code>μ ≠ 0</code>이면 <code>x = μ + ε</code>으로 다시 전개해 상수항과 선형항(<code>g + Hμ</code>)을 갱신해야 한다.<br>- 양의 Gamma(<code>H ≻ 0</code>)는 가격 볼록성으로 인해 평균 손실 <code>E[L]</code>을 줄이지만(음수화), <strong>항상 꼬리 손실(VaR)이 줄어든다고 단정할 수는 없다</strong>(교차항·비대칭 왜도 영향).</div></div>
+<div class="example-box"><div class="example-header"></div><div class="example-body"><p><strong>예제 5.1 — 교육 참고자료 공통 포트폴리오 모수적 수치 검산</strong></p><p>- <strong>Delta-Normal (97.5%, 1일, <code>μ = 0</code>)</strong>:</p><p>  - <code>gᵀΣg = 154,985,851,579.08 원²</code> → <code>s = 393,682.42원</code></p><p>  - <code>z_0.975 = 1.959964</code> → <strong><code>VaR_0.975 = 771,603.37원</code></strong></p><p>  - ES 계수 <code>φ(z)/(1−α) = 2.337803</code> → <strong><code>ES_0.975 = 920,351.87원</code></strong></p><p>- <strong>Delta-Gamma 모멘트 (교육 참고자료 <code>H, Σ</code>)</strong>:</p><p>  - <code>E[L] = −½ tr(HΣ) = −2,045.89원</code> (양의 볼록성으로 기대손실이 약 <code>2,046원</code> 감소)</p><p>  - <code>Var[L] = 154,985,851,579.08 + ½ tr(HΣHΣ) = 154,991,652,299.73 원²</code> (표준편차 <code>393,689.79원</code>)</p><p>- <strong>표본 대조 (20만 정규 난수)</strong>: <code>MC Delta-Gamma VaR = 767,865.89원</code> vs <code>Delta-Normal = 771,603.37원</code>. 약 <strong><code>−3,737원</code></strong> 감소는 주로 양의 채권 볼록성과 옵션 매수 감마 때문이다.</p></div></div>
+<h2><span class="sec-num">5.3</span>이차형식의 분포, Student-t 및 Cornish–Fisher 확장</h2>
+<p><code>Σ = AAᵀ</code>로 분해하고 <code>x = Az</code> (<code>z ~ N(0, I)</code>)로 바꾼 뒤 <code>AᵀHA</code>를 직교대각화하면, 2차 손실 <code>L</code>은 <strong>독립 표준정규변수들의 선형항 + 제곱항의 합</strong>이 된다. 각 비영 고유값 항은 완전제곱으로 비중심 카이제곱(non-central χ²) 분포가 되지만, <strong>부호가 섞인 Hessian</strong>(예: 옵션 매수·매도가 혼재된 북)에서는 가중 카이제곱의 <strong>차(difference)</strong>가 되므로 단일 χ² 분위수나 단순 정규 근사(<code>m_DG + z_α s_DG</code>)를 쓰면 꼬리가 왜곡된다.</p>
+<h3>비정규 두꺼운 꼬리(Fat Tail) 모수 확장</h3>
+<table class="compact-table">
+  <thead><tr><th>확장 방법</th><th>핵심 산식 / 조건</th><th>대표 함정</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Student-t 스케일 보정</strong></td><td><code>t<sub>std</sub> = t_ν · √((ν − 2)/ν)</code>, <strong><code>ν &gt; 2</code> 필수</strong></td><td><code>ν ≤ 2</code>에서는 유한 분산 미정의!</td></tr>
+    <tr><td><strong>Cornish–Fisher 전개</strong></td><td>왜도(<code>S</code>)·초과첨도(<code>K_ex</code>)로 <code>z_CF</code> 보정</td><td>큰 왜도/첨도에서 분위수 <strong>단조성 붕괴</strong></td></tr>
+    <tr><td><strong>특성함수 역변환 / MC</strong></td><td>정확한 이차형식 분포 적분·시뮬레이션</td><td>수치 격자 또는 난수 표본 오차</td></tr>
+  </tbody>
+</table>
+<div class="eq-block"><div class="eq-content"><math display="block"><mrow><msub><mi>z</mi><mtext>CF</mtext></msub><mo>=</mo><mi>z</mi><mo>+</mo><mfrac><mn>1</mn><mn>6</mn></mfrac><mrow><mo stretchy="false">(</mo><mrow><msup><mi>z</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn></mrow><mo stretchy="false">)</mo></mrow><mi>S</mi><mo>+</mo><mfrac><mn>1</mn><mn>24</mn></mfrac><mrow><mo stretchy="false">(</mo><mrow><msup><mi>z</mi><mn>3</mn></msup><mo>−</mo><mn>3</mn><mi>z</mi></mrow><mo stretchy="false">)</mo></mrow><msub><mi>K</mi><mtext>ex</mtext></msub><mo>−</mo><mfrac><mn>1</mn><mn>36</mn></mfrac><mrow><mo stretchy="false">(</mo><mrow><mn>2</mn><msup><mi>z</mi><mn>3</mn></msup><mo>−</mo><mn>5</mn><mi>z</mi></mrow><mo stretchy="false">)</mo></mrow><msup><mi>S</mi><mn>2</mn></msup></mrow></math></div><div class="eq-num">(5.3)</div></div>
+<figure>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 260" width="680" height="260" role="img" aria-label="그림 5.2 Cornish-Fisher 분위수 보정">
+  <title>그림 5.2 Cornish-Fisher 분위수 보정</title>
+  <desc>그림 5.2 Cornish-Fisher 분위수 보정</desc>
+  <defs>
+    <pattern id="hatchTeal" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#0E6B6E" stroke-width="1.4" stroke-opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchAmber" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B56A1C" stroke-width="1.4" stroke-opacity="0.5"/>
+    </pattern>
+    <pattern id="hatchRed" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#A62626" stroke-width="1.5" stroke-opacity="0.45"/>
+    </pattern>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13.5px; font-weight:700; fill:#162A45; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:10px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:9.3px; font-weight:700; fill:#162A45; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:10px; font-weight:600; fill:#162A45; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.8px; font-weight:700; fill:#FFFFFF !important; }
+      .halo { paint-order:stroke fill; stroke:#FFFFFF; stroke-width:3px; stroke-linejoin:round; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="680" height="260" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="60" y="22" class="t-title">그림 5.2 · Cornish–Fisher 분위수 보정과 고첨도·고왜도 단조성 왜곡</text>
+<text x="60" y="37" class="t-sub">정규 분위수(z) 대비 극단 왜도(S=−1.5, K_ex=6)에서는 95~99% 구간 기울기가 꺾여 단조성 점검이 필수임</text>
+<line x1="60" y1="206.1" x2="535" y2="206.1" stroke="#DCE4EC"/>
+<text x="52" y="209.1" text-anchor="end" class="t-ax">1.0</text>
+<line x1="60" y1="166.6" x2="535" y2="166.6" stroke="#DCE4EC"/>
+<text x="52" y="169.6" text-anchor="end" class="t-ax">2.0</text>
+<line x1="60" y1="127.0" x2="535" y2="127.0" stroke="#DCE4EC"/>
+<text x="52" y="130.0" text-anchor="end" class="t-ax">3.0</text>
+<line x1="60" y1="87.5" x2="535" y2="87.5" stroke="#DCE4EC"/>
+<text x="52" y="90.5" text-anchor="end" class="t-ax">4.0</text>
+<line x1="60" y1="48.0" x2="535" y2="48.0" stroke="#DCE4EC"/>
+<text x="52" y="51.0" text-anchor="end" class="t-ax">5.0</text>
+<text x="60.0" y="230" text-anchor="middle" class="t-ax">85.0%</text>
+<text x="223.8" y="230" text-anchor="middle" class="t-ax">90.0%</text>
+<text x="387.6" y="230" text-anchor="middle" class="t-ax">95.0%</text>
+<text x="469.5" y="230" text-anchor="middle" class="t-ax">97.5%</text>
+<text x="518.6" y="230" text-anchor="middle" class="t-ax">99.0%</text>
+<polyline points="60.0,204.7 67.9,204.2 75.8,203.8 83.7,203.4 91.5,203.0 99.4,202.6 107.3,202.1 115.2,201.7 123.1,201.2 131.0,200.8 138.8,200.3 146.7,199.9 154.6,199.4 162.5,198.9 170.4,198.4 178.3,198.0 186.1,197.5 194.0,196.9 201.9,196.4 209.8,195.9 217.7,195.4 225.6,194.8 233.5,194.3 241.3,193.7 249.2,193.2 257.1,192.6 265.0,192.0 272.9,191.4 280.8,190.8 288.6,190.1 296.5,189.5 304.4,188.8 312.3,188.2 320.2,187.5 328.1,186.7 335.9,186.0 343.8,185.3 351.7,184.5 359.6,183.7 367.5,182.9 375.4,182.0 383.3,181.1 391.1,180.2 399.0,179.2 406.9,178.2 414.8,177.2 422.7,176.1 430.6,174.9 438.4,173.7 446.3,172.5 454.2,171.1 462.1,169.6 470.0,168.1 477.9,166.3 485.8,164.5 493.6,162.4 501.5,160.1 509.4,157.4 517.3,154.3 525.2,150.4" fill="none" stroke="#162A45" stroke-width="2.4" />
+<polyline points="60.0,211.2 67.9,210.8 75.8,210.4 83.7,210.0 91.5,209.5 99.4,209.1 107.3,208.6 115.2,208.1 123.1,207.7 131.0,207.2 138.8,206.7 146.7,206.2 154.6,205.7 162.5,205.2 170.4,204.6 178.3,204.1 186.1,203.5 194.0,203.0 201.9,202.4 209.8,201.8 217.7,201.2 225.6,200.6 233.5,199.9 241.3,199.3 249.2,198.6 257.1,197.9 265.0,197.2 272.9,196.4 280.8,195.7 288.6,194.9 296.5,194.1 304.4,193.3 312.3,192.4 320.2,191.5 328.1,190.6 335.9,189.6 343.8,188.6 351.7,187.6 359.6,186.5 367.5,185.4 375.4,184.2 383.3,182.9 391.1,181.6 399.0,180.2 406.9,178.8 414.8,177.2 422.7,175.6 430.6,173.8 438.4,171.9 446.3,169.8 454.2,167.6 462.1,165.2 470.0,162.5 477.9,159.6 485.8,156.3 493.6,152.5 501.5,148.1 509.4,142.8 517.3,136.4 525.2,128.2" fill="none" stroke="#0E6B6E" stroke-width="2.4" stroke-dasharray="6,3"/>
+<polyline points="60.0,214.0 67.9,214.0 75.8,214.0 83.7,214.0 91.5,214.0 99.4,214.0 107.3,214.0 115.2,214.0 123.1,214.0 131.0,214.0 138.8,214.0 146.7,214.0 154.6,214.0 162.5,214.0 170.4,214.0 178.3,214.0 186.1,214.0 194.0,214.0 201.9,213.9 209.8,213.6 217.7,213.3 225.6,213.0 233.5,212.7 241.3,212.4 249.2,212.1 257.1,211.8 265.0,211.4 272.9,211.1 280.8,210.7 288.6,210.3 296.5,209.9 304.4,209.5 312.3,209.1 320.2,208.7 328.1,208.2 335.9,207.7 343.8,207.2 351.7,206.7 359.6,206.1 367.5,205.6 375.4,204.9 383.3,204.3 391.1,203.6 399.0,202.9 406.9,202.1 414.8,201.2 422.7,200.3 430.6,199.3 438.4,198.3 446.3,197.1 454.2,195.8 462.1,194.4 470.0,192.8 477.9,191.0 485.8,189.0 493.6,186.6 501.5,183.8 509.4,180.4 517.3,176.1 525.2,170.5" fill="none" stroke="#A62626" stroke-width="2.4" stroke-dasharray="2,2"/>
+<rect x="545" y="62" width="128" height="78" rx="5" fill="#FAFBFD" stroke="#CBD5E1"/>
+<line x1="553" y1="80" x2="569" y2="80" stroke="#162A45" stroke-width="2.2" />
+<text x="574" y="83" class="t-ax">정규 (S=0, K=0)</text>
+<line x1="553" y1="102" x2="569" y2="102" stroke="#0E6B6E" stroke-width="2.2" stroke-dasharray="6,3"/>
+<text x="574" y="105" class="t-ax">중간 첨도 (S=0, K=2)</text>
+<line x1="553" y1="124" x2="569" y2="124" stroke="#A62626" stroke-width="2.2" stroke-dasharray="2,2"/>
+<text x="574" y="127" class="t-ax">왜곡 사례 (S=−1.5, K=6)</text>
+<line x1="60" y1="48" x2="60" y2="214" stroke="#162A45" stroke-width="1.2"/>
+<line x1="60" y1="214" x2="535" y2="214" stroke="#162A45" stroke-width="1.2"/>
+<text x="297.5" y="248" text-anchor="middle" class="t-lbl">신뢰수준 α</text>
+</svg>
+<figcaption>신뢰수준(α)별 정규 vs Student-t(ν=5, 7) 분위수 및 Cornish-Fisher 단조성 붕괴</figcaption>
+</figure>
+<figure>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 260" width="680" height="260" role="img" aria-label="그림 5.3 스트레스 근사 오차 비교">
+  <title>그림 5.3 스트레스 근사 오차 비교</title>
+  <desc>그림 5.3 스트레스 근사 오차 비교</desc>
+  <defs>
+    <pattern id="hatchTeal" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#0E6B6E" stroke-width="1.4" stroke-opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchAmber" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B56A1C" stroke-width="1.4" stroke-opacity="0.5"/>
+    </pattern>
+    <pattern id="hatchRed" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#A62626" stroke-width="1.5" stroke-opacity="0.45"/>
+    </pattern>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13.5px; font-weight:700; fill:#162A45; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:10px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:9.3px; font-weight:700; fill:#162A45; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:10px; font-weight:600; fill:#162A45; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.8px; font-weight:700; fill:#FFFFFF !important; }
+      .halo { paint-order:stroke fill; stroke:#FFFFFF; stroke-width:3px; stroke-linejoin:round; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="680" height="260" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="74" y="22" class="t-title">그림 5.3 · 복합 스트레스 충격에서 선형·이차·전체 재평가 P&amp;L 비교</text>
+<text x="74" y="37" class="t-sub">좌표 (YTM bp, 주식 log %, vol pt) · 단위: 원 (이익 +, 손실 −) · 큰 충격에서 선형 근사 오차 확대</text>
+<line x1="74" y1="193.5" x2="652" y2="193.5" stroke="#DCE4EC" stroke-width="1"/>
+<text x="66" y="196.5" text-anchor="end" class="t-ax">-600만</text>
+<line x1="74" y1="164.4" x2="652" y2="164.4" stroke="#DCE4EC" stroke-width="1"/>
+<text x="66" y="167.4" text-anchor="end" class="t-ax">-400만</text>
+<line x1="74" y1="135.3" x2="652" y2="135.3" stroke="#DCE4EC" stroke-width="1"/>
+<text x="66" y="138.3" text-anchor="end" class="t-ax">-200만</text>
+<line x1="74" y1="106.2" x2="652" y2="106.2" stroke="#162A45" stroke-width="1.3"/>
+<text x="66" y="109.2" text-anchor="end" class="t-ax">0만</text>
+<line x1="74" y1="77.1" x2="652" y2="77.1" stroke="#DCE4EC" stroke-width="1"/>
+<text x="66" y="80.1" text-anchor="end" class="t-ax">200만</text>
+<line x1="74" y1="48.0" x2="652" y2="48.0" stroke="#DCE4EC" stroke-width="1"/>
+<text x="66" y="51.0" text-anchor="end" class="t-ax">400만</text>
+<rect x="110.3" y="106.2" width="36" height="90.9" rx="2" fill="#A62626"/>
+<text x="128.3" y="208.1" text-anchor="middle" class="t-val halo">-625만</text>
+<rect x="152.3" y="106.2" width="36" height="87.6" rx="2" fill="#B56A1C"/>
+<text x="170.3" y="204.7" text-anchor="middle" class="t-val halo">-602만</text>
+<rect x="194.3" y="106.2" width="36" height="87.7" rx="2" fill="#0E6B6E"/>
+<text x="212.3" y="204.9" text-anchor="middle" class="t-val halo">-603만</text>
+<text x="170.3" y="226" text-anchor="middle" class="t-lbl">[100, −10, 5]</text>
+<rect x="303.0" y="60.8" width="36" height="45.4" rx="2" fill="#A62626"/>
+<text x="321.0" y="56.8" text-anchor="middle" class="t-val halo">312만</text>
+<rect x="345.0" y="59.9" width="36" height="46.3" rx="2" fill="#B56A1C"/>
+<text x="363.0" y="55.9" text-anchor="middle" class="t-val halo">318만</text>
+<rect x="387.0" y="59.9" width="36" height="46.3" rx="2" fill="#0E6B6E"/>
+<text x="405.0" y="55.9" text-anchor="middle" class="t-val halo">318만</text>
+<text x="363.0" y="226" text-anchor="middle" class="t-lbl">[−50, 5, −3]</text>
+<rect x="495.7" y="106.2" width="36" height="59.3" rx="2" fill="#A62626"/>
+<text x="513.7" y="176.5" text-anchor="middle" class="t-val halo">-408만</text>
+<rect x="537.7" y="106.2" width="36" height="52.8" rx="2" fill="#B56A1C"/>
+<text x="555.7" y="170.0" text-anchor="middle" class="t-val halo">-363만</text>
+<rect x="579.7" y="106.2" width="36" height="53.4" rx="2" fill="#0E6B6E"/>
+<text x="597.7" y="170.6" text-anchor="middle" class="t-val halo">-367만</text>
+<text x="555.7" y="226" text-anchor="middle" class="t-lbl">[0, −20, 10]</text>
+<rect x="86" y="238" width="11" height="11" rx="2" fill="#A62626"/><text x="102" y="247" class="t-ax">선형 P&amp;L</text>
+<rect x="192" y="238" width="11" height="11" rx="2" fill="#B56A1C"/><text x="208" y="247" class="t-ax">이차(Delta-Gamma)</text>
+<rect x="342" y="238" width="11" height="11" rx="2" fill="#0E6B6E"/><text x="358" y="247" class="t-ax">전체 재평가 P&amp;L</text>
+</svg>
+<figcaption>충격 크기별 선형·이차·전체 재평가 손익 오차(교육 참고자료 복합 스트레스)</figcaption>
+</figure>
+<h2><span class="sec-num">5.4</span>실무 적용, 모형 위험과 전산 통제</h2>
+<ul><li><strong>장점</strong>: 거래 수가 수십만 건인 대형 북에서도 밀리초 단위로 산출 가능하며, 제9장의 Euler 위험기여도가 닫힌식으로 즉시 나온다.</li><li><strong>모형 위험과 한계</strong>: 정규성 가정은 시장 급변의 두꺼운 꼬리(Fat Tail)를 과소평가하며, 장벽(Barrier) 옵션·조기 행사·디지털 payoff·신용 부도 등 <strong>불연속·비매끄러운 계약</strong>에서는 국소 Hessian이 실제 위험을 전혀 대변하지 못한다. 반드시 충격 크기별 전체 재평가 비교와 Taylor 잔차 보고를 병행해야 한다.</li></ul>
+<h3>금융 IT 실전 장애 진단표</h3>
+<table class="compact-table">
+  <thead><tr><th>장애 유형</th><th>잘못된 구현 패턴</th><th>발생 영향</th><th>통제 기준</th></tr></thead>
+  <tbody>
+    <tr><td>Gamma 부호/½ 오류</td><td><code>L = −gᵀx − xᵀHx</code> (½ 누락)</td><td>2차 볼록성 효과 2배 과대</td><td><code>−½ xᵀHx</code> 계수 고정</td></tr>
+    <tr><td>교차항(Vanna) 누락</td><td>대각 Hessian만 사용</td><td>주식·변동성 동시충격 왜곡</td><td>전체 대칭 Hessian 사용</td></tr>
+    <tr><td>Student-t <code>ν ≤ 2</code> 허용</td><td>분산 보정에 음수/0 제곱근</td><td><code>NaN</code> 또는 무한 분산</td><td><code>ν &gt; 2</code> 정의역 엄격 차단</td></tr>
+    <tr><td>Cornish–Fisher 맹신</td><td>높은 첨도에서 <code>z_CF</code> 그대로 사용</td><td>신뢰수준 높일수록 VaR 감소!</td><td><code>dz_CF/dz &gt; 0</code> 단조성 검사</td></tr>
+    <tr><td><code>μ ≠ 0</code> 무시</td><td>이차식에 <code>μ = 0</code> 공식 대입</td><td>기대손실·분산 편향</td><td><code>x = μ + ε</code> 재전개</td></tr>
+  </tbody>
+</table>
+<h2><span class="sec-num">5.5</span>연습문제 및 해설</h2>
+<p><strong>문제 1 (기본 계산)</strong> — 1일 선형 손실 표준편차 <code>s = 393,682.42원</code>, 평균 <code>m = 0</code>일 때 <code>97.5%</code>와 <code>99%</code> Delta-Normal VaR를 구하라(<code>z_0.975=1.959964, z_0.99=2.326348</code>).</p>
+<ul><li><strong>해설</strong>: <code>VaR_97.5% = 1.959964 × 393,682.42 = 771,603.37원</code>. <code>VaR_99% = 2.326348 × 393,682.42 = 915,842.26원</code>.</li></ul>
+<p><strong>문제 2 (정의역)</strong> — Student-t 자유도 <code>ν = 2</code>일 때 정규분포와 동일한 분산으로 맞추는 보정계수 <code>√((ν−2)/ν)</code>가 왜 실패하는가?</p>
+<ul><li><strong>해설</strong>: 자유도 <code>ν = 2</code>인 t 분포는 <strong>분산이 무한대</strong>로 유한하지 않으므로 <code>√((2−2)/2) = 0</code>으로 모든 충격을 0으로 지우는 오류가 발생한다. 분산 일치 보정은 반드시 <code>ν &gt; 2</code>에서만 정의된다.</li></ul>
+<p><strong>문제 3 (이차 근사)</strong> — 정규 중심 충격에서 <code>E[L] = −½ tr(HΣ)</code>가 음수(<code>−2,045.89원</code>)가 되는 경제적 의미는?</p>
+<ul><li><strong>해설</strong>: 채권 볼록성(<code>H_11 &gt; 0</code>)과 옵션 매수 감마(<code>H_22 &gt; 0</code>) 덕분에 가격이 오를 때 이익은 더 커지고 내릴 때 손실은 더 작아져, 시장 변동성 자체가 기대손실을 줄여 주는 볼록성 효과(Gamma/Convexity carry)다.</li></ul>
+<div class="summary-box"><h3></h3><ul><li><strong>제5장 요약</strong>: 모수적 VaR는 빠르고 분산 분해·Euler 배분이 명쾌하지만 <strong>정규성·국소 테일러 근사·iid 보유기간 환산</strong> 가정을 요구한다. 제6장에서는 분포 가정을 최소화한 역사적 시뮬레이션(HS)과 시간가변 변동성을 반영한 FHS를 학습한다.</li></ul></div>
+<h2><span class="sec-num">5.6</span>원천 및 검증 경계</h2>
+<ul><li><strong>주 원천</strong>: <code>교육 참고자료-deep/M05-parametric-var.md</code> (<code>v1.0-deep</code>, <code>dedc9e5f...</code>).</li><li><strong>연계</strong>: <code>교육 참고자료 M08</code>(정규 ES), <code>M09</code>(Euler 배분), <code>M11</code>(MC 비교).</li></ul>
+</body>
+</html>

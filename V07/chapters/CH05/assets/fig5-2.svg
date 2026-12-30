@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 255" width="760" height="255" role="img" aria-label="EE 대 PFE 미래 노출">
+  <title>EE 대 PFE 미래 노출</title>
+  <desc>EE 대 PFE 미래 노출</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111D2E"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4E89"/>
+    </marker>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13px; font-weight:700; fill:#111D2E; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:8.8px; font-weight:700; fill:#111D2E; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; font-weight:600; fill:#111D2E; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.1px; font-weight:700; fill:#FFFFFF !important; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="760" height="255" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="22" y="25" class="t-title">그림 5.2 · 미래 노출 시나리오 [0, 2, 4, 8, 16] 백만원의 EE vs 80% PFE</text><text x="22" y="40" class="t-sub">동일 확률 20% · 내부 분위수 PFE는 규제 SA-CCR PFE(add-on 기반)와 완전히 다른 개념</text><line x1="20" y1="48" x2="740" y2="48" stroke="#DCE4EC" stroke-width="1"/><rect x="68" y="203.0" width="54" height="3.0" fill="#1D4E89" rx="2"/><text x="95" y="197.0" text-anchor="middle" class="t-val">0</text><text x="95" y="220" text-anchor="middle" class="t-ax">S1</text><rect x="160" y="190.7" width="54" height="15.3" fill="#1D4E89" rx="2"/><text x="187" y="184.7" text-anchor="middle" class="t-val">2</text><text x="187" y="220" text-anchor="middle" class="t-ax">S2</text><rect x="252" y="175.4" width="54" height="30.6" fill="#1D4E89" rx="2"/><text x="279" y="169.4" text-anchor="middle" class="t-val">4</text><text x="279" y="220" text-anchor="middle" class="t-ax">S3</text><rect x="344" y="144.8" width="54" height="61.2" fill="#B45309" rx="2"/><text x="371" y="138.8" text-anchor="middle" class="t-val">8</text><text x="371" y="220" text-anchor="middle" class="t-ax">S4</text><rect x="436" y="83.6" width="54" height="122.4" fill="#B91C1C" rx="2"/><text x="463" y="77.6" text-anchor="middle" class="t-val">16</text><text x="463" y="220" text-anchor="middle" class="t-ax">S5</text><rect x="540" y="74" width="194" height="128" rx="6" fill="#F8FAFC" stroke="#111D2E" stroke-width="1.2"/><text x="637" y="96" text-anchor="middle" class="t-lbl">내부 노출 요약</text><text x="556" y="122" class="t-val">EE  = 6.0백만원</text><text x="556" y="144" class="t-val">PFE = 8.0 (80%)</text><text x="556" y="168" class="t-ax">단일 시점 EE ≠ EPE</text><text x="556" y="186" class="t-ax">(기간 가중 평균)</text><text x="22" y="245" class="t-ax">출처: v07_data.py (S04) · SA-CCR(CRE52) 및 CVA 자본규제(MAR50)는 평가 CVA와 별도 체계</text>
+</svg>

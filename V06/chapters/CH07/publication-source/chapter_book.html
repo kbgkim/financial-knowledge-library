@@ -1,0 +1,888 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>CH07 P&amp;L Explain (P&amp;L Explain and Regulatory PLA) — 금융 전문 교재</title>
+  <style>
+/* Editorial Design System v0.2 — Financial Professional Textbook (Financial Knowledge Library) */
+@page {
+  size: A4;
+  margin: 21mm 19mm 21mm 19mm;
+  @top-left {
+    content: "V01 금융상품 평가의 기초";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8pt;
+    color: #5A6B7B;
+    border-bottom: 0.5pt solid #CBD6E2;
+    padding-bottom: 4pt;
+    margin-bottom: 8pt;
+    vertical-align: bottom;
+  }
+  @top-right {
+    content: "제1장 · 금융의 시간가치 (Time Value of Money)";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8pt;
+    color: #5A6B7B;
+    border-bottom: 0.5pt solid #CBD6E2;
+    padding-bottom: 4pt;
+    margin-bottom: 8pt;
+    vertical-align: bottom;
+  }
+  @bottom-left {
+    content: "V01 CH01 주 제작 기준선 v0.2 (내부 검토용)";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 7.8pt;
+    color: #708090;
+    border-top: 0.5pt solid #DCE4EC;
+    padding-top: 5pt;
+    vertical-align: top;
+  }
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8.6pt;
+    font-weight: 700;
+    color: #162A45;
+    border-top: 0.5pt solid #DCE4EC;
+    padding-top: 5pt;
+    vertical-align: top;
+  }
+}
+
+@page :first {
+  margin: 17mm 19mm 19mm 19mm;
+  @top-left { content: none; border: none; }
+  @top-right { content: none; border: none; }
+  @bottom-left {
+    content: "Financial Knowledge Library · 교재 시리즈 금융상품 평가 및 리스크 지식 체계";
+    font-size: 7.8pt; color: #708090; border-top: 0.5pt solid #DCE4EC; padding-top: 5pt;
+  }
+  @bottom-right {
+    content: "1 / " counter(pages);
+    font-size: 8.6pt; font-weight: 700; color: #162A45; border-top: 0.5pt solid #DCE4EC; padding-top: 5pt;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  color: #182532;
+  background: #FFFFFF;
+  font-family: "Noto Serif KR", "Batang", serif;
+  font-size: 10.3pt;
+  line-height: 1.72;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ==================== CHAPTER OPENER ==================== */
+.chapter-opener {
+  page-break-after: always;
+}
+
+.series-bar {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 8.2pt;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  color: #0E6B6E;
+  text-transform: uppercase;
+  border-bottom: 1.5pt solid #162A45;
+  padding-bottom: 4pt;
+  margin-bottom: 10pt;
+  display: flex;
+  justify-content: space-between;
+}
+
+.opener-hero {
+  background: linear-gradient(135deg, #162A45 0%, #23436B 100%);
+  color: #FFFFFF;
+  padding: 17pt 21pt 15pt 21pt;
+  border-radius: 6pt;
+  margin-bottom: 11pt;
+}
+
+.opener-num {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 10.5pt;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #9ED8D6;
+  margin-bottom: 4pt;
+}
+
+.opener-title {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 24pt;
+  font-weight: 800;
+  line-height: 1.18;
+  margin: 0 0 4pt 0;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+
+.opener-en {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 11.5pt;
+  font-weight: 400;
+  color: #D2E1EE;
+  margin: 0 0 10pt 0;
+}
+
+.opener-meta {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.2pt;
+  color: #C7D8E8;
+  border-top: 0.6pt solid rgba(255,255,255,0.25);
+  padding-top: 7pt;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5pt;
+}
+
+.key-question {
+  background: #F4F7FA;
+  border-left: 3.5pt solid #0E6B6E;
+  padding: 9pt 13pt;
+  margin-bottom: 9.5pt;
+  border-radius: 0 4pt 4pt 0;
+}
+
+.key-question .kq-label {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  letter-spacing: 0.06em;
+  margin-bottom: 2.5pt;
+}
+
+.key-question p {
+  margin: 0;
+  font-size: 9.8pt;
+  font-weight: 600;
+  color: #162A45;
+  line-height: 1.54;
+  text-align: left;
+}
+
+.reader-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9pt;
+  margin-bottom: 9.5pt;
+}
+
+.reader-card {
+  border: 0.7pt solid #D4DEE8;
+  border-radius: 4pt;
+  padding: 7.5pt 10pt;
+  background: #FAFBFD;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.3pt;
+  line-height: 1.48;
+}
+
+.reader-card h4 {
+  margin: 0 0 3pt 0;
+  font-size: 8.7pt;
+  color: #162A45;
+  font-weight: 700;
+}
+
+.objectives-box {
+  border: 0.8pt solid #C8D6E3;
+  border-top: 2.5pt solid #162A45;
+  border-radius: 0 0 4pt 4pt;
+  padding: 8.5pt 12pt 8pt 12pt;
+  margin-bottom: 9.5pt;
+}
+
+.objectives-box h3 {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.6pt;
+  font-weight: 700;
+  color: #162A45;
+  margin: 0 0 5.5pt 0;
+}
+
+.objectives-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5pt 12pt;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.1pt;
+  line-height: 1.42;
+}
+
+.objectives-grid li {
+  padding-left: 15pt;
+  position: relative;
+}
+
+.objectives-grid li .obj-n {
+  position: absolute;
+  left: 0;
+  top: 0.5pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 7.8pt;
+}
+
+.toc-strip {
+  background: #F8FAFC;
+  border: 0.6pt solid #DCE4EC;
+  border-radius: 4pt;
+  padding: 7.5pt 10pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 7.9pt;
+  color: #3A5A78;
+  break-inside: avoid;
+}
+
+.toc-strip strong {
+  color: #162A45;
+  display: block;
+  margin-bottom: 3.5pt;
+  font-size: 8.3pt;
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2pt 9pt;
+}
+
+/* ==================== HEADINGS & BODY ==================== */
+h2 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 14.5pt;
+  font-weight: 800;
+  color: #162A45;
+  margin: 18pt 0 8.5pt 0;
+  padding-bottom: 4pt;
+  border-bottom: 1.5pt solid #162A45;
+  break-after: avoid;
+  page-break-after: avoid;
+  letter-spacing: -0.015em;
+}
+
+h2 .sec-num {
+  color: #0E6B6E;
+  margin-right: 5pt;
+}
+
+h3 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 11.3pt;
+  font-weight: 700;
+  color: #1E3A5F;
+  margin: 12pt 0 5pt 0;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+h4 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 10.2pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  margin: 9pt 0 4pt 0;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+p {
+  margin: 0 0 7pt 0;
+  orphans: 3;
+  widows: 3;
+  text-align: justify;
+}
+
+ul, ol {
+  margin: 3.5pt 0 8pt 0;
+  padding-left: 16pt;
+}
+
+li {
+  margin-bottom: 3.5pt;
+  orphans: 2;
+  widows: 2;
+}
+
+code {
+  font-family: "DejaVu Sans Mono", Consolas, monospace;
+  font-size: 8.8pt;
+  background: #F0F4F8;
+  color: #162A45;
+  padding: 0.8pt 3.2pt;
+  border-radius: 2.5pt;
+}
+
+/* ==================== EQUATIONS ==================== */
+.eq-group {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.eq-block {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #F6F9FC;
+  border: 0.7pt solid #D4E0EA;
+  border-left: 3pt solid #162A45;
+  border-radius: 0 4pt 4pt 0;
+  padding: 8.5pt 14pt;
+  margin: 8pt 0 9pt 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.eq-content {
+  flex: 1;
+  text-align: center;
+  font-size: 11.6pt;
+  color: #112233;
+}
+
+.eq-content math {
+  font-size: 12pt;
+}
+
+.eq-num {
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 8.8pt;
+  color: #5A6B7B;
+  margin-left: 12pt;
+  white-space: nowrap;
+}
+
+.eq-notes {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.8pt;
+  color: #36495B;
+  margin: -4pt 0 9pt 0;
+  padding: 5.5pt 10pt;
+  background: #FAFBFD;
+  border-left: 2.2pt solid #CBD6E2;
+  line-height: 1.56;
+  break-inside: avoid;
+}
+
+/* ==================== CALLOUTS & EXAMPLES ==================== */
+.callout {
+  border-radius: 4pt;
+  padding: 9pt 12pt;
+  margin: 9.5pt 0;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.1pt;
+  line-height: 1.62;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.callout p { text-align: left; margin-bottom: 4.5pt; }
+.callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+.callout ul { margin: 4pt 0; padding-left: 15pt; }
+
+.callout-title {
+  font-weight: 700;
+  font-size: 9.4pt;
+  margin-bottom: 4pt;
+  display: block;
+}
+
+.callout.core {
+  background: #EDF6F6;
+  border: 0.7pt solid #B5D9D9;
+  border-left: 3.2pt solid #0E6B6E;
+}
+.callout.core .callout-title { color: #0B5558; }
+
+.callout.warn {
+  background: #FDF5EC;
+  border: 0.7pt solid #E7C7A3;
+  border-left: 3.2pt solid #B56A1C;
+}
+.callout.warn .callout-title { color: #8F4F0F; }
+
+.callout.pro {
+  background: #F3F5F9;
+  border: 0.7pt solid #C5D2E0;
+  border-left: 3.2pt solid #162A45;
+}
+.callout.pro .callout-title { color: #162A45; }
+
+.example-box {
+  border: 0.8pt solid #B8D4D5;
+  border-radius: 5pt;
+  margin: 10pt 0;
+  overflow: hidden;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.1pt;
+  line-height: 1.62;
+}
+
+.example-header {
+  background: #0E6B6E;
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 9.5pt;
+  padding: 6pt 12pt;
+}
+
+.example-body {
+  padding: 9pt 12pt;
+  background: #F9FCFC;
+}
+
+.example-body p {
+  text-align: left;
+  margin-bottom: 5pt;
+}
+.example-body p:last-child { margin-bottom: 0; }
+
+/* ==================== TABLES (Natural Flow, Larger Text) ==================== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8.5pt 0 10pt 0;
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 8.8pt;
+  line-height: 1.48;
+  font-variant-numeric: tabular-nums;
+}
+
+thead {
+  display: table-header-group;
+}
+
+tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+table.compact-table {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+th {
+  background: #162A45;
+  color: #FFFFFF;
+  font-weight: 600;
+  padding: 5.5pt 7pt;
+  text-align: left;
+  border: 0.5pt solid #162A45;
+}
+
+th code {
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+}
+
+th.num, td.num {
+  text-align: right;
+  font-family: "DejaVu Sans Mono", "Noto Sans KR", monospace;
+  font-size: 8.4pt;
+}
+
+td {
+  padding: 5pt 7pt;
+  border-bottom: 0.5pt solid #D4DEE8;
+  vertical-align: top;
+}
+
+tbody tr:nth-child(even) {
+  background: #F7F9FB;
+}
+
+tr.total-row td {
+  background: #EBF2F7;
+  font-weight: 700;
+  border-top: 1pt solid #162A45;
+  border-bottom: 1.2pt solid #162A45;
+}
+
+tr.highlight-row td {
+  background: #EDF6F6;
+  font-weight: 600;
+}
+
+.table-note {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.2pt;
+  color: #506273;
+  margin: -6pt 0 9.5pt 0;
+  line-height: 1.48;
+  text-align: left;
+}
+
+/* ==================== FIGURES ==================== */
+figure {
+  margin: 10pt 0 11pt 0;
+  padding: 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  text-align: center;
+}
+
+figure svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+figcaption {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.4pt;
+  color: #46596C;
+  margin-top: 5pt;
+  text-align: left;
+  line-height: 1.48;
+}
+
+figcaption strong {
+  color: #162A45;
+}
+
+/* ==================== EXERCISES & SUMMARY ==================== */
+.exercise-item {
+  border-left: 2.3pt solid #3A5A78;
+  padding: 3.5pt 0 3.5pt 10pt;
+  margin-bottom: 7pt;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  font-size: 9.7pt;
+  line-height: 1.62;
+}
+
+.ex-badge {
+  display: inline-block;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 7.8pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  background: #E9F4F4;
+  border: 0.5pt solid #B5D9D9;
+  border-radius: 3pt;
+  padding: 0.5pt 5pt;
+  margin-right: 5pt;
+}
+
+.solution-item {
+  background: #F8FAFC;
+  border: 0.6pt solid #DCE4EC;
+  border-radius: 4pt;
+  padding: 6.5pt 10pt;
+  margin-bottom: 6pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.9pt;
+  line-height: 1.56;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.solution-item strong { color: #162A45; }
+
+.summary-box {
+  background: #162A45;
+  color: #FFFFFF;
+  border-radius: 5pt;
+  padding: 13pt 15pt;
+  margin: 11pt 0;
+  break-inside: avoid;
+}
+
+.summary-box h3 {
+  color: #9ED8D6;
+  margin: 0 0 7pt 0;
+  font-size: 10.8pt;
+}
+
+.summary-box ul {
+  margin: 0;
+  padding-left: 15pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9pt;
+  line-height: 1.62;
+  color: #EEF4F9;
+}
+
+.summary-box li strong { color: #FFFFFF; }
+.summary-box code { background: rgba(255, 255, 255, 0.16); color: #FFFFFF; }
+
+
+@page {
+  @top-left { content: "V06 금융기관의 자본·위험·손익"; }
+  @top-right { content: "제7장 · P&L Explain (P&L Explain and Regulatory PLA)"; }
+  @bottom-left { content: "V06 CH07 판본 v0.2.1 · 내부 검토용"; }
+}
+@page :first {
+  @bottom-left { content: "Financial Knowledge Library · V06 금융기관의 자본·위험·손익 · 교육용 공개판"; }
+}
+.eq-box math { font-size: 9.7pt; }
+mtable mtd { padding: 1.5pt 5pt; text-align: center; }
+th code, .summary-box code { color: #E2F1F1 !important; background: rgba(255,255,255,0.16) !important; }
+.svg-wrap svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+.eq-box { overflow-x: visible; }
+table { table-layout: auto; word-break: normal; }
+td { word-break: keep-all; }
+@media print { table { break-inside: avoid; } }
+td.num { text-align: right; font-family: "DejaVu Sans Mono", Consolas, monospace; font-size: 8.2pt; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  </style>
+</head>
+<body>
+<!-- AUTO-GENERATED FROM chapter.md BY md_to_book.py — DO NOT EDIT MANUALLY -->
+<section class="chapter-opener">
+  <div class="series-bar">
+    <span>금융상품 평가와 리스크 관리 실무 시리즈 · V06</span>
+    <span>V06 금융기관의 자본·위험·손익</span>
+  </div>
+  <div class="opener-hero">
+    <div class="opener-num">CHAPTER 07</div>
+    <h1 class="opener-title">P&amp;L Explain</h1>
+    <p class="opener-en">P&amp;L Explain and Regulatory PLA</p>
+    <div class="opener-meta">
+      <span>도서: V06 금융기관의 자본·위험·손익 (Capital, Risk &amp; P&amp;L)</span>
+      <span>연계 Academy: C06-L07 (후보) · 판본 v0.2.1 · 기준일 2026-12-29</span>
+    </div>
+  </div>
+  <div class="key-question">
+    <div class="kq-label">핵심 질문 · OPENING QUESTION</div>
+    <p>Greeks 손익 설명 잔여가 0에 가깝다면 평가 모형이 정확하고 FRTB 규제 PLA 시험도 자동으로 통과할 수 있는가?</p>
+  </div>
+  <div class="reader-box">
+    <div class="reader-card">
+      <h4>주요 대상 독자</h4>
+      리스크 분석·트레이딩 데스크·밸류에이션 검증(IPV)·금융 IT 담당자
+    </div>
+    <div class="reader-card">
+      <h4>선수 지식 및 범위</h4>
+      V02(DV01·Convexity), V03(BSM·Greeks), CH06(경제손익·고정 포지션)
+    </div>
+  </div>
+  <div class="objectives-box">
+    <h3>이 장의 학습 목표 (Learning Objectives)</h3>
+    <ol class="objectives-grid">
+      <li><span class="obj-n">01</span>Taylor 기반 1·2차(교차항 포함) P&amp;L Explain의 단위·부호·<code>½</code> 계수를 정확히 적용해 잔여(Residual)를 산출한다.</li>
+      <li><span class="obj-n">02</span>순차 전체 재평가(정순 vs 역순)의 합계 일치와 교차효과 귀속 경로 의존성을 설명하고 모형 변경(<code>m₀→m₁</code>)을 분리한다.</li>
+      <li><span class="obj-n">03</span>내부 P&amp;L Explain과 FRTB 규제 PLA(<code>APL</code>·<code>HPL</code>·<code>RTPL</code>)의 목적·방법 차이를 구별하고 6단계 대사 체계를 적용한다.</li>
+    </ol>
+  </div>
+  <div class="toc-strip">
+    <strong>이 장의 구성 (Contents)</strong>
+    <div class="toc-grid">
+      <span>7.1 업무 질문: 잔여 `0`이 곧 &#x27;정확한 가격&#x27;은 아니다</span>
+      <span>7.2 Taylor 기반 P&amp;L Explain과 단위·부호 규율</span>
+      <span>7.3 V03 기준 콜옵션 7항 Explain 상세 계산</span>
+      <span>7.4 순차 전체 재평가와 경로 의존성 · 모형 변경 분리</span>
+      <span>7.5 내부 P&amp;L Explain vs FRTB 규제 PLA (`BIS MAR10`)</span>
+      <span>7.6 6단계 대사 체계 및 잔여 임계값 함정</span>
+      <span>7.7 연습문제 및 해설</span>
+    </div>
+  </div>
+</section>
+<h2><span class="sec-num">7.1</span>업무 질문: 잔여 <code>0</code>이 곧 &#x27;정확한 가격&#x27;은 아니다</h2>
+<p><strong>P&amp;L Explain(손익 설명)</strong>은 실제 평가손익이 어떤 시장요인·시간·포지션·모형 변화에서 발생했는지 분해하는 일일 통제 활동이다. 그러나 두 가지 착각을 경계해야 한다.</p>
+<ol><li><strong>잘못된 모형으로 전일과 당일을 동시에 평가</strong>해도 Explain 잔여는 <code>0</code>에 가까울 수 있다. 따라서 P&amp;L Explain은 <strong>독립 가격 검증(IPV)</strong>이나 포지션 대사를 대체하지 않는다.</li><li><strong>내부 Greeks 잔여가 작다</strong>는 사실만으로 감독상 <strong>FRTB PLA(Profit and Loss Attribution)</strong> 적격성이 보장되지는 않는다.</li></ol>
+<p>기초 포지션 <code>Q₀</code>를 먼저 고정해 시장(<code>x₀→x₁</code>)·시간(<code>t₀→t₁</code>) 효과를 설명하고, <strong>당일 신규·종료 거래</strong>와 <strong>모형 변경(<code>m₀→m₁</code>)</strong>은 별도 항목으로 격리한다.</p>
+<h2><span class="sec-num">7.2</span>Taylor 기반 P&amp;L Explain과 단위·부호 규율</h2>
+<div class="eq-group"><div class="eq-block"><div class="eq-content"><math display="block"><mrow><mo>Δ</mo><mi>V</mi><mo>≈</mo><msup><mi>g</mi><mo>⊤</mo></msup><mo>Δ</mo><mi>x</mi><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>Δ</mo><msup><mi>x</mi><mo>⊤</mo></msup><mi>H</mi><mo>Δ</mo><mi>x</mi><mo>+</mo><mo>Θ</mo><mo>Δ</mo><mi>t</mi><mo>,</mo><mspace width="1.8em"/><mi>R</mi><mo>=</mo><mo>Δ</mo><mi>V</mi><mo>−</mo><mover accent="true"><mrow><mo>Δ</mo><mi>V</mi></mrow><mo>^</mo></mover></mrow></math></div><div class="eq-num">(7.1)</div></div><div class="eq-notes"><code>g</code> 기울기, <code>H</code> 헤시안, <code>Δx</code> 가격요인 변화, <code>Θ</code> 달력시간 민감도, <code>Δt</code> 경과 연수, <code>R</code> 잔여. 그릭과 충격의 단위를 일치시키고 같은 포지션·모형을 사용한다.</div></div>
+<ul><li><strong>치명적 단위·부호 체크리스트</strong>:</li><li><strong>시간(<code>t</code> vs <code>T</code>)</strong>: <code>t</code>는 달력시간 증가(<code>+Δt</code>), 잔존만기 <code>T</code>는 감소. 달력시간 <code>Θ</code>가 연간치면 <code>+1일</code> 경과 시 <code>Θ × (1/365)</code>를 곱한다.</li><li><strong>금리(<code>DV01</code>)</strong>: 양수 손실 <code>DV01</code>로 저장했다면 <code>+1bp</code> 상승의 선형 손익은 <strong><code>−DV01</code></strong>이다(<code>g_b = −DV01</code> 규약).</li><li><strong>변동성(<code>Vega</code>)</strong>: <code>1 vol point(1%p)</code> 기준 Vega면 <code>+2%p</code> 변화에 <strong><code>2</code></strong>, <strong>소수 단위 Vega</strong>면 <strong><code>0.02</code></strong>를 곱한다(<code>100배</code> 오류 주의!).</li><li><strong>교차항(<code>½</code> 계수)</strong>: 대칭 Hessian 전체 합 <code>½ Σ_i Σ_j</code>에서 <code>(S, σ)</code> 비대각 교차항(<code>Vanna</code>)은 <code>(S, σ)</code>와 <code>(σ, S)</code> 두 번 등장해 <code>½ × 2 = 1</code>이 되므로 <strong><code>Vanna · ΔS · Δσ</code>를 한 번만</strong> 산입한다. (<code>Volga</code>는 대각항이므로 <code>½ · Volga · (Δσ)²</code>!)</li></ul>
+<h2><span class="sec-num">7.3</span>V03 기준 콜옵션 7항 Explain 상세 계산</h2>
+<p><code>TA-05</code> 기준 유럽형 콜옵션: <code>S=100</code>, <code>K=100</code>, <code>T=1년</code>, <code>r=5.0%</code>, <code>q=2.0%</code>, <code>σ=20.0%</code>(연속복리, 승수·수량 <code>1</code>, 거래 없음, BSM 고정). <strong>1일 경과(<code>Δt = 1/365년</code>)</strong>, <code>S=103</code>, <code>σ=22.0%</code>, <code>r=5.1%</code>(<code>q</code> 고정).</p>
+<ul><li>기초 가격 <code>9.227006</code> → 기말 가격 <code>11.856202</code> ⇒ <strong>전체 재평가 손익 <code>+2.629197</code></strong>.</li></ul>
+<table>
+  <thead><tr><th>항</th><th>기초 민감도 (단위)</th><th class="num">충격</th><th>계산식</th><th class="num">귀속 손익</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Delta</strong></td><td><code>0.586851</code> (가상통화/1주가)</td><td class="num"><code>+3</code></td><td><code>0.586851 × 3</code></td><td class="num"><code>+1.760553</code></td></tr>
+    <tr><td><strong>Gamma</strong></td><td><code>0.018951</code></td><td class="num"><code>+3</code></td><td><code>0.5 × 0.018951 × 3²</code></td><td class="num"><code>+0.085278</code></td></tr>
+    <tr><td><strong>Vega</strong></td><td><code>37.901158</code> (<strong>소수 단위!</strong>)</td><td class="num"><code>+0.02</code></td><td><code>37.901158 × 0.02</code></td><td class="num"><code>+0.758023</code></td></tr>
+    <tr><td><strong>Theta</strong></td><td><code>−5.089319</code> (연간)</td><td class="num"><code>+1/365</code></td><td><code>−5.089319 / 365</code></td><td class="num"><code>−0.013943</code></td></tr>
+    <tr><td><strong>Rho</strong></td><td><code>49.458109</code> (소수 단위)</td><td class="num"><code>+0.001</code></td><td><code>49.458109 × 0.001</code></td><td class="num"><code>+0.049458</code></td></tr>
+    <tr><td><strong>Vanna</strong></td><td><code>−0.094753</code> (소수 σ)</td><td class="num"><code>(+3, +0.02)</code></td><td><code>−0.094753 × 3 × 0.02</code></td><td class="num"><code>−0.005685</code></td></tr>
+    <tr><td><strong>Volga</strong></td><td><code>2.368822</code> (소수 σ²)</td><td class="num"><code>+0.02</code></td><td><code>0.5 × 2.368822 × 0.02²</code></td><td class="num"><code>+0.000474</code></td></tr>
+    <tr><td><strong>7항 설명 합계</strong></td><td>—</td><td class="num">—</td><td>—</td><td class="num"><strong><code>+2.634158</code></strong></td></tr>
+    <tr><td><strong>고차·교차 잔여</strong></td><td>—</td><td class="num">—</td><td><code>2.629197 − 2.634158</code></td><td class="num"><strong><code>−0.004961</code></strong></td></tr>
+  </tbody>
+</table>
+<p><em>주석: 개별 항은 원시 정밀도에서 계산 후 소수 6자리 표시하였다. 이 표에서는 표시 행의 합과 원시 합 2.634157553을 반올림한 값이 모두 +2.634158이다. 다른 입력에서는 표시 행 합계가 원시 합계의 반올림과 달라질 수 있으므로 대사는 원시값으로 수행한다. 만기 임박·디지털·배리어·대규모 충격에서는 국소 Taylor 오차가 급증하므로 전체 재평가 우선 정책을 적용한다.</em></p>
+<p>유효한 큰 충격 예제에서 주가를 120, 변동성을 30%, 금리를 5.5%로 올리고 1일을 경과시키면 잔여는 −1.331901이다. 전체 재평가와 국소 Taylor 근사의 차이가 커졌다는 뜻이다. Lab은 정상 계산값과 근사 경고를 각각 표시한다.</p>
+<figure>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" role="img" aria-label="기준 콜옵션 P&amp;L Explain">
+  <title>기준 콜옵션 P&amp;L Explain</title>
+  <desc>기준 콜옵션 P&amp;L Explain</desc>
+  <defs>
+    <pattern id="hatchTeal" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#0F766E" stroke-width="1.4" stroke-opacity="0.42"/>
+    </pattern>
+    <pattern id="hatchAmber" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B45309" stroke-width="1.4" stroke-opacity="0.48"/>
+    </pattern>
+    <pattern id="hatchRed" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B91C1C" stroke-width="1.5" stroke-opacity="0.42"/>
+    </pattern>
+    <pattern id="hatchNavy" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#13294B" stroke-width="1.3" stroke-opacity="0.34"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#13294B"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+    </marker>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13.2px; font-weight:700; fill:#13294B; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.6px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.1px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:8.9px; font-weight:700; fill:#13294B; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.6px; font-weight:600; fill:#13294B; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.3px; font-weight:700; fill:#FFFFFF !important; }
+      .halo { paint-order:stroke fill; stroke:#FFFFFF; stroke-width:3px; stroke-linejoin:round; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="760" height="300" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="22" y="25" class="t-title">그림 7.1 · V03 기준 콜옵션 P&amp;L Explain (7항 Taylor Greeks vs 전체 재평가)</text><text x="22" y="41" class="t-sub">S:100→103 · σ:20→22% · r:5.0→5.1% · Δt=1/365년 · 총 설명 +2.634158 vs 재평가 +2.629197 (잔여 −0.004961)</text><line x1="20" y1="49" x2="740" y2="49" stroke="#DCE4EC" stroke-width="1"/><line x1="52" y1="216.5" x2="718" y2="216.5" stroke="#13294B" stroke-width="1.2"/><rect x="67.0" y="128.8" width="44" height="87.7" fill="#0F766E" rx="2"/><text x="89.0" y="122.8" text-anchor="middle" class="t-val" style="font-size:8.0px;">+1.7606</text><text x="89.0" y="240" text-anchor="middle" class="t-ax">Delta</text><rect x="141.0" y="212.3" width="44" height="4.2" fill="#15803D" rx="2"/><text x="163.0" y="206.3" text-anchor="middle" class="t-val" style="font-size:8.0px;">+0.0853</text><text x="163.0" y="240" text-anchor="middle" class="t-ax">Gamma</text><rect x="215.0" y="178.7" width="44" height="37.8" fill="#3730A3" rx="2"/><text x="237.0" y="172.7" text-anchor="middle" class="t-val" style="font-size:8.0px;">+0.7580</text><text x="237.0" y="240" text-anchor="middle" class="t-ax">Vega</text><rect x="289.0" y="216.5" width="44" height="2.5" fill="#B91C1C" rx="2"/><text x="311.0" y="230.0" text-anchor="middle" class="t-val" style="font-size:8.0px;">-0.0139</text><text x="311.0" y="240" text-anchor="middle" class="t-ax">Theta</text><rect x="363.0" y="214.1" width="44" height="2.5" fill="#0284C7" rx="2"/><text x="385.0" y="208.1" text-anchor="middle" class="t-val" style="font-size:8.0px;">+0.0495</text><text x="385.0" y="240" text-anchor="middle" class="t-ax">Rho</text><rect x="437.0" y="216.5" width="44" height="2.5" fill="#B45309" rx="2"/><text x="459.0" y="230.0" text-anchor="middle" class="t-val" style="font-size:8.0px;">-0.0057</text><text x="459.0" y="240" text-anchor="middle" class="t-ax">Vanna</text><rect x="511.0" y="216.5" width="44" height="2.5" fill="#475569" rx="2"/><text x="533.0" y="210.5" text-anchor="middle" class="t-val" style="font-size:8.0px;">+0.0005</text><text x="533.0" y="240" text-anchor="middle" class="t-ax">Volga</text><rect x="585.0" y="85.2" width="44" height="131.3" fill="#13294B" rx="2"/><text x="607.0" y="79.2" text-anchor="middle" class="t-val" style="font-size:8.0px;">+2.6342</text><text x="607.0" y="240" text-anchor="middle" class="t-ax">7항합</text><rect x="659.0" y="85.5" width="44" height="131.0" fill="#0F766E" rx="2"/><text x="681.0" y="79.5" text-anchor="middle" class="t-val" style="font-size:8.0px;">+2.6292</text><text x="681.0" y="240" text-anchor="middle" class="t-ax">재평가</text><text x="380" y="64" text-anchor="middle" class="t-val" fill="#B91C1C">고차·교차 잔여(Residual) = -0.004961</text><text x="22" y="290" class="t-ax">출처: v06_data.py (교육 참고자료 M07 §3, 가상 가격 단위) · Vega는 소수 단위(×0.02), Theta는 달력시간 연간치(÷365)</text>
+</svg>
+<figcaption><strong>그림 7.1</strong> 기준 콜옵션 7항 Greeks P&amp;L Explain</figcaption>
+</figure>
+<h2><span class="sec-num">7.4</span>순차 전체 재평가와 경로 의존성 · 모형 변경 분리</h2>
+<p>모든 위험요인 변화를 순차 반영해 재평가하면 <strong>합계는 항상 전체 재평가(<code>+2.629197</code>)와 정확히 일치</strong>하지만, 교차효과가 뒤쪽에 변경된 요인에 배정되어 요인별 금액이 달라진다.</p>
+<table class="compact-table">
+  <thead><tr><th>순서 정책</th><th class="num">시간(<code>t</code>)</th><th class="num">주가(<code>S</code>)</th><th class="num">변동성(<code>σ</code>)</th><th class="num">금리(<code>r</code>)</th><th class="num">합계 대사</th></tr></thead>
+  <tbody>
+    <tr><td><strong>정순 (<code>t → S → σ → r</code>)</strong></td><td class="num"><code>−0.013952</code></td><td class="num"><strong><code>+1.843640</code></strong></td><td class="num"><code>+0.745950</code></td><td class="num"><code>+0.053558</code></td><td class="num"><strong><code>+2.629197 ✓</code></strong></td></tr>
+    <tr><td><strong>역순 (<code>r → σ → S → t</code>)</strong></td><td class="num"><code>−0.015194</code></td><td class="num"><strong><code>+1.837360</code></strong></td><td class="num"><code>+0.757503</code></td><td class="num"><code>+0.049528</code></td><td class="num"><strong><code>+2.629197 ✓</code></strong></td></tr>
+  </tbody>
+</table>
+<ul><li>단일 순서 결과는 “유일한 경제적 인과관계”가 아니라 <strong>고정된 순서 정책의 결과</strong>다. (모든 순열 평균인 Shapley 방식도 가능하나 요인 수 증가 시 계산량 급증.)</li><li><strong>모형 변경 분리</strong>: 당일 시장을 구모형(<code>m₀</code>)으로 평가한 값이 <code>100</code>, 신모형(<code>m₁</code>) 평가값이 <code>102</code>이면 <strong><code>모형 변경 효과 = +2</code></strong>로 분리한다. 전일 결과를 몰래 덮어써 잔여를 줄이면 재현성·감사 추적이 파괴된다.</li><li><strong>채권 커브 좌표</strong>: <code>YTM DV01</code>과 <code>Spot Bucket</code> 민감도, <code>Market Quote Jacobian</code> 민감도를 섞거나 동일 금리 충격을 두 번 계상하지 않는다.</li></ul>
+<figure>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" width="760" height="270" role="img" aria-label="순차 재평가 경로 의존성">
+  <title>순차 재평가 경로 의존성</title>
+  <desc>순차 재평가 경로 의존성</desc>
+  <defs>
+    <pattern id="hatchTeal" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#0F766E" stroke-width="1.4" stroke-opacity="0.42"/>
+    </pattern>
+    <pattern id="hatchAmber" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B45309" stroke-width="1.4" stroke-opacity="0.48"/>
+    </pattern>
+    <pattern id="hatchRed" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B91C1C" stroke-width="1.5" stroke-opacity="0.42"/>
+    </pattern>
+    <pattern id="hatchNavy" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#13294B" stroke-width="1.3" stroke-opacity="0.34"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#13294B"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+    </marker>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13.2px; font-weight:700; fill:#13294B; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.6px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.1px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:8.9px; font-weight:700; fill:#13294B; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.6px; font-weight:600; fill:#13294B; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.3px; font-weight:700; fill:#FFFFFF !important; }
+      .halo { paint-order:stroke fill; stroke:#FFFFFF; stroke-width:3px; stroke-linejoin:round; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="760" height="270" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="22" y="25" class="t-title">그림 7.2 · 순차 전체 재평가 귀속의 경로 의존성 (정순 vs 역순, 총합 +2.629197 동일)</text><text x="22" y="41" class="t-sub">위험요인을 모두 반영하면 합계는 정확히 일치하나 교차효과가 후행 요인에 귀속되어 요인별 금액이 달라짐</text><line x1="20" y1="49" x2="740" y2="49" stroke="#DCE4EC" stroke-width="1"/><rect x="128" y="188.0" width="30" height="3.0" fill="#0F766E" rx="2"/><rect x="166" y="188.0" width="30" height="3.0" fill="#B45309" rx="2"/><text x="143" y="202.0" text-anchor="middle" class="t-val" style="font-size:8.0px;">-0.0140</text><text x="181" y="202.0" text-anchor="middle" class="t-val" style="font-size:8.0px;">-0.0152</text><text x="162" y="234" text-anchor="middle" class="t-lbl">시간(t)</text><rect x="283" y="95.8" width="30" height="92.2" fill="#0F766E" rx="2"/><rect x="321" y="96.1" width="30" height="91.9" fill="#B45309" rx="2"/><text x="298" y="90.8" text-anchor="middle" class="t-val" style="font-size:8.0px;">+1.8436</text><text x="336" y="91.1" text-anchor="middle" class="t-val" style="font-size:8.0px;">+1.8374</text><text x="317" y="234" text-anchor="middle" class="t-lbl">주가(S)</text><rect x="438" y="150.7" width="30" height="37.3" fill="#0F766E" rx="2"/><rect x="476" y="150.1" width="30" height="37.9" fill="#B45309" rx="2"/><text x="453" y="145.7" text-anchor="middle" class="t-val" style="font-size:8.0px;">+0.7460</text><text x="491" y="145.1" text-anchor="middle" class="t-val" style="font-size:8.0px;">+0.7575</text><text x="472" y="234" text-anchor="middle" class="t-lbl">변동성(σ)</text><rect x="593" y="185.0" width="30" height="3.0" fill="#0F766E" rx="2"/><rect x="631" y="185.0" width="30" height="3.0" fill="#B45309" rx="2"/><text x="608" y="180.0" text-anchor="middle" class="t-val" style="font-size:8.0px;">+0.0536</text><text x="646" y="180.0" text-anchor="middle" class="t-val" style="font-size:8.0px;">+0.0495</text><text x="627" y="234" text-anchor="middle" class="t-lbl">금리(r)</text><line x1="84" y1="188" x2="704" y2="188" stroke="#13294B" stroke-width="1.2"/><rect x="90" y="57" width="11" height="9" fill="#0F766E"/><text x="106" y="65" class="t-ax">정순 (t → S → σ → r)</text><rect x="260" y="57" width="11" height="9" fill="#B45309"/><text x="276" y="65" class="t-ax">역순 (r → σ → S → t)</text><text x="22" y="260" class="t-ax">출처: v06_data.py (교육 참고자료 M07 §4) · 정순 합 = 2.629197 · 역순 합 = 2.629197 (단일 순서로 인과관계 유일 결정 불가)</text>
+</svg>
+<figcaption><strong>그림 7.2</strong> 순차 재평가 경로 의존성</figcaption>
+</figure>
+<h2><span class="sec-num">7.5</span>내부 P&amp;L Explain vs FRTB 규제 PLA (<code>BIS MAR10</code>)</h2>
+<table class="compact-table">
+  <thead><tr><th>비교 항목</th><th>내부 P&amp;L Explain</th><th>FRTB 규제 PLA (<code>MAR10/32</code> · V05 CH13 연계)</th></tr></thead>
+  <tbody>
+    <tr><td><strong>목적</strong></td><td>일일 손익 원인 파악 · 데이터/모델 오류 조기 탐지</td><td>내부모형(IMA) 승인 Trading Desk의 위험모형 적격성 검증</td></tr>
+    <tr><td><strong>비교 대상</strong></td><td><code>Full Reval 손익</code> vs <code>Taylor Greeks 근사</code> (잔여 분석)</td><td><strong><code>HPL</code></strong>(전일 고정 포지션 가상 손익) vs <strong><code>RTPL</code></strong>(리스크 모형 손익)</td></tr>
+    <tr><td><strong>핵심 지표</strong></td><td>잔여의 절대값과 규모 대비 상대비율</td><td>Spearman 순위상관(<code>ρ_s</code>) · KS 통계량 (<code>Green/Amber/Red</code>)</td></tr>
+    <tr><td><strong>APL 구분</strong></td><td>경영 손익·수수료 조정 포함 가능</td><td><strong><code>APL</code></strong>(감독 정의 실제 손익; 일부 수수료·가치조정 제외)은 백테스트용</td></tr>
+  </tbody>
+</table>
+<p><em>주의: BIS <code>MAR10</code>의 용어와 <code>MAR32.33–36</code>의 시험 규약(2023-01-01 표시판)을 참고했다. 최신 국가별 PLA 적용 세부·국내 이행 여부는 <strong><code>NOT_VERIFIED</code></strong>다.</em></p>
+<figure>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 275" width="760" height="275" role="img" aria-label="내부 Explain vs FRTB PLA 및 대사">
+  <title>내부 Explain vs FRTB PLA 및 대사</title>
+  <desc>내부 Explain vs FRTB PLA 및 대사</desc>
+  <defs>
+    <pattern id="hatchTeal" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#0F766E" stroke-width="1.4" stroke-opacity="0.42"/>
+    </pattern>
+    <pattern id="hatchAmber" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B45309" stroke-width="1.4" stroke-opacity="0.48"/>
+    </pattern>
+    <pattern id="hatchRed" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B91C1C" stroke-width="1.5" stroke-opacity="0.42"/>
+    </pattern>
+    <pattern id="hatchNavy" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#13294B" stroke-width="1.3" stroke-opacity="0.34"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#13294B"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+    </marker>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13.2px; font-weight:700; fill:#13294B; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.6px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.1px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:8.9px; font-weight:700; fill:#13294B; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.6px; font-weight:600; fill:#13294B; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.3px; font-weight:700; fill:#FFFFFF !important; }
+      .halo { paint-order:stroke fill; stroke:#FFFFFF; stroke-width:3px; stroke-linejoin:round; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="760" height="275" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="22" y="25" class="t-title">그림 7.3 · 내부 P&amp;L Explain vs FRTB 규제 PLA(APL·HPL·RTPL) 및 6단계 대사</text><text x="22" y="41" class="t-sub">내부 Greeks 잔여가 작아도 감독상 HPL–RTPL 적격성이나 독립 가격 검증(IPV)이 자동 보장되지 않음</text><line x1="20" y1="49" x2="740" y2="49" stroke="#DCE4EC" stroke-width="1"/><rect x="24" y="64" width="344" height="92" rx="6" fill="#E6F4F4" stroke="#0F766E" stroke-width="1.4"/><text x="196.0" y="105.0" text-anchor="middle" class="t-lbl">내부 P&amp;L Explain (경영·리스크)</text><text x="196.0" y="121.0" text-anchor="middle" class="t-ax">Greeks 근사 vs 전체 재평가 잔여 분석</text><text x="196" y="138" text-anchor="middle" class="t-ax">모형 변경(m₀→m₁)·신규 거래 분리 필수</text><rect x="392" y="64" width="344" height="92" rx="6" fill="#EEF2FF" stroke="#3730A3" stroke-width="1.4"/><text x="564.0" y="105.0" text-anchor="middle" class="t-lbl">FRTB 규제 PLA (BIS MAR10)</text><text x="564.0" y="121.0" text-anchor="middle" class="t-ax">고정 포지션 HPL vs 리스크 모형 RTPL 통계 비교</text><text x="564" y="138" text-anchor="middle" class="t-ax">APL(실제·시간효과)·HPL·RTPL 목적별 구분</text><rect x="24" y="178" width="106" height="44" rx="5" fill="#F8FAFC" stroke="#13294B" stroke-width="1.2"/><text x="77" y="198" text-anchor="middle" class="t-lbl" style="font-size:8.7px;">1. 거래→포지션</text><text x="77" y="213" text-anchor="middle" class="t-ax" style="font-size:7.8px;">원천 키 대사</text><line x1="130" y1="200" x2="144" y2="200" stroke="#13294B" stroke-width="1.2" marker-end="url(#arr)"/><rect x="144" y="178" width="106" height="44" rx="5" fill="#F8FAFC" stroke="#13294B" stroke-width="1.2"/><text x="197" y="198" text-anchor="middle" class="t-lbl" style="font-size:8.7px;">2. 포지션→평가</text><text x="197" y="213" text-anchor="middle" class="t-ax" style="font-size:7.8px;">원천 키 대사</text><line x1="250" y1="200" x2="264" y2="200" stroke="#13294B" stroke-width="1.2" marker-end="url(#arr)"/><rect x="264" y="178" width="106" height="44" rx="5" fill="#F8FAFC" stroke="#13294B" stroke-width="1.2"/><text x="317" y="198" text-anchor="middle" class="t-lbl" style="font-size:8.7px;">3. 평가→손익</text><text x="317" y="213" text-anchor="middle" class="t-ax" style="font-size:7.8px;">원천 키 대사</text><line x1="370" y1="200" x2="384" y2="200" stroke="#13294B" stroke-width="1.2" marker-end="url(#arr)"/><rect x="384" y="178" width="106" height="44" rx="5" fill="#F8FAFC" stroke="#13294B" stroke-width="1.2"/><text x="437" y="198" text-anchor="middle" class="t-lbl" style="font-size:8.7px;">4. 평가→리스크</text><text x="437" y="213" text-anchor="middle" class="t-ax" style="font-size:7.8px;">원천 키 대사</text><line x1="490" y1="200" x2="504" y2="200" stroke="#13294B" stroke-width="1.2" marker-end="url(#arr)"/><rect x="504" y="178" width="106" height="44" rx="5" fill="#F8FAFC" stroke="#13294B" stroke-width="1.2"/><text x="557" y="198" text-anchor="middle" class="t-lbl" style="font-size:8.7px;">5. Explain→총손익</text><text x="557" y="213" text-anchor="middle" class="t-ax" style="font-size:7.8px;">원천 키 대사</text><line x1="610" y1="200" x2="624" y2="200" stroke="#13294B" stroke-width="1.2" marker-end="url(#arr)"/><rect x="624" y="178" width="106" height="44" rx="5" fill="#F8FAFC" stroke="#13294B" stroke-width="1.2"/><text x="677" y="198" text-anchor="middle" class="t-lbl" style="font-size:8.7px;">6. 손익→회계</text><text x="677" y="213" text-anchor="middle" class="t-ax" style="font-size:7.8px;">원천 키 대사</text><text x="22" y="265" class="t-ax">출처: 교육 참고자료 M07 §6~7 · BIS MAR10(2022-01-01 표시판 참조, 최신 국내 적용 NOT_VERIFIED) · 원인 불명 잔여 임의조정 금지</text>
+</svg>
+<figcaption><strong>그림 7.3</strong> 내부 P&amp;L Explain vs FRTB PLA 및 6단계 대사</figcaption>
+</figure>
+<h2><span class="sec-num">7.6</span>6단계 대사 체계 및 잔여 임계값 함정</h2>
+<table class="compact-table">
+  <thead><tr><th>단계</th><th>비교 키</th><th>주요 불일치 원인</th></tr></thead>
+  <tbody>
+    <tr><td>1. 거래 → 포지션</td><td><code>trade/event</code>, <code>instrument</code>, <code>book</code></td><td>취소·정정·수량·승수 누락</td></tr>
+    <tr><td>2. 포지션 → 평가</td><td><code>position</code>, <code>currency</code>, <code>snapshot</code></td><td>평가 시각·Clean/Dirty·커브 불일치</td></tr>
+    <tr><td>3. 평가 → 손익</td><td><code>opening/closing</code>, <code>CF</code></td><td>쿠폰·배당·거래대금·FX 누락</td></tr>
+    <tr><td>4. 평가 → 리스크</td><td><code>position set</code>, <code>risk factor</code>, <code>unit</code></td><td>매핑 누락·bp/%p/소수 단위 오인</td></tr>
+    <tr><td>5. Explain → 총손익</td><td><code>attribution run</code>, <code>method</code></td><td>교차항·고차효과·모형 변경·누락 CF</td></tr>
+    <tr><td>6. 손익 → 회계</td><td><code>entity</code>, <code>ledger</code>, <code>acct date</code></td><td>OCI·상각후원가·결제 시점 차이</td></tr>
+  </tbody>
+</table>
+<ul><li><strong>예시 임계값 함정</strong>: <code>|잔여| &gt; max(1,000원, 1% × |총손익|)</code> 같은 정책(공식 한도 아닌 예시)을 쓸 때, <strong>헤지 포트폴리오</strong>는 큰 Long/Short 효과가 상쇄되어 <code>총손익 ≈ 0</code>이 되므로 <code>|잔여| / |총손익|</code> 비율이 폭발하거나 불안정해진다. Desk 합계만 보지 말고 <strong>포지션별 잔여의 절댓값 합</strong>을 함께 감시한다. 원인 불명의 잔여를 “기타손익”으로 밀어 넣어 합격 처리하는 행위는 금지한다.</li></ul>
+<h3>잔여의 크기와 설명 품질을 구분하는 일별 절차</h3>
+<p>요인 귀속은 무엇이 손익을 만들었는지를 설명하는 도구다. 기초 평가점의 기울기로 일차 효과를 만들고 곡률을 통해 충격의 추가 변화를 근사한다. 대칭 헤시안의 비대각 두 항이 같으면 그 합과 전개식 앞의 절반 계수가 소거된다. Vanna에 적용하는 계수와 같은 요인에 대한 Volga 계수를 구분하는 이유다. 잔여는 전체 재평가에서 해당 근사로 설명한 값을 차감한 결과로 보관한다.</p>
+<p>급격한 충격이나 행사 경계 부근에서는 국소 민감도만으로 변화를 설명하기 어려울 수 있다. 순차 재평가를 선택하면 중간 평가 차이의 합이 전체 손익에 닫힌다. 순서를 바꿀 때 교차효과가 옮겨가므로 전일 대비 귀속 보고에서는 경로를 고정한다. 새로운 가격모형을 적용했다면 동일 당일 시장에서 두 모형의 가격 차이를 별도로 저장해 시장 움직임과 모형 변경을 구분한다.</p>
+<p>절대 잔여가 작아도 개별 포지션 오류가 상쇄됐을 수 있다. 합산 잔여와 개별 절대 잔여 합계, 미설명 거래의 상위 목록을 같이 본다. 경제손익이 거의 0인 데스크에서는 전체 손익을 분모로 한 상대비율이 불안정하므로 절대 금액과 승인된 규모 지표를 사용한다. FRTB PLA에는 내부 설명과 별도의 입력·비교 대상이 있다.</p>
+<div class="example-box"><div class="example-header">예제 7.1 · Vega 충격의 단위를 바꿔 교차 검산하기</div><div class="example-body"><p>입력. Vega는 변동성 소수 1 단위당 37.901158, 변동성은 20%에서 22%로 상승했다.</p><p>계산. 충격 +2%p를 소수 0.02로 바꾸면 Vega 기여는 +0.758023이다. 1%p당 민감도로 환산한 0.37901158에 2를 곱해도 표시 자리에서 같다.</p><p>검산과 해석. 그릭 기여의 합은 +2.634158, 전체 재평가 손익은 +2.629197이다. 잔여 −0.004961을 원인 분석에 연결하고 별도 IPV 결과를 확인한다.</p></div></div>
+<h2><span class="sec-num">7.7</span>연습문제 및 해설</h2>
+<ol><li><strong>[단위 오류]</strong> 주니어 개발자가 소수 단위 <code>Vega = 37.901158</code>에 변동성 변화 <code>+2</code>(%p)를 곱했다. Vega 손익과 Explain 잔여는 어떻게 망가지는가?</li><li><strong>[교차항]</strong> 대칭 Hessian에서 <code>Vanna · ΔS · Δσ</code>에 <code>0.5</code>를 곱해 <code>−0.002843</code>으로 넣었다. 옳은가?</li><li><strong>[PLA 구분]</strong> “내부 Delta–Gamma 잔여가 <code>0.001</code> 이하이므로 해당 Desk는 FRTB PLA Green 구간이다.” 반박하라.</li><li><strong>[헤지 잔여]</strong> Long <code>+1,000</code>과 Short <code>−1,000</code>의 합산 손익이 <code>0</code>이고 설명 잔여가 <code>+5</code>일 때,Desk 합계 비율 <code>5/0</code>이 뜨는 문제와 올바른 모니터링 기준은?</li><li><strong>[재평가 해석]</strong> 정순과 역순에서 총액이 같지만 주가 귀속이 다르다. 보고서에 어떤 규칙을 기록하는가?</li><li><strong>[모형 변경]</strong> 시장과 모형이 같은 날 바뀌었다. 모형 변화만 격리하려면 필요한 평가 조합은 무엇인가?</li></ol>
+<h3>해설</h3>
+<ol><li><code>Vega</code> 기여가 <code>0.758023</code> 대신 <strong><code>75.802315</code></strong>(<code>100배</code> 폭발!)가 되어 총 설명 <code>77.678</code>, 잔여 <code>−75.049</code>로 무너진다.</li><li><strong>틀리다.</strong> 대칭 행렬의 비대각 원소 <code>(S,σ)</code>와 <code>(σ,S)</code>가 합산되어 <code>0.5 × 2 = 1</code>이 되므로 <strong><code>−0.005685</code></strong>가 맞다.</li><li><strong>반박</strong>: 내부 Explain은 Greeks와 자체 평가 함수 간 근사 오차만 잰다. 규제 PLA는 <strong>프론트 평가(<code>HPL</code>)와 리스크 모형 평가(<code>RTPL</code>)</strong>의 <strong>250일 분포(Spearman·KS)</strong>를 비교하므로, 리스크 모형 위험요인 누락·데이터 비일치 시 내부 잔여가 0이어도 PLA Red가 날 수 있다.</li><li><code>총손익 = 0</code>에서 상대 비율은 <strong><code>UNDEFINED</code></strong>다. <strong>포지션별 절대 잔여 합계(<code>Σ|R<sub>k</sub>|</code>)</strong>와 절대 금액 허용치를 병행 모니터링해야 한다.</li><li>전체 변화가 같고 두 경로의 중간 평가가 재현되면 모두 산술적으로 유효하다. 보고서는 고정된 경로와 교차효과 배정 규칙을 기록한다.</li><li>당일 동일 시장과 포지션을 이전·신규 모형으로 평가한다. 두 값의 차이를 모형 항으로 기록하고 시장효과는 이전 모형을 고정해 계산한다.</li></ol>
+<div class="summary-box"><h3>제7장 핵심 요약 및 다음 학습 연결</h3><ul><li>Taylor Explain은 단위(<code>bp</code>/<code>%p</code>/소수/연간 <code>Θ</code>)와 교차항(<code>Vanna × 1</code>, <code>Volga × ½</code>) 규율이 핵심이며, 순차 재평가는 합계가 일치하되 경로 의존적이다.</li><li>내부 P&amp;L Explain은 독립 가격 검증(IPV)이나 규제 PLA(<code>HPL</code> vs <code>RTPL</code>)를 대체하지 못한다.</li><li><strong>다음 장 연결</strong>: 제8장 <strong>자본·위험·손익 통합 사례</strong>에서 V01~V06 전 체계를 기준일·통화·범위·Run ID 하에서 통합 대사한다.</li></ul></div>
+<div class="callout pro"><span class="callout-title">원천 및 적용 범위</span><ul><li>교육 참고자료 v1.0-detailed Part-C M07 · 손익 설명 및 결과 대사. 계산은 교육용 합성 사례를 사용한다.</li><li>현행 FRTB PLA 국내 이행 세부는 미확인(NOT_VERIFIED)이다.</li></ul></div>
+</body>
+</html>

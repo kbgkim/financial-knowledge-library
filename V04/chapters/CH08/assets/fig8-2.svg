@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 250" width="680" height="250" role="img" aria-label="그림 8.2 RU 볼록 최적화">
+  <title>그림 8.2 RU 볼록 최적화</title>
+  <desc>그림 8.2 RU 볼록 최적화</desc>
+  <defs>
+    <pattern id="hatchTeal" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#0E6B6E" stroke-width="1.4" stroke-opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchAmber" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B56A1C" stroke-width="1.4" stroke-opacity="0.5"/>
+    </pattern>
+    <pattern id="hatchRed" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#A62626" stroke-width="1.5" stroke-opacity="0.45"/>
+    </pattern>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13.5px; font-weight:700; fill:#162A45; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:10px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:9.3px; font-weight:700; fill:#162A45; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:10px; font-weight:600; fill:#162A45; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.8px; font-weight:700; fill:#FFFFFF !important; }
+      .halo { paint-order:stroke fill; stroke:#FFFFFF; stroke-width:3px; stroke-linejoin:round; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="680" height="250" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="60" y="22" class="t-title">그림 8.2 · Rockafellar–Uryasev 목적함수 J(a)의 볼록성과 최적점 (a*=0, ES=80)</text>
+<text x="60" y="37" class="t-sub">J(a) = a + E[(L−a)_+]/(1−α) · α=95%, (0: 96%, 100: 4%) · 최소값은 정확히 VaR 경계에서 달성</text>
+<line x1="60" y1="196.2" x2="650" y2="196.2" stroke="#DCE4EC"/>
+<text x="52" y="199.2" text-anchor="end" class="t-ax">80</text>
+<line x1="60" y1="165.0" x2="650" y2="165.0" stroke="#DCE4EC"/>
+<text x="52" y="168.0" text-anchor="end" class="t-ax">160</text>
+<line x1="60" y1="133.8" x2="650" y2="133.8" stroke="#DCE4EC"/>
+<text x="52" y="136.8" text-anchor="end" class="t-ax">240</text>
+<line x1="60" y1="102.6" x2="650" y2="102.6" stroke="#DCE4EC"/>
+<text x="52" y="105.6" text-anchor="end" class="t-ax">320</text>
+<line x1="60" y1="71.4" x2="650" y2="71.4" stroke="#DCE4EC"/>
+<text x="52" y="74.4" text-anchor="end" class="t-ax">400</text>
+<text x="60.0" y="220" text-anchor="middle" class="t-ax">-20</text>
+<text x="144.3" y="220" text-anchor="middle" class="t-ax">0</text>
+<text x="228.6" y="220" text-anchor="middle" class="t-ax">20</text>
+<text x="312.9" y="220" text-anchor="middle" class="t-ax">40</text>
+<text x="397.1" y="220" text-anchor="middle" class="t-ax">60</text>
+<text x="481.4" y="220" text-anchor="middle" class="t-ax">80</text>
+<text x="565.7" y="220" text-anchor="middle" class="t-ax">100</text>
+<text x="650.0" y="220" text-anchor="middle" class="t-ax">120</text>
+<polyline points="60.0,48.0 68.4,62.8 76.9,77.6 85.3,92.5 93.7,107.3 102.1,122.1 110.6,136.9 119.0,151.7 127.4,166.6 135.9,181.4 144.3,196.2 152.7,196.0 161.1,195.9 169.6,195.7 178.0,195.6 186.4,195.4 194.9,195.3 203.3,195.1 211.7,195.0 220.1,194.8 228.6,194.6 237.0,194.5 245.4,194.3 253.9,194.2 262.3,194.0 270.7,193.9 279.1,193.7 287.6,193.5 296.0,193.4 304.4,193.2 312.9,193.1 321.3,192.9 329.7,192.8 338.1,192.6 346.6,192.5 355.0,192.3 363.4,192.1 371.9,192.0 380.3,191.8 388.7,191.7 397.1,191.5 405.6,191.4 414.0,191.2 422.4,191.1 430.9,190.9 439.3,190.7 447.7,190.6 456.1,190.4 464.6,190.3 473.0,190.1 481.4,190.0 489.9,189.8 498.3,189.6 506.7,189.5 515.1,189.3 523.6,189.2 532.0,189.0 540.4,188.9 548.9,188.7 557.3,188.6 565.7,188.4 574.1,187.6 582.6,186.8 591.0,186.1 599.4,185.3 607.9,184.5 616.3,183.7 624.7,182.9 633.1,182.2 641.6,181.4 650.0,180.6" fill="none" stroke="#0E6B6E" stroke-width="2.6"/>
+<circle cx="144.3" cy="196.2" r="5.2" fill="#B56A1C" stroke="#fff" stroke-width="1.5"/>
+<text x="152.3" y="188.2" class="t-val halo" fill="#B56A1C">최소점 (VaR=0, ES=80)</text>
+<line x1="60" y1="48" x2="60" y2="204" stroke="#162A45" stroke-width="1.2"/>
+<line x1="60" y1="204" x2="650" y2="204" stroke="#162A45" stroke-width="1.2"/>
+<text x="355.0" y="238" text-anchor="middle" class="t-lbl">보조 임계값 a</text>
+</svg>

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 305" width="760" height="305">
+
+<style>
+  text { font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #0F172A; }
+  .title { font-size: 13.5px; font-weight: 700; fill: #13294B; }
+  .sub { font-size: 10.2px; fill: #64748B; }
+  .lbl { font-size: 10.5px; font-weight: 600; fill: #13294B; }
+  .sm { font-size: 9.5px; fill: #334E68; }
+  .xs { font-size: 8.6px; fill: #64748B; }
+  .mono { font-family: 'DejaVu Sans Mono', Consolas, monospace; font-size: 9.2px; fill: #13294B; }
+  .inv { fill: #FFFFFF !important; }
+  .halo { paint-order: stroke; stroke: #FFFFFF; stroke-width: 3.5px; stroke-linejoin: round; }
+</style>
+
+<rect x="0" y="0" width="760" height="305" fill="#FFFFFF" rx="4"/>
+
+    <text x="20" y="24" class="title">금융기관 금융상품 평가 참조 아키텍처 (교육용 참조 흐름 · 비공개 실시스템과 구분)</text>
+    <text x="20" y="40" class="sub">계약·포지션 데이터와 시장 스냅샷을 엄격히 분리하여 평가 엔진에 주입하고, 대사 게이트를 거쳐 손익·리스크·회계로 연계</text>
+
+    <!-- Column 1: Inputs -->
+    <rect x="20" y="56" width="205" height="94" fill="#EFF6FF" stroke="#13294B" stroke-width="1.3" rx="4"/>
+    <rect x="20" y="56" width="205" height="22" fill="#13294B" rx="4"/>
+    <text x="122" y="71" text-anchor="middle" class="xs inv" style="font-weight:700;">계약 · 포지션 데이터 (Static/Ledger)</text>
+    <text x="30" y="92" class="xs">· Instrument Master (액면·쿠폰·만기·DC)</text>
+    <text x="30" y="107" class="xs">· Position Ledger (보유수량·매매현금)</text>
+    <text x="30" y="122" class="xs">· Calendar &amp; Schedule Rules</text>
+    <text x="30" y="137" class="xs">· 거래일·결제일·평가기준일 매핑</text>
+
+    <rect x="20" y="160" width="205" height="94" fill="#F0F9FF" stroke="#0E7490" stroke-width="1.3" rx="4"/>
+    <rect x="20" y="160" width="205" height="22" fill="#0E7490" rx="4"/>
+    <text x="122" y="175" text-anchor="middle" class="xs inv" style="font-weight:700;">시장 스냅샷 데이터 (Market Data)</text>
+    <text x="30" y="196" class="xs">· 시장 호가(YTM·Par·Clean/Dirty 가격)</text>
+    <text x="30" y="211" class="xs">· 승인된 할인/전망 커브 스냅샷 ID</text>
+    <text x="30" y="226" class="xs">· 관측시각·출처·품질 플래그(S02)</text>
+    <text x="30" y="241" class="xs">· 누락/정체(Stale) 호가 차단·기록</text>
+
+    <!-- Arrows to Engine -->
+    <line x1="225" y1="103" x2="255" y2="132" stroke="#334E68" stroke-width="1.8"/>
+    <polygon points="258,135 249,133 254,127" fill="#334E68"/>
+    <line x1="225" y1="207" x2="255" y2="178" stroke="#334E68" stroke-width="1.8"/>
+    <polygon points="258,175 254,183 249,177" fill="#334E68"/>
+
+    <!-- Column 2: Valuation Engine -->
+    <rect x="260" y="56" width="232" height="198" fill="#F8FAFC" stroke="#13294B" stroke-width="1.6" rx="4"/>
+    <rect x="260" y="56" width="232" height="24" fill="#13294B" rx="4"/>
+    <text x="376" y="72" text-anchor="middle" class="sm inv" style="font-weight:700;">금융상품 평가 엔진 (Valuation Engine)</text>
+
+    <rect x="272" y="88" width="208" height="32" fill="#FFFFFF" stroke="#CBD5E1" rx="3"/>
+    <text x="376" y="102" text-anchor="middle" class="xs" style="fill:#13294B;font-weight:700;">① 지급 일정 &amp; Cash Flow Schedule 생성</text>
+    <text x="376" y="114" text-anchor="middle" class="xs">쿠폰·원금·잔액·Day Count 연분수</text>
+
+    <rect x="272" y="127" width="208" height="32" fill="#FFFFFF" stroke="#CBD5E1" rx="3"/>
+    <text x="376" y="141" text-anchor="middle" class="xs" style="fill:#0E7490;font-weight:700;">② 커브 구축·보간 &amp; 현금흐름별 DF 할인</text>
+    <text x="376" y="153" text-anchor="middle" class="xs">단일 YTM 또는 Spot 커브(부트스트랩·Log-DF)</text>
+
+    <rect x="272" y="166" width="208" height="32" fill="#FFFFFF" stroke="#CBD5E1" rx="3"/>
+    <text x="376" y="180" text-anchor="middle" class="xs" style="fill:#B45309;font-weight:700;">③ Dirty / Clean / AI 산출 &amp; YTM 역산</text>
+    <text x="376" y="192" text-anchor="middle" class="xs">내부 고정밀 유지 · 최종 표시 반올림 분리</text>
+
+    <rect x="272" y="205" width="208" height="38" fill="#F0FDF4" stroke="#15803D" rx="3"/>
+    <text x="376" y="220" text-anchor="middle" class="xs" style="fill:#15803D;font-weight:700;">④ 중간값 추적(Audit Trace) &amp; 자체 검산</text>
+    <text x="376" y="233" text-anchor="middle" class="xs">CF합·Clean+AI=Dirty·재평가 잔차 기록</text>
+
+    <!-- Arrow to Downstream -->
+    <line x1="492" y1="155" x2="520" y2="155" stroke="#334E68" stroke-width="1.8"/>
+    <polygon points="523,155 515,151 515,159" fill="#334E68"/>
+
+    <!-- Column 3: Control & Downstream -->
+    <rect x="526" y="56" width="214" height="58" fill="#FFFBEB" stroke="#B45309" stroke-width="1.3" rx="4"/>
+    <text x="536" y="73" class="lbl" style="fill:#B45309;">결과 대사 &amp; 예외 승인 (S06)</text>
+    <text x="536" y="88" class="xs">· 시장가격 vs 평가가격 차이 분석</text>
+    <text x="536" y="102" class="xs">· 절대차·건수 관리(상계 은폐 금지)</text>
+
+    <rect x="526" y="124" width="214" height="60" fill="#F5F3FF" stroke="#6D28D9" stroke-width="1.3" rx="4"/>
+    <text x="536" y="141" class="lbl" style="fill:#6D28D9;">리스크 관리 연계 (V02·V04)</text>
+    <text x="536" y="156" class="xs">· Duration · DV01 · Convexity · KRD</text>
+    <text x="536" y="170" class="xs">· VaR/ES 시나리오 재평가 입력</text>
+
+    <rect x="526" y="194" width="214" height="60" fill="#F0FDF4" stroke="#15803D" stroke-width="1.3" rx="4"/>
+    <text x="536" y="211" class="lbl" style="fill:#15803D;">손익(P&amp;L) · 회계·자본 연계 (V06)</text>
+    <text x="536" y="226" class="xs">· 시간경과(Carry) vs 금리충격 P&amp;L</text>
+    <text x="536" y="240" class="xs">· 공정가치 장부·규제 자본 보고</text>
+
+    <rect x="20" y="266" width="720" height="26" fill="#13294B" rx="4"/>
+    <text x="380" y="283" text-anchor="middle" class="sm inv">설계 원칙: 계약·시장·규약·중간 계산값·최종 결과를 분리 보존해야 오류 발생 시 원천까지 100% 역추적(Lineage)할 수 있다.</text>
+    
+</svg>

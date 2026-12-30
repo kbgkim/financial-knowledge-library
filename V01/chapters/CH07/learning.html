@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:;">
+<title>Financial Knowledge Academy · C01-L08/L09 금융상품 평가 종합 실무 (V01-CH07 v0.1)</title>
+<style>
+:root {
+  --navy: #13294B; --navy-2: #1E3A5F; --teal: #0E7490; --teal-bg: #F0F9FF;
+  --amber: #B45309; --amber-bg: #FFFBEB; --crimson: #B91C1C; --crimson-bg: #FEF2F2;
+  --green: #15803D; --green-bg: #F0FDF4; --purple: #6D28D9; --purple-bg: #F5F3FF;
+  --ink: #0F172A; --slate: #334155; --muted: #64748B; --line: #CBD5E1; --bg: #F8FAFC; --card: #FFFFFF;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Noto Sans KR', 'Malgun Gothic', -apple-system, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.65; }
+header { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%); color: #fff; padding: 26px 24px 20px; border-bottom: 4px solid var(--teal); }
+.hdr-inner { max-width: 1160px; margin: 0 auto; }
+.badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; font-size: 12px; }
+.badge { background: rgba(255,255,255,0.14); padding: 3px 10px; border-radius: 999px; font-weight: 600; }
+h1 { margin: 0 0 6px; font-size: 26px; letter-spacing: -0.3px; }
+.subtitle { margin: 0 0 14px; color: #CBD5E1; font-size: 14px; }
+.prog-wrap { display: flex; align-items: center; gap: 12px; background: rgba(0,0,0,0.22); padding: 8px 14px; border-radius: 8px; font-size: 13px; }
+.prog-bar { flex: 1; height: 8px; background: rgba(255,255,255,0.2); border-radius: 4px; overflow: hidden; }
+.prog-fill { height: 100%; background: #38BDF8; width: 0%; transition: width .3s; }
+nav.track-nav { background: var(--card); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; }
+.track-nav-inner { max-width: 1160px; margin: 0 auto; display: flex; gap: 6px; padding: 10px 24px; flex-wrap: wrap; }
+.track-btn { border: 1px solid var(--line); background: var(--card); color: var(--slate); padding: 8px 16px; border-radius: 8px; font-weight: 700; font-size: 14px; cursor: pointer; }
+.track-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+main { max-width: 1160px; margin: 22px auto 60px; padding: 0 24px; }
+.track-pane { display: none; }
+.track-pane.active { display: block; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 20px 22px; margin-bottom: 18px; box-shadow: 0 1px 2px rgba(15,23,42,0.04); }
+.card h2 { margin: 0 0 10px; font-size: 19px; color: var(--navy); border-bottom: 2px solid #E2E8F0; padding-bottom: 6px; }
+.card h3 { margin: 14px 0 8px; font-size: 15.5px; color: var(--navy-2); }
+.ctrl-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+.pill { border: 1px solid var(--line); background: #fff; color: var(--slate); padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.pill.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+.pill.err-btn.active { background: var(--crimson); border-color: var(--crimson); color: #fff; }
+.concept-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin-bottom: 14px; }
+.c-tab { text-align: left; border: 1px solid var(--line); background: var(--bg); padding: 10px 12px; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 13.5px; color: var(--navy); }
+.c-tab.active { background: var(--teal-bg); border-color: var(--teal); color: var(--teal); }
+.concept-box { background: var(--bg); border-left: 4px solid var(--teal); padding: 14px 16px; border-radius: 6px; }
+.callout { padding: 12px 14px; border-radius: 8px; font-size: 13.5px; margin: 10px 0; border-left: 4px solid var(--teal); background: var(--teal-bg); }
+.callout.warn { border-left-color: var(--amber); background: var(--amber-bg); }
+.callout.err { border-left-color: var(--crimson); background: var(--crimson-bg); }
+.callout.ok { border-left-color: var(--green); background: var(--green-bg); }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 10px; margin: 10px 0; }
+.kpi { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+.kpi .k-lbl { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+.kpi .k-val { font-size: 16.5px; font-weight: 800; color: var(--navy); font-family: 'DejaVu Sans Mono', Consolas, monospace; margin-top: 2px; }
+.field-box { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+.field-box label { display: block; font-size: 12.5px; font-weight: 700; color: var(--slate); margin-bottom: 4px; }
+.field-box input, .field-box select { width: 100%; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; font-size: 13.5px; font-family: inherit; background: #fff; }
+table { width: 100%; border-collapse: collapse; font-size: 12.8px; margin: 10px 0; }
+th { background: var(--navy); color: #fff; text-align: right; padding: 7px 9px; font-weight: 600; }
+th:first-child, td:first-child { text-align: left; }
+td { border-bottom: 1px solid #E2E8F0; padding: 6px 9px; text-align: right; font-variant-numeric: tabular-nums; }
+tr:nth-child(even) td { background: #F8FAFC; }
+.mono { font-family: 'DejaVu Sans Mono', Consolas, monospace; }
+.step-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 12px 0; }
+@media (max-width: 780px) { .step-strip { grid-template-columns: repeat(2, 1fr); } }
+.st-card { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: var(--bg); font-size: 12px; }
+.st-card .st-h { font-weight: 800; color: var(--navy); margin-bottom: 2px; }
+.st-card .st-v { font-family: 'DejaVu Sans Mono', Consolas, monospace; font-weight: 700; color: var(--teal); }
+.quiz-item { border: 1px solid var(--line); border-radius: 8px; padding: 14px; margin-bottom: 12px; background: #fff; }
+.quiz-item.correct { border-color: var(--green); background: var(--green-bg); }
+.quiz-item.wrong { border-color: var(--crimson); background: var(--crimson-bg); }
+.q-opts { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.q-opt { text-align: left; border: 1px solid var(--line); background: var(--bg); padding: 8px 12px; border-radius: 6px; cursor: pointer; font-size: 13.5px; }
+.q-opt.selected { background: var(--navy); color: #fff; border-color: var(--navy); }
+.q-fb { margin-top: 8px; font-size: 13px; padding: 8px 10px; border-radius: 6px; background: rgba(255,255,255,0.85); display: none; }
+.btn { background: var(--navy); color: #fff; border: none; padding: 9px 16px; border-radius: 7px; font-weight: 700; font-size: 13.5px; cursor: pointer; }
+.btn.outline { background: #fff; color: var(--navy); border: 1px solid var(--navy); }
+svg.chart { width: 100%; height: auto; display: block; background: #fff; border: 1px solid #E2E8F0; border-radius: 8px; }
+.gate-pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 800; }
+.gate-pass { background: var(--green-bg); color: var(--green); border: 1px solid var(--green); }
+.gate-fail { background: var(--crimson-bg); color: var(--crimson); border: 1px solid var(--crimson); }
+footer { text-align: center; font-size: 12px; color: var(--muted); padding: 18px; border-top: 1px solid var(--line); background: #fff; }
+</style>
+</head>
+<body>
+<header>
+  <div class="hdr-inner">
+    <div class="badge-row">
+      <span class="badge">Financial Knowledge Academy · C01-L08 / C01-L09</span>
+      <span class="badge">V01-CH07 v0.3 · 교재 편집 기준</span>
+      <span class="badge">통합 Financial Lab · 오프라인 독립 실행</span>
+    </div>
+    <h1>제7장. 금융상품 평가 종합 실무</h1>
+    <p class="subtitle">계약 입력부터 일정·현금흐름 생성, 단일 YTM·Spot 할인, YTM 역산, 경과이자·손익 분해, 4대 전산 오류 주입·대사까지 하나의 통합 실험실로 검증합니다.</p>
+    <div class="prog-wrap">
+      <span>학습 진행률</span>
+      <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+      <span id="progText" class="mono">0% (0/3 트랙 · 퀴즈 0/7)</span>
+    </div>
+  </div>
+</header>
+
+<nav class="track-nav" aria-label="학습 트랙 선택">
+  <div class="track-nav-inner">
+    <button class="track-btn active" data-track="core" id="btnTrackCore">1. 핵심 학습 (Core · 10단계 흐름 + 퀴즈)</button>
+    <button class="track-btn" data-track="lab" id="btnTrackLab">2. 통합 Financial Lab (E2E 평가 · 손익 분해 · 오류 주입)</button>
+    <button class="track-btn" data-track="ref" id="btnTrackRef">3. 전문 참고 (Reference · 배치·대사·후속 권 연결)</button>
+  </div>
+</nav>
+
+<main>
+  <!-- ==================== TRACK 1: CORE ==================== -->
+  <section id="track-core" class="track-pane active">
+    <div class="card">
+      <h2>V01 종합 · 교육 참고자료 기준채 10단계 End-to-End 평가 요약</h2>
+      <p>제1장~제6장의 지식을 <strong>단일 채권(액면 1억 · 연 4% · 5년 · 연 1회 · 30E/360)</strong>의 일별 평가 파이프라인으로 연결합니다. (교육용 참조 흐름이며 특정 회사의 비공개 실시스템이 아닙니다.)</p>
+      <div class="step-strip">
+        <div class="st-card"><div class="st-h">1. 계약 입력</div><div class="st-v">1억 · 4% · 5년</div><div>30E/360 · 일시상환</div></div>
+        <div class="st-card"><div class="st-h">2. 지급 일정</div><div class="st-v">5개 지급일</div><div>2028~2032-01-15</div></div>
+        <div class="st-card"><div class="st-h">3. 현금흐름</div><div class="st-v">120,000,000원</div><div>400만×4 + 1억400만</div></div>
+        <div class="st-card"><div class="st-h">4. 단일 YTM 5%</div><div class="st-v">95,670,523.33원</div><div>Case A (1/15)</div></div>
+        <div class="st-card"><div class="st-h">5. Spot 3~5%</div><div class="st-v">96,014,490.07원</div><div>B−A = +343,966.74</div></div>
+        <div class="st-card"><div class="st-h">6. YTM 역산</div><div class="st-v">4.91847887%</div><div>잔차 &lt; 1e-9원</div></div>
+        <div class="st-card"><div class="st-h">7. 4/15 경과이자</div><div class="st-v">1,000,000.00원</div><div>ACT/365F: 986,301</div></div>
+        <div class="st-card"><div class="st-h">8. Dirty / Clean</div><div class="st-v">96.84M / 95.84M</div><div>Case C (4/15)</div></div>
+        <div class="st-card"><div class="st-h">9. 손익 분해</div><div class="st-v">−814,746.84원</div><div>Carry+117.4 / Rate−198.9</div></div>
+        <div class="st-card"><div class="st-h">10. 4대 오류 대사</div><div class="st-v">4/4 게이트 PASS</div><div>데이터·규약·모형·수치</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>교재 편집 기준 통합 개념 탐색기 (L0~L3 학습 수준 × D1~D3 설명 깊이)</h2>
+      <div class="concept-tabs">
+        <button class="c-tab active" data-cid="c1">개념 1. 계약·포지션 vs 시장 스냅샷 분리</button>
+        <button class="c-tab" data-cid="c2">개념 2. 평가가 vs 시장가 괴리 및 Case A/B/C/D</button>
+        <button class="c-tab" data-cid="c3">개념 3. 시간 경과(Carry) vs 시장 금리 충격 분해</button>
+        <button class="c-tab" data-cid="c4">개념 4. 일별 배치·대사 및 4대 전산 오류 통제</button>
+      </div>
+      <div class="ctrl-row">
+        <strong style="font-size:13px;">학습 수준:</strong>
+        <button class="pill" data-lvl="L0">L0 입문</button>
+        <button class="pill active" data-lvl="L1">L1 원리</button>
+        <button class="pill" data-lvl="L2">L2 실무</button>
+        <button class="pill" data-lvl="L3">L3 전문·통제</button>
+        <strong style="font-size:13px;margin-left:12px;">설명 깊이:</strong>
+        <button class="pill" data-dep="D1">D1 핵심</button>
+        <button class="pill active" data-dep="D2">D2 원리·사례</button>
+        <button class="pill" data-dep="D3">D3 심화·감사</button>
+      </div>
+      <div class="concept-box" id="conceptOutput"></div>
+    </div>
+
+    <div class="card">
+      <h2>이해도 확인 퀴즈 (7문항 · 종합 실무 점검 및 오답 다시 풀기)</h2>
+      <div id="quizContainer"></div>
+      <div class="ctrl-row" style="margin-top:12px;">
+        <button class="btn" id="btnGradeQuiz">채점 및 해설 확인</button>
+        <button class="btn outline" id="btnRetryWrong">오답만 다시 풀기</button>
+        <button class="btn outline" id="btnResetQuiz">전체 초기화</button>
+        <span id="quizSummary" style="font-weight:700;color:var(--navy);margin-left:8px;"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TRACK 2: INTEGRATED FINANCIAL LAB ==================== -->
+  <section id="track-lab" class="track-pane">
+    <div class="card">
+      <h2>통합 Financial Lab · 계약 → 일정 → 현금흐름 → 할인 → 역산 → 손익 분해 → 오류 주입</h2>
+      <div class="ctrl-row">
+        <strong style="font-size:13px;">빠른 기준 시나리오:</strong>
+        <button class="pill active" data-preset="caseA" id="btnPresetA">Case A: 1/15 단일 YTM 5%</button>
+        <button class="pill" data-preset="caseB" id="btnPresetB">Case B: 1/15 Spot 3~5%</button>
+        <button class="pill" data-preset="caseC" id="btnPresetC">Case C: 4/15 YTM 5% (30E/360)</button>
+        <button class="pill" data-preset="caseCShock" id="btnPresetShock">손익 분해: 4/15 +50bp (YTM 5.5%)</button>
+        <button class="pill" data-preset="caseD" id="btnPresetD">Case D: 반기채 Spot Log-DF</button>
+      </div>
+
+      <div class="grid-3" style="margin-bottom:12px;">
+        <div class="field-box">
+          <label>① 계약 조건 (Instrument Master)</label>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+            <div><span style="font-size:11px;color:var(--muted);">액면(원)</span><input type="number" id="inFace" value="100000000" step="10000000"></div>
+            <div><span style="font-size:11px;color:var(--muted);">표면금리(%)</span><input type="number" id="inCpn" value="4.0" step="0.25"></div>
+            <div><span style="font-size:11px;color:var(--muted);">지급주기</span>
+              <select id="inFreq"><option value="1">연 1회 (5회)</option><option value="2">반기 2회 (10회)</option></select>
+            </div>
+            <div><span style="font-size:11px;color:var(--muted);">Day Count</span>
+              <select id="inDC"><option value="30E/360">30E/360</option><option value="ACT/365F">ACT/365F</option><option value="ACT/360">ACT/360</option></select>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-box">
+          <label>② 평가일 &amp; 할인 체계 (Market Snapshot)</label>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+            <div><span style="font-size:11px;color:var(--muted);">평가·결제일</span>
+              <select id="inValDate">
+                <option value="2027-01-15">2027-01-15 (쿠폰 직후)</option>
+                <option value="2027-04-15">2027-04-15 (90일 경과)</option>
+                <option value="2027-07-15">2027-07-15 (181실일/180)</option>
+                <option value="2027-10-15">2027-10-15 (273실일/270)</option>
+              </select>
+            </div>
+            <div><span style="font-size:11px;color:var(--muted);">할인 모형</span>
+              <select id="inModel">
+                <option value="ytm">단일 YTM (유효 연율)</option>
+                <option value="spot_logdf">Spot 3~5% (Log-DF 보간)</option>
+                <option value="spot_df">Spot 3~5% (DF 선형 보간)</option>
+                <option value="spot_lin">Spot 3~5% (Spot 선형 보간)</option>
+              </select>
+            </div>
+            <div><span style="font-size:11px;color:var(--muted);">단일 YTM (%)</span><input type="number" id="inYtm" value="5.0" step="0.1" min="-2.0" max="15.0"></div>
+            <div><span style="font-size:11px;color:var(--muted);">시장가 역산 입력(원)</span><input type="number" id="inMktPrice" value="96014490.07" step="10000"></div>
+          </div>
+        </div>
+
+        <div class="field-box" style="background:#FFFBEB;border-color:#FCD34D;">
+          <label style="color:var(--amber);">③ 의도적 오류 주입 (4대 오류 진단)</label>
+          <div class="ctrl-row" style="margin-bottom:4px;">
+            <button class="pill active" data-inject="NONE" id="injNone">정상 (오류 없음)</button>
+            <button class="pill err-btn" data-inject="E1_DATA" id="injE1">E1 데이터: 정체 날짜(1/15)</button>
+            <button class="pill err-btn" data-inject="E2_CONV" id="injE2">E2 규약: Clean→YTM 직투입</button>
+            <button class="pill err-btn" data-inject="E3_MODEL" id="injE3">E3 모형: Spot→단일5% 오적용</button>
+            <button class="pill err-btn" data-inject="E4_NUM" id="injE4">E4 수치: 중간 DF 2자리 절사</button>
+          </div>
+          <div id="injectDesc" style="font-size:12px;color:var(--slate);">오류 주입 없음: 모든 평가 및 대사 게이트가 정상 조건으로 실행됩니다.</div>
+        </div>
+      </div>
+
+      <!-- KPI Output Strip -->
+      <div class="kpi-grid">
+        <div class="kpi"><div class="k-lbl">Dirty Price (결제대금)</div><div class="k-val" id="outDirty">-</div></div>
+        <div class="kpi"><div class="k-lbl">경과이자 (AI · <span id="outDcLbl">30E/360</span>)</div><div class="k-val" id="outAi">-</div></div>
+        <div class="kpi"><div class="k-lbl">Clean Price (호가기준)</div><div class="k-val" id="outClean">-</div></div>
+        <div class="kpi"><div class="k-lbl">내재 YTM (Dirty 역산)</div><div class="k-val" id="outImpYtm">-</div></div>
+        <div class="kpi"><div class="k-lbl">시장가 입력 역산 YTM</div><div class="k-val" id="outMktYtm">-</div></div>
+        <div class="kpi"><div class="k-lbl">대사 게이트 상태</div><div class="k-val" id="outGate" style="font-size:14px;">-</div></div>
+      </div>
+
+      <div class="callout ok" id="reconBanner"></div>
+
+      <div class="grid-2">
+        <div>
+          <h3>④ 현금흐름별 중간 계산 추적 (Audit Trace)</h3>
+          <table>
+            <thead><tr><th>회차</th><th>지급일</th><th>잔존 연분수</th><th>CF(원)</th><th>DF</th><th>PV(원)</th></tr></thead>
+            <tbody id="traceTable"></tbody>
+          </table>
+          <div id="roundNote" style="font-size:12.5px;color:var(--muted);"></div>
+        </div>
+        <div>
+          <h3>⑤ 시간 경과(Carry) vs 금리 충격 손익 분해 (기준: 1/15 YTM 5%)</h3>
+          <svg id="pnlSvg" class="chart" viewBox="0 0 500 220"></svg>
+          <table>
+            <thead><tr><th>분해 항목</th><th>변동액(원)</th><th>설명</th></tr></thead>
+            <tbody id="pnlTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TRACK 3: REFERENCE ==================== -->
+  <section id="track-ref" class="track-pane">
+    <div class="card">
+      <h2>전문 참고 · V01 전 장 검증 기준 및 후속 권(V02~V06) 연결</h2>
+      <table>
+        <thead><tr><th>영역</th><th>V01-CH07 핵심 범위</th><th>후속 권 심화 연계</th></tr></thead>
+        <tbody>
+          <tr><td>채권 평가·일정</td><td>교육 참고자료 기준채 10단계 통합, 실제 날짜 Day Count(30E/360·ACT/365F·ACT/360)</td><td>V02 채권 평가 심화 · 옵션부 채권</td></tr>
+          <tr><td>금리 위험 민감도</td><td>완전 재평가 기반 +50bp 충격(−1,988,837.93원) 확인</td><td>V02 Duration · DV01 · Convexity · KRD</td></tr>
+          <tr><td>손익·대사·자본</td><td>Carry(+117.4만) vs Rate(−198.9만) = −81.5만, S02·S06 대사 통제</td><td>V06 P&amp;L Explain · 회계/자본(NCR) 브리지</td></tr>
+          <tr><td>데이터·배치</td><td>Instrument Master/Position vs Market Snapshot 분리, 4대 오류 분류</td><td>V07 금융 전산 및 위험관리 실무</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li><strong>원천 자료</strong>: 교육 참고자료 M07 (<code>PARTIALLY_RECOVERED + CONSOLIDATED</code>, <code>제작 시 참조한 검토 자료</code>), 교육 참고자료 M01~M06, 교육 참고자료 M06, 실무 보강 S01·S02·S03·S06, 교육 참고자료 V01 기획.</li>
+        <li><strong>경계 고지</strong>: 모든 수치는 교육용 가상 채권과 합성 시나리오이며 비공개 자료가 아닙니다.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Financial Knowledge Library · V01-CH07 (C01-L08 / C01-L09) v0.1 · 오프라인 독립 실행 교육 콘텐츠 (내부 검토용)
+</footer>
+
+<script>
+(function() {
+  const visitedTracks = new Set(['core']);
+  let quizPassed = 0;
+
+  function fmtWon(x) { return x.toLocaleString('ko-KR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '원'; }
+  function fmtSignWon(x) { return (x >= 0 ? '+' : '') + fmtWon(x); }
+  function fmtPct(x, d=6) { return (x * 100).toFixed(d) + '%'; }
+
+  function updateProgress() {
+    const tot = Math.round((visitedTracks.size / 3) * 50 + (quizPassed / 7) * 50);
+    document.getElementById('progFill').style.width = tot + '%';
+    document.getElementById('progText').textContent = `${tot}% (${visitedTracks.size}/3 트랙 · 퀴즈 ${quizPassed}/7)`;
+  }
+  document.querySelectorAll('.track-btn').forEach(btn => btn.addEventListener('click', () => {
+    const tr = btn.dataset.track;
+    document.querySelectorAll('.track-btn').forEach(b => b.classList.toggle('active', b === btn));
+    document.querySelectorAll('.track-pane').forEach(p => p.classList.toggle('active', p.id === 'track-' + tr));
+    visitedTracks.add(tr); updateProgress();
+  }));
+
+  // ==================== 교재 편집 기준 CONCEPTS ====================
+  const CONCEPTS = {
+    c1: {
+      title: '계약·포지션 vs 시장 스냅샷 분리',
+      levels: {
+        L0: '채권 계약서(만기·이자율)는 바뀌지 않는 약속이고, 시장 금리는 매일 변하는 날씨입니다. 둘을 따로 저장해야 어제 가격과 오늘 가격을 정확히 비교할 수 있습니다.',
+        L1: 'Instrument Master(정적 계약), Position Ledger(일별 보유 수량), Market Snapshot(일별 시장 호가·커브)을 분리하면 동일 입력에 대한 재현성과 오류 추적이 가능해집니다.',
+        L2: '배치 실행 시 batch_id, valuation_date, market_snapshot_id, curve_version, model_version을 헤더로 고정하고, 정체(Stale)·누락 호가는 0으로 채우지 않고 quality_flag로 기록합니다(S02).',
+        L3: '실무 대사(S06)는 원천 레코드 키부터 평가·손익·위험·자본 보고서까지 계보(Lineage)를 유지해야 하며, 교육용 참조 흐름과 실제 기관 운영 시스템(GL·규제 보고)을 명확히 구분합니다.'
+      },
+      depths: {
+        D1: '핵심 요약: 정적 계약과 동적 시장 스냅샷을 분리·버전 관리하는 것이 평가 재현성의 출발점입니다.',
+        D2: '원리 및 사례: 2027-04-15 평가에 2027-01-15 시장 스냅샷이 잘못 결합되면 기준채 1억 당 -1,174,091.09원의 데이터 오류가 발생합니다.',
+        D3: '심화·감사: 재평가 시 기존 배치 결과를 덮어쓰지 않고 신규 batch_id와 수정 사유, 승인자를 감사 로그에 보존해야 합니다.'
+      }
+    },
+    c2: {
+      title: '평가가 vs 시장가 괴리 및 Case A/B/C/D',
+      levels: {
+        L0: '내 계산기 가격과 시장 거래 가격이 다를 때 무조건 계산 실수는 아닙니다. 이자율 기준, 경과이자 포함 여부, 날짜 계산 방식이 다를 수 있습니다.',
+        L1: '이론 평가가와 시장가 괴리는 ① 할인 커브·신용스프레드, ② 규약(Day Count·보간), ③ Clean/Dirty 기준, ④ 스냅샷 시점·Bid-Ask, ⑤ 옵션 등 계약 특수 조항에서 발생합니다.',
+        L2: '교육 참고자료 기준채에서 Case A(단일 YTM 5%)=95,670,523.33원, Case B(Spot 3~5%)=96,014,490.07원(+343,966.74), Case C(4/15 Dirty)=96,844,614.42원, Case D(반기채 YTM 5%)=95,884,356.85원(+213,833.52)입니다.',
+        L3: 'Case A/B/C/D 간 가격 차이는 동일 시점 투자 우열이 아니라 할인 체계·기준일·지급주기·보간 규약의 효과 분리 비교입니다. 1월 Spot 커브를 별도 가정 없이 4월 평가일에 적용하지 않습니다.'
+      },
+      depths: {
+        D1: '핵심 요약: 평가가와 시장가의 차이는 5대 구조적 원인으로 분해해 원인별로 대응합니다.',
+        D2: '원리 및 사례: 반기채 Spot 평가에서 Log-DF(96,228,168.14원)와 Spot 선형(96,236,618.77원)의 8,450.63원 차이는 보간 규약 효과이며 지급 주기 효과와 구분됩니다.',
+        D3: '심화·감사: 표시 행 PV의 반올림 합(95,670,523.32원)과 내부 고정밀 합(95,670,523.33원)의 0.01원 차이는 정상 반올림 현상이므로 엔진 내부 고정밀 합산 후 최종 표시 반올림 원칙을 지킵니다.'
+      }
+    },
+    c3: {
+      title: '시간 경과(Carry) vs 시장 금리 충격 분해',
+      levels: {
+        L0: '채권 가격이 어제보다 달라졌을 때, 시간이 지나 이자가 쌓여서 오른 부분과 시장 금리가 변해서 내린 부분을 나누어 보아야 원인을 알 수 있습니다.',
+        L1: '총손익 ΔV = [V(t1,y0) − V(t0,y0)](시간 경과 Carry) + [V(t1,y1) − V(t1,y0)](금리 충격)으로 분해합니다. Carry는 다시 경과이자(AI)와 Clean Price 수렴으로 나뉩니다.',
+        L2: '교육 참고자료/교육 참고자료 공통 시나리오(1/15 5.0% → 4/15 5.5%): Carry +1,174,091.09원(AI +100만 + Clean +17.4만)과 +50bp 금리 충격 -1,988,837.93원이 합쳐져 총손익 -814,746.84원(최종 Dirty 94,855,776.49원)이 됩니다.',
+        L3: '순차 완전 재평가 분해는 총손익(-814,746.84원)은 불변이나 적용 순서에 따라 교차항(+87,112.11원) 귀속이 달라집니다(순서 2: Rate -2,075,950.04 + Carry +1,261,203.20). 모든 상품이 일별 회계 공정가치 측정 대상은 아니며, 내부 모형 평가가격과 회계상 공정가치(회계 분류·측정 목적별 상이)를 구분합니다. CVA·DVA·FVA는 상품·노출·거래 조건·기준에 따라 검토하며, 상품별 회계·규제 적용은 NOT_VERIFIED입니다.'
+      },
+      depths: {
+        D1: '핵심 요약: 시간 경과(Carry)와 시장 금리 변화 효과를 분리하되, 순차 분해의 순서 의존성(Path-Dependence)을 인지해야 합니다.',
+        D2: '원리 및 사례: 순서 1(시간→금리)은 Carry +1,174,091.09 / Rate -1,988,837.93, 순서 2(금리→시간)는 Rate -2,075,950.04 / Carry +1,261,203.20으로 총손익(-814,746.84원)은 동일합니다.',
+        D3: '심화·감사: 경제적 손익 = V_close(Dirty) − V_open(Dirty) + CF_trade(유입+/유출−) + CF_income(유입+/유출−) − Fees(Fees ≥ 0). 거래현금에 기포함된 수수료는 중복 차감하지 않으며, 환급·리베이트는 별도 부호 있는 현금흐름으로 구분합니다. 2028-01-15 사례에서 Fees=0 → 0원, Fees=10,000 → −10,000원, Fees<0 → 정의역 위반.'
+      }
+    },
+    c4: {
+      title: '일별 배치·대사 및 4대 전산 오류 통제',
+      levels: {
+        L0: '매일 밤 수천 개 채권을 계산할 때, 단 한 건이라도 잘못 계산되면 총합이 맞아 보여도 큰 사고가 날 수 있으므로 4가지 검문소로 걸러냅니다.',
+        L1: '평가 오류는 ① 데이터(날짜·정체 호가), ② 규약(Clean/Dirty·Day Count), ③ 모형(단일 YTM vs Spot), ④ 수치(중간 반올림·수렴 실패)의 4대 범주로 분류합니다.',
+        L2: '기준채 1종목만으로도 E1 데이터(-117.4만), E2 규약(+24.97bp), E3 모형(-34.4만), E4 수치(-39.1만)의 큰 왜곡이 발생합니다. 총액 외에 개별 절대차 합계와 예외 건수를 함께 관리합니다.',
+        L3: '누락·실패 포지션을 조용히 0 처리하거나 버리지(Clipping) 않으며, 예외 큐 등록→원인 분류→재평가 배치 신규 발급→승인자 서명의 통제 주기를 강제합니다(S02·S06).'
+      },
+      depths: {
+        D1: '핵심 요약: 총액 대사만 믿지 말고 4대 오류 범주와 개별 절대차·예외 건수를 함께 통제합니다.',
+        D2: '원리 및 사례: 4/15 Clean Price(9,584만)를 AI 가산 없이 YTM 솔버에 넣으면 5.00% 대신 5.249740%(+24.97bp)가 출력되는 규약 오류가 발생합니다.',
+        D3: '심화·감사: 중간 할인계수 D(t)를 소수 2자리로 반올림하면 95,280,000.00원(-390,523.33원)이 되므로 내부 64비트/Decimal 유지 정책이 필수입니다.'
+      }
+    }
+  };
+  let curCid = 'c1', curLvl = 'L1', curDep = 'D2';
+  function renderConcept() {
+    const c = CONCEPTS[curCid];
+    document.getElementById('conceptOutput').innerHTML =
+      `<div style="font-weight:800;color:var(--navy);margin-bottom:6px;">${c.title} · <span style="color:var(--teal);">${curLvl} × ${curDep}</span></div>` +
+      `<p style="margin:0 0 8px;">${c.levels[curLvl]}</p>` +
+      `<p style="margin:0;padding-top:8px;border-top:1px dashed var(--line);color:var(--slate);font-size:13.5px;"><strong>[${curDep}]</strong> ${c.depths[curDep]}</p>`;
+  }
+  document.querySelectorAll('.c-tab').forEach(b => b.addEventListener('click', () => {
+    curCid = b.dataset.cid; document.querySelectorAll('.c-tab').forEach(x => x.classList.toggle('active', x === b)); renderConcept();
+  }));
+  document.querySelectorAll('[data-lvl]').forEach(b => b.addEventListener('click', () => {
+    curLvl = b.dataset.lvl; document.querySelectorAll('[data-lvl]').forEach(x => x.classList.toggle('active', x === b)); renderConcept();
+  }));
+  document.querySelectorAll('[data-dep]').forEach(b => b.addEventListener('click', () => {
+    curDep = b.dataset.dep; document.querySelectorAll('[data-dep]').forEach(x => x.classList.toggle('active', x === b)); renderConcept();
+  }));
+  renderConcept();
+
+  // ==================== REAL CALENDAR DATE & FINANCIAL ENGINE ====================
+  const SPOT_NODES = { 1: 0.03, 2: 0.035, 3: 0.04, 4: 0.045, 5: 0.05 };
+  const DF_NODES = {};
+  for (let k = 1; k <= 5; k++) DF_NODES[k] = Math.pow(1 + SPOT_NODES[k], -k);
+
+  function parseIsoDate(s) {
+    const [y, m, d] = s.split('-').map(Number);
+    return new Date(Date.UTC(y, m - 1, d));
+  }
+  function actualDays(d1, d2) { return Math.round((d2 - d1) / 86400000); }
+  function days30E360(d1, d2) {
+    const y1 = d1.getUTCFullYear(), m1 = d1.getUTCMonth() + 1, dd1 = Math.min(d1.getUTCDate(), 30);
+    const y2 = d2.getUTCFullYear(), m2 = d2.getUTCMonth() + 1, dd2 = Math.min(d2.getUTCDate(), 30);
+    return 360 * (y2 - y1) + 30 * (m2 - m1) + (dd2 - dd1);
+  }
+  function yearFrac(d1, d2, dc) {
+    if (dc === '30E/360') return days30E360(d1, d2) / 360;
+    if (dc === 'ACT/365F') return actualDays(d1, d2) / 365;
+    return actualDays(d1, d2) / 360;
+  }
+  function interpSpotDf(t, mode) {
+    if (t <= 0) return 1;
+    if (DF_NODES[t] !== undefined) return DF_NODES[t];
+    if (t < 1) return Math.pow(1 + SPOT_NODES[1], -t);
+    if (t > 5) return Math.pow(1 + SPOT_NODES[5], -t);
+    const a = Math.floor(t), b = Math.ceil(t), w = (t - a) / (b - a);
+    if (mode === 'spot_lin') return Math.pow(1 + ((1 - w) * SPOT_NODES[a] + w * SPOT_NODES[b]), -t);
+    if (mode === 'spot_df') return (1 - w) * DF_NODES[a] + w * DF_NODES[b];
+    return Math.exp((1 - w) * Math.log(DF_NODES[a]) + w * Math.log(DF_NODES[b]));
+  }
+  function buildSchedule(freq, face, cpnRate) {
+    const totalN = 5 * freq;
+    const rows = [];
+    for (let k = 1; k <= totalN; k++) {
+      const months = k * (12 / freq);
+      const y = 2027 + Math.floor(months / 12);
+      const m = 1 + (months % 12);
+      const dtStr = `${y}-${String(m).padStart(2,'0')}-15`;
+      const cpn = face * (cpnRate / freq);
+      const prin = k === totalN ? face : 0;
+      rows.push({ period: k, dateStr: dtStr, dt: parseIsoDate(dtStr), cf: cpn + prin });
+    }
+    return rows;
+  }
+  function solveYtm(rows, valDt, dc, targetDirty) {
+    const ts = rows.map(r => yearFrac(valDt, r.dt, dc));
+    let y = 0.04;
+    for (let k = 0; k < 40; k++) {
+      let f = -targetDirty, fp = 0;
+      for (let i = 0; i < rows.length; i++) {
+        f += rows[i].cf * Math.pow(1 + y, -ts[i]);
+        fp -= ts[i] * rows[i].cf * Math.pow(1 + y, -ts[i] - 1);
+      }
+      if (Math.abs(f) < 1e-8) return { ytm: y, iters: k + 1, res: f };
+      y -= f / fp;
+    }
+    return { ytm: y, iters: 40, res: 0 };
+  }
+
+  let injectedErr = 'NONE';
+  const INJ_INFO = {
+    NONE: '오류 주입 없음: 모든 평가 및 대사 게이트가 정상 조건으로 실행됩니다.',
+    E1_DATA: 'E1 데이터 오류 주입: 선택된 평가일 대신 과거 정체 날짜(2027-01-15) 스냅샷을 강제 적용합니다.',
+    E2_CONV: 'E2 규약 오류 주입: YTM 역산 솔버에 Dirty Price 대신 Clean Price를 AI 가산 없이 직투입합니다.',
+    E3_MODEL: 'E3 모형 오류 주입: Spot 커브 선택 시에도 단일 5년 YTM 5%를 일괄 적용해 커브 효과를 누락합니다.',
+    E4_NUM: 'E4 수치 오류 주입: 각 현금흐름의 중간 할인계수 D(t)를 소수 둘째 자리로 반올림 절사한 뒤 합산합니다.'
+  };
+
+  function runIntegratedLab() {
+    const face = parseFloat(document.getElementById('inFace').value) || 100000000;
+    const cpnRate = (parseFloat(document.getElementById('inCpn').value) || 4.0) / 100;
+    const freq = parseInt(document.getElementById('inFreq').value, 10);
+    const dc = document.getElementById('inDC').value;
+    const valStr = document.getElementById('inValDate').value;
+    const model = document.getElementById('inModel').value;
+    const ytm = (parseFloat(document.getElementById('inYtm').value) || 5.0) / 100;
+    const mktPrice = parseFloat(document.getElementById('inMktPrice').value) || 96014490.07;
+
+    const issueDt = parseIsoDate('2027-01-15');
+    const trueValDt = parseIsoDate(valStr);
+    const effValDt = injectedErr === 'E1_DATA' ? issueDt : trueValDt;
+    const effModel = (injectedErr === 'E3_MODEL' && model !== 'ytm') ? 'ytm' : model;
+    const effYtm = (injectedErr === 'E3_MODEL' && model !== 'ytm') ? 0.05 : ytm;
+
+    const allSched = buildSchedule(freq, face, cpnRate);
+    // Filter future CFs after effValDt
+    const sched = allSched.filter(r => r.dt > effValDt);
+    // Last coupon date on or before effValDt
+    let prevCpnDt = issueDt;
+    for (const r of allSched) if (r.dt <= effValDt) prevCpnDt = r.dt;
+
+    const accFrac = yearFrac(prevCpnDt, effValDt, dc);
+    const ai = face * cpnRate * accFrac; // annual coupon * year_frac (note: for semi-annual within 6m, 4%*accFrac == 2%*(accFrac/0.5))
+
+    let dirty = 0, dispSum = 0;
+    const traceRows = sched.map(r => {
+      const t = yearFrac(effValDt, r.dt, dc);
+      let df = effModel === 'ytm' ? Math.pow(1 + effYtm, -t) : interpSpotDf(t, effModel);
+      if (injectedErr === 'E4_NUM') df = Math.round(df * 100) / 100;
+      const pv = r.cf * df;
+      dirty += pv;
+      dispSum += Math.round(pv * 100) / 100;
+      return { ...r, t, df, pv };
+    });
+    const clean = dirty - ai;
+
+    // Implied YTM from evaluated price (inject E2_CONV feeds Clean instead of Dirty!)
+    const solverTarget = injectedErr === 'E2_CONV' ? clean : dirty;
+    const imp = solveYtm(sched, effValDt, dc, solverTarget);
+    const mktImp = solveYtm(allSched.filter(r => r.dt > trueValDt), trueValDt, dc, mktPrice);
+
+    // Compute TRUE reference dirty for reconciliation gate
+    const trueSched = allSched.filter(r => r.dt > trueValDt);
+    let truePrev = issueDt;
+    for (const r of allSched) if (r.dt <= trueValDt) truePrev = r.dt;
+    const trueAi = face * cpnRate * yearFrac(truePrev, trueValDt, dc);
+    let trueDirty = 0;
+    trueSched.forEach(r => {
+      const t = yearFrac(trueValDt, r.dt, dc);
+      const df = model === 'ytm' ? Math.pow(1 + ytm, -t) : interpSpotDf(t, model);
+      trueDirty += r.cf * df;
+    });
+    const trueImp = solveYtm(trueSched, trueValDt, dc, trueDirty);
+
+    document.getElementById('outDirty').textContent = fmtWon(dirty);
+    document.getElementById('outDcLbl').textContent = dc;
+    document.getElementById('outAi').textContent = fmtWon(ai);
+    document.getElementById('outClean').textContent = fmtWon(clean);
+    document.getElementById('outImpYtm').textContent = fmtPct(imp.ytm, 6);
+    document.getElementById('outMktYtm').textContent = fmtPct(mktImp.ytm, 6);
+
+    const priceErr = dirty - trueDirty;
+    const ytmErrBp = (imp.ytm - trueImp.ytm) * 10000;
+    const hasFail = Math.abs(priceErr) > 0.05 || Math.abs(ytmErrBp) > 0.001;
+    const gateEl = document.getElementById('outGate');
+    const banner = document.getElementById('reconBanner');
+    if (hasFail) {
+      gateEl.innerHTML = '<span class="gate-pill gate-fail">FAIL · 대사 차단</span>';
+      banner.className = 'callout err';
+      banner.innerHTML = `<strong>[대사 게이트 차단 — ${injectedErr}]</strong> 정상 기준 Dirty=${fmtWon(trueDirty)} (YTM ${fmtPct(trueImp.ytm,6)}) 대비 ` +
+        `가격 오차 <strong>${fmtSignWon(priceErr)}</strong>, 역산 YTM 오차 <strong>${(ytmErrBp>=0?'+':'')+ytmErrBp.toFixed(2)}bp</strong> 검출! 승인 보류 및 예외 큐 이관.`;
+    } else {
+      gateEl.innerHTML = '<span class="gate-pill gate-pass">PASS · 대사 일치</span>';
+      banner.className = 'callout ok';
+      banner.innerHTML = `<strong>[대사 게이트 통과]</strong> Clean(${fmtWon(clean)}) + AI(${fmtWon(ai)}) = Dirty(${fmtWon(dirty)}) 항등식 일치 · ` +
+        `역산 재평가 잔차 ${Math.abs(imp.res).toExponential(1)}원 · 실제 경과일수 ${actualDays(prevCpnDt, effValDt)}일 / 30E/360 ${days30E360(prevCpnDt, effValDt)}일.`;
+    }
+
+    document.getElementById('traceTable').innerHTML = traceRows.map(r =>
+      `<tr><td>${r.period}회</td><td>${r.dateStr}</td><td class="mono">${r.t.toFixed(4)}</td>` +
+      `<td class="mono">${r.cf.toLocaleString('ko-KR')}</td><td class="mono">${r.df.toFixed(10)}</td><td class="mono">${r.pv.toLocaleString('ko-KR',{minimumFractionDigits:2,maximumFractionDigits:2})}</td></tr>`
+    ).join('') + `<tr style="font-weight:700;background:#EFF6FF;"><td colspan="3">내부 고정밀 합계</td><td class="mono">${traceRows.reduce((a,b)=>a+b.cf,0).toLocaleString('ko-KR')}</td><td>—</td><td class="mono">${fmtWon(dirty)}</td></tr>`;
+
+    const dispDiff = Math.round((dirty - dispSum) * 100) / 100;
+    document.getElementById('roundNote').textContent =
+      `표시 행 단순 합계: ${fmtWon(dispSum)} vs 내부 고정밀 합계: ${fmtWon(dirty)} (반올림 차이: ${dispDiff.toFixed(2)}원).`;
+
+    // P&L Decomposition vs 2027-01-15 YTM 5.0% baseline (same contract)
+    const base0 = allSched.reduce((acc, r) => acc + r.cf * Math.pow(1.05, -yearFrac(issueDt, r.dt, dc)), 0);
+    const carryVal = trueSched.reduce((acc, r) => acc + r.cf * Math.pow(1.05, -yearFrac(trueValDt, r.dt, dc)), 0);
+    const carryPnl = carryVal - base0;
+    const ratePnl = trueDirty - carryVal;
+    const totPnl = trueDirty - base0;
+    document.getElementById('pnlTable').innerHTML =
+      `<tr><td>기초 평가 (1/15, YTM 5.0%)</td><td class="mono">${fmtWon(base0)}</td><td>기준 모형 평가가격</td></tr>` +
+      `<tr><td>① 시간 경과 (Carry · YTM 5% 유지)</td><td class="mono" style="color:var(--green);font-weight:700;">${fmtSignWon(carryPnl)}</td><td>AI ${fmtWon(trueAi)} + Clean ${fmtSignWon(carryPnl - trueAi)}</td></tr>` +
+      `<tr><td>② 금리/커브 변화 효과</td><td class="mono" style="color:${ratePnl<0?'var(--crimson)':'var(--teal)'};font-weight:700;">${fmtSignWon(ratePnl)}</td><td>YTM 5% → 현재 모형/금리</td></tr>` +
+      `<tr style="font-weight:700;background:#F8FAFC;"><td>총 평가 변동 (Total P&amp;L)</td><td class="mono">${fmtSignWon(totPnl)}</td><td>미설명 잔차 = 0.00원</td></tr>`;
+
+    // Mini SVG waterfall
+    const svg = document.getElementById('pnlSvg');
+    const W = 500, H = 220, pL = 54, pR = 16, pT = 26, pB = 34;
+    const vals = [base0, carryVal, trueDirty];
+    const lo = Math.min(...vals) - 1200000, hi = Math.max(...vals) + 1200000;
+    const py = v => (H - pB) - (v - lo) / (hi - lo) * (H - pT - pB);
+    const items = [
+      { lbl: '기초(1/15)', y1: lo, y2: base0, col: '#13294B', t: (base0/1e6).toFixed(2)+'M' },
+      { lbl: 'Carry', y1: Math.min(base0, carryVal), y2: Math.max(base0, carryVal), col: '#15803D', t: fmtSignWon(carryPnl).replace('원','') },
+      { lbl: '금리/커브', y1: Math.min(carryVal, trueDirty), y2: Math.max(carryVal, trueDirty), col: ratePnl<0?'#B91C1C':'#0E7490', t: fmtSignWon(ratePnl).replace('원','') },
+      { lbl: '최종 Dirty', y1: lo, y2: trueDirty, col: '#B45309', t: (trueDirty/1e6).toFixed(2)+'M' }
+    ];
+    let sh = `<line x1="${pL}" y1="${H-pB}" x2="${W-pR}" y2="${H-pB}" stroke="#334155"/>`;
+    items.forEach((it, i) => {
+      const x = pL + 20 + i * 108, bw = 72;
+      const top = py(it.y2), bot = py(it.y1), bh = Math.max(4, bot - top);
+      sh += `<rect x="${x}" y="${top.toFixed(1)}" width="${bw}" height="${bh.toFixed(1)}" fill="${it.col}" rx="3"/>`;
+      sh += `<text x="${x+bw/2}" y="${(top-6).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${it.col}">${it.t}</text>`;
+      sh += `<text x="${x+bw/2}" y="${H-14}" text-anchor="middle" font-size="10" fill="#334155">${it.lbl}</text>`;
+    });
+    svg.innerHTML = sh;
+  }
+
+  // Event wiring
+  ['inFace','inCpn','inFreq','inDC','inValDate','inModel','inYtm','inMktPrice'].forEach(id => {
+    document.getElementById(id).addEventListener('change', runIntegratedLab);
+    document.getElementById(id).addEventListener('input', runIntegratedLab);
+  });
+  document.querySelectorAll('[data-inject]').forEach(b => b.addEventListener('click', () => {
+    injectedErr = b.dataset.inject;
+    document.querySelectorAll('[data-inject]').forEach(x => x.classList.toggle('active', x === b));
+    document.getElementById('injectDesc').textContent = INJ_INFO[injectedErr];
+    runIntegratedLab();
+  }));
+  const PRESET_MAP = {
+    caseA:      { freq:'1', dc:'30E/360', dt:'2027-01-15', model:'ytm',        ytm:'5.0', mkt:'95670523.33' },
+    caseB:      { freq:'1', dc:'30E/360', dt:'2027-01-15', model:'spot_logdf', ytm:'5.0', mkt:'96014490.07' },
+    caseC:      { freq:'1', dc:'30E/360', dt:'2027-04-15', model:'ytm',        ytm:'5.0', mkt:'96844614.42' },
+    caseCShock: { freq:'1', dc:'30E/360', dt:'2027-04-15', model:'ytm',        ytm:'5.5', mkt:'94855776.49' },
+    caseD:      { freq:'2', dc:'30E/360', dt:'2027-01-15', model:'spot_logdf', ytm:'5.0', mkt:'96228168.14' }
+  };
+  document.querySelectorAll('[data-preset]').forEach(b => b.addEventListener('click', () => {
+    const p = PRESET_MAP[b.dataset.preset];
+    document.querySelectorAll('[data-preset]').forEach(x => x.classList.toggle('active', x === b));
+    document.getElementById('inFace').value = 100000000;
+    document.getElementById('inCpn').value = 4.0;
+    document.getElementById('inFreq').value = p.freq;
+    document.getElementById('inDC').value = p.dc;
+    document.getElementById('inValDate').value = p.dt;
+    document.getElementById('inModel').value = p.model;
+    document.getElementById('inYtm').value = p.ytm;
+    document.getElementById('inMktPrice').value = p.mkt;
+    injectedErr = 'NONE';
+    document.querySelectorAll('[data-inject]').forEach(x => x.classList.toggle('active', x.dataset.inject === 'NONE'));
+    document.getElementById('injectDesc').textContent = INJ_INFO.NONE;
+    runIntegratedLab();
+  }));
+  runIntegratedLab();
+
+  // ==================== 7-Q QUIZ ====================
+  const QUIZ = [
+    { q: '1. 금융상품 평가 시스템에서 계약·포지션 데이터와 시장 스냅샷 데이터를 분리 관리하는 가장 핵심적인 이유는?',
+      opts: ['데이터베이스 용량을 줄이기 위해서이다', '동일 입력에 대한 과거 평가 재현성과 계약 변경/시장 변동 원인 추적을 보장하기 위해서이다', '시장 금리를 계약서에 직접 덮어쓰기 위해서이다', '회계 결산을 생략하기 위해서이다'], ans: 1,
+      fb: '정적 계약과 동적 시장 스냅샷을 버전 ID로 분리해야 과거 특정일의 평가를 100% 재현하고 변동 원인을 감사 추적할 수 있습니다.' },
+    { q: '2. 교육 참고자료 기준채 Case A의 5개 표시 PV 행을 단순 합산하면 95,670,523.32원인데 최종 평가액은 95,670,523.33원이다. 올바른 전산 구현 원칙은?',
+      opts: ['표시 행을 먼저 반올림해 합산한 95,670,523.32원을 공식 가격으로 쓴다', '내부 고정밀(64비트/Decimal)로 전 현금흐름을 합산한 뒤 최종 표시 단계에서만 반올림한다', '0.01원 차이는 계산 엔진 버그이므로 배치를 중단한다', '할인계수를 소수 2자리로 줄여 일관성을 맞춘다'], ans: 1,
+      fb: '중간 반올림 누적 오차를 막기 위해 엔진 내부 고정밀 합산 후 최종 출력 단계만 반올림하는 것이 금융 전산 표준입니다.' },
+    { q: '3. 2027-01-15(YTM 5.0%, 95,670,523.33원)에서 2027-04-15(YTM 5.5%, 94,855,776.49원)로 이동할 때 시간 경과(Carry)와 금리 충격(+50bp) 분해로 옳은 것은?',
+      opts: ['Carry -1,174,091.09원, Rate +1,988,837.93원', 'Carry +1,174,091.09원 (AI +100만 + Clean +17.4만), Rate -1,988,837.93원 → 총 -814,746.84원', 'Carry +1,000,000.00원, Rate -1,814,746.84원', '시간 경과와 금리 충격은 분리할 수 없다'], ans: 1,
+      fb: 'YTM 5.0% 유지 시 4/15 Dirty는 96,844,614.42원(Carry +1,174,091.09원), 이후 +50bp 상승 시 94,855,776.49원(Rate -1,988,837.93원)으로 총 -814,746.84원입니다.' },
+    { q: '4. 2027-04-15 기준채의 Clean Price(95,844,614.42원)를 경과이자(100만원) 가산 없이 YTM 역산 엔진에 넣었더니 5.249740%(+24.97bp)가 나왔다. 오류 분류는?',
+      opts: ['데이터 오류 (Data Error)', '규약 오류 (Convention Error)', '수치 오류 (Numerical Error)', '정상 결과이다'], ans: 1,
+      fb: 'Clean/Dirty 표시 규약을 혼동해 AI를 복원하지 않고 역산한 대표적인 규약 오류(Convention Error)입니다.' },
+    { q: '5. 2027-01-15 발행(연 4%, 액면 1억) 기준채의 2027-07-15(실제 181일, 30E/360 180일) 결제 시 30E/360과 ACT/365F 경과이자(AI)는 각각 얼마인가?',
+      opts: ['둘 다 2,000,000.00원', '30E/360: 2,000,000.00원 / ACT/365F: 1,983,561.64원', '30E/360: 1,983,561.64원 / ACT/365F: 2,011,111.11원', '30E/360: 1,000,000.00원 / ACT/365F: 986,301.37원'], ans: 1,
+      fb: '30E/360은 400만×(180/360)=2,000,000.00원, ACT/365F는 400만×(181/365)=1,983,561.64원입니다(ACT/360은 2,011,111.11원).' },
+    { q: '6. 일별 평가 배치에서 포트폴리오 전체 합계 대사 차이가 0.00원일 때의 올바른 대사 통제 판단은?',
+      opts: ['총액이 일치하므로 모든 개별 포지션이 정확하다고 즉시 승인한다', '개별 포지션의 양(+)과 음(-) 오차가 상계될 수 있으므로 개별 절대차 합계와 허용차 초과 건수를 반드시 함께 점검한다', '오류 포지션은 자동으로 0 처리해 제외한다', '재평가 시 기존 배치 이력을 덮어쓴다'], ans: 1,
+      fb: '실무 보강 S06의 핵심 원칙에 따라 상계 은폐를 막기 위해 총액 외에 개별 절대차 합계와 건수, 예외 큐를 함께 검증해야 합니다.' },
+    { q: '7. 교육 참고자료 기준채의 중간 할인계수 D(t)를 소수 2자리로 절사·반올림하여 평가하면 95,280,000.00원(-390,523.33원 오차)이 나온다. 이는 4대 오류 중 무엇인가?',
+      opts: ['데이터 오류', '규약 오류', '모형 오류', '수치 오류 (Numerical Error)'], ans: 3,
+      fb: '중간 계산 정밀도 손실로 발생한 대표적인 수치 오류(Numerical Error)이며, 내부 고정밀(64비트/Decimal) 유지로 방지합니다.' }
+  ];
+  const userAns = new Array(QUIZ.length).fill(-1);
+  const quizBox = document.getElementById('quizContainer');
+  function buildQuiz(onlyWrong=false) {
+    quizBox.innerHTML = QUIZ.map((item, qi) => {
+      if (onlyWrong && userAns[qi] === item.ans) return '';
+      return `<div class="quiz-item" id="qi-${qi}">
+        <div style="font-weight:700;">${item.q}</div>
+        <div class="q-opts">${item.opts.map((o, oi) =>
+          `<button class="q-opt ${userAns[qi]===oi?'selected':''}" data-qi="${qi}" data-oi="${oi}">${oi+1}) ${o}</button>`
+        ).join('')}</div>
+        <div class="q-fb" id="qfb-${qi}"></div>
+      </div>`;
+    }).join('');
+    quizBox.querySelectorAll('.q-opt').forEach(btn => btn.addEventListener('click', () => {
+      const qi = +btn.dataset.qi, oi = +btn.dataset.oi;
+      userAns[qi] = oi;
+      document.querySelectorAll(`.q-opt[data-qi="${qi}"]`).forEach(x => x.classList.toggle('selected', +x.dataset.oi === oi));
+    }));
+  }
+  buildQuiz(false);
+  document.getElementById('btnGradeQuiz').addEventListener('click', () => {
+    let ok = 0;
+    QUIZ.forEach((item, qi) => {
+      const box = document.getElementById('qi-' + qi), fb = document.getElementById('qfb-' + qi);
+      if (userAns[qi] === item.ans) ok++;
+      if (!box) return;
+      box.classList.remove('correct', 'wrong');
+      box.classList.add(userAns[qi] === item.ans ? 'correct' : 'wrong');
+      fb.style.display = 'block';
+      fb.innerHTML = (userAns[qi] === item.ans ? '<strong style="color:#15803D;">정답!</strong> ' : '<strong style="color:#B91C1C;">오답.</strong> ') + item.fb;
+    });
+    quizPassed = ok;
+    document.getElementById('quizSummary').textContent = `채점 결과: ${ok} / ${QUIZ.length} 정답`;
+    updateProgress();
+  });
+  document.getElementById('btnRetryWrong').addEventListener('click', () => {
+    QUIZ.forEach((item, qi) => { if (userAns[qi] !== item.ans) userAns[qi] = -1; });
+    buildQuiz(true);
+  });
+  document.getElementById('btnResetQuiz').addEventListener('click', () => {
+    userAns.fill(-1); quizPassed = 0; document.getElementById('quizSummary').textContent = ''; buildQuiz(false); updateProgress();
+  });
+  updateProgress();
+  function applyHashRoute() {
+    const h = (location.hash || '').replace(/^#/, '');
+    if (!h) return;
+    const p = new URLSearchParams(h);
+    const tr = p.get('track');
+    if (tr) {
+      const tb = document.querySelector(`.track-btn[data-track="${tr}"]`);
+      if (tb) tb.click();
+    }
+    const pr = p.get('preset');
+    if (pr) {
+      const pb = document.querySelector(`[data-preset="${pr}"]`);
+      if (pb) pb.click();
+    }
+    const inj = p.get('inject');
+    if (inj) {
+      const ib = document.querySelector(`[data-inject="${inj}"]`);
+      if (ib) ib.click();
+    }
+  }
+  window.addEventListener('hashchange', applyHashRoute);
+  applyHashRoute();
+})();
+</script>
+</body>
+</html>

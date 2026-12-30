@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Financial Knowledge Academy · C01 레슨 탐색기</title>
+<style>
+:root { --navy:#13294B; --teal:#0E7490; --line:#CBD5E1; --ink:#0F172A; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif; background: #F8FAFC; color: var(--ink); display: flex; flex-direction: column; }
+a:focus-visible, select:focus-visible, button:focus-visible { outline: 3px solid #38BDF8; outline-offset: 2px; }
+.topbar { background: var(--navy); color: #fff; padding: 8px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; border-bottom: 3px solid var(--teal); }
+.tb-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.nav-btn { background: rgba(255,255,255,0.14); color: #fff; text-decoration: none; padding: 6px 11px; border-radius: 6px; font-size: 12.5px; font-weight: 700; border: 1px solid rgba(255,255,255,0.22); }
+.nav-btn:hover { background: var(--teal); }
+.nav-btn.disabled { opacity: 0.4; pointer-events: none; }
+.nav-btn.portal { background: var(--teal); border-color: var(--teal); }
+select.lesson-sel { background: #fff; color: var(--navy); border: none; border-radius: 6px; padding: 6px 10px; font-size: 13px; font-weight: 700; font-family: inherit; max-width: 320px; }
+.ch-pill { font-size: 12px; color: #BAE6FD; font-family: 'DejaVu Sans Mono', Consolas, monospace; }
+.frame-wrap { flex: 1; display: flex; min-height: 0; }
+iframe#lessonFrame { width: 100%; height: 100%; border: none; background: #fff; }
+</style>
+</head>
+<body>
+<nav class="topbar" aria-label="Academy 레슨 이동">
+  <div class="tb-group">
+    <a class="nav-btn portal" href="index.html" id="btnBackPortal">← 전체 과정</a>
+    <a class="nav-btn" href="#" id="btnPrev">← 이전 학습</a>
+    <select class="lesson-sel" id="lessonSelect" aria-label="레슨 선택"></select>
+    <a class="nav-btn" href="#" id="btnNext">다음 학습 →</a>
+  </div>
+  <div class="tb-group">
+    <span class="ch-pill" id="chMeta">-</span>
+    <a class="nav-btn" href="#" id="btnDirect" target="_blank" rel="noopener">단독 창 열기</a>
+  </div>
+</nav>
+<div class="frame-wrap">
+  <iframe id="lessonFrame" title="Financial Knowledge Academy Lesson Content"></iframe>
+</div>
+<script>
+(function() {
+  const LESSONS = [
+    { id:'L01', code:'C01-L01', title:'금융의 시간가치', ch:'CH01', file:'../chapters/CH01/learning.html', hashCore:'', hashLab:'' },
+    { id:'L02', code:'C01-L02', title:'현재가치와 할인계수', ch:'CH03', file:'../chapters/CH03/learning.html', hashCore:'', hashLab:'' },
+    { id:'L03', code:'C01-L03', title:'채권의 구조와 현금흐름', ch:'CH02', file:'../chapters/CH02/learning.html', hashCore:'', hashLab:'' },
+    { id:'L04', code:'C01-L04', title:'채권 평가', ch:'CH04', file:'../chapters/CH04/learning.html', hashCore:'', hashLab:'' },
+    { id:'L05', code:'C01-L05', title:'채권 가격과 수익률', ch:'CH05', file:'../chapters/CH05/learning.html', hashCore:'', hashLab:'' },
+    { id:'L06', code:'C01-L06', title:'금리 기간구조', ch:'CH06', file:'../chapters/CH06/learning.html', hashCore:'#track=core', hashLab:'#track=lab&tab=lab1' },
+    { id:'L07', code:'C01-L07', title:'금리 커브 구축', ch:'CH06', file:'../chapters/CH06/learning.html', hashCore:'#track=lab&tab=lab2', hashLab:'#track=lab&tab=lab3' },
+    { id:'L08', code:'C01-L08', title:'금융상품 평가 종합 실무', ch:'CH07', file:'../chapters/CH07/learning.html', hashCore:'#track=core', hashLab:'#track=lab' },
+    { id:'L09', code:'C01-L09', title:'종합 복습 및 실습', ch:'CH07', file:'../chapters/CH07/learning.html', hashCore:'#track=lab&preset=caseCShock', hashLab:'#track=lab&inject=E2_CONV' }
+  ];
+
+  const params = new URLSearchParams(location.search);
+  const reqId = (params.get('lesson') || 'L01').toUpperCase();
+  const mode = (params.get('mode') || 'core').toLowerCase();
+  let idx = LESSONS.findIndex(x => x.id === reqId);
+  if (idx < 0) idx = 0;
+
+  const sel = document.getElementById('lessonSelect');
+  sel.innerHTML = LESSONS.map(l => `<option value="${l.id}">${l.code} · ${l.title} (${l.ch})</option>`).join('');
+  sel.value = LESSONS[idx].id;
+
+  function loadLesson(i, m) {
+    const cur = LESSONS[i];
+    const hash = m === 'lab' ? cur.hashLab : cur.hashCore;
+    const target = cur.file + hash;
+    document.title = `${cur.code} ${cur.title} · Financial Knowledge Academy`;
+    document.getElementById('chMeta').textContent = `연계 교재: V01-${cur.ch} · ${cur.code}`;
+    document.getElementById('btnDirect').href = target;
+    document.getElementById('lessonFrame').src = target;
+
+    const prevBtn = document.getElementById('btnPrev');
+    const nextBtn = document.getElementById('btnNext');
+    if (i > 0) {
+      prevBtn.href = `lesson.html?lesson=${LESSONS[i-1].id}`;
+      prevBtn.classList.remove('disabled');
+      prevBtn.textContent = `← 이전 (${LESSONS[i-1].id})`;
+    } else {
+      prevBtn.href = '#'; prevBtn.classList.add('disabled'); prevBtn.textContent = '← 이전 학습';
+    }
+    if (i < LESSONS.length - 1) {
+      nextBtn.href = `lesson.html?lesson=${LESSONS[i+1].id}`;
+      nextBtn.classList.remove('disabled');
+      nextBtn.textContent = `다음 (${LESSONS[i+1].id}) →`;
+    } else {
+      nextBtn.href = '#'; nextBtn.classList.add('disabled'); nextBtn.textContent = '다음 학습 →';
+    }
+  }
+
+  sel.addEventListener('change', () => {
+    location.href = `lesson.html?lesson=${sel.value}`;
+  });
+  loadLesson(idx, mode);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 262" width="760" height="262" font-family="Noto Sans KR, Malgun Gothic, sans-serif">
+<rect width="760" height="262" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="380" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#0F2B46">그림 8.1 · 금융기관 금리 위험 관리 종합 업무 및 IT 파이프라인</text>
+<text x="380" y="46" text-anchor="middle" font-size="10.5" fill="#475569">V02 CH01~CH07 통합 흐름 (내부 경제적 위험 ≠ 회계 공정가치 ≠ 규제 위험액)</text>
+<rect x="30" y="82" width="128" height="86" rx="9" fill="#0F2B46"/>
+<text x="94.0" y="110" text-anchor="middle" font-size="11.2" font-weight="800" fill="#FFFFFF">1. 계약·포지션</text>
+<text x="94.0" y="132" text-anchor="middle" font-size="10" fill="#E2E8F0">현금흐름 생성</text>
+<text x="94.0" y="151" text-anchor="middle" font-size="9.5" font-weight="600" fill="#FDE68A">Long/Short 부호</text>
+<line x1="160" y1="125" x2="169" y2="125" stroke="#0F2B46" stroke-width="2.2"/>
+<polygon points="172,125 164,120 164,130" fill="#0F2B46"/>
+<rect x="174" y="82" width="128" height="86" rx="9" fill="#0D7377"/>
+<text x="238.0" y="110" text-anchor="middle" font-size="11.2" font-weight="800" fill="#FFFFFF">2. 커브·시장</text>
+<text x="238.0" y="132" text-anchor="middle" font-size="10" fill="#E2E8F0">Spot/Par 보정</text>
+<text x="238.0" y="151" text-anchor="middle" font-size="9.5" font-weight="600" fill="#FDE68A">좌표·규약 확정</text>
+<line x1="304" y1="125" x2="313" y2="125" stroke="#0F2B46" stroke-width="2.2"/>
+<polygon points="316,125 308,120 308,130" fill="#0F2B46"/>
+<rect x="318" y="82" width="128" height="86" rx="9" fill="#0284C7"/>
+<text x="382.0" y="110" text-anchor="middle" font-size="11.2" font-weight="800" fill="#FFFFFF">3. 민감도 산출</text>
+<text x="382.0" y="132" text-anchor="middle" font-size="10" fill="#E2E8F0">DV01·C·KRD</text>
+<text x="382.0" y="151" text-anchor="middle" font-size="9.5" font-weight="600" fill="#FDE68A">Net vs Gross</text>
+<line x1="448" y1="125" x2="457" y2="125" stroke="#0F2B46" stroke-width="2.2"/>
+<polygon points="460,125 452,120 452,130" fill="#0F2B46"/>
+<rect x="462" y="82" width="128" height="86" rx="9" fill="#B45309"/>
+<text x="526.0" y="110" text-anchor="middle" font-size="11.2" font-weight="800" fill="#FFFFFF">4. 헤지·시나리오</text>
+<text x="526.0" y="132" text-anchor="middle" font-size="10" fill="#E2E8F0">Level+Slope</text>
+<text x="526.0" y="151" text-anchor="middle" font-size="9.5" font-weight="600" fill="#FDE68A">완전 재평가</text>
+<line x1="592" y1="125" x2="601" y2="125" stroke="#0F2B46" stroke-width="2.2"/>
+<polygon points="604,125 596,120 596,130" fill="#0F2B46"/>
+<rect x="606" y="82" width="124" height="86" rx="9" fill="#15803D"/>
+<text x="668.0" y="110" text-anchor="middle" font-size="11.2" font-weight="800" fill="#FFFFFF">5. P&amp;L 설명</text>
+<text x="668.0" y="132" text-anchor="middle" font-size="10" fill="#E2E8F0">Time vs Market</text>
+<text x="668.0" y="151" text-anchor="middle" font-size="9.5" font-weight="600" fill="#FDE68A">잔차·예외 전파</text>
+<rect x="78" y="192" width="604" height="40" rx="8" fill="#F1F5F9" stroke="#CBD5E1"/>
+<text x="380" y="216" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F2B46">운영 통제: 실패 평가 0원 대체 금지 · 단일 YTM과 Spot/Par 위험 무차별 합산 금지</text>
+</svg>

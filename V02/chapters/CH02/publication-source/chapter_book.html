@@ -1,0 +1,994 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>CH02 Macaulay Duration과 면역화 (Macaulay Duration and Immunization) — 금융 전문 교재</title>
+  <style>
+/* Editorial Design System v0.2 — Financial Professional Textbook (Financial Knowledge Library) */
+@page {
+  size: A4;
+  margin: 21mm 19mm 21mm 19mm;
+  @top-left {
+    content: "V01 금융상품 평가의 기초";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8pt;
+    color: #5A6B7B;
+    border-bottom: 0.5pt solid #CBD6E2;
+    padding-bottom: 4pt;
+    margin-bottom: 8pt;
+    vertical-align: bottom;
+  }
+  @top-right {
+    content: "제1장 · 금융의 시간가치 (Time Value of Money)";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8pt;
+    color: #5A6B7B;
+    border-bottom: 0.5pt solid #CBD6E2;
+    padding-bottom: 4pt;
+    margin-bottom: 8pt;
+    vertical-align: bottom;
+  }
+  @bottom-left {
+    content: "V01 CH01 주 제작 기준선 v0.2 (내부 검토용)";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 7.8pt;
+    color: #708090;
+    border-top: 0.5pt solid #DCE4EC;
+    padding-top: 5pt;
+    vertical-align: top;
+  }
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8.6pt;
+    font-weight: 700;
+    color: #162A45;
+    border-top: 0.5pt solid #DCE4EC;
+    padding-top: 5pt;
+    vertical-align: top;
+  }
+}
+
+@page :first {
+  margin: 17mm 19mm 19mm 19mm;
+  @top-left { content: none; border: none; }
+  @top-right { content: none; border: none; }
+  @bottom-left {
+    content: "Financial Knowledge Library · 교재 시리즈 금융상품 평가 및 리스크 지식 체계";
+    font-size: 7.8pt; color: #708090; border-top: 0.5pt solid #DCE4EC; padding-top: 5pt;
+  }
+  @bottom-right {
+    content: "1 / " counter(pages);
+    font-size: 8.6pt; font-weight: 700; color: #162A45; border-top: 0.5pt solid #DCE4EC; padding-top: 5pt;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  color: #182532;
+  background: #FFFFFF;
+  font-family: "Noto Serif KR", "Batang", serif;
+  font-size: 10.3pt;
+  line-height: 1.72;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ==================== CHAPTER OPENER ==================== */
+.chapter-opener {
+  page-break-after: always;
+}
+
+.series-bar {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 8.2pt;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  color: #0E6B6E;
+  text-transform: uppercase;
+  border-bottom: 1.5pt solid #162A45;
+  padding-bottom: 4pt;
+  margin-bottom: 10pt;
+  display: flex;
+  justify-content: space-between;
+}
+
+.opener-hero {
+  background: linear-gradient(135deg, #162A45 0%, #23436B 100%);
+  color: #FFFFFF;
+  padding: 17pt 21pt 15pt 21pt;
+  border-radius: 6pt;
+  margin-bottom: 11pt;
+}
+
+.opener-num {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 10.5pt;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #9ED8D6;
+  margin-bottom: 4pt;
+}
+
+.opener-title {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 24pt;
+  font-weight: 800;
+  line-height: 1.18;
+  margin: 0 0 4pt 0;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+
+.opener-en {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 11.5pt;
+  font-weight: 400;
+  color: #D2E1EE;
+  margin: 0 0 10pt 0;
+}
+
+.opener-meta {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.2pt;
+  color: #C7D8E8;
+  border-top: 0.6pt solid rgba(255,255,255,0.25);
+  padding-top: 7pt;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5pt;
+}
+
+.key-question {
+  background: #F4F7FA;
+  border-left: 3.5pt solid #0E6B6E;
+  padding: 9pt 13pt;
+  margin-bottom: 9.5pt;
+  border-radius: 0 4pt 4pt 0;
+}
+
+.key-question .kq-label {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  letter-spacing: 0.06em;
+  margin-bottom: 2.5pt;
+}
+
+.key-question p {
+  margin: 0;
+  font-size: 9.8pt;
+  font-weight: 600;
+  color: #162A45;
+  line-height: 1.54;
+  text-align: left;
+}
+
+.reader-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9pt;
+  margin-bottom: 9.5pt;
+}
+
+.reader-card {
+  border: 0.7pt solid #D4DEE8;
+  border-radius: 4pt;
+  padding: 7.5pt 10pt;
+  background: #FAFBFD;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.3pt;
+  line-height: 1.48;
+}
+
+.reader-card h4 {
+  margin: 0 0 3pt 0;
+  font-size: 8.7pt;
+  color: #162A45;
+  font-weight: 700;
+}
+
+.objectives-box {
+  border: 0.8pt solid #C8D6E3;
+  border-top: 2.5pt solid #162A45;
+  border-radius: 0 0 4pt 4pt;
+  padding: 8.5pt 12pt 8pt 12pt;
+  margin-bottom: 9.5pt;
+}
+
+.objectives-box h3 {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.6pt;
+  font-weight: 700;
+  color: #162A45;
+  margin: 0 0 5.5pt 0;
+}
+
+.objectives-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5pt 12pt;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.1pt;
+  line-height: 1.42;
+}
+
+.objectives-grid li {
+  padding-left: 15pt;
+  position: relative;
+}
+
+.objectives-grid li .obj-n {
+  position: absolute;
+  left: 0;
+  top: 0.5pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 7.8pt;
+}
+
+.toc-strip {
+  background: #F8FAFC;
+  border: 0.6pt solid #DCE4EC;
+  border-radius: 4pt;
+  padding: 7.5pt 10pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 7.9pt;
+  color: #3A5A78;
+  break-inside: avoid;
+}
+
+.toc-strip strong {
+  color: #162A45;
+  display: block;
+  margin-bottom: 3.5pt;
+  font-size: 8.3pt;
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2pt 9pt;
+}
+
+/* ==================== HEADINGS & BODY ==================== */
+h2 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 14.5pt;
+  font-weight: 800;
+  color: #162A45;
+  margin: 18pt 0 8.5pt 0;
+  padding-bottom: 4pt;
+  border-bottom: 1.5pt solid #162A45;
+  break-after: avoid;
+  page-break-after: avoid;
+  letter-spacing: -0.015em;
+}
+
+h2 .sec-num {
+  color: #0E6B6E;
+  margin-right: 5pt;
+}
+
+h3 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 11.3pt;
+  font-weight: 700;
+  color: #1E3A5F;
+  margin: 12pt 0 5pt 0;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+h4 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 10.2pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  margin: 9pt 0 4pt 0;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+p {
+  margin: 0 0 7pt 0;
+  orphans: 3;
+  widows: 3;
+  text-align: justify;
+}
+
+ul, ol {
+  margin: 3.5pt 0 8pt 0;
+  padding-left: 16pt;
+}
+
+li {
+  margin-bottom: 3.5pt;
+  orphans: 2;
+  widows: 2;
+}
+
+code {
+  font-family: "DejaVu Sans Mono", Consolas, monospace;
+  font-size: 8.8pt;
+  background: #F0F4F8;
+  color: #162A45;
+  padding: 0.8pt 3.2pt;
+  border-radius: 2.5pt;
+}
+
+/* ==================== EQUATIONS ==================== */
+.eq-group {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.eq-block {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #F6F9FC;
+  border: 0.7pt solid #D4E0EA;
+  border-left: 3pt solid #162A45;
+  border-radius: 0 4pt 4pt 0;
+  padding: 8.5pt 14pt;
+  margin: 8pt 0 9pt 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.eq-content {
+  flex: 1;
+  text-align: center;
+  font-size: 11.6pt;
+  color: #112233;
+}
+
+.eq-content math {
+  font-size: 12pt;
+}
+
+.eq-num {
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 8.8pt;
+  color: #5A6B7B;
+  margin-left: 12pt;
+  white-space: nowrap;
+}
+
+.eq-notes {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.8pt;
+  color: #36495B;
+  margin: -4pt 0 9pt 0;
+  padding: 5.5pt 10pt;
+  background: #FAFBFD;
+  border-left: 2.2pt solid #CBD6E2;
+  line-height: 1.56;
+  break-inside: avoid;
+}
+
+/* ==================== CALLOUTS & EXAMPLES ==================== */
+.callout {
+  border-radius: 4pt;
+  padding: 9pt 12pt;
+  margin: 9.5pt 0;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.1pt;
+  line-height: 1.62;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.callout p { text-align: left; margin-bottom: 4.5pt; }
+.callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+.callout ul { margin: 4pt 0; padding-left: 15pt; }
+
+.callout-title {
+  font-weight: 700;
+  font-size: 9.4pt;
+  margin-bottom: 4pt;
+  display: block;
+}
+
+.callout.core {
+  background: #EDF6F6;
+  border: 0.7pt solid #B5D9D9;
+  border-left: 3.2pt solid #0E6B6E;
+}
+.callout.core .callout-title { color: #0B5558; }
+
+.callout.warn {
+  background: #FDF5EC;
+  border: 0.7pt solid #E7C7A3;
+  border-left: 3.2pt solid #B56A1C;
+}
+.callout.warn .callout-title { color: #8F4F0F; }
+
+.callout.pro {
+  background: #F3F5F9;
+  border: 0.7pt solid #C5D2E0;
+  border-left: 3.2pt solid #162A45;
+}
+.callout.pro .callout-title { color: #162A45; }
+
+.example-box {
+  border: 0.8pt solid #B8D4D5;
+  border-radius: 5pt;
+  margin: 10pt 0;
+  overflow: hidden;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.1pt;
+  line-height: 1.62;
+}
+
+.example-header {
+  background: #0E6B6E;
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 9.5pt;
+  padding: 6pt 12pt;
+}
+
+.example-body {
+  padding: 9pt 12pt;
+  background: #F9FCFC;
+}
+
+.example-body p {
+  text-align: left;
+  margin-bottom: 5pt;
+}
+.example-body p:last-child { margin-bottom: 0; }
+
+/* ==================== TABLES (Natural Flow, Larger Text) ==================== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8.5pt 0 10pt 0;
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 8.8pt;
+  line-height: 1.48;
+  font-variant-numeric: tabular-nums;
+}
+
+thead {
+  display: table-header-group;
+}
+
+tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+table.compact-table {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+th {
+  background: #162A45;
+  color: #FFFFFF;
+  font-weight: 600;
+  padding: 5.5pt 7pt;
+  text-align: left;
+  border: 0.5pt solid #162A45;
+}
+
+th code {
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+}
+
+th.num, td.num {
+  text-align: right;
+  font-family: "DejaVu Sans Mono", "Noto Sans KR", monospace;
+  font-size: 8.4pt;
+}
+
+td {
+  padding: 5pt 7pt;
+  border-bottom: 0.5pt solid #D4DEE8;
+  vertical-align: top;
+}
+
+tbody tr:nth-child(even) {
+  background: #F7F9FB;
+}
+
+tr.total-row td {
+  background: #EBF2F7;
+  font-weight: 700;
+  border-top: 1pt solid #162A45;
+  border-bottom: 1.2pt solid #162A45;
+}
+
+tr.highlight-row td {
+  background: #EDF6F6;
+  font-weight: 600;
+}
+
+.table-note {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.2pt;
+  color: #506273;
+  margin: -6pt 0 9.5pt 0;
+  line-height: 1.48;
+  text-align: left;
+}
+
+/* ==================== FIGURES ==================== */
+figure {
+  margin: 10pt 0 11pt 0;
+  padding: 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  text-align: center;
+}
+
+figure svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+figcaption {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.4pt;
+  color: #46596C;
+  margin-top: 5pt;
+  text-align: left;
+  line-height: 1.48;
+}
+
+figcaption strong {
+  color: #162A45;
+}
+
+/* ==================== EXERCISES & SUMMARY ==================== */
+.exercise-item {
+  border-left: 2.3pt solid #3A5A78;
+  padding: 3.5pt 0 3.5pt 10pt;
+  margin-bottom: 7pt;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  font-size: 9.7pt;
+  line-height: 1.62;
+}
+
+.ex-badge {
+  display: inline-block;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 7.8pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  background: #E9F4F4;
+  border: 0.5pt solid #B5D9D9;
+  border-radius: 3pt;
+  padding: 0.5pt 5pt;
+  margin-right: 5pt;
+}
+
+.solution-item {
+  background: #F8FAFC;
+  border: 0.6pt solid #DCE4EC;
+  border-radius: 4pt;
+  padding: 6.5pt 10pt;
+  margin-bottom: 6pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.9pt;
+  line-height: 1.56;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.solution-item strong { color: #162A45; }
+
+.summary-box {
+  background: #162A45;
+  color: #FFFFFF;
+  border-radius: 5pt;
+  padding: 13pt 15pt;
+  margin: 11pt 0;
+  break-inside: avoid;
+}
+
+.summary-box h3 {
+  color: #9ED8D6;
+  margin: 0 0 7pt 0;
+  font-size: 10.8pt;
+}
+
+.summary-box ul {
+  margin: 0;
+  padding-left: 15pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9pt;
+  line-height: 1.62;
+  color: #EEF4F9;
+}
+
+.summary-box li strong { color: #FFFFFF; }
+.summary-box code { background: rgba(255, 255, 255, 0.16); color: #FFFFFF; }
+
+
+@page {
+  @top-left { content: "V02 채권 평가와 금리 위험"; }
+  @top-right { content: "제2장 · Macaulay Duration과 면역화 (Macaulay Duration and Immunization)"; }
+  @bottom-left { content: "V02 CH02 제작본 v0.3 (내부 검토용)"; }
+}
+@page :first {
+  @bottom-left { content: "Financial Knowledge Library · V02 채권 평가와 금리 위험"; }
+}
+
+  </style>
+</head>
+<body>
+<!-- AUTO-GENERATED FROM chapter.md BY md_to_book.py — DO NOT EDIT MANUALLY -->
+<section class="chapter-opener">
+  <div class="series-bar">
+    <span>금융상품 평가와 리스크 관리 실무 시리즈 · VOLUME V02</span>
+    <span>V02 채권 평가와 금리 위험</span>
+  </div>
+  <div class="opener-hero">
+    <div class="opener-num">CHAPTER 02</div>
+    <h1 class="opener-title">Macaulay Duration과 면역화</h1>
+    <p class="opener-en">Macaulay Duration and Immunization</p>
+    <div class="opener-meta">
+      <span>도서: V02 채권 평가와 금리 위험 — 듀레이션·DV01·볼록성에서 커브 민감도까지</span>
+      <span>연계 Academy: C02-L02 (V02 연계 후보) · 판본 v0.3 · 기준일 2026-12-28</span>
+    </div>
+  </div>
+  <div class="key-question">
+    <div class="kq-label">핵심 질문 · OPENING QUESTION</div>
+    <p>“5년 만기 채권인데 왜 금리 위험의 평균 시점은 5년이 아니라 4.6203년이며, 이것이 실제 원금 회수기간이나 Redington 면역화와 어떻게 다른가?”</p>
+  </div>
+  <div class="reader-box">
+    <div class="reader-card">
+      <h4>주요 대상 독자</h4>
+      증권회사 및 금융기관 IT 개발·운영 담당자, 채권 운용·ALM·리스크 관리 실무자, V02 CH01을 마친 학습자
+    </div>
+    <div class="reader-card">
+      <h4>선수 지식 및 범위</h4>
+      V02 CH01(금리 위험의 기초) 및 V01의 현재가치·할인계수·채권 평가·YTM 개념을 전제한다.
+    </div>
+  </div>
+  <div class="objectives-box">
+    <h3>이 장의 학습 목표 (Learning Objectives)</h3>
+    <ol class="objectives-grid">
+      <li><span class="obj-n">01</span>단순 만기(Maturity)와 경제적 평균 수취 시점인 Macaulay Duration의 차이를 설명한다.</li>
+      <li><span class="obj-n">02</span>현금흐름별 현재가치(PV)와 가중치(wᵢ), Dirty Price 기반 가중치 합계 검증(Σwᵢ=1)을 수행한다.</li>
+      <li><span class="obj-n">03</span>무이표채·이표채·반기채·분할상환채의 Macaulay Duration 차이를 수치로 비교한다.</li>
+      <li><span class="obj-n">04</span>쿠폰율 단조성(dD_Mac/dc &lt; 0)과 수익률·분산 항등식(dD_Mac/dy = −Var_w(t)/(1+y))을 도출한다.</li>
+      <li><span class="obj-n">05</span>재투자 위험과 가격 위험의 상쇄 원리, Redington 국소 면역화 vs 투자기간 면역화의 조건과 한계를 검증한다.</li>
+      <li><span class="obj-n">06</span>비평탄 커브(Fisher–Weil)와 금융 IT Duration 산출·검증·예외 처리 기준을 제시한다.</li>
+    </ol>
+  </div>
+  <div class="toc-strip">
+    <strong>이 장의 구성 (Contents)</strong>
+    <div class="toc-grid">
+      <span>2.1 단순 만기와 경제적 평균 회수 시점의 차이</span>
+      <span>2.2 Macaulay Duration의 정의, 기호 및 가중치 합계 검증</span>
+      <span>2.3 금융 수학적 유도: 쿠폰율 단조성과 수익률·분산 항등식</span>
+      <span>2.4 무이표채·이표채·반기채·분할상환채 및 수익률 비교</span>
+      <span>2.5 쿠폰일 사이의 시간 경과와 혼합 부호 반례</span>
+      <span>2.6 재투자 위험과 가격 위험의 상쇄: 면역화(Immunization)</span>
+      <span>2.7 비평탄 커브(Fisher–Weil)와 금융 IT 계산·검증 흐름</span>
+      <span>2.8 연습문제와 상세 해설</span>
+    </div>
+  </div>
+</section>
+<h2><span class="sec-num">2.1</span>단순 만기와 경제적 평균 회수 시점의 차이</h2>
+<h3>실무 시나리오 — “5년 만기 채권의 진짜 시계는 왜 4.6203년인가?”</h3>
+<p>CH01에서 김 대리는 교육 참고자료 기준채(액면 <code>100,000,000원</code>, 연 표면금리 <code>4%</code>, 연 1회 지급, 잔존만기 <code>5년</code>, <code>30E/360</code>, 유효 연 <code>YTM 5.00%</code>)가 <code>+100bp</code> 상승할 때 <strong><code>−4,095,250.90원</code></strong>의 평가손실을 입는다는 사실을 확인했다.</p>
+<p>다음 날 아침 리스크 관리 회의에서 팀장이 핵심 질문을 던졌다. <em>“김 대리, 우리 북에 5년 무이표채와 5년 4% 이표채, 그리고 5년 분할상환채가 모두 똑같이 5년 만기로 들어와 있는데, 만기가 같으니까 금리 위험도 비슷하다고 봐야 하나?”</em></p>
+<p>당연히 아니다. 계약서상 최종 만기(Maturity)는 셋 다 <code>5년</code>이지만, <strong>투자금이 실제로 되돌아오는 시간표</strong>는 완전히 다르다. <strong>5년 무이표채</strong>는 전체 현금흐름의 <code>100%</code>가 정확히 5년 말에 한꺼번에 돌아오지만, <strong>5년 4% 이표채</strong>는 1~4년 차에도 매년 <code>400만 원</code>씩 미리 회수된다. <strong>5년 분할상환채</strong>는 매년 원금 <code>2,000만 원</code>씩 조기에 돌아오므로 실질적인 자금 묶임 기간이 절반 가까이 짧아진다.</p>
+<p>이처럼 “최종 만기”라는 숫자 하나만으로는 중간 현금흐름의 타이밍 차이를 담아낼 수 없다. 1938년 프레더릭 매콜리(Frederick Macaulay)는 각 미래 현금흐름의 <strong>현재가치(PV)를 무게추로 삼아 시소 위의 균형점(무게중심)</strong>을 구하면 서로 다른 쿠폰·상환 구조의 채권을 하나의 시간 척도로 비교할 수 있다고 제안했다. 이것이 바로 <strong>Macaulay Duration(<code>4.6203223480년</code>)</strong>이다.</p>
+<p>이 장부터 <strong>CH02(가중평균 시점) → CH03(상대 금리 민감도) → CH04(금액 위험·집계·헤지)</strong>로 이어지는 연속 흐름을 통해, “시간의 무게중심”이 어떻게 “가격 위험”과 “금액 위험”으로 번역되는지 체계적으로 추적한다.</p>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 262" width="760" height="262" font-family="Noto Sans KR, Malgun Gothic, sans-serif">
+<rect width="760" height="262" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="380" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#0F2B46">그림 2.1 · 현금흐름 현재가치(PV)의 균형점 = Macaulay Duration (4.6203년)</text>
+<text x="380" y="46" text-anchor="middle" font-size="11" fill="#475569">교육 참고자료 기준채 (액면 1억 · 연 4% · 5년 · YTM 5%) — 만기(5.0년)보다 0.3797년 앞당겨진 무게중심</text>
+<line x1="90" y1="168" x2="670" y2="168" stroke="#0F2B46" stroke-width="5" stroke-linecap="round"/>
+<rect x="184.0" y="150.2" width="44" height="15.8" rx="4" fill="#0D7377"/>
+<text x="206.0" y="143.2" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0D7377">3.98%</text>
+<text x="206.0" y="190" text-anchor="middle" font-size="11" font-weight="600" fill="#0F2B46">t=1년</text>
+<text x="206.0" y="206" text-anchor="middle" font-size="9.5" fill="#475569">3.81M</text>
+<rect x="300.0" y="150.4" width="44" height="15.6" rx="4" fill="#0D7377"/>
+<text x="322.0" y="143.4" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0D7377">3.79%</text>
+<text x="322.0" y="190" text-anchor="middle" font-size="11" font-weight="600" fill="#0F2B46">t=2년</text>
+<text x="322.0" y="206" text-anchor="middle" font-size="9.5" fill="#475569">3.63M</text>
+<rect x="416.0" y="150.6" width="44" height="15.4" rx="4" fill="#0D7377"/>
+<text x="438.0" y="143.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0D7377">3.61%</text>
+<text x="438.0" y="190" text-anchor="middle" font-size="11" font-weight="600" fill="#0F2B46">t=3년</text>
+<text x="438.0" y="206" text-anchor="middle" font-size="9.5" fill="#475569">3.46M</text>
+<rect x="532.0" y="150.7" width="44" height="15.3" rx="4" fill="#0D7377"/>
+<text x="554.0" y="143.7" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0D7377">3.44%</text>
+<text x="554.0" y="190" text-anchor="middle" font-size="11" font-weight="600" fill="#0F2B46">t=4년</text>
+<text x="554.0" y="206" text-anchor="middle" font-size="9.5" fill="#475569">3.29M</text>
+<rect x="648.0" y="73.1" width="44" height="92.9" rx="4" fill="#B45309"/>
+<text x="670.0" y="66.1" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B45309">85.17%</text>
+<text x="670.0" y="190" text-anchor="middle" font-size="11" font-weight="600" fill="#0F2B46">t=5년</text>
+<text x="670.0" y="206" text-anchor="middle" font-size="9.5" fill="#475569">81.49M</text>
+<polygon points="626.0,170 610.0,202 642.0,202" fill="#B91C1C"/>
+<rect x="552.0" y="214" width="148" height="32" rx="6" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.2"/>
+<text x="626.0" y="229" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B91C1C">균형점 D_Mac = 4.6203년</text>
+<text x="626.0" y="242" text-anchor="middle" font-size="9.2" fill="#475569">(원금 회수 완료 시점 아님)</text>
+</svg>
+<figcaption><strong>그림 2.1</strong> 현금흐름 현재가치(PV)의 균형점 = Macaulay Duration (4.6203년). 1~4년 차 쿠폰의 무게가 시소 균형점을 만기(5년)보다 0.3797년 앞당기며, 이는 실제 원금 회수 완료 시점이 아니다.</figcaption>
+</figure>
+<h2><span class="sec-num">2.2</span>Macaulay Duration의 정의, 기호 및 가중치 합계 검증</h2>
+<p><strong>Macaulay Duration(<code>D_Mac</code>)</strong>은 확정된 각 미래 현금흐름의 <strong>현재가치(PV)를 가중치로 하는 지급시점의 가중평균</strong>이다. 입문자가 흔히 혼동하는 <strong>단순 평균 만기</strong>, <strong>실제 원금 회수 완료 시점</strong>, <strong>투자금 회수기간(Payback Period)</strong>, 또는 <strong>미래 실현수익률</strong>과 엄격히 다르다.</p>
+<p>평가 시점 기준 미래 지급일까지의 잔존기간 <code>tᵢ</code>(년), 지급액 <code>CFᵢ</code>(원), 단일 유효 연 YTM <code>y</code>(소수), <code>P &gt; 0</code>이라 두면 식 (2.1)과 같다.</p>
+<div class="eq-group"><div class="eq-block"><div class="eq-content"><math display="block"><mrow><msub><mi mathvariant="normal">PV</mi><mi>i</mi></msub><mo>=</mo><msub><mi mathvariant="normal">CF</mi><mi>i</mi></msub><msup><mrow><mo stretchy="false">(</mo><mrow><mn>1</mn><mo>+</mo><mi>y</mi></mrow><mo stretchy="false">)</mo></mrow><mrow><mo>−</mo><msub><mi>t</mi><mi>i</mi></msub></mrow></msup><mo>,</mo><mspace width="1.0em"/><mi>P</mi><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi mathvariant="normal">PV</mi><mi>i</mi></msub><mo>,</mo><mspace width="1.0em"/><msub><mi>w</mi><mi>i</mi></msub><mo>=</mo><mfrac><msub><mi mathvariant="normal">PV</mi><mi>i</mi></msub><mi>P</mi></mfrac><mo>,</mo><mspace width="1.0em"/><msub><mi>D</mi><mi mathvariant="normal">Mac</mi></msub><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>t</mi><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mo>=</mo><mfrac><mrow><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>t</mi><mi>i</mi></msub><msub><mi mathvariant="normal">PV</mi><mi>i</mi></msub></mrow><mi>P</mi></mfrac></mrow></math></div><div class="eq-num">(2.1)</div></div><div class="eq-notes"><strong>변수·분모·성립 조건</strong>: <code>tᵢ</code> 잔존기간(년), <code>PVᵢ</code> 개별 현금흐름의 현재가치(원), <code>wᵢ</code> 무차원 가중치, <code>D_Mac</code> 시간 단위(년).<br>- <strong>분모 <code>P</code>는 반드시 Dirty Price</strong>여야 한다. 만약 경과이자(AI)를 뺀 Clean Price로 나누면 <code>Σwᵢ &gt; 1</code>이 되어 가중평균 정의가 깨진다.<br>- <strong>가중치 범위 조건</strong>: 모든 <code>CFᵢ ≥ 0</code>(최소 1개 <code>&gt; 0</code>)이고 <code>DF &gt; 0</code>이면 <code>wᵢ ≥ 0</code>, <code>Σwᵢ = 1</code>이 성립하며, <code>D_Mac</code>은 항상 최단 지급시점(<code>t<sub>min</sub></code>)과 최장 지급시점(<code>t<sub>max</sub></code>) 사이에 놓인다.</div></div>
+<h3>이 장의 표준 기호 및 단위 요약</h3>
+<table class="compact-table">
+  <thead><tr><th>기호</th><th>명칭 (영문)</th><th>단위 / 차원</th><th>기준채 사례 (<code>YTM 5%</code>)</th></tr></thead>
+  <tbody>
+    <tr><td><code>wᵢ</code></td><td>현금흐름 현재가치 가중치</td><td>무차원 (비율)</td><td><code>w₅ = 85.1743%</code>, <code>Σwᵢ = 1.0000</code></td></tr>
+    <tr><td><code>D_Mac</code></td><td>Macaulay Duration</td><td>년 (year)</td><td><strong><code>4.6203223480년</code></strong></td></tr>
+    <tr><td><code>Var_w(t)</code></td><td>현재가치 가중 지급시점 분산</td><td>년²</td><td><code>1.0131256165년²</code></td></tr>
+    <tr><td><code>z = ln(1+y)</code></td><td>연속복리 수익률 좌표</td><td>소수 (연율)</td><td><code>4.8790164169%</code></td></tr>
+    <tr><td><code>D_FW</code></td><td>Fisher–Weil Duration</td><td>년 (year)</td><td>교육 참고자료 Spot 커브 기준 <code>4.6125342622년</code></td></tr>
+  </tbody>
+</table>
+<h3>교육 참고자료 기준채 연차별 현금흐름·PV·가중치 분해 (<code>YTM 5.00%</code>)</h3>
+<table class="compact-table">
+  <thead><tr><th class="num">시점 <code>tᵢ</code>(년)</th><th class="num">현금흐름 <code>CFᵢ</code>(원)</th><th class="num">현재가치 <code>PVᵢ</code>(원)</th><th class="num">가중치 <code>wᵢ</code>(%)</th><th class="num"><code>tᵢ × wᵢ</code>(년)</th></tr></thead>
+  <tbody>
+    <tr><td class="num"><code>1</code></td><td class="num"><code>4,000,000.00</code></td><td class="num"><code>3,809,523.81</code></td><td class="num"><code>3.9819201118%</code></td><td class="num"><code>0.0398192011</code></td></tr>
+    <tr><td class="num"><code>2</code></td><td class="num"><code>4,000,000.00</code></td><td class="num"><code>3,628,117.91</code></td><td class="num"><code>3.7923048684%</code></td><td class="num"><code>0.0758460974</code></td></tr>
+    <tr><td class="num"><code>3</code></td><td class="num"><code>4,000,000.00</code></td><td class="num"><code>3,455,350.39</code></td><td class="num"><code>3.6117189223%</code></td><td class="num"><code>0.1083515677</code></td></tr>
+    <tr><td class="num"><code>4</code></td><td class="num"><code>4,000,000.00</code></td><td class="num"><code>3,290,809.90</code></td><td class="num"><code>3.4397323069%</code></td><td class="num"><code>0.1375892923</code></td></tr>
+    <tr><td class="num"><code>5</code></td><td class="num"><code>104,000,000.00</code></td><td class="num"><code>81,486,721.31</code></td><td class="num"><strong><code>85.1743237906%</code></strong></td><td class="num"><code>4.2587161895</code></td></tr>
+    <tr class="total-row"><td class="num"><strong>합계</strong></td><td class="num"><strong><code>120,000,000.00</code></strong></td><td class="num"><strong><code>95,670,523.33</code></strong></td><td class="num"><strong><code>100.0000000000%</code></strong></td><td class="num"><strong><code>4.6203223480</code></strong></td></tr>
+  </tbody>
+</table>
+<p class="table-note">※ 1~5년 차 개별 표시 PV의 단순합은 <code>95,670,523.32원</code>으로 내부 원시값 합계(<code>95,670,523.33원</code>)와 <code>0.01원</code> 반올림 차이가 난다. 5년 차 현금흐름 하나가 전체 현재가치의 <strong>85.17%</strong>를 차지하기 때문에 <code>D_Mac</code>이 5년에 가까운 <code>4.6203년</code>에 형성된다.</p>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 266" width="760" height="266" font-family="Noto Sans KR, Malgun Gothic, sans-serif">
+<rect width="760" height="266" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="380" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#0F2B46">그림 2.2 · 기준채 연차별 현재가치 가중치(wᵢ) 및 누적 합계(100%)</text>
+<line x1="80" y1="210" x2="680" y2="210" stroke="#94A3B8" stroke-width="1.2"/>
+<line x1="80" y1="68" x2="80" y2="210" stroke="#94A3B8" stroke-width="1.2"/>
+<line x1="80" y1="210.0" x2="680" y2="210.0" stroke="#E2E8F0" stroke-dasharray="3 3"/>
+<text x="72" y="214.0" text-anchor="end" font-size="10" fill="#475569">0%</text>
+<line x1="80" y1="176.2" x2="680" y2="176.2" stroke="#E2E8F0" stroke-dasharray="3 3"/>
+<text x="72" y="180.2" text-anchor="end" font-size="10" fill="#475569">25%</text>
+<line x1="80" y1="142.5" x2="680" y2="142.5" stroke="#E2E8F0" stroke-dasharray="3 3"/>
+<text x="72" y="146.5" text-anchor="end" font-size="10" fill="#475569">50%</text>
+<line x1="80" y1="108.8" x2="680" y2="108.8" stroke="#E2E8F0" stroke-dasharray="3 3"/>
+<text x="72" y="112.8" text-anchor="end" font-size="10" fill="#475569">75%</text>
+<line x1="80" y1="75.0" x2="680" y2="75.0" stroke="#E2E8F0" stroke-dasharray="3 3"/>
+<text x="72" y="79.0" text-anchor="end" font-size="10" fill="#475569">100%</text>
+<rect x="112" y="204.6" width="56" height="5.4" rx="4" fill="#0D7377" opacity="0.92"/>
+<text x="140" y="198.6" text-anchor="middle" font-size="10" font-weight="700" fill="#0D7377">3.98%</text>
+<text x="140" y="228" text-anchor="middle" font-size="11" fill="#0F2B46">t=1년</text>
+<rect x="232" y="204.9" width="56" height="5.1" rx="4" fill="#0D7377" opacity="0.92"/>
+<text x="260" y="198.9" text-anchor="middle" font-size="10" font-weight="700" fill="#0D7377">3.79%</text>
+<text x="260" y="228" text-anchor="middle" font-size="11" fill="#0F2B46">t=2년</text>
+<rect x="352" y="205.1" width="56" height="4.9" rx="4" fill="#0D7377" opacity="0.92"/>
+<text x="380" y="199.1" text-anchor="middle" font-size="10" font-weight="700" fill="#0D7377">3.61%</text>
+<text x="380" y="228" text-anchor="middle" font-size="11" fill="#0F2B46">t=3년</text>
+<rect x="472" y="205.4" width="56" height="4.6" rx="4" fill="#0D7377" opacity="0.92"/>
+<text x="500" y="199.4" text-anchor="middle" font-size="10" font-weight="700" fill="#0D7377">3.44%</text>
+<text x="500" y="228" text-anchor="middle" font-size="11" fill="#0F2B46">t=4년</text>
+<rect x="592" y="95.0" width="56" height="115.0" rx="4" fill="#B45309" opacity="0.92"/>
+<text x="620" y="89.0" text-anchor="middle" font-size="10" font-weight="700" fill="#B45309">85.17%</text>
+<text x="620" y="228" text-anchor="middle" font-size="11" fill="#0F2B46">t=5년</text>
+<polyline points="140,204.6 260,199.5 380,194.6 500,190.0 620,75.0" fill="none" stroke="#0F2B46" stroke-width="2.2"/>
+<circle cx="140.0" cy="204.6" r="4" fill="#0F2B46"/>
+<circle cx="260.0" cy="199.5" r="4" fill="#0F2B46"/>
+<circle cx="380.0" cy="194.6" r="4" fill="#0F2B46"/>
+<circle cx="500.0" cy="190.0" r="4" fill="#0F2B46"/>
+<circle cx="620.0" cy="75.0" r="4" fill="#0F2B46"/>
+<rect x="100" y="76" width="235" height="28" rx="5" fill="#F1F5F9"/>
+<rect x="110" y="85" width="12" height="10" fill="#0D7377"/>
+<text x="128" y="94" font-size="10" fill="#0F2B46">쿠폰 PV 가중치</text>
+<line x1="210" y1="90" x2="230" y2="90" stroke="#0F2B46" stroke-width="2.2"/>
+<text x="236" y="94" font-size="10" fill="#0F2B46">누적 가중치(합=100%)</text>
+<text x="380" y="252" text-anchor="middle" font-size="10.5" fill="#475569">1~4년 차 쿠폰 합계 14.83% · 5년 차 원금+쿠폰 85.17% → 가중치 합계 Σwᵢ = 1.0000000000</text>
+</svg>
+<figcaption><strong>그림 2.2</strong> 기준채 연차별 현재가치 가중치(wᵢ) 및 누적 합계(100%). 1~4년 차 쿠폰 합계 비중은 14.83%이며, 5년 차 원금+쿠폰이 85.17%를 차지한다.</figcaption>
+</figure>
+<h2><span class="sec-num">2.3</span>금융 수학적 유도: 쿠폰율 단조성과 수익률·분산 항등식</h2>
+<p>“쿠폰이 높을수록, 그리고 금리가 높을수록 듀레이션이 짧아진다”는 실무 경험칙이 왜 성립하는지 직접 미분으로 증명해 보자.</p>
+<h3>2.3.1 동일 만기·금리에서 쿠폰율 변화의 영향</h3>
+<p>정규 연 1회 지급, 고정 만기 일시상환 채권의 가격은 쿠폰 연금 현재가치(<code>A·c</code>, 여기서 <code>A = N Σ DFᵢ</code>)와 만기 원금 현재가치(<code>B = N·DF<sub>T</sub></code>)의 합으로 분해된다. 이때 채권 전체의 <code>D_Mac</code>은 쿠폰 연금의 듀레이션(<code>D_coupon</code>)과 원금의 만기(<code>T</code>)의 가중평균이며, 쿠폰율 <code>c</code>로 미분하면 식 (2.2)가 도출된다.</p>
+<div class="eq-block"><div class="eq-content"><math display="block"><mrow><msub><mi>D</mi><mi mathvariant="normal">Mac</mi></msub><mrow><mo stretchy="false">(</mo><mi>c</mi><mo stretchy="false">)</mo></mrow><mo>=</mo><mfrac><mrow><mi mathvariant="normal">Ac</mi><msub><mi>D</mi><mtext>coupon</mtext></msub><mo>+</mo><mi mathvariant="normal">BT</mi></mrow><mrow><mi mathvariant="normal">Ac</mi><mo>+</mo><mi>B</mi></mrow></mfrac><mo>,</mo><mspace width="1.8em"/><mfrac><msub><mi mathvariant="normal">dD</mi><mi mathvariant="normal">Mac</mi></msub><mi mathvariant="normal">dc</mi></mfrac><mo>=</mo><mfrac><mrow><mi mathvariant="normal">AB</mi><mrow><mo stretchy="false">(</mo><mrow><msub><mi>D</mi><mtext>coupon</mtext></msub><mo>−</mo><mi>T</mi></mrow><mo stretchy="false">)</mo></mrow></mrow><msup><mrow><mo stretchy="false">(</mo><mrow><mi mathvariant="normal">Ac</mi><mo>+</mo><mi>B</mi></mrow><mo stretchy="false">)</mo></mrow><mn>2</mn></msup></mfrac></mrow></math></div><div class="eq-num">(2.2)</div></div>
+<p>만기 <code>T</code> 이전에 지급되는 중간 쿠폰이 존재하는 한 항상 <code>D_coupon &lt; T</code>이므로 <strong><code>dD_Mac/dc &lt; 0</code></strong>이다. 즉 <em>동일 만기·금리·원금·무옵션 조건</em>에서 <strong>쿠폰율이 높아질수록 현금흐름이 앞 시점으로 당겨져 Macaulay Duration이 엄격히 짧아진다.</strong> (단, 쿠폰·만기·수익률·옵션을 동시에 바꾸는 비교에는 이 단조성을 무조건 적용할 수 없다.)</p>
+<h3>2.3.2 수익률 변화와 가중 지급시점 분산(<code>Var_w(t)</code>)</h3>
+<p>개별 현재가치를 수익률 <code>y</code>로 미분하면 <code>dPVᵢ/dy = −tᵢ·PVᵢ / (1+y)</code>이고, 전체 가격의 미분은 <code>P&#x27; = −P·D_Mac / (1+y)</code>이다. 가중치 <code>wᵢ = PVᵢ / P</code>에 몫의 미분법을 적용하면 식 (2.3)이 깔끔하게 도출된다.</p>
+<div class="eq-group"><div class="eq-block"><div class="eq-content"><math display="block"><mrow><mfrac><msub><mi mathvariant="normal">dD</mi><mi mathvariant="normal">Mac</mi></msub><mi mathvariant="normal">dy</mi></mfrac><mo>=</mo><mo>−</mo><mfrac><mrow><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>w</mi><mi>i</mi></msub><msubsup><mi>t</mi><mi>i</mi><mn>2</mn></msubsup><mo>−</mo><msubsup><mi>D</mi><mi mathvariant="normal">Mac</mi><mn>2</mn></msubsup></mrow><mrow><mn>1</mn><mo>+</mo><mi>y</mi></mrow></mfrac><mo>=</mo><mo>−</mo><mfrac><mrow><msub><mtext>Var</mtext><mi>w</mi></msub><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mrow><mrow><mn>1</mn><mo>+</mo><mi>y</mi></mrow></mfrac></mrow></math></div><div class="eq-num">(2.3)</div></div><div class="eq-notes"><strong>분산 항등식의 직관</strong>: 비음수 현금흐름에서 가중 분산 <code>Var_w(t) ≥ 0</code>이므로 항상 <strong><code>dD_Mac/dy ≤ 0</code></strong>이다. 무이표채는 현금흐름이 1개 시점(<code>t = T</code>)뿐이라 <code>Var_w(t) = 0</code>이므로 금리가 변해도 <code>D_Mac = T</code>로 불변이지만, 이표채처럼 둘 이상의 시점에 양의 현금흐름이 있으면 금리가 오를 때 먼 미래 지급액이 더 가파르게 할인되어 <code>D_Mac</code>이 <strong>엄격히 감소</strong>한다. 기준채(<code>YTM 5%</code>)에서는 <code>Var_w(t) = 1.0131256165년²</code>, <strong><code>dD_Mac/dy = −0.9648815396</code></strong>이다.</div></div>
+<h3>2.3.3 연속복리 좌표와 모멘트 구조</h3>
+<p>유효 연 수익률을 연속복리 좌표 <code>z = ln(1+y)</code>로 변환하면 <code>P(z) = Σ CFᵢ·e<sup>−z·tᵢ</sup></code>가 되며, 로그 가격의 1차·2차 도함수는 식 (2.4)처럼 각각 <code>−D_Mac</code>과 가중 지급시점 분산(<code>Var_w(t)</code>)이 된다.</p>
+<div class="eq-block"><div class="eq-content"><math display="block"><mrow><mfrac><mrow><mi>d</mi><mi mathvariant="normal">ln</mi><mi>P</mi></mrow><mi mathvariant="normal">dz</mi></mfrac><mo>=</mo><mo>−</mo><msub><mi>D</mi><mi mathvariant="normal">Mac</mi></msub><mo>,</mo><mspace width="1.8em"/><mfrac><mrow><msup><mi>d</mi><mn>2</mn></msup><mi mathvariant="normal">ln</mi><mi>P</mi></mrow><msup><mi mathvariant="normal">dz</mi><mn>2</mn></msup></mfrac><mo>=</mo><msub><mtext>Var</mtext><mi>w</mi></msub><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mrow></math></div><div class="eq-num">(2.4)</div></div>
+<h2><span class="sec-num">2.4</span>무이표채·이표채·반기채·분할상환채 및 수익률 비교</h2>
+<p>동일 액면 <code>100,000,000원</code>, 유효 연 <code>YTM 5.00%</code>를 고정하고 상환·쿠폰 구조별 Macaulay Duration을 비교하면 각 구조의 경제적 차이가 한눈에 드러난다. (반기채는 회당 쿠폰 <code>200만 원 × 10회</code>, 기간 유효율 <code>√1.05 − 1</code> 적용. 분할상환채는 매년 원금 <code>2,000만 원</code> 균등상환 + 잔존원금 연 <code>4%</code> 쿠폰.)</p>
+<table class="compact-table">
+  <thead><tr><th>채권 구조 (만기 5년)</th><th class="num">평가 가격 <code>P₀</code>(원)</th><th class="num"><code>D_Mac</code>(년)</th><th class="num"><code>D_mod</code>(유효 연)</th><th>핵심 특징</th></tr></thead>
+  <tbody>
+    <tr><td>0% 무이표채</td><td class="num"><code>78,352,616.65</code></td><td class="num"><strong><code>5.0000000000</code></strong></td><td class="num"><code>4.7619047619</code></td><td>만기에만 지급 → <code>D_Mac = T</code>, 분산 <code>0</code></td></tr>
+    <tr><td>2% 연 이표채</td><td class="num"><code>87,011,569.99</code></td><td class="num"><code>4.7912693699</code></td><td class="num"><code>4.5631136856</code></td><td>쿠폰 비중 낮아 만기에 근접</td></tr>
+    <tr><td><strong>4% 기준채(연 1회)</strong></td><td class="num"><strong><code>95,670,523.33</code></strong></td><td class="num"><strong><code>4.6203223480</code></strong></td><td class="num"><strong><code>4.4003069981</code></strong></td><td><strong>V02 공통 기준채</strong></td></tr>
+    <tr><td>4% 반기 이표채</td><td class="num"><code>95,884,356.85</code></td><td class="num"><code>4.5702232780</code></td><td class="num"><code>4.3525935981</code></td><td>지급 빈도 증가(연 2회) → <code>0.0501년</code> 단축</td></tr>
+    <tr><td>6% 연 이표채</td><td class="num"><code>104,329,476.67</code></td><td class="num"><code>4.4777512431</code></td><td class="num"><code>4.2645249934</code></td><td>할증채, 쿠폰 비중 증가</td></tr>
+    <tr><td>8% 연 이표채</td><td class="num"><code>112,988,430.01</code></td><td class="num"><code>4.3570322260</code></td><td class="num"><code>4.1495545009</code></td><td>고쿠폰으로 Duration 추가 단축</td></tr>
+    <tr><td>4% 분할상환채</td><td class="num"><code>97,317,906.68</code></td><td class="num"><strong><code>2.8315591838</code></strong></td><td class="num"><code>2.6967230322</code></td><td>원금 조기상환으로 <code>1.79년</code> 대폭 단축</td></tr>
+  </tbody>
+</table>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 278" width="760" height="278" font-family="Noto Sans KR, Malgun Gothic, sans-serif">
+<rect width="760" height="278" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="380" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#0F2B46">그림 2.3 · 쿠폰율 및 상환 구조별 Macaulay Duration 비교 (액면 1억 · 유효 연 YTM 5%)</text>
+<text x="152" y="70" text-anchor="end" font-size="11" font-weight="600" fill="#0F2B46">0% 무이표채</text>
+<rect x="164" y="56" width="440" height="20" rx="4" fill="#F1F5F9"/>
+<rect x="164" y="56" width="423.1" height="20" rx="4" fill="#0F2B46"/>
+<text x="595.1" y="70" font-size="11" font-weight="700" fill="#0F2B46">5.0000년</text>
+<text x="152" y="98" text-anchor="end" font-size="11" font-weight="600" fill="#0F2B46">2% 연 이표채</text>
+<rect x="164" y="84" width="440" height="20" rx="4" fill="#F1F5F9"/>
+<rect x="164" y="84" width="405.4" height="20" rx="4" fill="#0D7377"/>
+<text x="577.4" y="98" font-size="11" font-weight="700" fill="#0D7377">4.7913년</text>
+<text x="152" y="126" text-anchor="end" font-size="11" font-weight="600" fill="#0F2B46">4% 기준채(연)</text>
+<rect x="164" y="112" width="440" height="20" rx="4" fill="#F1F5F9"/>
+<rect x="164" y="112" width="390.9" height="20" rx="4" fill="#B45309"/>
+<text x="562.9" y="126" font-size="11" font-weight="700" fill="#B45309">4.6203년</text>
+<text x="152" y="154" text-anchor="end" font-size="11" font-weight="600" fill="#0F2B46">4% 반기 이표채</text>
+<rect x="164" y="140" width="440" height="20" rx="4" fill="#F1F5F9"/>
+<rect x="164" y="140" width="386.7" height="20" rx="4" fill="#0284C7"/>
+<text x="558.7" y="154" font-size="11" font-weight="700" fill="#0284C7">4.5702년</text>
+<text x="152" y="182" text-anchor="end" font-size="11" font-weight="600" fill="#0F2B46">6% 연 이표채</text>
+<rect x="164" y="168" width="440" height="20" rx="4" fill="#F1F5F9"/>
+<rect x="164" y="168" width="378.9" height="20" rx="4" fill="#0D7377"/>
+<text x="550.9" y="182" font-size="11" font-weight="700" fill="#0D7377">4.4778년</text>
+<text x="152" y="210" text-anchor="end" font-size="11" font-weight="600" fill="#0F2B46">8% 연 이표채</text>
+<rect x="164" y="196" width="440" height="20" rx="4" fill="#F1F5F9"/>
+<rect x="164" y="196" width="368.7" height="20" rx="4" fill="#0D7377"/>
+<text x="540.7" y="210" font-size="11" font-weight="700" fill="#0D7377">4.3570년</text>
+<text x="152" y="238" text-anchor="end" font-size="11" font-weight="600" fill="#0F2B46">4% 분할상환채</text>
+<rect x="164" y="224" width="440" height="20" rx="4" fill="#F1F5F9"/>
+<rect x="164" y="224" width="239.6" height="20" rx="4" fill="#15803D"/>
+<text x="411.6" y="238" font-size="11" font-weight="700" fill="#15803D">2.8316년</text>
+<text x="380" y="264" text-anchor="middle" font-size="10.2" fill="#475569">동일 만기·금리에서 쿠폰율이 높거나 분할상환으로 원금을 빨리 돌려받을수록 D_Mac이 짧아진다.</text>
+</svg>
+<figcaption><strong>그림 2.3</strong> 쿠폰율 및 상환 구조별 Macaulay Duration 비교. 쿠폰율이 높거나 분할상환으로 원금을 빨리 돌려받을수록 현재가치 무게중심(D_Mac)이 앞당겨진다.</figcaption>
+</figure>
+<h3>기준채 YTM 변화(<code>−1% ~ +8%</code>)에 따른 <code>D_Mac</code> 단조 감소</h3>
+<table class="compact-table">
+  <thead><tr><th>YTM(%)</th><th class="num"><code>−1%</code></th><th class="num"><code>0%</code></th><th class="num"><code>2%</code></th><th class="num"><code>4%</code></th><th class="num"><strong><code>5%</code></strong></th><th class="num"><code>6%</code></th><th class="num"><code>8%</code></th></tr></thead>
+  <tbody>
+    <tr><td>가격(원)</td><td class="num"><code>125,767,856.41</code></td><td class="num"><code>120,000,000.00</code></td><td class="num"><code>109,426,919.02</code></td><td class="num"><code>100,000,000.00</code></td><td class="num"><strong><code>95,670,523.33</code></strong></td><td class="num"><code>91,575,272.43</code></td><td class="num"><code>84,029,159.85</code></td></tr>
+    <tr><td><code>D_Mac</code>(년)</td><td class="num"><code>4.6754796609</code></td><td class="num"><code>4.6666666667</code></td><td class="num"><code>4.6485850044</code></td><td class="num"><code>4.6298952243</code></td><td class="num"><strong><code>4.6203223480</code></strong></td><td class="num"><code>4.6105976551</code></td><td class="num"><code>4.5906937775</code></td></tr>
+  </tbody>
+</table>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 262" width="760" height="262" font-family="Noto Sans KR, Malgun Gothic, sans-serif">
+<rect width="760" height="262" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="380" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#0F2B46">그림 2.4 · 수익률(YTM) 변화에 따른 기준채 Macaulay Duration의 단조 감소</text>
+<line x1="95" y1="205" x2="680" y2="205" stroke="#94A3B8" stroke-width="1.2"/>
+<line x1="95" y1="70" x2="95" y2="205" stroke="#94A3B8" stroke-width="1.2"/>
+<line x1="95" y1="194.2" x2="680" y2="194.2" stroke="#E2E8F0" stroke-dasharray="3 3"/>
+<text x="86" y="198.2" text-anchor="end" font-size="10" fill="#475569">4.58년</text>
+<line x1="95" y1="161.7" x2="680" y2="161.7" stroke="#E2E8F0" stroke-dasharray="3 3"/>
+<text x="86" y="165.7" text-anchor="end" font-size="10" fill="#475569">4.61년</text>
+<line x1="95" y1="129.2" x2="680" y2="129.2" stroke="#E2E8F0" stroke-dasharray="3 3"/>
+<text x="86" y="133.2" text-anchor="end" font-size="10" fill="#475569">4.64년</text>
+<line x1="95" y1="96.7" x2="680" y2="96.7" stroke="#E2E8F0" stroke-dasharray="3 3"/>
+<text x="86" y="100.7" text-anchor="end" font-size="10" fill="#475569">4.67년</text>
+<polyline points="95.0,90.7 160.0,100.3 290.0,119.9 420.0,140.1 485.0,150.5 550.0,161.0 680.0,182.6" fill="none" stroke="#0D7377" stroke-width="3"/>
+<circle cx="95.0" cy="90.7" r="5" fill="#0D7377" stroke="#FFFFFF" stroke-width="1.2"/>
+<text x="95.0" y="80.7" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0D7377">4.6755</text>
+<text x="95.0" y="223" text-anchor="middle" font-size="10" fill="#0F2B46">-1%</text>
+<circle cx="160.0" cy="100.3" r="5" fill="#0D7377" stroke="#FFFFFF" stroke-width="1.2"/>
+<text x="160.0" y="90.3" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0D7377">4.6667</text>
+<text x="160.0" y="223" text-anchor="middle" font-size="10" fill="#0F2B46">0%</text>
+<circle cx="290.0" cy="119.9" r="5" fill="#0D7377" stroke="#FFFFFF" stroke-width="1.2"/>
+<text x="290.0" y="109.9" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0D7377">4.6486</text>
+<text x="290.0" y="223" text-anchor="middle" font-size="10" fill="#0F2B46">2%</text>
+<circle cx="420.0" cy="140.1" r="5" fill="#0D7377" stroke="#FFFFFF" stroke-width="1.2"/>
+<text x="420.0" y="130.1" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0D7377">4.6299</text>
+<text x="420.0" y="223" text-anchor="middle" font-size="10" fill="#0F2B46">4%</text>
+<circle cx="485.0" cy="150.5" r="5" fill="#B45309" stroke="#FFFFFF" stroke-width="1.2"/>
+<text x="485.0" y="140.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B45309">4.6203</text>
+<text x="485.0" y="223" text-anchor="middle" font-size="10" fill="#0F2B46">5%</text>
+<circle cx="550.0" cy="161.0" r="5" fill="#0D7377" stroke="#FFFFFF" stroke-width="1.2"/>
+<text x="550.0" y="151.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0D7377">4.6106</text>
+<text x="550.0" y="223" text-anchor="middle" font-size="10" fill="#0F2B46">6%</text>
+<circle cx="680.0" cy="182.6" r="5" fill="#0D7377" stroke="#FFFFFF" stroke-width="1.2"/>
+<text x="680.0" y="172.6" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0D7377">4.5907</text>
+<text x="680.0" y="223" text-anchor="middle" font-size="10" fill="#0F2B46">8%</text>
+<text x="380" y="246" text-anchor="middle" font-size="10.2" fill="#475569">dD_Mac/dy = −Var_w(t)/(1+y) ≤ 0 · 양의 현금흐름이 둘 이상의 시점에 있으면 YTM 상승 시 D_Mac이 감소한다.</text>
+</svg>
+<figcaption><strong>그림 2.4</strong> 수익률(YTM) 변화에 따른 기준채 Macaulay Duration의 단조 감소. 음의 금리(−1%)까지 포함해 YTM이 오를수록 D_Mac이 매끄럽게 낮아진다.</figcaption>
+</figure>
+<h2><span class="sec-num">2.5</span>쿠폰일 사이의 시간 경과와 혼합 부호 반례</h2>
+<div class="example-box"><div class="example-header">예제 2.1 · 쿠폰일 사이 평가(<code>2027-04-15</code>)의 <code>D_Mac</code> 변화와 혼합 부호 반례</div><div class="example-body"><p>- <strong>① 쿠폰일 사이 시간 경과 (<code>a = 0.25년</code> 경과, <code>YTM 5%</code> 불변)</strong>: 중간 쿠폰 지급이나 거래가 없다면 모든 현금흐름의 PV에 동일한 상수 <code>(1+y)<sup>0</sup>.25</code>가 곱해지므로 가중치 <code>wᵢ</code>는 전혀 변하지 않는다. 반면 각 잔존만기 <code>tᵢ</code>는 모두 <code>0.25년</code>씩 줄어들므로 <strong><code>D_Mac(2027-04-15) = 4.6203223480 − 0.25 = 4.3703223480년</code></strong>이 된다(Dirty <code>96,844,614.42원</code>, AI <code>1,000,000원</code>, Clean <code>95,844,614.42원</code>). 단, 실제 쿠폰 지급일을 통과해 현금흐름 하나가 소멸하는 순간에는 <code>D_Mac</code>이 위로 점프하므로 이 선형 감소식이 깨진다.</p><p>- <strong>② 혼합 부호 현금흐름 반례</strong>: 1년 후 <code>+100원</code>, 2년 후 <code>−40원</code>(<code>YTM 5%</code>)인 포지션의 순 현재가치는 <code>+58.9569원</code>으로 양수지만, <code>w₁ = +1.6154</code>, <code>w₂ = −0.6154</code>가 되어 <strong><code>D_Mac = 0.3846년</code></strong>으로 최단 지급시점(<code>1년</code>)보다도 짧아진다. 이처럼 음수 현금흐름이 섞인 파생상품·Long/Short 포트폴리오에서는 “가중평균 시점” 해석을 버리고 금액 민감도(DV01)를 사용해야 한다.</p></div></div>
+<h2><span class="sec-num">2.6</span>재투자 위험과 가격 위험의 상쇄: 면역화(Immunization)</h2>
+<p>금리가 오르면 채권의 <strong>매각 가격</strong>은 하락(가격 위험)하지만, 그 사이 받은 중간 쿠폰을 더 높은 금리로 재투자할 수 있어 <strong>재투자 이자</strong>는 증가한다(재투자 위험). 반대로 금리가 내리면 매각 가격은 오르지만 재투자 이자는 줄어든다. 보유기간 <code>H</code> 말의 총 자산가치 <code>W_H(y) = Σ CFᵢ·(1+y)<sup>H−tᵢ</sup> = (1+y)<sup>H</sup> · P(y)</code>를 <code>y</code>로 미분하면 식 (2.5)가 얻어진다.</p>
+<div class="eq-block"><div class="eq-content"><math display="block"><mrow><msub><mi>W</mi><mi>H</mi></msub><mrow><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo></mrow><mo>=</mo><msup><mrow><mo stretchy="false">(</mo><mrow><mn>1</mn><mo>+</mo><mi>y</mi></mrow><mo stretchy="false">)</mo></mrow><mi>H</mi></msup><mi>P</mi><mrow><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo></mrow><mo>,</mo><mspace width="1.8em"/><msub><mi>W</mi><mi>H</mi></msub><mo>&#x27;</mo><mrow><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo></mrow><mo>=</mo><mfrac><mrow><msub><mi>W</mi><mi>H</mi></msub><mrow><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo></mrow><mspace width="0.18em"/><mrow><mo stretchy="false">(</mo><mrow><mi>H</mi><mo>−</mo><msub><mi>D</mi><mi mathvariant="normal">Mac</mi></msub><mrow><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></mrow><mo stretchy="false">)</mo></mrow></mrow><mrow><mn>1</mn><mo>+</mo><mi>y</mi></mrow></mfrac></mrow></math></div><div class="eq-num">(2.5)</div></div>
+<p>이 식은 놀라운 경제적 균형을 보여 준다. 투자기간 <strong><code>H = D_Mac(y)</code></strong>로 맞추는 순간 <code>W_H&#x27;(y) = 0</code>이 되어, 순간적인 평탄 금리 충격에 대해 가격 위험과 재투자 위험이 1차적으로 정확히 상쇄된다!</p>
+<p>이를 자산 <code>A(y)</code>와 부채 <code>L(y)</code>의 잉여가치 <code>S(y) = A(y) − L(y)</code>로 일반화한 것이 <strong>Redington 국소 면역 조건</strong>(식 2.6)이다. 아래 세 조건이 성립하면 충분히 작은 양방향 평탄 충격에서 <code>S(y₀ + h) ≥ 0</code>이 유지된다.</p>
+<div class="eq-block"><div class="eq-content"><math display="block"><mrow><msub><mi>S</mi><mn>0</mn></msub><mo>=</mo><msub><mi>A</mi><mn>0</mn></msub><mo>−</mo><msub><mi>L</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="1.8em"/><msub><mi>S</mi><mn>0</mn></msub><mo>&#x27;</mo><mo>=</mo><mo>−</mo><msub><mi>A</mi><mn>0</mn></msub><msub><mi>D</mi><mrow><mi mathvariant="normal">mod</mi><mo>,</mo><mi>A</mi></mrow></msub><mo>+</mo><msub><mi>L</mi><mn>0</mn></msub><msub><mi>D</mi><mrow><mi mathvariant="normal">mod</mi><mo>,</mo><mi>L</mi></mrow></msub><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="1.8em"/><msub><mi>S</mi><mn>0</mn></msub><mo>&#x27;</mo><mo>&#x27;</mo><mo>=</mo><msub><mi>A</mi><mn>0</mn></msub><msub><mi>C</mi><mi>A</mi></msub><mo>−</mo><msub><mi>L</mi><mn>0</mn></msub><msub><mi>C</mi><mi>L</mi></msub><mo>&gt;</mo><mn>0</mn></mrow></math></div><div class="eq-num">(2.6)</div></div>
+<div class="example-box"><div class="example-header">예제 2.2 · 3년 단일 부채(<code>1억 원</code>)와 Barbell(<code>1y + 5y</code>) 자산의 Redington 면역화 검증</div><div class="example-body"><p>- <strong>설정</strong>: 평탄 유효 연 금리 <code>5%</code>에서 3년 뒤 <code>1억 원</code> 부채(<code>L₀ = 86,383,759.85원</code>, <code>D_Mac = 3년</code>)를 1년 할인채(PV 50%, 액면 <code>45,351,473.92원</code>)와 5년 할인채(PV 50%, 액면 <code>55,125,000.00원</code>)로 매칭.</p><p>- <strong>조건 확인</strong>: <code>A₀ = L₀ = 86,383,759.85원</code>, <code>D_Mac,A = 0.5×1 + 0.5×5 = 3.00년</code>, 볼록성 초과분 <code>C_A − C_L = 4 / 1.05² = +3.6281 &gt; 0</code>.</p></div></div>
+<table class="compact-table">
+  <thead><tr><th class="num">금리 충격(bp)</th><th class="num">자산 PV(원)</th><th class="num">부채 PV(원)</th><th class="num">잉여 PV <code>S(y)</code>(원)</th><th class="num">3년 말 잉여 부(원)</th></tr></thead>
+  <tbody>
+    <tr><td class="num"><code>−300</code></td><td class="num"><code>94,390,640.23</code></td><td class="num"><code>94,232,233.45</code></td><td class="num"><strong><code>+158,406.77</code></strong></td><td class="num"><code>+168,102.54</code></td></tr>
+    <tr><td class="num"><code>−100</code></td><td class="num"><code>88,915,918.22</code></td><td class="num"><code>88,899,635.87</code></td><td class="num"><code>+16,282.36</code></td><td class="num"><code>+18,315.44</code></td></tr>
+    <tr><td class="num"><code>−50</code></td><td class="num"><code>87,633,653.58</code></td><td class="num"><code>87,629,660.41</code></td><td class="num"><code>+3,993.17</code></td><td class="num"><code>+4,556.87</code></td></tr>
+    <tr><td class="num"><code>0</code></td><td class="num"><code>86,383,759.85</code></td><td class="num"><code>86,383,759.85</code></td><td class="num"><code>0.00</code></td><td class="num"><code>0.00</code></td></tr>
+    <tr><td class="num"><code>+50</code></td><td class="num"><code>85,165,210.33</code></td><td class="num"><code>85,161,366.42</code></td><td class="num"><code>+3,843.91</code></td><td class="num"><code>+4,513.68</code></td></tr>
+    <tr><td class="num"><code>+100</code></td><td class="num"><code>83,977,016.14</code></td><td class="num"><code>83,961,928.30</code></td><td class="num"><code>+15,087.84</code></td><td class="num"><code>+17,969.86</code></td></tr>
+    <tr><td class="num"><code>+300</code></td><td class="num"><code>79,509,254.22</code></td><td class="num"><code>79,383,224.10</code></td><td class="num"><strong><code>+126,030.12</code></strong></td><td class="num"><code>+158,761.65</code></td></tr>
+  </tbody>
+</table>
+<div class="callout core"><span class="callout-title">핵심 구분 · Redington 국소 면역화 vs 투자기간 면역화 vs 특수 Barbell 사례</span><ul><li><strong>Redington 현재가치 기반 국소 면역화</strong>(<code>S₀=0</code>, <code>S₀&#x27;=0</code>, <code>S₀&#x27;&#x27;&gt;0</code>)는 동일 평가 좌표에서 <strong>충분히 작은 순간적 평행 금리 충격</strong>에 대해 현재가치 잉여 <code>S(y₀+h) ≥ 0</code>을 다루는 국소 조건이다. 동일 금리 재투자나 만기 전 매각은 Redington 국소 조건 자체의 필수 전제가 아니다.</li><li><strong>투자기간(Holding-Period) 면역화</strong>(<code>W_H(y)</code>, <code>H=D_Mac</code>)는 반대로 <code>H</code> 이전 수취 현금흐름의 <strong>동일 금리 재투자</strong>와 <code>H</code> 이후 현금흐름의 <strong>만기 전 매각 가능성</strong>을 별도 가정으로 요구한다.</li><li>위 1y+5y Barbell 수치 사례의 <code>−300bp ~ +300bp</code> 비음수 결과는 해당 특수 포트폴리오(<code>A/L = 0.5(x²+x⁻²) ≥ 1</code>)에 한정된 결과이며, 일반적인 국소 Redington 조건이 <strong>임의의 큰 충격에서 전역적 손익을 보장하는 것은 아니다.</strong> 비평행(Slope/Curvature) 커브 이동, 시간 경과 드리프트, 재조정 비용 위험은 별도로 관리한다.</li></ul></div>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 264" width="760" height="264" font-family="Noto Sans KR, Malgun Gothic, sans-serif">
+<rect width="760" height="264" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="380" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#0F2B46">그림 2.5 · 특수 Barbell(1y+5y) 사례: 3년 부채 대비 잉여 PV(원)</text>
+<line x1="80" y1="204" x2="680" y2="204" stroke="#0F2B46" stroke-width="1.3"/>
+<rect x="98" y="86.6" width="48" height="117.4" rx="4" fill="#15803D"/>
+<text x="122" y="79.6" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803D">158,407</text>
+<text x="122" y="222" text-anchor="middle" font-size="10.5" fill="#0F2B46">-300bp</text>
+<rect x="184" y="191.9" width="48" height="12.1" rx="4" fill="#15803D"/>
+<text x="208" y="184.9" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803D">16,282</text>
+<text x="208" y="222" text-anchor="middle" font-size="10.5" fill="#0F2B46">-100bp</text>
+<rect x="270" y="201.0" width="48" height="3.0" rx="4" fill="#15803D"/>
+<text x="294" y="194.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803D">3,993</text>
+<text x="294" y="222" text-anchor="middle" font-size="10.5" fill="#0F2B46">-50bp</text>
+<rect x="356" y="204.0" width="48" height="3.0" rx="4" fill="#0F2B46"/>
+<text x="380" y="197.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0F2B46">0</text>
+<text x="380" y="222" text-anchor="middle" font-size="10.5" fill="#0F2B46">+0bp</text>
+<rect x="442" y="201.2" width="48" height="3.0" rx="4" fill="#15803D"/>
+<text x="466" y="194.2" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803D">3,844</text>
+<text x="466" y="222" text-anchor="middle" font-size="10.5" fill="#0F2B46">+50bp</text>
+<rect x="528" y="192.8" width="48" height="11.2" rx="4" fill="#15803D"/>
+<text x="552" y="185.8" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803D">15,088</text>
+<text x="552" y="222" text-anchor="middle" font-size="10.5" fill="#0F2B46">+100bp</text>
+<rect x="614" y="110.6" width="48" height="93.4" rx="4" fill="#15803D"/>
+<text x="638" y="103.6" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803D">126,030</text>
+<text x="638" y="222" text-anchor="middle" font-size="10.5" fill="#0F2B46">+300bp</text>
+<text x="380" y="248" text-anchor="middle" font-size="10.0" fill="#475569">이 특수 Barbell(1y+5y) 사례의 평탄 충격에서는 0 이상이나, 일반 국소 조건은 전역 보장이 아님 (비평행 충격은 별도 위험)</text>
+</svg>
+<figcaption><strong>그림 2.5</strong> Redington 국소 면역화(특수 1y+5y Barbell 사례): 3년 부채 vs 1y+5y Barbell 자산 잉여 PV(원). 이 특수 구조에서는 평탄 커브 충격에서 A/L=0.5(x²+x⁻²)≥1로 0 이상이나, 일반 국소 조건은 전역 보장이 아니며 비평행 충격은 별도 위험이다.</figcaption>
+</figure>
+<h2><span class="sec-num">2.7</span>비평탄 커브(Fisher–Weil)와 금융 IT 계산·검증 흐름</h2>
+<p>단일 YTM 대신 비평탄 <strong>유효 연 Spot 커브(<code>rᵢ: 교육 참고자료 3~5%</code>)</strong>를 연속복리 좌표 <strong><code>zᵢ = ln(1 + rᵢ)</code></strong>로 변환한 뒤(<code>DFᵢ = e<sup>−zᵢ·tᵢ</sup></code>), 모든 <code>zᵢ</code>에 동일한 additive shift <code>h</code>를 가하는 <strong>Fisher–Weil형 시간 민감도</strong>는 <code>D_FW = Σ tᵢ·CFᵢ·DFᵢ / Σ CFᵢ·DFᵢ</code>로 계산된다. 기준채에서는 <strong><code>4.6125342622년</code></strong>(Spot 평가가격 <code>96,014,490.07원</code>)이며, 단일 YTM 기준 <code>D_Mac</code>(<code>4.6203223480년</code>)과 다르다. 유효 연 Spot(<code>rᵢ</code>)의 additive shift에 대해서는 각 항에 <code>1/(1+rᵢ)</code> 배율이 추가된다.</p>
+<div class="callout warn"><span class="callout-title">금융 IT Duration 구현 및 검증 체크리스트</span><p>1. <strong>Dirty Price 분모 강제</strong>: <code>2027-04-15</code> 평가 시 Clean Price(<code>95.84M</code>)를 분모로 잘못 쓰면 <code>Σwᵢ = 1.0104</code>로 가중치 합계 항등식이 즉시 깨진다. <code>|Σwᵢ − 1| &lt; 1e−12</code> 자동 검증을 필수 게이트로 둔다.</p><p>2. <strong>도함수 교차 검증</strong>: 무이표채(<code>D_Mac = T</code>, <code>Var_w(t) = 0</code>), 쿠폰율 단조성, <code>dD_Mac/dy = −Var_w(t)/(1+y)</code> 중앙차분 대조를 회귀 테스트에 포함한다.</p><p>3. <strong>예외 상태 전파</strong>: <code>CFᵢ &lt; 0</code>(혼합 부호) 또는 <code>P ≤ 0</code> 입력 시 “시간 가중평균 해석 불가” 플래그를 반환하고, <code>y → −1</code> 오버플로 방어 및 <code>YTM = 0%</code> 경계값(<code>D_Mac = 4.6667년</code>)을 검증한다.</p></div>
+<h2><span class="sec-num">2.8</span>연습문제와 상세 해설</h2>
+<h3>연습문제</h3>
+<div class="exercise-item"><span class="ex-badge">핵심 개념</span>Macaulay Duration <code>4.6203년</code>을 “투자 원금을 4.62년 만에 모두 돌려받는 시점”이라고 설명하면 왜 틀린가?</div>
+<div class="exercise-item"><span class="ex-badge">가중치 검증</span>어떤 시스템이 교육 참고자료 기준채의 <code>wᵢ</code>를 계산할 때 분모로 Clean Price를 썼다면(<code>2027-04-15</code>, AI <code>100만 원</code>) <code>Σwᵢ</code>는 1보다 큰가, 작은가?</div>
+<div class="exercise-item"><span class="ex-badge">쿠폰·상환구조</span>동일 만기(5년)·동일 YTM(<code>5%</code>)에서 무이표채, 4% 기준채, 8% 고쿠폰채, 4% 분할상환채를 <code>D_Mac</code>이 긴 순서대로 배열하라.</div>
+<div class="exercise-item"><span class="ex-badge">수익률 영향</span>양의 현금흐름이 2개 이상의 시점에 존재하는 채권에서 YTM이 오르면 <code>D_Mac</code>은 왜 감소하는가? (<code>Var_w(t)</code>를 포함해 설명)</div>
+<div class="exercise-item"><span class="ex-badge">시간 경과</span>기준채(<code>2027-01-15</code>, <code>D_Mac = 4.6203년</code>)를 YTM 변화 없이 <code>2027-04-15</code>(<code>a=0.25년</code>)에 평가하면 <code>D_Mac</code>은 얼마인가? 쿠폰 지급 직후에도 같은 공식을 쓸 수 있는가?</div>
+<div class="exercise-item"><span class="ex-badge">혼합 부호</span>1년 <code>+100원</code>, 2년 <code>−40원</code>(YTM <code>5%</code>) 현금흐름의 <code>D_Mac</code>이 <code>0.3846년</code>으로 <code>t<sub>min</sub>(1년)</code>보다 작아지는 이유를 말하라.</div>
+<div class="exercise-item"><span class="ex-badge">면역화</span>Redington 국소 면역화의 세 가지 조건을 쓰고, 평탄 커브가 아닌 기울기(Slope) 충격에서 면역화가 깨질 수 있는 이유를 설명하라.</div>
+<div class="exercise-item"><span class="ex-badge">Fisher–Weil</span>교육 참고자료 비평탄 Spot 커브에서 계산한 <code>D_FW</code>(<code>4.6125년</code>)가 단일 YTM <code>D_Mac</code>(<code>4.6203년</code>)과 다른 이유를 설명하라.</div>
+<h3>상세 해설</h3>
+<div class="solution-item"><strong>1.</strong> <strong>해설 (1)</strong>: <code>D_Mac</code>은 각 미래 현금흐름의 <strong>현재가치 가중평균 지급시점</strong>일 뿐이며, 기준채 원금 <code>1억 원</code>은 실제로 <strong>5년 만기 시점</strong>에 일시 상환된다.</div>
+<div class="solution-item"><strong>2.</strong> <strong>해설 (2)</strong>: <code>Clean(95.84M) &lt; Dirty(96.84M)</code>이므로 분모가 작아져 <code>Σwᵢ &gt; 1</code>(약 <code>1.0104</code>)이 된다. 반드시 Dirty Price를 분모로 써야 한다.</div>
+<div class="solution-item"><strong>3.</strong> <strong>해설 (3)</strong>: <strong>무이표채(<code>5.0000</code>) &gt; 4% 기준채(<code>4.6203</code>) &gt; 8% 고쿠폰채(<code>4.3570</code>) &gt; 4% 분할상환채(<code>2.8316</code>)</strong>.</div>
+<div class="solution-item"><strong>4.</strong> <strong>해설 (4)</strong>: <code>dD_Mac/dy = −Var_w(t)/(1+y) &lt; 0</code>. 금리가 오르면 먼 미래 지급액의 할인계수가 더 크게 줄어 가중치가 앞 시점으로 이동하기 때문이다.</div>
+<div class="solution-item"><strong>5.</strong> <strong>해설 (5)</strong>: <strong><code>4.3703223480년</code></strong>(<code>4.6203223480 − 0.25</code>). 실제 쿠폰 지급 직후에는 해당 현금흐름이 제거되므로 선형 감소식을 적용할 수 없다.</div>
+<div class="solution-item"><strong>6.</strong> <strong>해설 (6)</strong>: 음수 현금흐름 때문에 가중치 <code>w₂ &lt; 0</code>이 되어 볼록 결합(확률 가중평균) 범위 <code>[t<sub>min</sub>, t<sub>max</sub>]</code>가 깨지기 때문이다.</div>
+<div class="solution-item"><strong>7.</strong> <strong>해설 (7)</strong>: ① <code>S₀=0</code>, ② <code>S₀&#x27;=0(D_Mac,A=D_Mac,L)</code>, ③ <code>S₀&#x27;&#x27;&gt;0(C_A&gt;C_L)</code>. 비평행 충격에서는 만기 <code>1년</code>·<code>5년</code> 금리가 <code>3년</code> 금리와 다르게 움직여 1차 상쇄가 깨진다.</div>
+<div class="solution-item"><strong>8.</strong> <strong>해설 (8)</strong>: <code>D_FW</code>는 각 시점별 서로 다른 Spot 할인계수로 가중치를 계산하므로 단일 평탄 YTM 가중치와 다르기 때문이다.</div>
+<div class="summary-box"><h3>제2장 핵심 요약 및 다음 학습 연결</h3><ul><li><strong>핵심 결과</strong>: 교육 참고자료 기준채 <code>D_Mac = 4.6203223480년</code>, <code>Var_w(t) = 1.0131256165년²</code>, <code>dD_Mac/dy = −0.9648815396</code>, <code>D_FW = 4.6125342622년</code>.</li><li><strong>주의</strong>: <code>D_Mac</code>은 원금 회수 완료 시점이 아니다. <strong>Redington 현재가치 기반 국소 면역화</strong>(<code>S₀=0, S₀&#x27;=0, S₀&#x27;&#x27;&gt;0</code>)는 소규모 평행 충격에 대한 국소 조건이며, 동일 금리 재투자·만기 전 매각 가정은 <strong>투자기간(Holding-Period) 면역화</strong>에 별도로 요구된다.</li><li><strong>다음 학습 연결</strong>: <strong>CH03(Modified Duration)</strong>에서 이 가중평균 시점을 <code>(1+y)</code>로 나누어 <strong>“가격의 상대 금리 민감도”</strong>로 변환한다.</li></ul></div>
+</body>
+</html>

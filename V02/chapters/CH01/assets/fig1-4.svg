@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" width="760" height="290">
+
+<style>
+  text { font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #0F172A; }
+  .title { font-size: 13.5px; font-weight: 700; fill: #13294B; }
+  .sub { font-size: 10.2px; fill: #64748B; }
+  .lbl { font-size: 10.5px; font-weight: 600; fill: #13294B; }
+  .sm { font-size: 9.5px; fill: #334E68; }
+  .xs { font-size: 8.6px; fill: #64748B; }
+  .mono { font-family: 'DejaVu Sans Mono', Consolas, monospace; font-size: 9.2px; fill: #13294B; }
+  .inv { fill: #FFFFFF !important; }
+  .halo { paint-order: stroke; stroke: #FFFFFF; stroke-width: 3.5px; stroke-linejoin: round; }
+</style>
+
+<rect x="0" y="0" width="760" height="290" fill="#FFFFFF" rx="4"/>
+
+    <text x="20" y="24" class="title">만기·표면금리별 금리 위험 비교 (+100bp 상승 충격률 및 DV01, 기준 YTM 5%)</text>
+    <text x="20" y="40" class="sub">만기가 길수록·쿠폰이 낮을수록 가격 변동률(%)은 확대되지만, 금액 DV01은 기준 가격(P₀) 크기도 함께 반영한다</text>
+    <rect x="20" y="48" width="720" height="204" fill="#F8FAFC" stroke="#CBD5E1" rx="4"/>
+    <text x="236" y="65" text-anchor="middle" class="xs" style="font-weight:700;fill:#13294B;">+100bp 상승 시 가격 변동률 (%)</text>
+    <text x="530" y="65" text-anchor="middle" class="xs" style="font-weight:700;fill:#B45309;">양수 DV01 (원/bp · 액면 1억)</text>
+    <line x1="422" y1="54" x2="422" y2="246" stroke="#CBD5E1" stroke-dasharray="3,2"/>
+    <text x="116" y="87" text-anchor="end" class="sm" style="font-weight:700;">2년 4% 이표채</text><rect x="126" y="74" width="47.7" height="20" fill="#13294B" rx="3"/><text x="179.7" y="87.5" class="mono" style="fill:#13294B;font-weight:700;">-1.84%</text><rect x="438" y="74" width="43.5" height="20" fill="#B45309" rx="3"/><text x="487.5" y="87.5" class="mono">18,331원</text><text x="116" y="123" text-anchor="end" class="sm" style="font-weight:700;">5년 4% 기준채</text><rect x="126" y="110" width="110.8" height="20" fill="#13294B" rx="3"/><text x="242.8" y="123.5" class="mono" style="fill:#13294B;font-weight:700;">-4.28%</text><rect x="438" y="110" width="99.8" height="20" fill="#B45309" rx="3"/><text x="543.8" y="123.5" class="mono">42,098원</text><text x="116" y="159" text-anchor="end" class="sm" style="font-weight:700;">5년 0% 무이표채</text><rect x="126" y="146" width="119.8" height="20" fill="#0E7490" rx="3"/><text x="251.8" y="159.5" class="mono" style="fill:#0E7490;font-weight:700;">-4.63%</text><rect x="438" y="146" width="88.5" height="20" fill="#B45309" rx="3"/><text x="532.5" y="159.5" class="mono">37,311원</text><text x="116" y="195" text-anchor="end" class="sm" style="font-weight:700;">5년 8% 고쿠폰채</text><rect x="126" y="182" width="104.5" height="20" fill="#13294B" rx="3"/><text x="236.5" y="195.5" class="mono" style="fill:#13294B;font-weight:700;">-4.04%</text><rect x="438" y="182" width="111.2" height="20" fill="#B45309" rx="3"/><text x="555.2" y="195.5" class="mono">46,885원</text><text x="116" y="231" text-anchor="end" class="sm" style="font-weight:700;">10년 4% 장기채</text><rect x="126" y="218" width="196.3" height="20" fill="#B91C1C" rx="3"/><text x="328.3" y="231.5" class="mono" style="fill:#B91C1C;font-weight:700;">-7.58%</text><rect x="438" y="218" width="174.2" height="20" fill="#B45309" rx="3"/><text x="618.2" y="231.5" class="mono">73,467원</text>
+    <rect x="20" y="258" width="720" height="24" fill="#13294B" rx="4"/>
+    <text x="380" y="274" text-anchor="middle" class="sm inv">주목: 5년 무이표채의 변동률(−4.63%)은 고쿠폰채(−4.04%)보다 크지만, 기준가가 낮아 DV01(37,311원)은 고쿠폰채(46,885원)보다 작다.</text>
+    
+</svg>

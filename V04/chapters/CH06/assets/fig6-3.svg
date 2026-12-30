@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 260" width="680" height="260" role="img" aria-label="그림 6.3 HS FHS 비교">
+  <title>그림 6.3 HS FHS 비교</title>
+  <desc>그림 6.3 HS FHS 비교</desc>
+  <defs>
+    <pattern id="hatchTeal" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#0E6B6E" stroke-width="1.4" stroke-opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchAmber" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B56A1C" stroke-width="1.4" stroke-opacity="0.5"/>
+    </pattern>
+    <pattern id="hatchRed" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#A62626" stroke-width="1.5" stroke-opacity="0.45"/>
+    </pattern>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13.5px; font-weight:700; fill:#162A45; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:10px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:9.3px; font-weight:700; fill:#162A45; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:10px; font-weight:600; fill:#162A45; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.8px; font-weight:700; fill:#FFFFFF !important; }
+      .halo { paint-order:stroke fill; stroke:#FFFFFF; stroke-width:3px; stroke-linejoin:round; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="680" height="260" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="72" y="22" class="t-title">그림 6.3 · 교육 참고자료 합성 HS · FHS vs 모수적 · MC 전체 재평가 (97.5%, 1일)</text>
+<text x="72" y="37" class="t-sub">※ 합성 t-혁신 데이터(실측 아님): 전반 650일 scale=1.25, 후반 350일 scale=0.75 국면 전환 반영</text>
+<line x1="72" y1="208.0" x2="654" y2="208.0" stroke="#DCE4EC"/>
+<text x="64" y="211.0" text-anchor="end" class="t-ax">0만</text>
+<line x1="72" y1="175.2" x2="654" y2="175.2" stroke="#DCE4EC"/>
+<text x="64" y="178.2" text-anchor="end" class="t-ax">25만</text>
+<line x1="72" y1="142.4" x2="654" y2="142.4" stroke="#DCE4EC"/>
+<text x="64" y="145.4" text-anchor="end" class="t-ax">50만</text>
+<line x1="72" y1="109.6" x2="654" y2="109.6" stroke="#DCE4EC"/>
+<text x="64" y="112.6" text-anchor="end" class="t-ax">75만</text>
+<line x1="72" y1="76.9" x2="654" y2="76.9" stroke="#DCE4EC"/>
+<text x="64" y="79.9" text-anchor="end" class="t-ax">100만</text>
+<rect x="99.8" y="106.8" width="42" height="101.2" rx="2" fill="#0E6B6E"/>
+<text x="120.8" y="101.8" text-anchor="middle" class="t-val halo">77.2만</text>
+<rect x="147.8" y="87.3" width="42" height="120.7" rx="2" fill="#162A45"/>
+<text x="168.8" y="82.3" text-anchor="middle" class="t-val halo">92.0만</text>
+<text x="144.8" y="224" text-anchor="middle" class="t-lbl">Delta-Normal</text>
+<rect x="245.2" y="107.3" width="42" height="100.7" rx="2" fill="#0E6B6E"/>
+<text x="266.2" y="102.3" text-anchor="middle" class="t-val halo">76.8만</text>
+<rect x="293.2" y="87.9" width="42" height="120.1" rx="2" fill="#162A45"/>
+<text x="314.2" y="82.9" text-anchor="middle" class="t-val halo">91.6만</text>
+<text x="290.2" y="224" text-anchor="middle" class="t-lbl">MC Full</text>
+<rect x="390.8" y="97.0" width="42" height="111.0" rx="2" fill="#0E6B6E"/>
+<text x="411.8" y="92.0" text-anchor="middle" class="t-val halo">84.6만</text>
+<rect x="438.8" y="67.2" width="42" height="140.8" rx="2" fill="#162A45"/>
+<text x="459.8" y="62.2" text-anchor="middle" class="t-val halo">107.4만</text>
+<text x="435.8" y="224" text-anchor="middle" class="t-lbl">합성 HS (1,000일)</text>
+<rect x="536.2" y="119.0" width="42" height="89.0" rx="2" fill="#0E6B6E"/>
+<text x="557.2" y="114.0" text-anchor="middle" class="t-val halo">67.8만</text>
+<rect x="584.2" y="99.3" width="42" height="108.7" rx="2" fill="#162A45"/>
+<text x="605.2" y="94.3" text-anchor="middle" class="t-val halo">82.9만</text>
+<text x="581.2" y="224" text-anchor="middle" class="t-lbl">합성 FHS (EWMA)</text>
+<line x1="72" y1="208" x2="654" y2="208" stroke="#162A45" stroke-width="1.2"/>
+<rect x="84" y="238" width="11" height="11" rx="2" fill="#0E6B6E"/><text x="100" y="247" class="t-ax">VaR 97.5%</text>
+<rect x="194" y="238" width="11" height="11" rx="2" fill="#162A45"/><text x="210" y="247" class="t-ax">ES 97.5%</text>
+</svg>

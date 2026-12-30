@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 262" width="760" height="262" font-family="Noto Sans KR, Malgun Gothic, sans-serif">
+<rect width="760" height="262" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="380" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#0F2B46">그림 3.2 · 동일 경제적 가격에서 복리 좌표별 Modified Duration과 DV01 차이</text>
+<text x="380" y="46" text-anchor="middle" font-size="10.8" fill="#475569">지급구조는 기준채(연 1회) 그대로 유지하고 미분 대상 금리 좌표만 변환한 결과 (D_Mac=4.6203년 동일)</text>
+<text x="210" y="84" text-anchor="end" font-size="10.8" font-weight="600" fill="#0F2B46">명목 연율 m=1 (5.0000%)</text>
+<rect x="222" y="70" width="320" height="20" rx="4" fill="#F1F5F9"/>
+<rect x="222" y="70" width="133.5" height="20" rx="4" fill="#0F2B46"/>
+<text x="554" y="84" font-size="10.8" font-weight="700" fill="#0F2B46">D=4.4003 · DV01=42,098</text>
+<text x="210" y="116" text-anchor="end" font-size="10.8" font-weight="600" fill="#0F2B46">명목 연율 m=2 (4.9390%)</text>
+<rect x="222" y="102" width="320" height="20" rx="4" fill="#F1F5F9"/>
+<rect x="222" y="102" width="206.0" height="20" rx="4" fill="#0D7377"/>
+<text x="554" y="116" font-size="10.8" font-weight="700" fill="#0D7377">D=4.5090 · DV01=43,138</text>
+<text x="210" y="148" text-anchor="end" font-size="10.8" font-weight="600" fill="#0F2B46">명목 연율 m=4 (4.9089%)</text>
+<rect x="222" y="134" width="320" height="20" rx="4" fill="#F1F5F9"/>
+<rect x="222" y="134" width="242.9" height="20" rx="4" fill="#0284C7"/>
+<text x="554" y="148" font-size="10.8" font-weight="700" fill="#0284C7">D=4.5643 · DV01=43,667</text>
+<text x="210" y="180" text-anchor="end" font-size="10.8" font-weight="600" fill="#0F2B46">명목 연율 m=12 (4.8889%)</text>
+<rect x="222" y="166" width="320" height="20" rx="4" fill="#F1F5F9"/>
+<rect x="222" y="166" width="267.7" height="20" rx="4" fill="#B45309"/>
+<text x="554" y="180" font-size="10.8" font-weight="700" fill="#B45309">D=4.6016 · DV01=44,024</text>
+<text x="210" y="212" text-anchor="end" font-size="10.8" font-weight="600" fill="#0F2B46">연속복리 z (4.8790%)</text>
+<rect x="222" y="198" width="320" height="20" rx="4" fill="#F1F5F9"/>
+<rect x="222" y="198" width="280.2" height="20" rx="4" fill="#B91C1C"/>
+<text x="554" y="212" font-size="10.8" font-weight="700" fill="#B91C1C">D=4.6203 · DV01=44,203</text>
+<text x="380" y="246" text-anchor="middle" font-size="10.2" fill="#475569">연속복리 좌표(z)에서는 D_mod,z = D_Mac = 4.6203년으로 일치하며, m=1 대비 DV01이 약 2,105원/bp 더 크다.</text>
+</svg>

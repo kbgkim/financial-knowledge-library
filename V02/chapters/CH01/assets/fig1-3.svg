@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 325" width="760" height="325">
+
+<style>
+  text { font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #0F172A; }
+  .title { font-size: 13.5px; font-weight: 700; fill: #13294B; }
+  .sub { font-size: 10.2px; fill: #64748B; }
+  .lbl { font-size: 10.5px; font-weight: 600; fill: #13294B; }
+  .sm { font-size: 9.5px; fill: #334E68; }
+  .xs { font-size: 8.6px; fill: #64748B; }
+  .mono { font-family: 'DejaVu Sans Mono', Consolas, monospace; font-size: 9.2px; fill: #13294B; }
+  .inv { fill: #FFFFFF !important; }
+  .halo { paint-order: stroke; stroke: #FFFFFF; stroke-width: 3.5px; stroke-linejoin: round; }
+</style>
+
+<rect x="0" y="0" width="760" height="325" fill="#FFFFFF" rx="4"/>
+
+    <text x="20" y="24" class="title">가격–수익률 볼록 곡선, 상승·하락 비대칭 및 1차·2차 근사 비교</text>
+    <text x="20" y="40" class="sub">양의 고정 현금흐름(기준채 1억·4%·5년): P′(y)&lt;0(우하향) 및 P″(y)&gt;0(아래로 볼록)이므로 항상 완전 재평가 ≥ 1차 접선</text>
+
+    <rect x="20" y="48" width="458" height="220" fill="#F8FAFC" stroke="#CBD5E1" rx="4"/>
+    <line x1="62" y1="220.5" x2="466" y2="220.5" stroke="#E2E8F0"/><text x="55" y="224.0" text-anchor="end" class="xs">85M</text><line x1="62" y1="188.0" x2="466" y2="188.0" stroke="#E2E8F0"/><text x="55" y="191.5" text-anchor="end" class="xs">90M</text><line x1="62" y1="155.5" x2="466" y2="155.5" stroke="#E2E8F0"/><text x="55" y="159.0" text-anchor="end" class="xs">95M</text><line x1="62" y1="123.0" x2="466" y2="123.0" stroke="#E2E8F0"/><text x="55" y="126.5" text-anchor="end" class="xs">100M</text><line x1="62" y1="90.5" x2="466" y2="90.5" stroke="#E2E8F0"/><text x="55" y="94.0" text-anchor="end" class="xs">105M</text><line x1="62" y1="58.0" x2="466" y2="58.0" stroke="#E2E8F0"/><text x="55" y="61.5" text-anchor="end" class="xs">110M</text><text x="62.0" y="255" text-anchor="middle" class="xs">2%</text><text x="129.3" y="255" text-anchor="middle" class="xs">3%</text><text x="196.7" y="255" text-anchor="middle" class="xs">4%</text><text x="264.0" y="255" text-anchor="middle" class="xs">5%</text><text x="331.3" y="255" text-anchor="middle" class="xs">6%</text><text x="398.7" y="255" text-anchor="middle" class="xs">7%</text><text x="466.0" y="255" text-anchor="middle" class="xs">8%</text>
+    <line x1="62" y1="58" x2="62" y2="240" stroke="#334E68" stroke-width="1.2"/>
+    <line x1="62" y1="240" x2="466" y2="240" stroke="#334E68" stroke-width="1.2"/>
+    <polyline points="62.0,69.1 75.5,74.5 88.9,80.0 102.4,85.5 115.9,90.9 129.3,96.4 142.8,101.9 156.3,107.4 169.7,112.8 183.2,118.3 196.7,123.8 210.1,129.3 223.6,134.7 237.1,140.2 250.5,145.7 264.0,151.1 277.5,156.6 290.9,162.1 304.4,167.6 317.9,173.0 331.3,178.5 344.8,184.0 358.3,189.5 371.7,194.9 385.2,200.4 398.7,205.9 412.1,211.3 425.6,216.8 439.1,222.3 452.5,227.8 466.0,233.2" fill="none" stroke="#B45309" stroke-width="1.8" stroke-dasharray="5,3"/>
+    <polyline points="62.0,62.2 75.5,68.6 88.9,74.9 102.4,81.1 115.9,87.3 129.3,93.4 142.8,99.4 156.3,105.4 169.7,111.3 183.2,117.2 196.7,123.0 210.1,128.8 223.6,134.4 237.1,140.1 250.5,145.6 264.0,151.1 277.5,156.6 290.9,162.0 304.4,167.3 317.9,172.5 331.3,177.7 344.8,182.9 358.3,188.0 371.7,193.0 385.2,197.9 398.7,202.8 412.1,207.7 425.6,212.4 439.1,217.1 452.5,221.8 466.0,226.4" fill="none" stroke="#0E7490" stroke-width="2.0" stroke-dasharray="2,2"/>
+    <polyline points="62.0,61.7 75.5,68.2 88.9,74.5 102.4,80.8 115.9,87.1 129.3,93.2 142.8,99.3 156.3,105.3 169.7,111.3 183.2,117.2 196.7,123.0 210.1,128.8 223.6,134.4 237.1,140.1 250.5,145.6 264.0,151.1 277.5,156.6 290.9,162.0 304.4,167.3 317.9,172.6 331.3,177.8 344.8,182.9 358.3,188.0 371.7,193.0 385.2,198.0 398.7,203.0 412.1,207.8 425.6,212.7 439.1,217.4 452.5,222.1 466.0,226.8" fill="none" stroke="#13294B" stroke-width="2.5"/>
+    <circle cx="196.7" cy="123.0" r="4" fill="#15803D"/>
+    <circle cx="264.0" cy="151.1" r="4.5" fill="#13294B"/>
+    <circle cx="331.3" cy="177.8" r="4" fill="#B91C1C"/>
+    <text x="202.7" y="115.0" class="xs halo" style="fill:#15803D;font-weight:700;">4%: 100.00M (+432.9만)</text>
+    <text x="270.0" y="143.1" class="xs halo" style="fill:#13294B;font-weight:700;">기준 5%: 95.67M</text>
+    <text x="325.3" y="192.8" text-anchor="end" class="xs halo" style="fill:#B91C1C;font-weight:700;">6%: 91.58M (−409.5만)</text>
+
+    <!-- Legend -->
+    <line x1="270" y1="68" x2="294" y2="68" stroke="#13294B" stroke-width="2.5"/>
+    <text x="300" y="71.5" class="xs">완전 재평가 P(y)</text>
+    <line x1="270" y1="84" x2="294" y2="84" stroke="#0E7490" stroke-width="2.0" stroke-dasharray="2,2"/>
+    <text x="300" y="87.5" class="xs">2차 테일러 근사</text>
+    <line x1="270" y1="100" x2="294" y2="100" stroke="#B45309" stroke-width="1.8" stroke-dasharray="5,3"/>
+    <text x="300" y="103.5" class="xs">1차 접선(듀레이션) 근사</text>
+
+    <!-- Right asymmetry & error table -->
+    <rect x="490" y="48" width="250" height="220" fill="#F8FAFC" stroke="#CBD5E1" rx="4"/>
+    <text x="615" y="68" text-anchor="middle" class="lbl">±100bp / ±300bp 비대칭 및 오차</text>
+    <line x1="502" y1="76" x2="728" y2="76" stroke="#CBD5E1"/>
+    <text x="504" y="96" class="sm" style="color:#15803D;font-weight:700;">−100bp 하락 이익</text>
+    <text x="726" y="96" text-anchor="end" class="mono" style="fill:#15803D;font-weight:700;">+4,329,476.67원</text>
+    <text x="504" y="114" class="sm" style="fill:#B91C1C;font-weight:700;">+100bp 상승 손실</text>
+    <text x="726" y="114" text-anchor="end" class="mono" style="fill:#B91C1C;font-weight:700;">−4,095,250.90원</text>
+    <rect x="502" y="124" width="226" height="26" fill="#F0FDF4" stroke="#BBF7D0" rx="3"/>
+    <text x="615" y="140" text-anchor="middle" class="xs" style="fill:#15803D;font-weight:700;">이익이 손실보다 234,225.77원 더 큼!</text>
+
+    <line x1="502" y1="162" x2="728" y2="162" stroke="#CBD5E1"/>
+    <text x="504" y="180" class="xs" style="font-weight:700;fill:#13294B;">1차 근사 오차 (실제 대비 과소/과대)</text>
+    <text x="504" y="196" class="mono">±100bp: −11.45만 / −11.97만 원</text>
+    <text x="504" y="212" class="mono">±300bp: −98.80만 / −112.70만 원</text>
+    <text x="504" y="232" class="xs" style="font-weight:700;fill:#0E7490;">2차 근사 오차 (볼록성 반영)</text>
+    <text x="504" y="248" class="mono">±100bp: +0.25만 / −0.26만 원</text>
+
+    <rect x="20" y="278" width="720" height="32" fill="#13294B" rx="4"/>
+    <text x="380" y="298" text-anchor="middle" class="sm inv">적용 한계: 위 비대칭과 볼록성 법칙은 양의 고정 현금흐름·y&gt;−1 조건에서만 성립하며, 콜옵션부 채권·혼합 부호 CF에는 일반화할 수 없다.</text>
+    
+</svg>

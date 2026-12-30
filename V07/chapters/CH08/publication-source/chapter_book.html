@@ -1,0 +1,847 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>CH08 손익·회계·위험·자본 대사 (End-to-End Reconciliation of P&amp;L, Accounting, Risk and Capital) — 금융 전문 교재</title>
+  <style>
+/* Editorial Design System v0.2 — Financial Professional Textbook (Financial Knowledge Library) */
+@page {
+  size: A4;
+  margin: 21mm 19mm 21mm 19mm;
+  @top-left {
+    content: "V01 금융상품 평가의 기초";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8pt;
+    color: #5A6B7B;
+    border-bottom: 0.5pt solid #CBD6E2;
+    padding-bottom: 4pt;
+    margin-bottom: 8pt;
+    vertical-align: bottom;
+  }
+  @top-right {
+    content: "제1장 · 금융의 시간가치 (Time Value of Money)";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8pt;
+    color: #5A6B7B;
+    border-bottom: 0.5pt solid #CBD6E2;
+    padding-bottom: 4pt;
+    margin-bottom: 8pt;
+    vertical-align: bottom;
+  }
+  @bottom-left {
+    content: "V01 CH01 주 제작 기준선 v0.2 (내부 검토용)";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 7.8pt;
+    color: #708090;
+    border-top: 0.5pt solid #DCE4EC;
+    padding-top: 5pt;
+    vertical-align: top;
+  }
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8.6pt;
+    font-weight: 700;
+    color: #162A45;
+    border-top: 0.5pt solid #DCE4EC;
+    padding-top: 5pt;
+    vertical-align: top;
+  }
+}
+
+@page :first {
+  margin: 17mm 19mm 19mm 19mm;
+  @top-left { content: none; border: none; }
+  @top-right { content: none; border: none; }
+  @bottom-left {
+    content: "Financial Knowledge Library · 교재 시리즈 금융상품 평가 및 리스크 지식 체계";
+    font-size: 7.8pt; color: #708090; border-top: 0.5pt solid #DCE4EC; padding-top: 5pt;
+  }
+  @bottom-right {
+    content: "1 / " counter(pages);
+    font-size: 8.6pt; font-weight: 700; color: #162A45; border-top: 0.5pt solid #DCE4EC; padding-top: 5pt;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  color: #182532;
+  background: #FFFFFF;
+  font-family: "Noto Serif KR", "Batang", serif;
+  font-size: 10.3pt;
+  line-height: 1.72;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ==================== CHAPTER OPENER ==================== */
+.chapter-opener {
+  page-break-after: always;
+}
+
+.series-bar {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 8.2pt;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  color: #0E6B6E;
+  text-transform: uppercase;
+  border-bottom: 1.5pt solid #162A45;
+  padding-bottom: 4pt;
+  margin-bottom: 10pt;
+  display: flex;
+  justify-content: space-between;
+}
+
+.opener-hero {
+  background: linear-gradient(135deg, #162A45 0%, #23436B 100%);
+  color: #FFFFFF;
+  padding: 17pt 21pt 15pt 21pt;
+  border-radius: 6pt;
+  margin-bottom: 11pt;
+}
+
+.opener-num {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 10.5pt;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #9ED8D6;
+  margin-bottom: 4pt;
+}
+
+.opener-title {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 24pt;
+  font-weight: 800;
+  line-height: 1.18;
+  margin: 0 0 4pt 0;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+
+.opener-en {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 11.5pt;
+  font-weight: 400;
+  color: #D2E1EE;
+  margin: 0 0 10pt 0;
+}
+
+.opener-meta {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.2pt;
+  color: #C7D8E8;
+  border-top: 0.6pt solid rgba(255,255,255,0.25);
+  padding-top: 7pt;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5pt;
+}
+
+.key-question {
+  background: #F4F7FA;
+  border-left: 3.5pt solid #0E6B6E;
+  padding: 9pt 13pt;
+  margin-bottom: 9.5pt;
+  border-radius: 0 4pt 4pt 0;
+}
+
+.key-question .kq-label {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  letter-spacing: 0.06em;
+  margin-bottom: 2.5pt;
+}
+
+.key-question p {
+  margin: 0;
+  font-size: 9.8pt;
+  font-weight: 600;
+  color: #162A45;
+  line-height: 1.54;
+  text-align: left;
+}
+
+.reader-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9pt;
+  margin-bottom: 9.5pt;
+}
+
+.reader-card {
+  border: 0.7pt solid #D4DEE8;
+  border-radius: 4pt;
+  padding: 7.5pt 10pt;
+  background: #FAFBFD;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.3pt;
+  line-height: 1.48;
+}
+
+.reader-card h4 {
+  margin: 0 0 3pt 0;
+  font-size: 8.7pt;
+  color: #162A45;
+  font-weight: 700;
+}
+
+.objectives-box {
+  border: 0.8pt solid #C8D6E3;
+  border-top: 2.5pt solid #162A45;
+  border-radius: 0 0 4pt 4pt;
+  padding: 8.5pt 12pt 8pt 12pt;
+  margin-bottom: 9.5pt;
+}
+
+.objectives-box h3 {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.6pt;
+  font-weight: 700;
+  color: #162A45;
+  margin: 0 0 5.5pt 0;
+}
+
+.objectives-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5pt 12pt;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.1pt;
+  line-height: 1.42;
+}
+
+.objectives-grid li {
+  padding-left: 15pt;
+  position: relative;
+}
+
+.objectives-grid li .obj-n {
+  position: absolute;
+  left: 0;
+  top: 0.5pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 7.8pt;
+}
+
+.toc-strip {
+  background: #F8FAFC;
+  border: 0.6pt solid #DCE4EC;
+  border-radius: 4pt;
+  padding: 7.5pt 10pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 7.9pt;
+  color: #3A5A78;
+  break-inside: avoid;
+}
+
+.toc-strip strong {
+  color: #162A45;
+  display: block;
+  margin-bottom: 3.5pt;
+  font-size: 8.3pt;
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2pt 9pt;
+}
+
+/* ==================== HEADINGS & BODY ==================== */
+h2 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 14.5pt;
+  font-weight: 800;
+  color: #162A45;
+  margin: 18pt 0 8.5pt 0;
+  padding-bottom: 4pt;
+  border-bottom: 1.5pt solid #162A45;
+  break-after: avoid;
+  page-break-after: avoid;
+  letter-spacing: -0.015em;
+}
+
+h2 .sec-num {
+  color: #0E6B6E;
+  margin-right: 5pt;
+}
+
+h3 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 11.3pt;
+  font-weight: 700;
+  color: #1E3A5F;
+  margin: 12pt 0 5pt 0;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+h4 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 10.2pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  margin: 9pt 0 4pt 0;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+p {
+  margin: 0 0 7pt 0;
+  orphans: 3;
+  widows: 3;
+  text-align: justify;
+}
+
+ul, ol {
+  margin: 3.5pt 0 8pt 0;
+  padding-left: 16pt;
+}
+
+li {
+  margin-bottom: 3.5pt;
+  orphans: 2;
+  widows: 2;
+}
+
+code {
+  font-family: "DejaVu Sans Mono", Consolas, monospace;
+  font-size: 8.8pt;
+  background: #F0F4F8;
+  color: #162A45;
+  padding: 0.8pt 3.2pt;
+  border-radius: 2.5pt;
+}
+
+/* ==================== EQUATIONS ==================== */
+.eq-group {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.eq-block {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #F6F9FC;
+  border: 0.7pt solid #D4E0EA;
+  border-left: 3pt solid #162A45;
+  border-radius: 0 4pt 4pt 0;
+  padding: 8.5pt 14pt;
+  margin: 8pt 0 9pt 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.eq-content {
+  flex: 1;
+  text-align: center;
+  font-size: 11.6pt;
+  color: #112233;
+}
+
+.eq-content math {
+  font-size: 12pt;
+}
+
+.eq-num {
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 8.8pt;
+  color: #5A6B7B;
+  margin-left: 12pt;
+  white-space: nowrap;
+}
+
+.eq-notes {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.8pt;
+  color: #36495B;
+  margin: -4pt 0 9pt 0;
+  padding: 5.5pt 10pt;
+  background: #FAFBFD;
+  border-left: 2.2pt solid #CBD6E2;
+  line-height: 1.56;
+  break-inside: avoid;
+}
+
+/* ==================== CALLOUTS & EXAMPLES ==================== */
+.callout {
+  border-radius: 4pt;
+  padding: 9pt 12pt;
+  margin: 9.5pt 0;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.1pt;
+  line-height: 1.62;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.callout p { text-align: left; margin-bottom: 4.5pt; }
+.callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+.callout ul { margin: 4pt 0; padding-left: 15pt; }
+
+.callout-title {
+  font-weight: 700;
+  font-size: 9.4pt;
+  margin-bottom: 4pt;
+  display: block;
+}
+
+.callout.core {
+  background: #EDF6F6;
+  border: 0.7pt solid #B5D9D9;
+  border-left: 3.2pt solid #0E6B6E;
+}
+.callout.core .callout-title { color: #0B5558; }
+
+.callout.warn {
+  background: #FDF5EC;
+  border: 0.7pt solid #E7C7A3;
+  border-left: 3.2pt solid #B56A1C;
+}
+.callout.warn .callout-title { color: #8F4F0F; }
+
+.callout.pro {
+  background: #F3F5F9;
+  border: 0.7pt solid #C5D2E0;
+  border-left: 3.2pt solid #162A45;
+}
+.callout.pro .callout-title { color: #162A45; }
+
+.example-box {
+  border: 0.8pt solid #B8D4D5;
+  border-radius: 5pt;
+  margin: 10pt 0;
+  overflow: hidden;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.1pt;
+  line-height: 1.62;
+}
+
+.example-header {
+  background: #0E6B6E;
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 9.5pt;
+  padding: 6pt 12pt;
+}
+
+.example-body {
+  padding: 9pt 12pt;
+  background: #F9FCFC;
+}
+
+.example-body p {
+  text-align: left;
+  margin-bottom: 5pt;
+}
+.example-body p:last-child { margin-bottom: 0; }
+
+/* ==================== TABLES (Natural Flow, Larger Text) ==================== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8.5pt 0 10pt 0;
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 8.8pt;
+  line-height: 1.48;
+  font-variant-numeric: tabular-nums;
+}
+
+thead {
+  display: table-header-group;
+}
+
+tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+table.compact-table {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+th {
+  background: #162A45;
+  color: #FFFFFF;
+  font-weight: 600;
+  padding: 5.5pt 7pt;
+  text-align: left;
+  border: 0.5pt solid #162A45;
+}
+
+th code {
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+}
+
+th.num, td.num {
+  text-align: right;
+  font-family: "DejaVu Sans Mono", "Noto Sans KR", monospace;
+  font-size: 8.4pt;
+}
+
+td {
+  padding: 5pt 7pt;
+  border-bottom: 0.5pt solid #D4DEE8;
+  vertical-align: top;
+}
+
+tbody tr:nth-child(even) {
+  background: #F7F9FB;
+}
+
+tr.total-row td {
+  background: #EBF2F7;
+  font-weight: 700;
+  border-top: 1pt solid #162A45;
+  border-bottom: 1.2pt solid #162A45;
+}
+
+tr.highlight-row td {
+  background: #EDF6F6;
+  font-weight: 600;
+}
+
+.table-note {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.2pt;
+  color: #506273;
+  margin: -6pt 0 9.5pt 0;
+  line-height: 1.48;
+  text-align: left;
+}
+
+/* ==================== FIGURES ==================== */
+figure {
+  margin: 10pt 0 11pt 0;
+  padding: 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  text-align: center;
+}
+
+figure svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+figcaption {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.4pt;
+  color: #46596C;
+  margin-top: 5pt;
+  text-align: left;
+  line-height: 1.48;
+}
+
+figcaption strong {
+  color: #162A45;
+}
+
+/* ==================== EXERCISES & SUMMARY ==================== */
+.exercise-item {
+  border-left: 2.3pt solid #3A5A78;
+  padding: 3.5pt 0 3.5pt 10pt;
+  margin-bottom: 7pt;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  font-size: 9.7pt;
+  line-height: 1.62;
+}
+
+.ex-badge {
+  display: inline-block;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 7.8pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  background: #E9F4F4;
+  border: 0.5pt solid #B5D9D9;
+  border-radius: 3pt;
+  padding: 0.5pt 5pt;
+  margin-right: 5pt;
+}
+
+.solution-item {
+  background: #F8FAFC;
+  border: 0.6pt solid #DCE4EC;
+  border-radius: 4pt;
+  padding: 6.5pt 10pt;
+  margin-bottom: 6pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.9pt;
+  line-height: 1.56;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.solution-item strong { color: #162A45; }
+
+.summary-box {
+  background: #162A45;
+  color: #FFFFFF;
+  border-radius: 5pt;
+  padding: 13pt 15pt;
+  margin: 11pt 0;
+  break-inside: avoid;
+}
+
+.summary-box h3 {
+  color: #9ED8D6;
+  margin: 0 0 7pt 0;
+  font-size: 10.8pt;
+}
+
+.summary-box ul {
+  margin: 0;
+  padding-left: 15pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9pt;
+  line-height: 1.62;
+  color: #EEF4F9;
+}
+
+.summary-box li strong { color: #FFFFFF; }
+.summary-box code { background: rgba(255, 255, 255, 0.16); color: #FFFFFF; }
+
+
+@page {
+  @top-left { content: "V07 금융 전산 및 위험관리 실무"; }
+  @top-right { content: "제8장 · 손익·회계·위험·자본 대사 (End-to-End Reconciliation of P&L, Accounting, Risk and Capital)"; }
+  @bottom-left { content: "V07 CH08 v0.2.1 (교육용 공개판)"; }
+}
+@page :first {
+  @bottom-left { content: "Financial Knowledge Library · V07 금융 전산 및 위험관리 실무 · 교육용 공개판"; }
+}
+.eq-box math { font-size: 10.1pt; }
+mtable mtd { padding: 1.5pt 5pt; text-align: center; }
+th code, .summary-box code { color: #E2F1F1 !important; background: rgba(255,255,255,0.16) !important; }
+.svg-wrap svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+.eq-box { overflow-x: visible; }
+table { table-layout: auto; word-break: normal; }
+td { word-break: keep-all; }
+td.num { text-align: right; font-family: "DejaVu Sans Mono", Consolas, monospace; font-size: 8.1pt; font-variant-numeric: tabular-nums; white-space: nowrap; }
+pre code { font-size: 8.1pt; line-height: 1.48; }
+
+  </style>
+</head>
+<body>
+<!-- AUTO-GENERATED FROM chapter.md BY md_to_book.py — DO NOT EDIT MANUALLY -->
+<section class="chapter-opener">
+  <div class="series-bar">
+    <span>금융상품 평가와 리스크 관리 실무 시리즈 · V07</span>
+    <span>V07 금융 전산 및 위험관리 실무</span>
+  </div>
+  <div class="opener-hero">
+    <div class="opener-num">CHAPTER 08</div>
+    <h1 class="opener-title">손익·회계·위험·자본 대사</h1>
+    <p class="opener-en">End-to-End Reconciliation of P&amp;L, Accounting, Risk and Capital</p>
+    <div class="opener-meta">
+      <span>도서: V07 금융 전산 및 위험관리 실무 (Financial Computing &amp; Risk Operations)</span>
+      <span>연계 Academy: C07-L08 · 판본 v0.2.1 · 기준일 2026-12-30</span>
+    </div>
+  </div>
+  <div class="key-question">
+    <div class="kq-label">핵심 질문 · OPENING QUESTION</div>
+    <p>데스크 순합계 차이가 0원이라면 대사가 끝난 것인가, 그리고 순자본비율(NCR)이 200%에서 172%로 하락할 때 분모(필요유지자기자본) 변동까지 포함한 기여도는 어떻게 잔차 0으로 분해하는가?</p>
+  </div>
+  <div class="reader-box">
+    <div class="reader-card">
+      <h4>주요 대상 독자</h4>
+      미들·백오피스 및 재무회계 대사 실무자, 리스크 보고·자본 관리 및 내부감사 담당자
+    </div>
+    <div class="reader-card">
+      <h4>선수 지식 및 범위</h4>
+      V06 CH06~CH08(손익·Explain·통합 대사), CH01(데이터 계약·감사 키)
+    </div>
+  </div>
+  <div class="objectives-box">
+    <h3>이 장의 학습 목표 (Learning Objectives)</h3>
+    <ol class="objectives-grid">
+      <li><span class="obj-n">01</span>일별 6단계 대사 절차(거래→평가→손익→위험→자본→보고)와 불일치 원인 6분류 체계를 수립한다.</li>
+      <li><span class="obj-n">02</span>가상 주식 원장 대사(기말 90주, 경제손익 +500원, 설명손익 +500원)와 변동 분모 NCR 3요인 브리지(200%→172%, −28%p)를 잔차 0으로 계산한다.</li>
+      <li><span class="obj-n">03</span>순합계 상계 숨김 금지(절대차 합·건수 병기), 분모 0 및 음의 순자본 예외 처리, 감사 증빙 및 대사 종료 조건을 설계한다.</li>
+    </ol>
+  </div>
+  <div class="toc-strip">
+    <strong>이 장의 구성 (Contents)</strong>
+    <div class="toc-grid">
+      <span>8.1 업무 질문: &#x27;순합계 차이 0원&#x27;이 제일 위험한 착시다</span>
+      <span>8.2 일별 6단계 대사 절차 및 차이 6분류</span>
+      <span>8.3 재현 가능한 사례 1: 가상 주식 원장 손익 대사</span>
+      <span>8.4 재현 가능한 사례 2: 변동 분모 NCR 3요인 대사 브리지</span>
+      <span>8.5 감사 증빙, 재처리 이력 및 대사 종료 조건</span>
+      <span>8.6 연습문제 및 해설</span>
+    </div>
+  </div>
+</section>
+<h2><span class="sec-num">8.1</span>업무 질문: &#x27;순합계 차이 0원&#x27;이 제일 위험한 착시다</h2>
+<p>어느 트레이딩 데스크의 일별 평가 대사표에서 거래 A는 <strong><code>+1억 원</code> 매핑 누락</strong>, 거래 B는 <strong><code>−1억 원</code> 중복 계상</strong>이 발생했다고 하자. 총액 기준 순합계 차이(<code>Σ Δ_i</code>)는 정확히 <strong><code>0원</code></strong>으로 찍힌다. 만약 대사 배치가 순합계만 보고 <code>PASS</code>로 마감한다면, 두 개의 중대한 원장 오류가 서로 상계되어 영구 은폐된다.</p>
+<p>따라서 실무 금융 대사 시스템은 반드시 세 가지 지표를 동시에 감시해야 한다.</p>
+<ol><li><strong>순합계 차이 (<code>Σ Δ_i</code>)</strong>: 포트폴리오 전체 방향성 편차.</li><li><strong>절대차 합 (<code>Σ |Δ_i|</code>)</strong>: 상계로 숨겨진 개별 오류 규모의 총합(위 예시에서는 <code>2억 원</code>).</li><li><strong>불일치 건수 (<code>Count(|Δ_i| &gt; tol)</code>)</strong>: 허용오차를 초과한 원천 거래 레코드 수(위 예시에서는 <code>2건</code>).</li></ol>
+<figure>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 245" width="760" height="245" role="img" aria-label="일별 6단계 대사 체계">
+  <title>일별 6단계 대사 체계</title>
+  <desc>일별 6단계 대사 체계</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111D2E"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4E89"/>
+    </marker>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13px; font-weight:700; fill:#111D2E; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:8.8px; font-weight:700; fill:#111D2E; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; font-weight:600; fill:#111D2E; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.1px; font-weight:700; fill:#FFFFFF !important; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="760" height="245" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="22" y="25" class="t-title">그림 8.1 · 일별 6단계 대사(Reconciliation) 및 차이 6분류 체계 (S06)</text><text x="22" y="40" class="t-sub">차이를 상계하여 숨기지 않고 절대차·건수·원천 키·승인자·재처리 이력을 보존</text><line x1="20" y1="48" x2="740" y2="48" stroke="#DCE4EC" stroke-width="1"/><rect x="22" y="68" width="108" height="72" rx="6" fill="#EFF6FF" stroke="#1D4E89" stroke-width="1.4"/><rect x="22" y="68" width="108" height="27" rx="5" fill="#1D4E89"/><text x="76.0" y="86" text-anchor="middle" class="t-inv">1. 거래이벤트</text><text x="76" y="118" text-anchor="middle" class="t-ax">원천 키 대사</text><line x1="130" y1="104" x2="143" y2="104" stroke="#111D2E" stroke-width="1.2" marker-end="url(#arr)"/><rect x="143" y="68" width="108" height="72" rx="6" fill="#EFF6FF" stroke="#1D4E89" stroke-width="1.4"/><rect x="143" y="68" width="108" height="27" rx="5" fill="#1D4E89"/><text x="197.0" y="86" text-anchor="middle" class="t-inv">2. 평가</text><text x="197" y="118" text-anchor="middle" class="t-ax">원천 키 대사</text><line x1="251" y1="104" x2="264" y2="104" stroke="#111D2E" stroke-width="1.2" marker-end="url(#arr)"/><rect x="264" y="68" width="108" height="72" rx="6" fill="#EFF6FF" stroke="#1D4E89" stroke-width="1.4"/><rect x="264" y="68" width="108" height="27" rx="5" fill="#1D4E89"/><text x="318.0" y="86" text-anchor="middle" class="t-inv">3. 손익</text><text x="318" y="118" text-anchor="middle" class="t-ax">원천 키 대사</text><line x1="372" y1="104" x2="385" y2="104" stroke="#111D2E" stroke-width="1.2" marker-end="url(#arr)"/><rect x="385" y="68" width="108" height="72" rx="6" fill="#E6F4F4" stroke="#0D7377" stroke-width="1.4"/><rect x="385" y="68" width="108" height="27" rx="5" fill="#0D7377"/><text x="439.0" y="86" text-anchor="middle" class="t-inv">4. 위험</text><text x="439" y="118" text-anchor="middle" class="t-ax">원천 키 대사</text><line x1="493" y1="104" x2="506" y2="104" stroke="#111D2E" stroke-width="1.2" marker-end="url(#arr)"/><rect x="506" y="68" width="108" height="72" rx="6" fill="#E6F4F4" stroke="#0D7377" stroke-width="1.4"/><rect x="506" y="68" width="108" height="27" rx="5" fill="#0D7377"/><text x="560.0" y="86" text-anchor="middle" class="t-inv">5. 자본</text><text x="560" y="118" text-anchor="middle" class="t-ax">원천 키 대사</text><line x1="614" y1="104" x2="627" y2="104" stroke="#111D2E" stroke-width="1.2" marker-end="url(#arr)"/><rect x="627" y="68" width="108" height="72" rx="6" fill="#E6F4F4" stroke="#0D7377" stroke-width="1.4"/><rect x="627" y="68" width="108" height="27" rx="5" fill="#0D7377"/><text x="681.0" y="86" text-anchor="middle" class="t-inv">6. 보고</text><text x="681" y="118" text-anchor="middle" class="t-ax">원천 키 대사</text><rect x="22" y="160" width="716" height="48" rx="6" fill="#FFFBEB" stroke="#B45309" stroke-width="1.2"/><text x="380.0" y="179.0" text-anchor="middle" class="t-lbl">차이 6분류: ① 거래  ② 시장데이터  ③ 계산  ④ 규제매핑  ⑤ 회계정책  ⑥ 시점(Cutoff) 차이</text><text x="380.0" y="195.0" text-anchor="middle" class="t-ax">원인 불명 차이를 기타손익으로 임의 조정 금지 · 절대차(|Δ|) 및 건수 동시 관리</text><text x="22" y="235" class="t-ax">출처: practical-supplement S06 · 실제 원장·회사 회계정책 대사(G02/G08)는 미수행(NOT_VERIFIED)</text>
+</svg>
+<figcaption><strong>그림 8.1</strong> 일별 6단계 대사 및 차이 6분류 체계</figcaption>
+</figure>
+<h2><span class="sec-num">8.2</span>일별 6단계 대사 절차 및 차이 6분류</h2>
+<p>마감 후 거래 원장에서 최종 자본 보고서까지 숫자가 끊기지 않도록 다음 6단계를 순차 실행한다.</p>
+<table class="compact-table">
+  <thead><tr><th>대사 단계</th><th>대조 대상 (Source vs Target)</th><th>핵심 검증 항등식 및 주의점</th></tr></thead>
+  <tbody>
+    <tr><td><strong>1. 거래 이벤트</strong></td><td>프런트 체결 원장 vs 백오피스 결제 원장</td><td><code>기초수량 + 매수 − 매도 + 기업행사 = 기말수량</code>; 취소·정정·중복 검출</td></tr>
+    <tr><td><strong>2. 평가 (Valuation)</strong></td><td>리스크 평가 엔진 vs 미들오피스/회계 평가</td><td>계약·시장 스냅샷·환율·단위·Clean/Dirty·Cashflow 일치; 오류 포지션 별도 격리</td></tr>
+    <tr><td><strong>3. 손익 (P&amp;L)</strong></td><td>경제적 손익 vs 손익 설명(Explain) &amp; 회계 장부</td><td>매매현금·이자·배당·수수료·환산 분리; 신규 거래 손익을 전일 가격변화로 설명 금지</td></tr>
+    <tr><td><strong>4. 위험 (Risk)</strong></td><td>포지션 원장 vs 위험요인 매핑 &amp; VaR/ES·CCR</td><td>누락 포지션 <code>0</code>건, 모델·시나리오 버전, 상계집합 범위 원천 추적</td></tr>
+    <tr><td><strong>5. 자본 (Capital)</strong></td><td>회계 자기자본 vs 규제 가용자본·위험액·비율</td><td>회계→규제 조정 브리지 분리(<strong>일별 P&amp;L을 규제 가용자본에 <code>1:1</code> 직접 반영 금지</strong>)</td></tr>
+    <tr><td><strong>6. 보고·분류</strong></td><td>전체 대사 차이 요약 → 승인 게이트</td><td>차이를 ①거래 ②시장데이터 ③계산 ④규제매핑 ⑤회계정책 ⑥시점(Cutoff) 6종으로 분류</td></tr>
+  </tbody>
+</table>
+<h2><span class="sec-num">8.3</span>재현 가능한 사례 1: 가상 주식 원장 손익 대사</h2>
+<p>일별 경제적 손익(Economic P&amp;L)은 포지션 가치 변동과 부호 있는 순현금 유입(매수 <code>−</code>, 매도·배당·쿠폰 <code>+</code>, 수수료 <code>−</code>)의 합이다. 단, 기말 평가액(<code>V₁</code>)에 이미 현금 계좌 잔액이 포함되어 있다면 현금흐름을 다시 더하지 않는다(이중 가산 금지).</p>
+<div class="eq-block"><div class="eq-content"><math display="block"><mrow><msub><mo>Π</mo><mtext>econ</mtext></msub><mo>=</mo><msub><mi>V</mi><mn>1</mn></msub><mo>−</mo><msub><mi>V</mi><mn>0</mn></msub><mo>+</mo><msub><mtext>CF</mtext><mtext>trade</mtext></msub><mo>+</mo><msub><mtext>CF</mtext><mtext>inc</mtext></msub><mo>−</mo><mtext>Fee</mtext><mo>,</mo><mspace width="1.8em"/><mi>R</mi><mo>=</mo><msub><mo>Π</mo><mtext>econ</mtext></msub><mo>−</mo><msub><mo>Π</mo><mtext>explained</mtext></msub></mrow></math></div><div class="eq-num">(8.1)</div></div>
+<p><em>가상 거래 조건</em>: 기초 보유 <code>100주 × 50원 = 5,000원</code>, 당일 매수 <code>20주 × 52원</code>(<code>−1,040원</code>), 당일 매도 <code>30주 × 53원</code>(<code>+1,590원</code>), 당일 종가 <code>54원</code>, 확정 배당 수취 <code>+100원</code>, 거래 수수료 <code>−10원</code>.</p>
+<table>
+  <thead><tr><th>대사 구분</th><th>항목</th><th>계산식</th><th class="num">금액 (원)</th></tr></thead>
+  <tbody>
+    <tr><td><strong>수량 대사</strong></td><td>기말 수량</td><td><code>100 + 20 − 30</code></td><td class="num"><strong><code>90주</code></strong></td></tr>
+    <tr><td><strong>경제적 손익</strong></td><td>포지션 가치 변동 (<code>V₁ − V₀</code>)</td><td><code>90×54 (4,860) − 100×50 (5,000)</code></td><td class="num"><code>−140</code></td></tr>
+    <tr><td></td><td>순매매현금 (<code>CF<sub>trade</sub></code>)</td><td><code>−20×52 (−1,040) + 30×53 (+1,590)</code></td><td class="num"><code>+550</code></td></tr>
+    <tr><td></td><td>배당 수취 (<code>CF<sub>inc</sub></code>) / 수수료 (<code>−Fee</code>)</td><td><code>+100 − 10</code></td><td class="num"><code>+90</code></td></tr>
+    <tr><td></td><td><strong>경제적 손익 합계 (<code>Π_econ</code>)</strong></td><td><code>−140 + 550 + 90</code></td><td class="num"><strong><code>+500</code></strong></td></tr>
+    <tr><td><strong>설명 손익</strong></td><td>기초 보유분 가격 변동</td><td><code>100 × (54 − 50)</code></td><td class="num"><code>+400</code></td></tr>
+    <tr><td></td><td>신규 매수분 평가 변동</td><td><code>20 × (54 − 52)</code></td><td class="num"><code>+40</code></td></tr>
+    <tr><td></td><td>당일 매도분 종가 대비 차이</td><td><code>30 × (53 − 54)</code></td><td class="num"><code>−30</code></td></tr>
+    <tr><td></td><td>배당 수취 / 수수료</td><td><code>+100 − 10</code></td><td class="num"><code>+90</code></td></tr>
+    <tr><td></td><td><strong>설명 손익 합계 (<code>Π_explained</code>)</strong></td><td><code>400 + 40 − 30 + 100 − 10</code></td><td class="num"><strong><code>+500 ✓</code></strong></td></tr>
+    <tr><td><strong>대사 잔차</strong></td><td><code>Residual = Π_econ − Π_explained</code></td><td><code>500 − 500</code></td><td class="num"><strong><code>0원 ✓</code></strong></td></tr>
+  </tbody>
+</table>
+<p><em>회계 연계 주의</em>: 회계상 실현손익과 미실현손익의 구분은 장부원가 산정 방식(이동평균법, 선입선출법 등)과 계정 분류 정책에 따라 달라진다. 그러나 어떤 원가 방식을 택하든 동일 범위의 <code>실현손익 + 미실현손익</code> 총합은 경제적 손익(<code>+500원</code>)과 정확히 대사되어야 한다.</p>
+<figure>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" width="760" height="250" role="img" aria-label="주식 원장 대사 브리지">
+  <title>주식 원장 대사 브리지</title>
+  <desc>주식 원장 대사 브리지</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111D2E"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4E89"/>
+    </marker>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13px; font-weight:700; fill:#111D2E; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:8.8px; font-weight:700; fill:#111D2E; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; font-weight:600; fill:#111D2E; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.1px; font-weight:700; fill:#FFFFFF !important; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="760" height="250" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="22" y="25" class="t-title">그림 8.2 · 가상 주식 원장 대사: 수량 90주 · 경제손익 +500원 · 설명합 +500원</text><text x="22" y="40" class="t-sub">기초 100×50 → 매수 20×52, 매도 30×53, 배당 +100, 수수료 −10, 종가 54</text><line x1="20" y1="48" x2="740" y2="48" stroke="#DCE4EC" stroke-width="1"/><rect x="24" y="68" width="344" height="138" rx="6" fill="#F8FAFC" stroke="#111D2E" stroke-width="1.4"/><rect x="24" y="68" width="344" height="27" rx="5" fill="#111D2E"/><text x="196.0" y="86" text-anchor="middle" class="t-inv">경계 현금흐름 경제손익</text><text x="44" y="114" class="t-val">기말 평가 (90×54)    :  +4,860</text><text x="44" y="132" class="t-val">기초 평가 (100×50)   :  −5,000</text><text x="44" y="150" class="t-val">순매매 (−1040+1590)  :    +550</text><text x="44" y="168" class="t-val">배당(+100)−수수료(10):     +90</text><text x="44" y="186" class="t-val">총 경제손익 (Π)      :    +500 ✓</text><rect x="392" y="68" width="344" height="138" rx="6" fill="#E6F4F4" stroke="#0D7377" stroke-width="1.4"/><rect x="392" y="68" width="344" height="27" rx="5" fill="#0D7377"/><text x="564.0" y="86" text-anchor="middle" class="t-inv">요인별 설명 손익 (Explain)</text><text x="412" y="114" class="t-val">기초 보유 (100×4)    :    +400</text><text x="412" y="132" class="t-val">당일 매수 (20×2)     :     +40</text><text x="412" y="150" class="t-val">당일 매도 (30×(53−54)):    −30</text><text x="412" y="168" class="t-val">배당(+100)−수수료(10):     +90</text><text x="412" y="186" class="t-val">설명 합계 (잔여 0)   :    +500 ✓</text><text x="22" y="240" class="t-ax">출처: v07_data.py (S06) · 실현/미실현 회계 분류를 바꿔도 동일 경계 총손익은 +500원으로 일치</text>
+</svg>
+<figcaption><strong>그림 8.2</strong> 가상 주식 원장 대사 브리지</figcaption>
+</figure>
+<h2><span class="sec-num">8.4</span>재현 가능한 사례 2: 변동 분모 NCR 3요인 대사 브리지</h2>
+<p>국내 증권사 순자본비율(NCR) 교육용 구조 <code>NCR = 100 × (NC − R) / C_req</code>에서, 기초(<code>t₀</code>)에서 기말(<code>t₁</code>)로 갈 때 분자(<code>NC</code>, <code>R</code>)뿐 아니라 <strong>분모(<code>C_req</code>, 필요유지자기자본)도 동시에 변하면</strong> 단순 선형 분해로는 잔차가 발생한다. 아래 순차 항등식(분자 선행 정책)을 적용하면 잔차 <code>0</code>의 정확한 3요인 브리지를 얻는다.</p>
+<div class="eq-block"><div class="eq-content"><math display="block"><mrow><mo>Δ</mo><mtext>NCR</mtext><mo>=</mo><mfrac><mrow><mn>100</mn><mspace width="0.18em"/><mo>Δ</mo><mtext>NC</mtext></mrow><msub><mi>C</mi><mn>0</mn></msub></mfrac><mo>−</mo><mfrac><mrow><mn>100</mn><mspace width="0.18em"/><mo>Δ</mo><mi>R</mi></mrow><msub><mi>C</mi><mn>0</mn></msub></mfrac><mo>+</mo><mn>100</mn><mrow><mo stretchy="false">(</mo><mrow><msub><mtext>NC</mtext><mn>1</mn></msub><mo>−</mo><msub><mi>R</mi><mn>1</mn></msub></mrow><mo stretchy="false">)</mo></mrow><mrow><mo>(</mo><mrow><mfrac><mn>1</mn><msub><mi>C</mi><mn>1</mn></msub></mfrac><mo>−</mo><mfrac><mn>1</mn><msub><mi>C</mi><mn>0</mn></msub></mfrac></mrow><mo>)</mo></mrow></mrow></math></div><div class="eq-num">(8.2)</div></div>
+<p><em>가상 입력 (단위: 억 원)</em>: <code>NC: 420 → 410</code>(<code>−10</code>), <code>R: 180 → 195</code>(<code>+15</code>), <strong><code>C_req: 120 → 125</code>(<code>+5</code>)</strong>.</p>
+<ul><li>기초 순자본 <code>N₀ = 420 − 180 = 240억 원</code> → <strong><code>NCR₀ = 100 × 240 / 120 = 200.00%</code></strong></li><li>기말 순자본 <code>N₁ = 410 − 195 = 215억 원</code> → <strong><code>NCR₁ = 100 × 215 / 125 = 172.00%</code></strong> (총 변동 <strong><code>−28.00%p</code></strong>)</li></ul>
+<table class="compact-table">
+  <thead><tr><th>변동 요인</th><th class="num">기초</th><th class="num">기말</th><th class="num">분자 선행 기여 (<code>%p</code>)</th><th>계산식</th></tr></thead>
+  <tbody>
+    <tr><td><code>NC</code> (영업용순자본)</td><td class="num"><code>420</code></td><td class="num"><code>410</code></td><td class="num"><strong><code>−8.333333%p</code></strong></td><td><code>100 × (−10) / 120</code></td></tr>
+    <tr><td><code>R</code> (총위험액)</td><td class="num"><code>180</code></td><td class="num"><code>195</code></td><td class="num"><strong><code>−12.500000%p</code></strong></td><td><code>−100 × (+15) / 120</code></td></tr>
+    <tr><td><code>C_req</code> (필요유지자기자본)</td><td class="num"><code>120</code></td><td class="num"><code>125</code></td><td class="num"><strong><code>−7.166667%p</code></strong></td><td><code>100 × 215 × (1/125 − 1/120)</code></td></tr>
+    <tr><td><strong>합계 (<code>ΔNCR</code>)</strong></td><td class="num"><strong><code>200.00%</code></strong></td><td class="num"><strong><code>172.00%</code></strong></td><td class="num"><strong><code>−28.000000%p ✓</code></strong></td><td><strong>브리지 잔차 <code>0.000000%p</code></strong></td></tr>
+  </tbody>
+</table>
+<ul><li><strong>순서 정책과 예외 처리</strong>:</li><li>분모(<code>C_req</code>)를 먼저 변경하는 <strong>분모 선행 정책</strong>을 쓰면 <code>d_C = 100 × 240 × (1/125 − 1/120) = −8.000000%p</code>, <code>d_NC = 100 × (−10)/125 = −8.000000%p</code>, <code>d_R = −100 × 15/125 = −12.000000%p</code>로 개별 귀속은 달라지지만 총합(<code>−28.00%p</code>)은 불변이다. 따라서 대사 보고서에는 <strong>적용한 분해 순서 정책</strong>을 반드시 명시한다.</li><li><strong>분모 <code>0</code> (<code>C_req = 0</code>)</strong>: 임의 <code>0%</code>나 <code>∞</code>로 치환하지 않고 <strong><code>UNDEFINED</code></strong> 상태로 차단·분리한다.</li><li><strong>음의 순자본 (<code>NC − R &lt; 0</code>)</strong>: <code>0%</code>로 절삭하지 않고 실제 음의 비율과 함께 <strong><code>NEGATIVE_CAPITAL_EXCEPTION</code></strong> 예외 상태로 경고 보고한다.</li></ul>
+<figure>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 265" width="760" height="265" role="img" aria-label="변동 분모 NCR 브리지">
+  <title>변동 분모 NCR 브리지</title>
+  <desc>변동 분모 NCR 브리지</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111D2E"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4E89"/>
+    </marker>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13px; font-weight:700; fill:#111D2E; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:8.8px; font-weight:700; fill:#111D2E; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; font-weight:600; fill:#111D2E; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.1px; font-weight:700; fill:#FFFFFF !important; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="760" height="265" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="22" y="25" class="t-title">그림 8.3 · 변동 분모 NCR 대사 브리지 (200.00% → 172.00%, 총 −28.00%p)</text><text x="22" y="40" class="t-sub">NC: 420→410억 · R: 180→195억 · 필요유지자기자본 C_req: 120→125억</text><line x1="20" y1="48" x2="740" y2="48" stroke="#DCE4EC" stroke-width="1"/><rect x="83.6" y="98.0" width="84" height="112.0" fill="#111D2E" rx="3"/><text x="125.6" y="93.0" text-anchor="middle" class="t-val">200.00%</text><text x="125.6" y="226" text-anchor="middle" class="t-lbl">기초</text><rect x="210.8" y="98.0" width="84" height="23.3" fill="#B45309" rx="3"/><text x="252.8" y="93.0" text-anchor="middle" class="t-val">-8.33%p</text><text x="252.8" y="226" text-anchor="middle" class="t-lbl">ΔNC</text><rect x="338.0" y="121.3" width="84" height="35.0" fill="#B91C1C" rx="3"/><text x="380.0" y="116.3" text-anchor="middle" class="t-val">-12.50%p</text><text x="380.0" y="226" text-anchor="middle" class="t-lbl">−ΔR</text><rect x="465.2" y="156.3" width="84" height="20.1" fill="#3730A3" rx="3"/><text x="507.2" y="151.3" text-anchor="middle" class="t-val">-7.17%p</text><text x="507.2" y="226" text-anchor="middle" class="t-lbl">ΔC_req</text><rect x="592.4" y="176.4" width="84" height="33.6" fill="#0D7377" rx="3"/><text x="634.4" y="171.4" text-anchor="middle" class="t-val">172.00%</text><text x="634.4" y="226" text-anchor="middle" class="t-lbl">기말</text><text x="22" y="255" class="t-ax">출처: v07_data.py (S06) · 분자 선행: −8.3333 − 12.5000 − 7.1667 = −28.0000%p ✓</text>
+</svg>
+<figcaption><strong>그림 8.3</strong> 변동 분모 NCR 대사 브리지</figcaption>
+</figure>
+<h2><span class="sec-num">8.5</span>감사 증빙, 재처리 이력 및 대사 종료 조건</h2>
+<p>대사 배치의 교육용 증빙을 다음 5묶음으로 기록한다. 실제 전자서명·승인 절차는 기관 정책 확인이 필요하다.</p>
+<ol><li>원천 레코드 키(<code>trade_id</code>, <code>account_id</code>)와 평가·회계 기준일.</li><li>배치·시도 ID와 CH09 감사 매니페스트(거래·시장, 모델·빌드, 규칙·스키마·달력·환경).</li><li>통화·단위 및 허용오차(Tolerance) 근거(통화 최소 결제 단위 vs 표시 반올림 잔차).</li><li>개별 불일치 목록(<code>|Δ_i| &gt; tol</code>)의 원인 6분류 태그 및 담당자 소명.</li><li>임의 조정(Plug) 금지 확인, 재처리 이력(<code>revision_no</code>) 및 최종 승인자 서명.</li></ol>
+<pre class="code-block"><code>function close_daily_reconciliation(breaks, tol_abs, policy):
+    net_diff = sum(b.diff for b in breaks)
+    abs_diff = sum(abs(b.diff) for b in breaks)
+    n_breach = count(b for b in breaks if abs(b.diff) &gt; tol_abs)
+    unclassified = count(b for b in breaks if b.diff != 0 and b.category is None)
+    if abs_diff &gt; policy.max_abs_diff or n_breach &gt; policy.max_breaches or unclassified &gt; 0:
+        return { status: &quot;RECON_OPEN&quot;, approval: &quot;HOLD&quot;, net_diff, abs_diff, n_breach, unclassified }
+    return { status: &quot;RECON_CLOSED&quot;, approval: &quot;READY_FOR_REVIEW&quot;, net_diff, abs_diff, n_breach, unclassified }</code></pre>
+<h2><span class="sec-num">8.6</span>연습문제 및 해설</h2>
+<ol><li><strong>[순합계 착시]</strong> 데스크 내 2개 거래에서 각각 <code>+5,000만 원</code>(누락)과 <code>−5,000만 원</code>(중복) 차이가 발생해 순합계 차이가 <code>0원</code>이다. 절대차 합과 불일치 건수는 얼마이며 대사를 <code>CLOSED</code>로 닫을 수 있는가?</li><li><strong>[NCR 분모 선행]</strong> 8.4절 사례(<code>NC: 420→410</code>, <code>R: 180→195</code>, <code>C_req: 120→125</code>)를 <strong>분모 선행 정책</strong>으로 분해해 <code>d_C</code>, <code>d_NC</code>, <code>d_R</code>과 합계를 구하라.</li><li><strong>[현금 중복 가산]</strong> 기말 평가액 <code>V₁</code>에 이미 매매 현금 계좌 잔액이 합산되어 있는데, 대사 스크립트가 <code>net_trade_cash(+550원)</code>를 한 번 더 더했다. 경제적 손익이 얼마로 왜곡되는가?</li><li><strong>[P&amp;L과 가용자본]</strong> 당일 트레이딩 데스크에서 <code>+50억 원</code> 평가이익이 발생했다. &quot;규제 영업용순자본(NC)도 정확히 <code>+50억 원</code> 늘어난다&quot;고 가정하면 왜 틀릴 수 있는가?</li><li><strong>[음의 순자본 예외]</strong> 기말 <code>NC = 150억</code>, <code>R = 190억</code>, <code>C_req = 100억</code>일 때 NCR 비율을 <code>0%</code>로 절삭해 보고하면 안 되는 이유와 올바른 표시 방식을 설명하라.</li><li><strong>[전산 버그 진단]</strong> 대사 완료 판정 코드가 <code>if abs(sum(diffs)) &lt;= 100: status = &quot;PASS&quot;</code>로 작성되어 있다. 이 코드의 결함을 지적하고 수정 조건을 제시하라.</li></ol>
+<h3>해설</h3>
+<ol><li>절대차 합 = <strong><code>1억 원</code></strong>, 불일치 건수 = <strong><code>2건</code></strong>. 순합계가 <code>0원</code>이라도 개별 원장 오류가 상계된 것이므로 <strong><code>HOLD</code>(<code>RECON_OPEN</code>)</strong> 상태로 원천 키 단위 원인을 해소해야 한다.</li><li>분모 선행: <code>d_C = 100×240×(1/125 − 1/120) = −8.000000%p</code>, <code>d_NC = 100×(−10)/125 = −8.000000%p</code>, <code>d_R = −100×15/125 = −12.000000%p</code> → 합계 <strong><code>−28.000000%p ✓</code></strong>.</li><li>실제 <code>+500원</code>이어야 할 경제적 손익이 <code>+500 + 550</code> = <strong><code>+1,050원</code></strong>으로 <code>550원</code> 이중 가산 왜곡된다.</li><li>법인세 효과, 기타포괄손익(OCI) 분류, 규제 차감항목(유동화·비시장성 자산·이연법인세자산 등) 및 배당·자본조정 규정에 따라 회계 손익과 규제 가용자본은 <code>1:1</code>로 일치하지 않는다.</li><li>실제 NCR은 <code>100 × (150 − 190) / 100 = −40.00%</code>로 심각한 자본 부족 상태다. <code>0%</code>로 절삭하면 자본 잠식 규모가 은폐되므로 <code>−40.00%</code>와 <strong><code>NEGATIVE_CAPITAL_EXCEPTION</code></strong>을 함께 보고해야 한다.</li><li><code>sum(diffs)</code>만 검사하면 <code>+1억</code>과 <code>−1억</code>이 상계되어 <code>0</code>이 되면서 <code>PASS</code>를 통과한다. 반드시 <strong><code>sum(abs(d))</code></strong>, <strong>개별 건수 <code>count(|d| &gt; tol)</code></strong>, <strong>미분류 차이 <code>0건</code></strong> 조건을 함께 검사해야 한다.</li></ol>
+<div class="summary-box"><h3>제8장 핵심 요약 및 다음 학습 연결</h3><ul><li>6단계 일별 대사, 차이 6분류, 절대차·건수 동시 통제, 원장 손익 대사(<code>+500원</code>), 변동 분모 NCR 3요인 브리지(<code>−28%p</code>, 잔차 0) 및 예외 상태 분리가 대사 거버넌스의 핵심이다.</li><li><strong>다음 장 연결</strong>: 제9장 <strong>금융 위험관리 시스템 통합 사례</strong>에서 V01~V06 금융 지식과 V07 CH01~CH08 전산 규약을 하나의 일별 멀티자산 배치 통합 사례(<code>2027-04-15</code>)로 완결한다.</li></ul></div>
+<div class="callout pro"><span class="callout-title">원천 및 검증 상태</span><ul><li>주 원천: <code>교재 시리즈-practical-supplement-v1.0.zip</code> (<code>S06</code>, SHA-256 <code>4769ff8486bd...</code>) · <code>v07_data.py</code></li><li>적용 프로파일: 교재 <strong>VP1</strong> · Academy <code>C07-L08</code> Financial Lab <strong>VP2</strong> · 실제 원장/회계정책/국내 최신 NCR 조항 세부 <strong><code>NOT_VERIFIED</code></strong>, 교육용 공개판.</li></ul></div>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 278" width="720" height="278" role="img" aria-label="IMA LH 제곱 기여">
+  <title>IMA LH 제곱 기여</title>
+  <desc>IMA LH 제곱 기여</desc>
+  <defs>
+    <pattern id="hatchTeal" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#0E6B6E" stroke-width="1.4" stroke-opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchAmber" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B56A1C" stroke-width="1.4" stroke-opacity="0.5"/>
+    </pattern>
+    <pattern id="hatchRed" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#A62626" stroke-width="1.5" stroke-opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchNavy" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#162A45" stroke-width="1.3" stroke-opacity="0.35"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#162A45"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0E6B6E"/>
+    </marker>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13.5px; font-weight:700; fill:#162A45; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.8px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.3px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:9.1px; font-weight:700; fill:#162A45; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.8px; font-weight:600; fill:#162A45; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.6px; font-weight:700; fill:#FFFFFF !important; }
+      .halo { paint-order:stroke fill; stroke:#FFFFFF; stroke-width:3px; stroke-linejoin:round; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="720" height="278" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="22" y="26" class="t-title">그림 13.1 · FRTB IMA 유동성 기간(LH) 5단계 제곱 기여</text><text x="22" y="42" class="t-sub">ES_LH = √(10,000 + 3,600 + 3,200 + 800 + 600) = √18,200 = 134.907376</text><line x1="20" y1="50" x2="700" y2="50" stroke="#DCE4EC" stroke-width="1"/><line x1="64" y1="206.0" x2="504" y2="206.0" stroke="#DCE4EC" stroke-width="0.9"/><text x="56" y="209.0" text-anchor="end" class="t-val">0</text><line x1="64" y1="175.54545454545456" x2="504" y2="175.54545454545456" stroke="#DCE4EC" stroke-width="0.9"/><text x="56" y="178.54545454545456" text-anchor="end" class="t-val">2,500</text><line x1="64" y1="145.0909090909091" x2="504" y2="145.0909090909091" stroke="#DCE4EC" stroke-width="0.9"/><text x="56" y="148.0909090909091" text-anchor="end" class="t-val">5,000</text><line x1="64" y1="114.63636363636364" x2="504" y2="114.63636363636364" stroke="#DCE4EC" stroke-width="0.9"/><text x="56" y="117.63636363636364" text-anchor="end" class="t-val">7,500</text><line x1="64" y1="84.18181818181819" x2="504" y2="84.18181818181819" stroke="#DCE4EC" stroke-width="0.9"/><text x="56" y="87.18181818181819" text-anchor="end" class="t-val">10,000</text><rect x="80" y="84.18181818181819" width="54" height="121.81818181818181" rx="3" fill="#162A45"/><text x="107" y="79.18181818181819" text-anchor="middle" class="t-val halo">10,000</text><text x="107" y="221" text-anchor="middle" class="t-ax">LH 10일</text><text x="107" y="235" text-anchor="middle" class="t-ax">(×1)</text><rect x="164" y="162.14545454545456" width="54" height="43.854545454545445" rx="3" fill="#0E6B6E"/><text x="191" y="157.14545454545456" text-anchor="middle" class="t-val halo">3,600</text><text x="191" y="221" text-anchor="middle" class="t-ax">LH 20일</text><text x="191" y="235" text-anchor="middle" class="t-ax">(×1)</text><rect x="248" y="167.01818181818183" width="54" height="38.98181818181817" rx="3" fill="#0E6B6E"/><text x="275" y="162.01818181818183" text-anchor="middle" class="t-val halo">3,200</text><text x="275" y="221" text-anchor="middle" class="t-ax">LH 40일</text><text x="275" y="235" text-anchor="middle" class="t-ax">(×2)</text><rect x="332" y="196.25454545454545" width="54" height="9.74545454545455" rx="3" fill="#0E6B6E"/><text x="359" y="191.25454545454545" text-anchor="middle" class="t-val halo">800</text><text x="359" y="221" text-anchor="middle" class="t-ax">LH 60일</text><text x="359" y="235" text-anchor="middle" class="t-ax">(×2)</text><rect x="416" y="198.6909090909091" width="54" height="7.309090909090912" rx="3" fill="#0E6B6E"/><text x="443" y="193.6909090909091" text-anchor="middle" class="t-val halo">600</text><text x="443" y="221" text-anchor="middle" class="t-ax">LH 120일</text><text x="443" y="235" text-anchor="middle" class="t-ax">(×6)</text><rect x="526" y="84" width="170" height="118" rx="6" fill="#EBF6F6" stroke="#0E6B6E" stroke-width="1.8"/><text x="611.0" y="138.0" text-anchor="middle" class="t-lbl">ES_LH = 134.91</text><text x="611.0" y="154.0" text-anchor="middle" class="t-ax">10일 ES 단순 √10 금지</text><text x="22" y="267" class="t-ax">주의: LH는 상품 만기가 아니며 헤지 제거 시 부분집합 ES가 비단조일 수 있음</text>
+</svg>

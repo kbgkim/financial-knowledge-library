@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 278" width="760" height="278" role="img" aria-labelledby="t d">
+  <title id="t">채권 가격 결정 구조</title>
+  <desc id="d">계약, 시장, 규약 입력에서 Dirty Price, 경과이자, Clean Price 및 액면 100당 호가로 이어지는 평가 흐름</desc>
+  <defs>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#162A45"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0E6B6E"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#B56A1C"/>
+    </marker>
+    <pattern id="hatch-slate" width="6" height="6" patternTransform="rotate(-45 0 0)" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#E3EBF2"/>
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#3A5A78" stroke-width="1.2"/>
+    </pattern>
+    <pattern id="hatch-amber" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#F4DFC8"/>
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B56A1C" stroke-width="1.3"/>
+    </pattern>
+  </defs>
+  <style>
+    text { font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #162A45; }
+    .mono { font-family: 'DejaVu Sans Mono', Consolas, monospace; }
+    .title { font-size: 14.5px; font-weight: 700; fill: #162A45; }
+    .sub { font-size: 11px; fill: #5A6B7B; }
+    .axis { font-size: 10.5px; fill: #5A6B7B; }
+    .label { font-size: 11.2px; font-weight: 600; }
+    .small { font-size: 10.2px; fill: #5A6B7B; }
+    .inv { fill: #FFFFFF !important; }
+    .c-teal { fill: #0E6B6E !important; }
+    .c-amber { fill: #B56A1C !important; }
+    .c-crimson { fill: #9E2A2B !important; }
+    .c-slate { fill: #3A5A78 !important; }
+    .c-navy { fill: #162A45 !important; }
+    .halo { paint-order: stroke; stroke: #FAFBFD; stroke-width: 4.5px; stroke-linejoin: round; }
+  </style>
+  <rect x="0.5" y="0.5" width="759" height="277" rx="6" fill="#FAFBFD" stroke="#DCE4EC"/>
+  <text x="24" y="27" class="title">그림 4.1 채권 가격 결정 구조: 계약·시장·규약 입력에서 Clean/Dirty 가격까지</text>
+  <text x="24" y="44" class="sub">계약 현금흐름과 시장 할인 입력을 분리하고, Dirty Price에서 경과이자(AI)를 차감해 Clean Price와 액면 100당 호가를 산출</text>
+  <rect x="24" y="62" width="212" height="50" rx="5" fill="#EDF2F7" stroke="#162A45" stroke-width="1.3"/>
+  <text x="34" y="82" class="small" style="fill:#162A45;font-weight:700">계약 입력 (Contract)</text>
+  <text x="34" y="100" class="small">액면 1억 · 쿠폰 4% · 5년 · 연 1회</text>
+  <line x1="236" y1="87" x2="268" y2="149" stroke="#162A45" stroke-width="1.4" marker-end="url(#arr-navy)"/>
+  <rect x="24" y="124" width="212" height="50" rx="5" fill="#E9F4F4" stroke="#0E6B6E" stroke-width="1.3"/>
+  <text x="34" y="144" class="small" style="fill:#0E6B6E;font-weight:700">시장 입력 (Market)</text>
+  <text x="34" y="162" class="small">평가·결제일 · YTM 5% 또는 Spot 커브</text>
+  <line x1="236" y1="149" x2="268" y2="149" stroke="#0E6B6E" stroke-width="1.4" marker-end="url(#arr-navy)"/>
+  <rect x="24" y="186" width="212" height="50" rx="5" fill="#FDF3E7" stroke="#B56A1C" stroke-width="1.3"/>
+  <text x="34" y="206" class="small" style="fill:#B56A1C;font-weight:700">계산 규약 (Convention)</text>
+  <text x="34" y="224" class="small">30E/360 · 연복리 · 영업일/권리락</text>
+  <line x1="236" y1="211" x2="268" y2="149" stroke="#B56A1C" stroke-width="1.4" marker-end="url(#arr-navy)"/>
+  <rect x="274" y="72" width="134" height="152" rx="6" fill="#E9F4F4" stroke="#0E6B6E" stroke-width="1.4"/>
+  <rect x="274" y="72" width="134" height="25" rx="6" fill="#0E6B6E"/>
+  <text x="341.0" y="89" text-anchor="middle" class="small inv" font-weight="700">1. 현금흐름·DF 결합</text>
+  <text x="283" y="120" class="small">CFᵢ 생성 (400만×4,</text>
+  <text x="283" y="140" class="small">만기 1억 400만)</text>
+  <text x="283" y="160" class="small">DF(0, tᵢ) 산출</text>
+  <text x="283" y="180" class="small">PVᵢ = CFᵢ × DFᵢ</text>
+  <text x="283" y="200" class="small">P_dirty = Σ PVᵢ</text>
+  <rect x="434" y="72" width="134" height="152" rx="6" fill="#FDF3E7" stroke="#B56A1C" stroke-width="1.4"/>
+  <rect x="434" y="72" width="134" height="25" rx="6" fill="#B56A1C"/>
+  <text x="501.0" y="89" text-anchor="middle" class="small inv" font-weight="700">2. 경과이자 분리</text>
+  <text x="443" y="120" class="small">AI = C × 경과비율</text>
+  <text x="443" y="140" class="small">예(4/15): 90/360</text>
+  <text x="443" y="160" class="small">AI = 1,000,000원</text>
+  <text x="443" y="180" class="small">P_clean =</text>
+  <text x="443" y="200" class="small">P_dirty − AI</text>
+  <rect x="594" y="72" width="142" height="152" rx="6" fill="#EDF2F7" stroke="#162A45" stroke-width="1.4"/>
+  <rect x="594" y="72" width="142" height="25" rx="6" fill="#162A45"/>
+  <text x="665.0" y="89" text-anchor="middle" class="small inv" font-weight="700">3. 가격·호가 출력</text>
+  <text x="603" y="120" class="small">Dirty: 결제 대금</text>
+  <text x="603" y="140" class="small">96,844,614.42원</text>
+  <text x="603" y="160" class="small">Clean: 호가 기준</text>
+  <text x="603" y="180" class="small">95,844,614.42원</text>
+  <text x="603" y="200" class="small">액면 100당 95.8446</text>
+  <line x1="408" y1="148" x2="432" y2="148" stroke="#162A45" stroke-width="1.6" marker-end="url(#arr-navy)"/>
+  <line x1="568" y1="148" x2="592" y2="148" stroke="#162A45" stroke-width="1.6" marker-end="url(#arr-navy)"/>
+  <rect x="24" y="238" width="712" height="28" rx="4" fill="#FFFFFF" stroke="#DCE4EC"/>
+  <text x="380" y="256" text-anchor="middle" class="small c-navy" font-weight="600">핵심 원칙: 쿠폰 지급 직후(2027-01-15)에는 AI = 0이므로 Clean = Dirty = 95,670,523.33원 · Clean과 Dirty의 차이는 평가 손실이 아닌 경과이자임</text>
+</svg>

@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:;">
+<title>Financial Knowledge Academy · V02-CH02 Macaulay Duration과 면역화 v0.3</title>
+<style>
+  :root { --navy:#0F2B46; --teal:#0D7377; --amber:#B45309; --bg:#F8FAFC; --card:#FFFFFF; --line:#CBD5E1; --text:#1E293B; --muted:#475569; --green:#15803D; --red:#B91C1C; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Noto Sans KR", "Malgun Gothic", -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.62; }
+  header { background: linear-gradient(135deg, #0F2B46 0%, #164E63 100%); color: #fff; padding: 20px 24px 16px; }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .badge { font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28); }
+  h1 { font-size: 24px; margin-bottom: 4px; }
+  .subtitle { font-size: 13.5px; color: #E2E8F0; }
+  .prog-row { margin-top: 12px; display: flex; align-items: center; gap: 12px; font-size: 12px; background: rgba(0,0,0,0.22); padding: 7px 12px; border-radius: 8px; }
+  .prog-bar { flex: 1; height: 8px; background: rgba(255,255,255,0.22); border-radius: 999px; overflow: hidden; }
+  .prog-fill { height: 100%; width: 0%; background: #F59E0B; transition: width .25s ease; }
+  nav.tracks { background: #fff; border-bottom: 1px solid var(--line); padding: 10px 24px; position: sticky; top: 0; z-index: 10; }
+  .track-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .track-btn, .lab-tab, .c-tab, .ld-btn, .preset-btn { cursor: pointer; border: 1px solid var(--line); background: #fff; color: var(--navy); border-radius: 8px; font-weight: 700; font-size: 12.5px; padding: 7px 14px; transition: .15s; }
+  .track-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .lab-tab.active, .ld-btn.active, .preset-btn.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+  .c-tab.active { background: #E0F2FE; border-color: var(--teal); color: var(--navy); }
+  main { padding: 20px 24px 48px; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; margin-bottom: 16px; box-shadow: 0 1px 2px rgba(15,43,70,0.04); }
+  .card h2 { font-size: 17px; color: var(--navy); margin-bottom: 10px; }
+  .card h3 { font-size: 14.5px; color: var(--navy); margin: 8px 0 6px; }
+  .callout { background: #F0F9FF; border-left: 4px solid var(--teal); padding: 10px 14px; border-radius: 6px; font-size: 13px; margin: 10px 0; }
+  .callout.warn { background: #FFFBEB; border-left-color: var(--amber); }
+  .ld-controls { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0 12px; align-items: center; }
+  .ld-group { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .ld-label { font-size: 12px; font-weight: 700; color: var(--muted); }
+  .ld-btn { padding: 5px 10px; font-size: 12px; border-radius: 999px; }
+  .ld-out { background: #F8FAFC; border: 1px solid #CBD5E1; border-left: 4px solid var(--teal); border-radius: 8px; padding: 13px 16px; font-size: 13.5px; }
+  .lab-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .lab-pane { display: none; }
+  .lab-pane.active { display: block; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin: 12px 0; }
+  .kpi { background: #F8FAFC; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+  .k-lbl { font-size: 11px; color: var(--muted); font-weight: 700; }
+  .k-val { font-size: 16px; font-weight: 800; color: var(--navy); font-variant-numeric: tabular-nums; margin-top: 2px; }
+  .k-val.pos { color: var(--green); }
+  .k-val.neg { color: var(--red); }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 8px; }
+  th, td { border-bottom: 1px solid #E2E8F0; padding: 7px 9px; text-align: right; font-variant-numeric: tabular-nums; }
+  th { background: var(--navy); color: #fff; font-weight: 700; }
+  th:first-child, td:first-child { text-align: left; }
+  tr:nth-child(even) td { background: #F8FAFC; }
+  .mono { font-family: Consolas, "Courier New", monospace; }
+  input[type="range"] { width: 100%; accent-color: var(--teal); }
+  .slider-row { display: grid; grid-template-columns: 200px 1fr 120px; gap: 12px; align-items: center; margin: 8px 0; font-size: 13px; }
+  .q-item { border: 1px solid var(--line); border-radius: 10px; padding: 14px; margin-bottom: 12px; background: #fff; }
+  .q-opt { display: block; width: 100%; text-align: left; margin-top: 6px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 7px; background: #F8FAFC; cursor: pointer; font-size: 13px; }
+  .q-opt.selected { border-color: var(--navy); background: #E0F2FE; font-weight: 700; }
+  .q-opt.correct { border-color: var(--green); background: #DCFCE7; }
+  .q-opt.wrong { border-color: var(--red); background: #FEE2E2; }
+  .q-fb { margin-top: 8px; padding: 8px 12px; border-radius: 6px; font-size: 12.5px; background: #F1F5F9; display: none; }
+  .q-fb.show { display: block; }
+  footer { text-align: center; font-size: 11.5px; color: var(--muted); padding: 16px; border-top: 1px solid var(--line); background: #fff; }
+  svg.chart { width: 100%; max-width: 720px; height: auto; display: block; margin: 10px auto 0; border: 1px solid #E2E8F0; border-radius: 8px; background: #fff; }
+
+@media (max-width: 600px) {
+  body, html { overflow-x: hidden; max-width: 100%; }
+  main, .wrap, .card, .panel, header, nav.tracks { max-width: 100%; overflow-x: hidden; }
+  table { display: block; width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .slider-row { grid-template-columns: 1fr; gap: 4px; }
+  .ld-controls { flex-direction: column; align-items: flex-start; }
+  pre, code { overflow-wrap: anywhere; word-break: break-word; }
+}
+.portal-back { display:inline-block; text-decoration:none; font-size:11.5px; font-weight:700; color:#fff; background:rgba(255,255,255,0.2); border:1px solid rgba(255,255,255,0.4); padding:3px 10px; border-radius:999px; }
+.portal-back:hover, .portal-back:focus-visible { background:rgba(255,255,255,0.34); outline:2px solid #FDE68A; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="badges"><a class="portal-back" href="../../academy/index.html">← C02 과정 홈</a>
+      <span class="badge">Financial Knowledge Academy · V02-CH02 (C02-L02 후보)</span>
+      <span class="badge">v0.3 · 교재 편집 기준</span>
+      <span class="badge">교재 편집 기준 L0–L3 × D1–D3 · 오프라인 독립 실행</span>
+    </div>
+    <h1>V02 제2장. Macaulay Duration과 면역화</h1>
+    <p class="subtitle">5년 만기 채권의 가중평균 시점이 왜 4.6203년인지 PV 무게중심, 쿠폰·YTM·상환구조, Redington 면역화 실험으로 확인합니다.</p>
+    <div class="prog-row">
+      <strong>학습 진행률</strong>
+      <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+      <span id="progText">17% (1/3 트랙 · 퀴즈 0/7)</span>
+    </div>
+  </div>
+</header>
+
+<nav class="tracks">
+  <div class="wrap track-row">
+    <button class="track-btn active" data-track="core">1. 핵심 학습 (Core · 시나리오·L×D·퀴즈)</button>
+    <button class="track-btn" data-track="lab">2. Financial Lab (4종 Duration·면역화 실험)</button>
+    <button class="track-btn" data-track="ref">3. 전문 참고 (Reference · 산식·규약·연결)</button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section id="track-core" class="panel active">
+    <div class="card">
+      <h2>도입 사례 · “5년 만기 채권의 진짜 시계는 왜 4.6203년인가?”</h2>
+      <p>교육 참고자료 공통 기준채(액면 <strong>1억 원</strong>, 연 쿠폰 <strong>4%</strong>, 5년, 연 1회 지급, 30E/360, YTM <strong>5.00%</strong>)는 만기가 5년이지만 1~4년 차에도 쿠폰 400만 원씩이 미리 들어옵니다. 각 미래 현금흐름의 <strong>현재가치(PV)를 가중치로 한 평균 수취 시점</strong>이 <strong><code>4.6203223480년</code></strong>(Macaulay Duration)입니다.</p>
+      <div class="callout warn">
+        <strong>핵심 주의:</strong> Macaulay Duration은 <strong>실제 원금 회수 완료 시점</strong>이나 투자금 회수기간이 아닙니다. 분모는 반드시 <strong>Dirty Price</strong>여야 가중치 합계 <code>Σwᵢ = 1</code>이 성립합니다.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>교재 편집 기준 통합 개념 탐색기 (L0~L3 학습 수준 × D1~D3 설명 깊이)</h2>
+      <div class="lab-tabs">
+        <button class="c-tab active" data-cid="c1">개념 1. PV 가중평균 시점</button>
+        <button class="c-tab" data-cid="c2">개념 2. 쿠폰·구조·YTM 효과</button>
+        <button class="c-tab" data-cid="c3">개념 3. 시간 경과·혼합 부호</button>
+        <button class="c-tab" data-cid="c4">개념 4. Redington 면역화 한계</button>
+      </div>
+      <div class="ld-controls">
+        <div class="ld-group"><span class="ld-label">학습 수준:</span>
+          <button class="ld-btn" data-lvl="L0">L0 입문 직관</button>
+          <button class="ld-btn" data-lvl="L1">L1 금융 개념</button>
+          <button class="ld-btn active" data-lvl="L2">L2 산식·실무</button>
+          <button class="ld-btn" data-lvl="L3">L3 전문·예외</button>
+        </div>
+        <div class="ld-group"><span class="ld-label">설명 깊이:</span>
+          <button class="ld-btn" data-dep="D1">D1 핵심</button>
+          <button class="ld-btn" data-dep="D2">D2 원리·사례</button>
+          <button class="ld-btn active" data-dep="D3">D3 심화·한계</button>
+        </div>
+      </div>
+      <div class="ld-out" id="ldOut"></div>
+    </div>
+
+    <div class="card">
+      <h2>오개념 교정형 퀴즈 (7문항 · 선택 즉시 해설)</h2>
+      <div id="quizBox"></div>
+      <div style="display:flex;gap:10px;margin-top:10px;align-items:center;">
+        <button class="track-btn active" id="btnGradeQuiz">채점하기</button>
+        <button class="track-btn" id="btnResetQuiz">초기화</button>
+        <span id="quizScore" style="font-size:13px;font-weight:700;color:var(--navy);"></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="track-lab" class="panel">
+    <div class="card">
+      <h2>Financial Lab · 4대 Macaulay Duration &amp; 면역화 실험실</h2>
+      <div class="lab-tabs">
+        <button class="lab-tab active" data-lab="lab1" id="tabLab1">Lab 1. PV 가중치 &amp; 시소 균형점</button>
+        <button class="lab-tab" data-lab="lab2" id="tabLab2">Lab 2. 쿠폰·상환구조 비교</button>
+        <button class="lab-tab" data-lab="lab3" id="tabLab3">Lab 3. YTM·경과기간(a) 변화</button>
+        <button class="lab-tab" data-lab="lab4" id="tabLab4">Lab 4. Barbell 면역화 실험</button>
+      </div>
+
+      <div id="lab1" class="lab-pane active">
+        <h3>Lab 1. 쿠폰율과 YTM을 조절해 PV 가중치와 균형점(D_Mac) 확인</h3>
+        <div class="slider-row"><strong>표면금리 (연 %)</strong><input type="range" id="l1Cpn" min="0" max="10" step="1" value="4"><span class="mono" id="l1CpnLbl">4%</span></div>
+        <div class="slider-row"><strong>유효 연 YTM (%)</strong><input type="range" id="l1Ytm" min="-1" max="10" step="0.5" value="5"><span class="mono" id="l1YtmLbl">5.0%</span></div>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="k-lbl">Dirty Price (P)</div><div class="k-val" id="l1Price">—</div></div>
+          <div class="kpi"><div class="k-lbl">Macaulay Duration</div><div class="k-val" id="l1Dmac">—</div></div>
+          <div class="kpi"><div class="k-lbl">가중치 합계 (Σwᵢ)</div><div class="k-val pos" id="l1Wsum">—</div></div>
+          <div class="kpi"><div class="k-lbl">가중 분산 Var_w(t)</div><div class="k-val" id="l1Var">—</div></div>
+        </div>
+        <table>
+          <thead><tr><th>시점 tᵢ</th><th>현금흐름 CFᵢ(원)</th><th>현재가치 PVᵢ(원)</th><th>가중치 wᵢ(%)</th><th>tᵢ × wᵢ(년)</th></tr></thead>
+          <tbody id="l1Body"></tbody>
+        </table>
+      </div>
+
+      <div id="lab2" class="lab-pane">
+        <h3>Lab 2. 5년 만기 채권 구조별 Macaulay Duration 비교 (YTM 5%, 액면 1억)</h3>
+        <table>
+          <thead><tr><th>채권 구조</th><th>평가 가격(원)</th><th>D_Mac(년)</th><th>D_mod(유효 연)</th><th>특징</th></tr></thead>
+          <tbody id="l2Body"></tbody>
+        </table>
+        <div class="callout">동일 만기·금리에서는 <strong>쿠폰율이 높거나 분할상환으로 원금을 빨리 받을수록</strong> D_Mac이 짧아집니다.</div>
+      </div>
+
+      <div id="lab3" class="lab-pane">
+        <h3>Lab 3. 기준채 경과기간(a) 및 YTM 변화에 따른 D_Mac 이동</h3>
+        <div class="slider-row"><strong>경과기간 a (년, 쿠폰 사이)</strong><input type="range" id="l3A" min="0" max="0.9" step="0.05" value="0.25"><span class="mono" id="l3ALbl">0.25년</span></div>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="k-lbl">기준 D_Mac (a=0)</div><div class="k-val">4.620322년</div></div>
+          <div class="kpi"><div class="k-lbl">경과 후 D_Mac</div><div class="k-val" id="l3Dnew">—</div></div>
+          <div class="kpi"><div class="k-lbl">Dirty Price</div><div class="k-val" id="l3Dirty">—</div></div>
+          <div class="kpi"><div class="k-lbl">경과이자 AI (30E/360)</div><div class="k-val" id="l3Ai">—</div></div>
+        </div>
+        <div class="callout">중간 지급·거래·YTM 변동이 없다면 <code>D_Mac(new) = D_Mac(old) − a</code>가 정확히 성립합니다. 쿠폰 지급 직후에는 현금흐름 하나가 소멸하므로 적용할 수 없습니다.</div>
+      </div>
+
+      <div id="lab4" class="lab-pane">
+        <h3>Lab 4. Redington 국소 면역화: 3년 단일 부채(1억) vs 1y+5y Barbell 자산</h3>
+        <div class="slider-row"><strong>평행 금리 충격 (bp)</strong><input type="range" id="l4Bp" min="-300" max="300" step="25" value="100"><span class="mono" id="l4BpLbl">+100bp</span></div>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="k-lbl">자산 PV A(y)</div><div class="k-val" id="l4A">—</div></div>
+          <div class="kpi"><div class="k-lbl">부채 PV L(y)</div><div class="k-val" id="l4L">—</div></div>
+          <div class="kpi"><div class="k-lbl">잉여 PV S(y) = A−L</div><div class="k-val pos" id="l4S">—</div></div>
+          <div class="kpi"><div class="k-lbl">3년 말 잉여 부</div><div class="k-val pos" id="l4W">—</div></div>
+        </div>
+        <svg class="chart" id="l4Svg" viewBox="0 0 640 160" aria-label="면역화 잉여가치 차트"></svg>
+        <div class="callout warn"><strong>적용 한계:</strong> Redington 국소 조건(<code>S₀=0, S₀′=0, S₀″&gt;0</code>)과 투자기간 면역화(재투자·매각 가정)는 별개이며, 이 Barbell 사례의 양의 잉여 결과는 특수 구조의 결과이지 일반적 전역 손익 보장이 아닙니다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="track-ref" class="panel">
+    <div class="card">
+      <h2>핵심 산식 및 적용 조건 참조표</h2>
+      <table>
+        <thead><tr><th>식</th><th>항목</th><th>Plain Text 수식</th><th>적용 조건</th></tr></thead>
+        <tbody>
+          <tr><td>(2.1)</td><td>Macaulay Duration</td><td class="mono">D_Mac = SUM t_i * PV_i / P</td><td>CF_i≥0, DF>0, P는 Dirty Price</td></tr>
+          <tr><td>(2.2)</td><td>쿠폰율 민감도</td><td class="mono">dD_Mac/dc = A*B*(D_cpn-T)/(Ac+B)^2</td><td>동일 만기·금리·무옵션 조건</td></tr>
+          <tr><td>(2.3)</td><td>수익률 민감도</td><td class="mono">dD_Mac/dy = -Var_w(t)/(1+y)</td><td>비음수 CF 시 항상 ≤ 0</td></tr>
+          <tr><td>(2.4)</td><td>연속복리 모멘트</td><td class="mono">d ln P/dz = -D_Mac, d²ln P/dz² = Var_w(t)</td><td>z = ln(1+y), P > 0</td></tr>
+          <tr><td>(2.5)</td><td>보유기간 말 총 부</td><td class="mono">W_H'(y) = W_H(y)*(H-D_Mac)/(1+y)</td><td>평탄 커브 순간 충격·재투자 가정</td></tr>
+          <tr><td>(2.6)</td><td>Redington 면역화</td><td class="mono">S0=0, S0'=0, S0''>0</td><td>국소 평행 충격 조건</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h2>연속 학습 경로 (V02 핵심 3부작)</h2>
+      <p style="font-size:13.5px;"><strong>CH02 Macaulay Duration (가중평균 시점)</strong> → CH03 Modified Duration (상대 금리 민감도) → CH04 DV01 &amp; PVBP (금액 위험·집계·헤지)</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Financial Knowledge Library · V02-CH02 Macaulay Duration과 면역화 v0.3 (교재 편집 기준 · 교육용 공개판)
+</footer>
+
+<script>
+(() => {
+  const normZero = x => Math.abs(x) < 0.005 ? 0 : x;
+  const fmtWon = x => normZero(x).toLocaleString('ko-KR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '원';
+  const fmtSWon = x => { const v = normZero(x); return (v >= 0 ? '+' : '') + fmtWon(v); };
+
+  const visited = new Set(['core']);
+  const quizDone = new Set();
+  const updateProg = () => {
+    const pct = Math.round(((visited.size / 3) * 0.5 + (quizDone.size / 7) * 0.5) * 100);
+    document.getElementById('progFill').style.width = pct + '%';
+    document.getElementById('progText').textContent = `${pct}% (${visited.size}/3 트랙 · 퀴즈 ${quizDone.size}/7)`;
+  };
+  document.querySelectorAll('.track-btn[data-track]').forEach(btn => btn.addEventListener('click', () => {
+    const t = btn.dataset.track;
+    visited.add(t);
+    document.querySelectorAll('.track-btn[data-track]').forEach(b => b.classList.toggle('active', b === btn));
+    document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'track-' + t));
+    updateProg();
+  }));
+
+  const CONCEPTS = {
+    c1: { title: 'PV 가중평균 현금흐름 시점',
+      L: { L0: '시소 위에 각 해의 돈(현재가치)을 올려놓았을 때 균형이 맞는 지점이 듀레이션입니다.',
+           L1: 'Macaulay Duration은 각 미래 현금흐름의 PV 비중(wᵢ)을 곱해 평균 낸 시점(년)입니다.',
+           L2: '기준채(5년 4%, YTM 5%)는 5년 차 PV 비중이 85.17%로 커서 D_Mac = 4.6203223480년입니다.',
+           L3: '분모는 반드시 Dirty Price여야 Σwᵢ=1이 성립하며, 실제 원금 회수 완료 시점과 동일시해서는 안 됩니다.' },
+      D: { D1: '핵심: D_Mac = Σ tᵢ·PVᵢ / P (Dirty 기준).',
+           D2: '예: 무이표채는 만기에만 지급되어 D_Mac = 만기(T)이지만 이표채는 중간 쿠폰 때문에 D_Mac < T입니다.',
+           D3: '한계: 혼합 부호 현금흐름에서는 wᵢ < 0이 가능해 [t_min, t_max] 평균 범위 해석이 깨집니다.' } },
+    c2: { title: '쿠폰율·구조·YTM 변화의 영향',
+      L: { L0: '이자를 많이 주거나 원금을 나눠 갚을수록 평균적으로 돈을 더 빨리 받으므로 듀레이션이 짧아집니다.',
+           L1: '동일 만기·금리에서 쿠폰율이 높아질수록, 또는 분할상환 구조일수록 D_Mac이 감소합니다.',
+           L2: 'dD_Mac/dy = −Var_w(t)/(1+y). 기준채(YTM 5%)에서 Var_w(t)=1.0131년², 기울기 −0.9649입니다.',
+           L3: '쿠폰·만기·수익률·옵션 조건을 동시에 변경하는 비교에는 단일 단조성 증명을 적용할 수 없습니다.' },
+      D: { D1: '핵심: 쿠폰↑ → D_Mac↓, YTM↑ → D_Mac↓ (양의 복수 CF).',
+           D2: '비교: 0%(5.0000) > 4% 기준(4.6203) > 8%(4.3570) > 4% 분할상환(2.8316년).',
+           D3: '한계: 무이표채는 분산 Var_w(t)=0이므로 YTM이 바뀌어도 D_Mac이 항상 T로 일정합니다.' } },
+    c3: { title: '쿠폰일 사이 시간 경과와 혼합 부호 반례',
+      L: { L0: '중간에 이자를 받지 않고 시간만 지나면 남은 지급 시점이 모두 똑같이 줄어듭니다.',
+           L1: '중간 지급·YTM 변동 없이 경과기간 a년이 지나면 D_Mac(new) = D_Mac(old) − a입니다.',
+           L2: '2027-04-15(a=0.25년) 기준 D_Mac = 4.370322년, Dirty 96,844,614.42원, AI 1,000,000원입니다.',
+           L3: '1년 +100원, 2년 −40원(5%)은 PV 양수지만 D_Mac=0.3846년(<1년)이므로 금액 미분(DV01)을 우선해야 합니다.' },
+      D: { D1: '핵심: 지급 사이에는 선형 감소, 쿠폰 지급 시점에는 불연속 점프.',
+           D2: '실무: 모든 PV에 (1+y)^a가 공통 곱해지므로 가중치 wᵢ는 변하지 않습니다.',
+           D3: '한계: 쿠폰 지급·매매·YTM 변동이 있으면 반드시 스케줄을 재계산해야 합니다.' } },
+    c4: { title: '재투자·가격 위험 상쇄와 Redington 면역화',
+      L: { L0: '금리가 오르면 채권 값은 떨어지지만 받은 이자를 더 높은 금리로 굴릴 수 있어 서로 상쇄됩니다.',
+           L1: '보유기간 H = D_Mac이면 순간적 평탄 금리 충격에 대해 가격 위험과 재투자 위험이 1차 상쇄됩니다.',
+           L2: '3년 부채(1억)를 1y+5y Barbell(각 PV 50%)로 맞추면 C_A > C_L 덕분에 평탄 충격에서 잉여 PV ≥ 0입니다.',
+           L3: '비평행(Slope/Curvature) 커브 충격, 시간 경과 드리프트, 재조정 비용 때문에 무위험 보장이 아닙니다.' },
+      D: { D1: '핵심: Redington 국소 조건 S₀=0, S₀′=0, S₀″>0.',
+           D2: '수치: +100bp에서 자산 83,977,016원, 부채 83,961,928원 → 잉여 +15,087.84원 (특수 Barbell 사례).',
+           D3: '한계: 재투자·매각 가정은 투자기간 면역화에 해당하며, 일반 국소 조건은 전역적 손익 보장이 아닙니다.' } }
+  };
+  let cid='c1', lvl='L2', dep='D3';
+  const renderLD = () => {
+    const c = CONCEPTS[cid];
+    document.getElementById('ldOut').innerHTML = `<strong>${c.title} · ${lvl} × ${dep}</strong><br>${c.L[lvl]}<br><span style="color:var(--muted);font-size:12.5px;">[${dep}] ${c.D[dep]}</span>`;
+  };
+  document.querySelectorAll('.c-tab').forEach(b => b.addEventListener('click', () => { cid=b.dataset.cid; document.querySelectorAll('.c-tab').forEach(x=>x.classList.toggle('active',x===b)); renderLD(); }));
+  document.querySelectorAll('[data-lvl]').forEach(b => b.addEventListener('click', () => { lvl=b.dataset.lvl; document.querySelectorAll('[data-lvl]').forEach(x=>x.classList.toggle('active',x===b)); renderLD(); }));
+  document.querySelectorAll('[data-dep]').forEach(b => b.addEventListener('click', () => { dep=b.dataset.dep; document.querySelectorAll('[data-dep]').forEach(x=>x.classList.toggle('active',x===b)); renderLD(); }));
+  renderLD();
+
+  document.querySelectorAll('.lab-tab').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.lab-tab').forEach(x=>x.classList.toggle('active',x===b));
+    document.querySelectorAll('.lab-pane').forEach(p=>p.classList.toggle('active',p.id===b.dataset.lab));
+  }));
+
+  function updateLab1() {
+    const cpn = Number(document.getElementById('l1Cpn').value);
+    const ypct = Number(document.getElementById('l1Ytm').value);
+    const y = ypct / 100;
+    document.getElementById('l1CpnLbl').textContent = cpn + '%';
+    document.getElementById('l1YtmLbl').textContent = ypct.toFixed(1) + '%';
+    const cAmt = 1e8 * (cpn / 100);
+    const rows = [1,2,3,4,5].map(t => ({ t, cf: t === 5 ? 1e8 + cAmt : cAmt }));
+    let P = 0; rows.forEach(r => { r.pv = r.cf / Math.pow(1 + y, r.t); P += r.pv; });
+    let dmac = 0, wsum = 0, t2 = 0;
+    document.getElementById('l1Body').innerHTML = rows.map(r => {
+      const w = r.pv / P; wsum += w; dmac += r.t * w; t2 += r.t * r.t * w;
+      return `<tr><td>${r.t}년</td><td class="mono">${fmtWon(r.cf)}</td><td class="mono">${fmtWon(r.pv)}</td><td class="mono">${(w*100).toFixed(4)}%</td><td class="mono">${(r.t*w).toFixed(6)}</td></tr>`;
+    }).join('');
+    document.getElementById('l1Price').textContent = fmtWon(P);
+    document.getElementById('l1Dmac').textContent = dmac.toFixed(6) + '년';
+    document.getElementById('l1Wsum').textContent = wsum.toFixed(10);
+    document.getElementById('l1Var').textContent = Math.max(0, t2 - dmac * dmac).toFixed(6) + '년²';
+  }
+  document.getElementById('l1Cpn').addEventListener('input', updateLab1);
+  document.getElementById('l1Ytm').addEventListener('input', updateLab1);
+  updateLab1();
+
+  const STRUCTS = [
+    ['0% 무이표채', 78352616.65, 5.0000000000, 4.7619047619, '만기에만 지급 (D_Mac=T)'],
+    ['2% 연 이표채', 87011569.99, 4.7912693699, 4.5631136856, '저쿠폰, 만기 근접'],
+    ['4% 기준채(연)', 95670523.33, 4.6203223480, 4.4003069981, 'V02 공통 기준채'],
+    ['4% 반기 이표채', 95884356.85, 4.5702232780, 4.3525935981, '지급 빈도 증가로 단축'],
+    ['6% 연 이표채', 104329476.67, 4.4777512431, 4.2645249934, '할증채'],
+    ['8% 연 이표채', 112988430.01, 4.3570322260, 4.1495545009, '고쿠폰으로 단축'],
+    ['4% 분할상환채', 97317906.68, 2.8315591838, 2.6967230322, '원금 조기상환'],
+  ];
+  document.getElementById('l2Body').innerHTML = STRUCTS.map(s =>
+    `<tr><td><strong>${s[0]}</strong></td><td class="mono">${fmtWon(s[1])}</td><td class="mono">${s[2].toFixed(6)}</td><td class="mono">${s[3].toFixed(6)}</td><td style="text-align:left;">${s[4]}</td></tr>`
+  ).join('');
+
+  function updateLab3() {
+    const a = Number(document.getElementById('l3A').value);
+    document.getElementById('l3ALbl').textContent = a.toFixed(2) + '년';
+    const d0 = 4.620322347961, P0 = 95670523.3293884;
+    const dirty = P0 * Math.pow(1.05, a);
+    document.getElementById('l3Dnew').textContent = (d0 - a).toFixed(6) + '년';
+    document.getElementById('l3Dirty').textContent = fmtWon(dirty);
+    document.getElementById('l3Ai').textContent = fmtWon(4e6 * a);
+  }
+  document.getElementById('l3A').addEventListener('input', updateLab3);
+  updateLab3();
+
+  function updateLab4() {
+    const bp = Number(document.getElementById('l4Bp').value);
+    document.getElementById('l4BpLbl').textContent = (bp >= 0 ? '+' : '') + bp + 'bp';
+    const y0 = 0.05, y = y0 + bp / 10000;
+    const L0 = 1e8 / Math.pow(1 + y0, 3);
+    const F1 = 0.5 * L0 * (1 + y0);
+    const F5 = 0.5 * L0 * Math.pow(1 + y0, 5);
+    const A = F1 / (1 + y) + F5 / Math.pow(1 + y, 5);
+    const L = 1e8 / Math.pow(1 + y, 3);
+    const S = A - L;
+    const W = S * Math.pow(1 + y, 3);
+    document.getElementById('l4A').textContent = fmtWon(A);
+    document.getElementById('l4L').textContent = fmtWon(L);
+    document.getElementById('l4S').textContent = fmtSWon(S);
+    document.getElementById('l4W').textContent = fmtSWon(W);
+    const pts = [];
+    for (let b = -300; b <= 300; b += 25) {
+      const yy = y0 + b / 10000;
+      const sv = (F1 / (1 + yy) + F5 / Math.pow(1 + yy, 5)) - (1e8 / Math.pow(1 + yy, 3));
+      pts.push({ b, x: 50 + (b + 300) / 600 * 540, y: 132 - Math.min(sv, 170000) / 170000 * 100, sv });
+    }
+    const cx = 50 + (bp + 300) / 600 * 540;
+    const cy = 132 - Math.min(S, 170000) / 170000 * 100;
+    document.getElementById('l4Svg').innerHTML =
+      `<line x1="50" y1="132" x2="590" y2="132" stroke="#0F2B46" stroke-width="1.2"/>` +
+      `<polyline points="${pts.map(p=>p.x.toFixed(1)+','+p.y.toFixed(1)).join(' ')}" fill="none" stroke="#15803D" stroke-width="2.6"/>` +
+      `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="6" fill="#B45309"/>` +
+      `<text x="320" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#0F2B46">Barbell 면역화 잉여 PV 곡선 (S(y) ≥ 0, 평탄 충격)</text>` +
+      `<text x="50" y="148" font-size="10" fill="#475569">-300bp</text><text x="320" y="148" text-anchor="middle" font-size="10" fill="#475569">0bp</text><text x="590" y="148" text-anchor="end" font-size="10" fill="#475569">+300bp</text>`;
+  }
+  document.getElementById('l4Bp').addEventListener('input', updateLab4);
+  updateLab4();
+
+  const QUIZ = [
+    { q: '1. Macaulay Duration 4.6203년의 정확한 의미는?',
+      opts: ['원금을 모두 회수 완료하는 시점', '각 확정 현금흐름의 PV를 가중치로 한 평균 지급시점(년)', '미래 실현수익률'],
+      ans: 1,
+      fb: ['기준채 원금 1억 원은 5년 만기에 일시 상환되므로 회수 완료 시점이 아닙니다.', '정확합니다! 각 지급시점 tᵢ에 PV 가중치 wᵢ를 곱해 합산한 무게중심입니다.', 'Duration은 시간 단위 지표이며 미래 실현수익률이 아닙니다.'] },
+    { q: '2. 가중치 합계 Σwᵢ = 1이 성립하려면 분모 P로 무엇을 써야 하는가?',
+      opts: ['Dirty Price (경과이자 포함)', 'Clean Price (경과이자 제외)', '액면금액(Face Value)'],
+      ans: 0,
+      fb: ['정확합니다! PV의 총합인 Dirty Price로 나누어야 가중치 합이 정확히 1이 됩니다.', 'Clean Price는 AI가 빠져 분모가 작으므로 Σwᵢ > 1이 됩니다.', '액면금액은 할인된 PV 합계와 다르므로 가중치 합이 1이 되지 않습니다.'] },
+    { q: '3. 동일 만기(5년)·동일 YTM(5%)에서 D_Mac이 가장 짧은 채권은?',
+      opts: ['0% 무이표채', '4% 기준채(연 1회)', '4% 분할상환채'],
+      ans: 2,
+      fb: ['무이표채는 모든 현금흐름이 5년 말에 집중되어 D_Mac=5.0년으로 가장 깁니다.', '4% 기준채는 4.6203년으로 분할상환채보다 깁니다.', '정확합니다! 매년 원금 2,000만 원을 조기 상환하므로 D_Mac=2.8316년으로 가장 짧습니다.'] },
+    { q: '4. 양의 현금흐름이 둘 이상의 시점에 있을 때 YTM 상승 시 D_Mac의 변화 방향은?',
+      opts: ['증가한다', '감소한다 (dD_Mac/dy = −Var_w(t)/(1+y) < 0)', '항상 일정하다'],
+      ans: 1,
+      fb: ['먼 미래 지급의 PV 비중이 더 빠르게 줄어 평균 시점은 짧아집니다.', '정확합니다! 양의 분산 Var_w(t)>0 때문에 YTM 상승 시 D_Mac이 감소합니다.', '무이표채(Var=0)만 일정하고 이표채는 감소합니다.'] },
+    { q: '5. 중간 쿠폰 지급·YTM 변동 없이 0.25년이 경과하면 기준채 D_Mac은?',
+      opts: ['4.6203년으로 불변', '4.3703년 (4.6203 − 0.25)', '4.8703년 (4.6203 + 0.25)'],
+      ans: 1,
+      fb: ['가중치 wᵢ는 불변이지만 각 지급시점 tᵢ가 0.25년 줄어듭니다.', '정확합니다! 쿠폰일 사이에는 D_Mac(new) = D_Mac(old) − a가 성립합니다.', '시간이 지날수록 만기에 가까워지므로 감소해야 합니다.'] },
+    { q: '6. Redington Barbell 면역화(3년 부채 vs 1y+5y 자산)가 깨질 수 있는 상황은?',
+      opts: ['평탄 커브가 −100bp 이동할 때', '비평행(Slope/Curvature) 커브 충격이 발생할 때', '평탄 커브가 +100bp 이동할 때'],
+      ans: 1,
+      fb: ['평탄 −100bp에서는 잉여 PV가 +16,282.36원입니다.', '정확합니다! 1년·5년 금리가 3년 금리와 다르게 움직이면 1차 상쇄가 깨집니다.', '평탄 +100bp에서는 잉여 PV가 +15,087.84원입니다.'] },
+    { q: '7. 1년 +100원, 2년 −40원(YTM 5%) 혼합 부호 현금흐름의 D_Mac(0.3846년)에 대한 해석으로 옳은 것은?',
+      opts: ['가중치 wᵢ가 모두 0 이상이다', '최단 지급시점(1년)보다 작아 평균 시점 해석이 깨지므로 DV01 등 금액 미분을 써야 한다', '무조건 오류가 난 계산이다'],
+      ans: 1,
+      fb: ['음수 현금흐름 때문에 w₂ < 0이 발생합니다.', '정확합니다! 혼합 부호에서는 [t_min, t_max] 범위 해석이 보장되지 않습니다.', '수학적 정의상 0.3846년으로 계산되나 직관적 만기 해석이 부적절할 뿐입니다.'] }
+  ];
+  const sel = {};
+  const qBox = document.getElementById('quizBox');
+  QUIZ.forEach((item, qi) => {
+    const div = document.createElement('div');
+    div.className = 'q-item';
+    div.innerHTML = `<strong>${item.q}</strong>` + item.opts.map((o, oi) => `<button class="q-opt" data-q="${qi}" data-o="${oi}">${oi+1}. ${o}</button>`).join('') + `<div class="q-fb" id="qfb-${qi}"></div>`;
+    qBox.appendChild(div);
+  });
+  qBox.querySelectorAll('.q-opt').forEach(btn => btn.addEventListener('click', () => {
+    const qi = Number(btn.dataset.q), oi = Number(btn.dataset.o);
+    sel[qi] = oi; quizDone.add(qi);
+    btn.parentElement.querySelectorAll('.q-opt').forEach(b => b.classList.remove('selected','correct','wrong'));
+    btn.classList.add('selected', oi === QUIZ[qi].ans ? 'correct' : 'wrong');
+    const fb = document.getElementById('qfb-' + qi);
+    fb.textContent = QUIZ[qi].fb[oi]; fb.classList.add('show');
+    updateProg();
+  }));
+  document.getElementById('btnGradeQuiz').addEventListener('click', () => {
+    let ok = 0; QUIZ.forEach((it, qi) => { if (sel[qi] === it.ans) ok++; });
+    document.getElementById('quizScore').textContent = `점수: ${ok} / ${QUIZ.length}`;
+  });
+  document.getElementById('btnResetQuiz').addEventListener('click', () => {
+    Object.keys(sel).forEach(k => delete sel[k]); quizDone.clear();
+    qBox.querySelectorAll('.q-opt').forEach(b => b.classList.remove('selected','correct','wrong'));
+    qBox.querySelectorAll('.q-fb').forEach(f => { f.textContent=''; f.classList.remove('show'); });
+    document.getElementById('quizScore').textContent = '';
+    updateProg();
+  });
+  updateProg();
+
+  function applyHash() {
+    const h = (location.hash || '').replace('#', '');
+    if (h === 'track-lab' || h === 'track-ref' || h === 'track-core') {
+      const btn = document.querySelector('.track-btn[data-track="' + h.replace('track-', '') + '"]');
+      if (btn) btn.click();
+    }
+  }
+  applyHash();
+  window.addEventListener('hashchange', applyHash);
+})();
+</script>
+</body>
+</html>

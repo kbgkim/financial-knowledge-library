@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 250" width="720" height="250" role="img" aria-label="공통 평가와 규제 분기">
+  <title>공통 평가와 규제 분기</title>
+  <desc>공통 평가와 규제 분기</desc>
+  <defs>
+    <pattern id="hatchTeal" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#0E6B6E" stroke-width="1.4" stroke-opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchAmber" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B56A1C" stroke-width="1.4" stroke-opacity="0.5"/>
+    </pattern>
+    <pattern id="hatchRed" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#A62626" stroke-width="1.5" stroke-opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchNavy" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#162A45" stroke-width="1.3" stroke-opacity="0.35"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#162A45"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0E6B6E"/>
+    </marker>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13.5px; font-weight:700; fill:#162A45; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.8px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.3px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:9.1px; font-weight:700; fill:#162A45; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.8px; font-weight:600; fill:#162A45; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.6px; font-weight:700; fill:#FFFFFF !important; }
+      .halo { paint-order:stroke fill; stroke:#FFFFFF; stroke-width:3px; stroke-linejoin:round; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="720" height="250" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="22" y="26" class="t-title">그림 1.3 · 공통 평가 서비스와 규제별 산출 분기 (증권사 A · 은행 B)</text><text x="22" y="42" class="t-sub">원천 거래·공정가치(V01~V03)는 공유하되 자격 판정·가중치·규제 결과는 법인별로 엄격 분리</text><line x1="20" y1="50" x2="700" y2="50" stroke="#DCE4EC" stroke-width="1"/><rect x="24" y="92" width="150" height="96" rx="6" fill="#E8EEF5" stroke="#162A45" stroke-width="1.8"/><text x="99.0" y="135.0" text-anchor="middle" class="t-lbl">공통 거래·평가층</text><text x="99.0" y="151.0" text-anchor="middle" class="t-ax">V01 채권 95.67% / V02 DV01</text><rect x="224" y="72" width="160" height="56" rx="6" fill="#FDF6EC" stroke="#B56A1C" stroke-width="1.5"/><text x="304.0" y="95.0" text-anchor="middle" class="t-lbl">자격 게이트 A</text><text x="304.0" y="111.0" text-anchor="middle" class="t-ax">KR_NCR · 법인 A · 별표5</text><rect x="224" y="152" width="160" height="56" rx="6" fill="#EBF6F6" stroke="#0E6B6E" stroke-width="1.5"/><text x="304.0" y="175.0" text-anchor="middle" class="t-lbl">자격 게이트 B</text><text x="304.0" y="191.0" text-anchor="middle" class="t-ax">BIS_FRTB · 은행 B · MAR</text><line x1="174" y1="125" x2="222" y2="100" stroke="#B56A1C" stroke-width="1.6" marker-end="url(#arr)"/><line x1="174" y1="155" x2="222" y2="180" stroke="#0E6B6E" stroke-width="1.6" marker-end="url(#arrTeal)"/><rect x="434" y="72" width="126" height="56" rx="6" fill="#FFFFFF" stroke="#162A45" stroke-width="1.5"/><text x="497.0" y="95.0" text-anchor="middle" class="t-lbl">NCR 산술 엔진</text><text x="497.0" y="111.0" text-anchor="middle" class="t-ax">NC · R · NCR/ONCR</text><rect x="434" y="152" width="126" height="56" rx="6" fill="#FFFFFF" stroke="#0E6B6E" stroke-width="1.5"/><text x="497.0" y="175.0" text-anchor="middle" class="t-lbl">FRTB 산술 엔진</text><text x="497.0" y="191.0" text-anchor="middle" class="t-ax">SA / IMA · 12.5·K</text><line x1="384" y1="100" x2="432" y2="100" stroke="#162A45" stroke-width="1.6" marker-end="url(#arr)"/><line x1="384" y1="180" x2="432" y2="180" stroke="#0E6B6E" stroke-width="1.6" marker-end="url(#arrTeal)"/><rect x="598" y="72" width="100" height="56" rx="6" fill="#162A45" stroke="#162A45" stroke-width="1.2"/><text x="648.0" y="95.0" text-anchor="middle" class="t-inv">증권사 보고</text><text x="648.0" y="111.0" text-anchor="middle" class="t-inv">200.00% (합성)</text><rect x="598" y="152" width="100" height="56" rx="6" fill="#0E6B6E" stroke="#0E6B6E" stroke-width="1.2"/><text x="648.0" y="175.0" text-anchor="middle" class="t-inv">은행 보고</text><text x="648.0" y="191.0" text-anchor="middle" class="t-inv">13.16% (합성)</text><line x1="560" y1="100" x2="596" y2="100" stroke="#162A45" stroke-width="1.5" marker-end="url(#arr)"/><line x1="560" y1="180" x2="596" y2="180" stroke="#0E6B6E" stroke-width="1.5" marker-end="url(#arrTeal)"/><line x1="410" y1="62" x2="410" y2="218" stroke="#A62626" stroke-width="1.3" stroke-dasharray="5,4"/><text x="410" y="60" text-anchor="middle" class="t-ax" style="fill:#A62626;font-weight:700;">타 법인 규칙 혼입 차단</text><text x="22" y="239" class="t-ax">교재 편집 기준: 자격 판정(Eligibility)과 금융 산술(Arithmetic) 물리·논리 분리 원칙</text>
+</svg>

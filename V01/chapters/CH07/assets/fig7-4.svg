@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" width="760" height="290">
+
+<style>
+  text { font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #0F172A; }
+  .title { font-size: 13.5px; font-weight: 700; fill: #13294B; }
+  .sub { font-size: 10.2px; fill: #64748B; }
+  .lbl { font-size: 10.5px; font-weight: 600; fill: #13294B; }
+  .sm { font-size: 9.5px; fill: #334E68; }
+  .xs { font-size: 8.6px; fill: #64748B; }
+  .mono { font-family: 'DejaVu Sans Mono', Consolas, monospace; font-size: 9.2px; fill: #13294B; }
+  .inv { fill: #FFFFFF !important; }
+  .halo { paint-order: stroke; stroke: #FFFFFF; stroke-width: 3.5px; stroke-linejoin: round; }
+</style>
+
+<rect x="0" y="0" width="760" height="290" fill="#FFFFFF" rx="4"/>
+
+    <text x="20" y="24" class="title">일별 평가 배치(EOD Batch) 및 재평가(Re-Valuation) 통제 업무 흐름</text>
+    <text x="20" y="40" class="sub">실무 보강 S02·S06 기반: 누락·실패 포지션을 조용히 0 처리하거나 임의 제외하지 않고 예외 큐와 재처리 이력으로 통제</text>
+    <rect x="20" y="60" width="132" height="86" fill="#F8FAFC" stroke="#13294B" stroke-width="1.4" rx="4"/><rect x="20" y="60" width="132" height="24" fill="#13294B" rx="4"/><text x="86.0" y="76" text-anchor="middle" class="xs inv" style="font-weight:700;">1. 거래 마감</text><text x="86.0" y="108" text-anchor="middle" class="xs" style="fill:#13294B;font-weight:600;">원장 수량·현금 확정</text><text x="86.0" y="128" text-anchor="middle" class="xs">취소·정정 검출(S06)</text><line x1="154" y1="103" x2="165" y2="103" stroke="#334E68" stroke-width="1.8"/><polygon points="167,103 161,99 161,107" fill="#334E68"/><rect x="167" y="60" width="132" height="86" fill="#F8FAFC" stroke="#0E7490" stroke-width="1.4" rx="4"/><rect x="167" y="60" width="132" height="24" fill="#0E7490" rx="4"/><text x="233.0" y="76" text-anchor="middle" class="xs inv" style="font-weight:700;">2. 스냅샷 동결</text><text x="233.0" y="108" text-anchor="middle" class="xs" style="fill:#13294B;font-weight:600;">시장 호가·커브 고정</text><text x="233.0" y="128" text-anchor="middle" class="xs">시각·품질 플래그(S02)</text><line x1="301" y1="103" x2="312" y2="103" stroke="#334E68" stroke-width="1.8"/><polygon points="314,103 308,99 308,107" fill="#334E68"/><rect x="314" y="60" width="132" height="86" fill="#F8FAFC" stroke="#13294B" stroke-width="1.4" rx="4"/><rect x="314" y="60" width="132" height="24" fill="#13294B" rx="4"/><text x="380.0" y="76" text-anchor="middle" class="xs inv" style="font-weight:700;">3. 배치 평가</text><text x="380.0" y="108" text-anchor="middle" class="xs" style="fill:#13294B;font-weight:600;">일정·CF·DF·PV 산출</text><text x="380.0" y="128" text-anchor="middle" class="xs">중간값·버전 태깅</text><line x1="448" y1="103" x2="459" y2="103" stroke="#334E68" stroke-width="1.8"/><polygon points="461,103 455,99 455,107" fill="#334E68"/><rect x="461" y="60" width="132" height="86" fill="#F8FAFC" stroke="#B45309" stroke-width="1.4" rx="4"/><rect x="461" y="60" width="132" height="24" fill="#B45309" rx="4"/><text x="527.0" y="76" text-anchor="middle" class="xs inv" style="font-weight:700;">4. 대사·예외</text><text x="527.0" y="108" text-anchor="middle" class="xs" style="fill:#13294B;font-weight:600;">시장가·전일가 비교</text><text x="527.0" y="128" text-anchor="middle" class="xs">건수·절대차 관리</text><line x1="595" y1="103" x2="606" y2="103" stroke="#334E68" stroke-width="1.8"/><polygon points="608,103 602,99 602,107" fill="#334E68"/><rect x="608" y="60" width="132" height="86" fill="#F8FAFC" stroke="#15803D" stroke-width="1.4" rx="4"/><rect x="608" y="60" width="132" height="24" fill="#15803D" rx="4"/><text x="674.0" y="76" text-anchor="middle" class="xs inv" style="font-weight:700;">5. 재평가/승인</text><text x="674.0" y="108" text-anchor="middle" class="xs" style="fill:#13294B;font-weight:600;">원인 수정 후 재실행</text><text x="674.0" y="128" text-anchor="middle" class="xs">재처리 이력·승인자</text>
+
+    <!-- Re-valuation feedback loop -->
+    <path d="M 527 146 L 527 162 L 233 162 L 233 148" fill="none" stroke="#B91C1C" stroke-width="1.6" stroke-dasharray="4,2"/>
+    <polygon points="233,146 229,153 237,153" fill="#B91C1C"/>
+    <text x="380" y="177" text-anchor="middle" class="xs" style="fill:#B91C1C;font-weight:700;">예외 발생(호가 누락·커브 실패·허용차 초과) → 원인 분류 후 스냅샷/파라미터 보정 및 재평가(Batch ID 신규 발급)</text>
+
+    <!-- Evidence Strip -->
+    <rect x="20" y="190" width="720" height="48" fill="#F8FAFC" stroke="#CBD5E1" rx="4"/>
+    <text x="34" y="209" class="lbl">필수 감사 증빙 메타데이터 (Audit Trail · S06)</text>
+    <text x="34" y="227" class="xs">원천 레코드 키 · 평가/회계일 · Batch ID · 시장스냅샷/커브/모형 버전 · 통화·단위 · 허용차 근거 · 재처리 이력 및 승인자</text>
+
+    <rect x="20" y="248" width="720" height="28" fill="#13294B" rx="4"/>
+    <text x="380" y="266" text-anchor="middle" class="sm inv">운영 경계: 총액 합계 대사만 통과해도 개별 포지션 오류가 상계(Offset)될 수 있으므로 건수·절대차 합계를 반드시 함께 점검한다.</text>
+    
+</svg>

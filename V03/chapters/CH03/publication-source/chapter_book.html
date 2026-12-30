@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>CH03 무차익거래와 복제 포트폴리오 (No-Arbitrage, Replication, and Risk-Neutral Valuation) — 금융 전문 교재</title>
+  <style>
+/* Editorial Design System v0.2 — Financial Professional Textbook (Financial Knowledge Library) */
+@page {
+  size: A4;
+  margin: 21mm 19mm 21mm 19mm;
+  @top-left {
+    content: "V01 금융상품 평가의 기초";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8pt;
+    color: #5A6B7B;
+    border-bottom: 0.5pt solid #CBD6E2;
+    padding-bottom: 4pt;
+    margin-bottom: 8pt;
+    vertical-align: bottom;
+  }
+  @top-right {
+    content: "제1장 · 금융의 시간가치 (Time Value of Money)";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8pt;
+    color: #5A6B7B;
+    border-bottom: 0.5pt solid #CBD6E2;
+    padding-bottom: 4pt;
+    margin-bottom: 8pt;
+    vertical-align: bottom;
+  }
+  @bottom-left {
+    content: "V01 CH01 주 제작 기준선 v0.2 (내부 검토용)";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 7.8pt;
+    color: #708090;
+    border-top: 0.5pt solid #DCE4EC;
+    padding-top: 5pt;
+    vertical-align: top;
+  }
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8.6pt;
+    font-weight: 700;
+    color: #162A45;
+    border-top: 0.5pt solid #DCE4EC;
+    padding-top: 5pt;
+    vertical-align: top;
+  }
+}
+
+@page :first {
+  margin: 17mm 19mm 19mm 19mm;
+  @top-left { content: none; border: none; }
+  @top-right { content: none; border: none; }
+  @bottom-left {
+    content: "Financial Knowledge Library · 교재 시리즈 금융상품 평가 및 리스크 지식 체계";
+    font-size: 7.8pt; color: #708090; border-top: 0.5pt solid #DCE4EC; padding-top: 5pt;
+  }
+  @bottom-right {
+    content: "1 / " counter(pages);
+    font-size: 8.6pt; font-weight: 700; color: #162A45; border-top: 0.5pt solid #DCE4EC; padding-top: 5pt;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  color: #182532;
+  background: #FFFFFF;
+  font-family: "Noto Serif KR", "Batang", serif;
+  font-size: 10.3pt;
+  line-height: 1.72;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ==================== CHAPTER OPENER ==================== */
+.chapter-opener {
+  page-break-after: always;
+}
+
+.series-bar {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 8.2pt;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  color: #0E6B6E;
+  text-transform: uppercase;
+  border-bottom: 1.5pt solid #162A45;
+  padding-bottom: 4pt;
+  margin-bottom: 10pt;
+  display: flex;
+  justify-content: space-between;
+}
+
+.opener-hero {
+  background: linear-gradient(135deg, #162A45 0%, #23436B 100%);
+  color: #FFFFFF;
+  padding: 17pt 21pt 15pt 21pt;
+  border-radius: 6pt;
+  margin-bottom: 11pt;
+}
+
+.opener-num {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 10.5pt;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #9ED8D6;
+  margin-bottom: 4pt;
+}
+
+.opener-title {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 24pt;
+  font-weight: 800;
+  line-height: 1.18;
+  margin: 0 0 4pt 0;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+
+.opener-en {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 11.5pt;
+  font-weight: 400;
+  color: #D2E1EE;
+  margin: 0 0 10pt 0;
+}
+
+.opener-meta {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.2pt;
+  color: #C7D8E8;
+  border-top: 0.6pt solid rgba(255,255,255,0.25);
+  padding-top: 7pt;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5pt;
+}
+
+.key-question {
+  background: #F4F7FA;
+  border-left: 3.5pt solid #0E6B6E;
+  padding: 9pt 13pt;
+  margin-bottom: 9.5pt;
+  border-radius: 0 4pt 4pt 0;
+}
+
+.key-question .kq-label {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  letter-spacing: 0.06em;
+  margin-bottom: 2.5pt;
+}
+
+.key-question p {
+  margin: 0;
+  font-size: 9.8pt;
+  font-weight: 600;
+  color: #162A45;
+  line-height: 1.54;
+  text-align: left;
+}
+
+.reader-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9pt;
+  margin-bottom: 9.5pt;
+}
+
+.reader-card {
+  border: 0.7pt solid #D4DEE8;
+  border-radius: 4pt;
+  padding: 7.5pt 10pt;
+  background: #FAFBFD;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.3pt;
+  line-height: 1.48;
+}
+
+.reader-card h4 {
+  margin: 0 0 3pt 0;
+  font-size: 8.7pt;
+  color: #162A45;
+  font-weight: 700;
+}
+
+.objectives-box {
+  border: 0.8pt solid #C8D6E3;
+  border-top: 2.5pt solid #162A45;
+  border-radius: 0 0 4pt 4pt;
+  padding: 8.5pt 12pt 8pt 12pt;
+  margin-bottom: 9.5pt;
+}
+
+.objectives-box h3 {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.6pt;
+  font-weight: 700;
+  color: #162A45;
+  margin: 0 0 5.5pt 0;
+}
+
+.objectives-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5pt 12pt;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.1pt;
+  line-height: 1.42;
+}
+
+.objectives-grid li {
+  padding-left: 15pt;
+  position: relative;
+}
+
+.objectives-grid li .obj-n {
+  position: absolute;
+  left: 0;
+  top: 0.5pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 7.8pt;
+}
+
+.toc-strip {
+  background: #F8FAFC;
+  border: 0.6pt solid #DCE4EC;
+  border-radius: 4pt;
+  padding: 7.5pt 10pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 7.9pt;
+  color: #3A5A78;
+  break-inside: avoid;
+}
+
+.toc-strip strong {
+  color: #162A45;
+  display: block;
+  margin-bottom: 3.5pt;
+  font-size: 8.3pt;
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2pt 9pt;
+}
+
+/* ==================== HEADINGS & BODY ==================== */
+h2 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 14.5pt;
+  font-weight: 800;
+  color: #162A45;
+  margin: 18pt 0 8.5pt 0;
+  padding-bottom: 4pt;
+  border-bottom: 1.5pt solid #162A45;
+  break-after: avoid;
+  page-break-after: avoid;
+  letter-spacing: -0.015em;
+}
+
+h2 .sec-num {
+  color: #0E6B6E;
+  margin-right: 5pt;
+}
+
+h3 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 11.3pt;
+  font-weight: 700;
+  color: #1E3A5F;
+  margin: 12pt 0 5pt 0;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+h4 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 10.2pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  margin: 9pt 0 4pt 0;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+p {
+  margin: 0 0 7pt 0;
+  orphans: 3;
+  widows: 3;
+  text-align: justify;
+}
+
+ul, ol {
+  margin: 3.5pt 0 8pt 0;
+  padding-left: 16pt;
+}
+
+li {
+  margin-bottom: 3.5pt;
+  orphans: 2;
+  widows: 2;
+}
+
+code {
+  font-family: "DejaVu Sans Mono", Consolas, monospace;
+  font-size: 8.8pt;
+  background: #F0F4F8;
+  color: #162A45;
+  padding: 0.8pt 3.2pt;
+  border-radius: 2.5pt;
+}
+
+/* ==================== EQUATIONS ==================== */
+.eq-group {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.eq-block {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #F6F9FC;
+  border: 0.7pt solid #D4E0EA;
+  border-left: 3pt solid #162A45;
+  border-radius: 0 4pt 4pt 0;
+  padding: 8.5pt 14pt;
+  margin: 8pt 0 9pt 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.eq-content {
+  flex: 1;
+  text-align: center;
+  font-size: 11.6pt;
+  color: #112233;
+}
+
+.eq-content math {
+  font-size: 12pt;
+}
+
+.eq-num {
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 8.8pt;
+  color: #5A6B7B;
+  margin-left: 12pt;
+  white-space: nowrap;
+}
+
+.eq-notes {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.8pt;
+  color: #36495B;
+  margin: -4pt 0 9pt 0;
+  padding: 5.5pt 10pt;
+  background: #FAFBFD;
+  border-left: 2.2pt solid #CBD6E2;
+  line-height: 1.56;
+  break-inside: avoid;
+}
+
+/* ==================== CALLOUTS & EXAMPLES ==================== */
+.callout {
+  border-radius: 4pt;
+  padding: 9pt 12pt;
+  margin: 9.5pt 0;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.1pt;
+  line-height: 1.62;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.callout p { text-align: left; margin-bottom: 4.5pt; }
+.callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+.callout ul { margin: 4pt 0; padding-left: 15pt; }
+
+.callout-title {
+  font-weight: 700;
+  font-size: 9.4pt;
+  margin-bottom: 4pt;
+  display: block;
+}
+
+.callout.core {
+  background: #EDF6F6;
+  border: 0.7pt solid #B5D9D9;
+  border-left: 3.2pt solid #0E6B6E;
+}
+.callout.core .callout-title { color: #0B5558; }
+
+.callout.warn {
+  background: #FDF5EC;
+  border: 0.7pt solid #E7C7A3;
+  border-left: 3.2pt solid #B56A1C;
+}
+.callout.warn .callout-title { color: #8F4F0F; }
+
+.callout.pro {
+  background: #F3F5F9;
+  border: 0.7pt solid #C5D2E0;
+  border-left: 3.2pt solid #162A45;
+}
+.callout.pro .callout-title { color: #162A45; }
+
+.example-box {
+  border: 0.8pt solid #B8D4D5;
+  border-radius: 5pt;
+  margin: 10pt 0;
+  overflow: hidden;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.1pt;
+  line-height: 1.62;
+}
+
+.example-header {
+  background: #0E6B6E;
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 9.5pt;
+  padding: 6pt 12pt;
+}
+
+.example-body {
+  padding: 9pt 12pt;
+  background: #F9FCFC;
+}
+
+.example-body p {
+  text-align: left;
+  margin-bottom: 5pt;
+}
+.example-body p:last-child { margin-bottom: 0; }
+
+/* ==================== TABLES (Natural Flow, Larger Text) ==================== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8.5pt 0 10pt 0;
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 8.8pt;
+  line-height: 1.48;
+  font-variant-numeric: tabular-nums;
+}
+
+thead {
+  display: table-header-group;
+}
+
+tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+table.compact-table {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+th {
+  background: #162A45;
+  color: #FFFFFF;
+  font-weight: 600;
+  padding: 5.5pt 7pt;
+  text-align: left;
+  border: 0.5pt solid #162A45;
+}
+
+th code {
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+}
+
+th.num, td.num {
+  text-align: right;
+  font-family: "DejaVu Sans Mono", "Noto Sans KR", monospace;
+  font-size: 8.4pt;
+}
+
+td {
+  padding: 5pt 7pt;
+  border-bottom: 0.5pt solid #D4DEE8;
+  vertical-align: top;
+}
+
+tbody tr:nth-child(even) {
+  background: #F7F9FB;
+}
+
+tr.total-row td {
+  background: #EBF2F7;
+  font-weight: 700;
+  border-top: 1pt solid #162A45;
+  border-bottom: 1.2pt solid #162A45;
+}
+
+tr.highlight-row td {
+  background: #EDF6F6;
+  font-weight: 600;
+}
+
+.table-note {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.2pt;
+  color: #506273;
+  margin: -6pt 0 9.5pt 0;
+  line-height: 1.48;
+  text-align: left;
+}
+
+/* ==================== FIGURES ==================== */
+figure {
+  margin: 10pt 0 11pt 0;
+  padding: 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  text-align: center;
+}
+
+figure svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+figcaption {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.4pt;
+  color: #46596C;
+  margin-top: 5pt;
+  text-align: left;
+  line-height: 1.48;
+}
+
+figcaption strong {
+  color: #162A45;
+}
+
+/* ==================== EXERCISES & SUMMARY ==================== */
+.exercise-item {
+  border-left: 2.3pt solid #3A5A78;
+  padding: 3.5pt 0 3.5pt 10pt;
+  margin-bottom: 7pt;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  font-size: 9.7pt;
+  line-height: 1.62;
+}
+
+.ex-badge {
+  display: inline-block;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 7.8pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  background: #E9F4F4;
+  border: 0.5pt solid #B5D9D9;
+  border-radius: 3pt;
+  padding: 0.5pt 5pt;
+  margin-right: 5pt;
+}
+
+.solution-item {
+  background: #F8FAFC;
+  border: 0.6pt solid #DCE4EC;
+  border-radius: 4pt;
+  padding: 6.5pt 10pt;
+  margin-bottom: 6pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.9pt;
+  line-height: 1.56;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.solution-item strong { color: #162A45; }
+
+.summary-box {
+  background: #162A45;
+  color: #FFFFFF;
+  border-radius: 5pt;
+  padding: 13pt 15pt;
+  margin: 11pt 0;
+  break-inside: avoid;
+}
+
+.summary-box h3 {
+  color: #9ED8D6;
+  margin: 0 0 7pt 0;
+  font-size: 10.8pt;
+}
+
+.summary-box ul {
+  margin: 0;
+  padding-left: 15pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9pt;
+  line-height: 1.62;
+  color: #EEF4F9;
+}
+
+.summary-box li strong { color: #FFFFFF; }
+.summary-box code { background: rgba(255, 255, 255, 0.16); color: #FFFFFF; }
+
+
+@page {
+  @top-left { content: "V03 파생상품 평가와 위험관리"; }
+  @top-right { content: "제3장 · 무차익거래와 복제 포트폴리오"; }
+  @bottom-left { content: "V03 CH03 제작본 v0.2.1 (내부 검토용)"; }
+}
+@page :first {
+  @bottom-left { content: "Financial Knowledge Library · V03 파생상품 평가와 위험관리"; }
+}
+
+  </style>
+</head>
+<body>
+<!-- AUTO-GENERATED FROM chapter.md BY md_to_book.py — DO NOT EDIT MANUALLY -->
+<section class="chapter-opener">
+  <div class="series-bar">
+    <span>금융상품 평가와 리스크 관리 실무 시리즈 · VOLUME V03</span>
+    <span>V03 파생상품 평가와 위험관리</span>
+  </div>
+  <div class="opener-hero">
+    <div class="opener-num">CHAPTER 03</div>
+    <h1 class="opener-title">무차익거래와 복제 포트폴리오</h1>
+    <p class="opener-en">No-Arbitrage, Replication, and Risk-Neutral Valuation</p>
+    <div class="opener-meta">
+      <span>도서: V03 파생상품 평가와 위험관리 — 선도·스왑에서 옵션 평가·변동성·Greeks까지</span>
+      <span>연계 Academy: C03-L03 (V03 연계 후보) · 판본 v0.2.1 · 기준일 2026-12-28</span>
+    </div>
+  </div>
+  <div class="key-question">
+    <div class="kq-label">핵심 질문 · OPENING QUESTION</div>
+    <p>“실제 주가가 오를 확률을 30%로 보든 80%로 보든 왜 복제 가능한 옵션의 이론가격은 정확히 하나로 같아지며, 불완전시장에서는 언제 이 유일성이 깨지는가?”</p>
+  </div>
+  <div class="reader-box">
+    <div class="reader-card">
+      <h4>주요 대상 독자</h4>
+      증권회사 및 금융기관 IT 개발·운영 담당자, 파생상품 평가·리스크 실무자, V03 CH02를 마친 학습자
+    </div>
+    <div class="reader-card">
+      <h4>선수 지식 및 범위</h4>
+      V03 CH01~CH02(선도 복제, 옵션 지급함수 및 정적 경계)와 기초 연립방정식·행렬 개념을 전제한다.
+    </div>
+  </div>
+  <div class="objectives-box">
+    <h3>이 장의 학습 목표 (Learning Objectives)</h3>
+    <ol class="objectives-grid">
+      <li><span class="obj-n">01</span>무차익(No-Arbitrage)과 일물일가의 법칙(Law of One Price)의 엄밀한 정의와 경제적 작동 원리를 설명한다.</li>
+      <li><span class="obj-n">02</span>단일 기간 이항시장에서 복제 포트폴리오(Δ, B)의 연립방정식을 단계별로 풀고 위험중립확률(p)을 도출한다.</li>
+      <li><span class="obj-n">03</span>실제 상승 확률이 평가 공식에서 소거되는 이유를 경제적 직관과 수치 사례로 증명한다.</li>
+      <li><span class="obj-n">04</span>상태가격(State Price), 자산가격결정 기본정리(FTAP), 시장 완비성 및 3상태 불완전시장 반례를 이해한다.</li>
+      <li><span class="obj-n">05</span>Put–Call Parity와 Synthetic Forward를 시점별·상태별 차익거래 현금흐름 표로 증명한다.</li>
+      <li><span class="obj-n">06</span>Numeraire, T-Forward 측도, Girsanov 변환(시장위험 가격 λ)과 실무 전산 검증 한계를 구분한다.</li>
+    </ol>
+  </div>
+  <div class="toc-strip">
+    <strong>이 장의 구성 (Contents)</strong>
+    <div class="toc-grid">
+      <span>3.1 왜 옵션 가격 공식에는 “주가가 오를 확률”이 들어가지 않을까?</span>
+      <span>3.2 단일 기간 이항시장의 복제 방정식 풀이와 위험중립확률 도출</span>
+      <span>3.3 상태가격, 자산가격결정 기본정리, 그리고 불완전시장 반례</span>
+      <span>3.4 Put–Call Parity, Synthetic Forward와 시점별 차익거래 현금흐름 증명</span>
+      <span>3.5 연속시간 Numeraire, T-Forward 측도, 그리고 Girsanov 변환</span>
+      <span>3.6 연습문제와 상세 해설</span>
+    </div>
+  </div>
+</section>
+<h2><span class="sec-num">3.1</span>왜 옵션 가격 공식에는 “주가가 오를 확률”이 들어가지 않을까?</h2>
+<h3>실무 시나리오에서 출발하기: 낙관론자와 비관론자가 같은 옵션 가격에 합의하는 이유</h3>
+<p>증권사 파생상품 트레이딩 데스크에서 두 명의 애널리스트가 1년 만기 주가 콜옵션의 적정 가격을 두고 논쟁을 벌이고 있다. A 애널리스트는 “향후 경기가 강하게 회복될 것이므로 주가가 오를 확률이 <code>80%</code>나 된다. 따라서 콜옵션은 아주 비싸야 한다”고 주장한다. 반면 B 애널리스트는 “침체 가능성이 커서 상승 확률은 <code>30%</code>에 불과하다. 콜옵션은 훨씬 싸야 한다”고 맞선다.</p>
+<p>그런데 옆에서 지켜보던 퀀트 팀장은 뜻밖의 답을 내놓는다. “두 분이 주가 상승 확률을 <code>80%</code>로 보든 <code>30%</code>로 보든, 현재 주가와 금리, 변동성(상승·하락 폭)이 같다면 <strong>두 사람이 제시해야 할 콜옵션의 이론가격은 단 1원도 다르지 않고 정확히 같습니다.</strong>”</p>
+<p>처음 파생상품을 배우는 독자에게는 이 말이 직관에 정면으로 반하는 것처럼 들린다. 일반 주식이나 부동산이라면 미래가 밝다고 믿는 사람이 더 높은 가격을 부르는 것이 당연하기 때문이다. 그렇다면 왜 파생상품에서는 투자자의 주관적 확률 전망과 위험 선호가 가격 공식에서 완전히 사라지는가? 그 해답이 바로 <strong>무차익거래(No-Arbitrage)</strong>와 <strong>복제 포트폴리오(Replicating Portfolio)</strong>라는 현대 파생상품 평가의 가장 강력한 엔진이다.</p>
+<h3>무차익거래와 일물일가의 법칙</h3>
+<p>유한 개의 미래 상태(<code>ω₁, ..., ω_N</code>)가 존재하는 금융시장에서 <strong>차익거래(Arbitrage)</strong>란 다음 세 조건을 동시에 만족하는 거래 전략을 말한다.</p>
+<ol><li>초기(<code>t = 0</code>) 순현금 투입이 <code>0</code> 이하이다(자기 돈을 들이지 않거나 오히려 초기 현금을 챙긴다).</li><li>미래(<code>t = T</code>)의 <strong>모든 가능한 상태</strong>에서 현금흐름이 <code>0</code> 이상이다(손실 가능성이 완전히 <code>0</code>이다).</li><li>적어도 양의 확률을 갖는 한 상태 이상에서 미래 현금흐름이 엄밀히 <code>0</code>보다 크다(또는 초기 현금 유입이 엄밀히 양수이다).</li></ol>
+<p>차익거래는 “평균적으로 수익이 날 가능성이 높은 좋은 투자”가 아니라 <strong>위험이 완전히 <code>0</code>인 공짜 점심</strong>이다. 실제 금융시장에서 이런 기회가 발견되면 자본력이 큰 기관들이 무한대에 가깝게 거래를 쏟아부어 가격이 순식간에 조정된다. 따라서 균형 가격을 도출할 때는 차익거래가 존재하지 않는다는 <strong>무차익 원칙(No-Arbitrage Principle)</strong>을 출발점으로 삼는다.</p>
+<p>무차익 원칙이 즉시 낳는 귀결이 <strong>일물일가의 법칙(Law of One Price)</strong>이다. 만약 두 개의 금융상품이나 포트폴리오가 미래의 모든 상태에서 정확히 동일한 현금흐름을 지급한다면, 오늘 시장에서 두 포트폴리오의 가격은 반드시 같아야 한다. 가격이 다르면 싼 쪽을 매수하고 비싼 쪽을 매도하여 미래 현금흐름은 <code>0</code>으로 상쇄하고 오늘의 가격 차이만큼 무위험 이익을 챙길 수 있기 때문이다. 바로 이 원리 덕분에, 우리는 옵션의 미래 지급을 <strong>이미 시장에 가격이 알려진 기초자산과 무위험채권의 조합으로 그대로 복제</strong>함으로써 옵션의 유일한 이론가격을 결정할 수 있다.</p>
+<h2><span class="sec-num">3.2</span>단일 기간 이항시장의 복제 방정식 풀이와 위험중립확률 도출</h2>
+<p>무차익 복제의 작동 원리를 가장 투명하게 보여 주는 무대가 <strong>단일 기간 이항시장(One-Period Binomial Market)</strong>이다. 오늘(<code>t = 0</code>) 주가는 <code>S</code>이고, 1기간 뒤(<code>t = T</code>) 주가는 상승 상태 <code>S_u = S·u</code> 또는 하락 상태 <code>S_d = S·d</code> 두 가지 중 하나로만 움직인다고 하자(<code>u &gt; d &gt; 0</code>). 무위험채권에 <code>1</code>원을 투자하면 만기에 확정적으로 <code>R</code>원(<code>R &gt; 0</code>, 예: 연속복리 <code>e<sup>rT</sup></code> 또는 단리 <code>1 + rT</code>)이 된다.</p>
+<p>이제 만기 지급이 상승 시 <code>H_u</code>, 하락 시 <code>H_d</code>인 파생상품(예: 콜옵션 <code>H_u = max(S·u − K, 0)</code>, <code>H_d = max(S·d − K, 0)</code>)을 평가해 보자. 우리는 오늘 주식 <strong><code>Δ</code>주</strong>를 매수하고 무위험채권에 <strong><code>B</code>원</strong>을 투자(음수이면 차입)하는 복제 포트폴리오 <code>Π₀ = Δ·S + B</code>를 구성하여, 만기의 두 상태에서 파생상품과 완전히 똑같은 현금흐름을 만들려 한다.</p>
+<h3>단계별 연립방정식 풀이</h3>
+<p>만기 일치 조건은 두 개의 미지수 <code>(Δ, B)</code>에 대한 두 개의 선형 방정식이다.</p>
+<ol><li><strong>상승 상태 일치</strong>: <code>Δ · S · u + B · R = H_u</code></li><li><strong>하락 상태 일치</strong>: <code>Δ · S · d + B · R = H_d</code></li></ol>
+<p>첫 번째 식에서 두 번째 식을 빼면 채권 항 <code>B·R</code>이 즉시 소거되어 <code>Δ · S · (u − d) = H_u − H_d</code>를 얻는다. 양변을 <code>S(u − d)</code>로 나누면 <strong>복제 주식 수량(헤지 비율) <code>Δ</code></strong>가 구해진다. 이제 이 <code>Δ</code>를 첫 번째 식에 대입해 <code>B</code>에 대해 정리하면 <code>B·R = H_u − u(H_u − H_d)/(u − d) = (u·H_d − d·H_u)/(u − d)</code>가 되므로, 양변을 <code>R</code>로 나누어 <strong>채권 투자액 <code>B</code></strong>를 얻는다(식 3.1a).</p>
+<p>이제 일물일가의 법칙에 따라 파생상품의 오늘 가격 <code>V</code>는 복제 포트폴리오의 초기 조성 비용 <code>Δ·S + B</code>와 같아야 한다. 식 (3.1a)의 <code>Δ</code>와 <code>B</code>를 <code>V = Δ·S + B</code>에 대입해 <code>H_u</code>와 <code>H_d</code>로 묶어 정리하면 놀라운 구조가 드러난다.</p>
+<ul><li><code>H_u</code>의 계수: <code>1/(u−d) − d/(R(u−d)) = (R − d) / (R(u − d))</code></li><li><code>H_d</code>의 계수: <code>−1/(u−d) + u/(R(u−d)) = (u − R) / (R(u − d))</code></li></ul>
+<p>여기서 <code>p = (R − d)/(u − d)</code>로 치환하면 <code>1 − p = (u − R)/(u − d)</code>가 되며, 파생상품 가격 <code>V</code>는 정확히 <strong>위험중립확률 <code>p</code>로 가중평균한 만기 지급의 무위험 할인값</strong>으로 정리된다(식 3.1b).</p>
+<div class="eq-block"><div class="eq-content"><math display="block"><mrow><mi>Δ</mi><mo>=</mo><mfrac><mrow><msub><mi>H</mi><mi>u</mi></msub><mo>−</mo><msub><mi>H</mi><mi>d</mi></msub></mrow><mrow><mi>S</mi><mrow><mo stretchy="false">(</mo><mrow><mi>u</mi><mo>−</mo><mi>d</mi></mrow><mo stretchy="false">)</mo></mrow></mrow></mfrac><mo>,</mo><mspace width="1.8em"/><mi>B</mi><mo>=</mo><mfrac><mrow><mi>u</mi><msub><mi>H</mi><mi>d</mi></msub><mo>−</mo><mi>d</mi><msub><mi>H</mi><mi>u</mi></msub></mrow><mrow><mi>R</mi><mrow><mo stretchy="false">(</mo><mrow><mi>u</mi><mo>−</mo><mi>d</mi></mrow><mo stretchy="false">)</mo></mrow></mrow></mfrac></mrow></math></div><div class="eq-num">(3.1a)</div></div>
+<div class="eq-group"><div class="eq-block"><div class="eq-content"><math display="block"><mrow><mi>p</mi><mo>=</mo><mfrac><mrow><mi>R</mi><mo>−</mo><mi>d</mi></mrow><mrow><mi>u</mi><mo>−</mo><mi>d</mi></mrow></mfrac><mo>,</mo><mspace width="1.8em"/><mi>V</mi><mo>=</mo><mi>Δ</mi><mi>S</mi><mo>+</mo><mi>B</mi><mo>=</mo><mfrac><mrow><mi>p</mi><msub><mi>H</mi><mi>u</mi></msub><mo>+</mo><mrow><mo stretchy="false">(</mo><mrow><mn>1</mn><mo>−</mo><mi>p</mi></mrow><mo stretchy="false">)</mo></mrow><msub><mi>H</mi><mi>d</mi></msub></mrow><mi>R</mi></mfrac></mrow></math></div><div class="eq-num">(3.1b)</div></div><div class="eq-notes"><strong>무차익 조건 <code>d &lt; R &lt; u</code>와 실제 상승 확률이 사라지는 이유</strong>:<br>- <strong>무차익 조건</strong>: 만약 <code>R ≥ u</code>이면 주식이 최대로 올라도 채권보다 수익이 낮으므로 주식을 공매도하고 채권을 사면 무위험 차익이 생긴다. 반대로 <code>R ≤ d</code>이면 돈을 빌려 주식을 사면 항상 이익이다. 따라서 차익거래가 없으려면 반드시 <strong><code>d &lt; R &lt; u</code></strong>여야 하며, 이는 정확히 <strong><code>0 &lt; p &lt; 1</code></strong>과 동치이다.<br>- <strong>왜 실제 확률 <code>p_real</code>이 사라지는가?</strong>: A 애널리스트(<code>p_real = 0.8</code>)와 B 애널리스트(<code>p_real = 0.3</code>)의 전망은 <strong>이미 현재 시장 주가 <code>S</code>에 반영</strong>되어 있다. 현재 주가 <code>S</code>가 주어진 상태에서 옵션을 복제하는 데 드는 비용 <code>Δ·S + B</code>는 오직 <code>S, u, d, R</code>에만 의존하므로, 두 사람이 어떤 확률을 믿든 복제 비용과 다른 가격을 부르면 즉시 차익거래의 표적이 된다.<br>- <strong>위험중립(Risk-Neutral)이라는 이름의 유래</strong>: <code>p·S·u + (1−p)·S·d = S·(p(u−d) + d) = S·R</code>이 성립한다. 즉 <code>p</code>는 마치 모든 투자자가 위험에 중립적이어서 주식의 기대수익률도 무위험수익률 <code>R</code>과 같아지는 가상의 세계에서 성립하는 확률 가중치이다.</div></div>
+<div class="example-box"><div class="example-header">예제 3.1 · 단일 기간 이항시장 복제·위험중립·차익거래 3중 검산 (<code>S = 100, K = 100, u = 1.2, d = 0.8, R = 1.05</code>)</div><div class="example-body"><p>- <strong>만기 지급</strong>: 상승(<code>S_u = 120</code>) 시 <code>H_u = max(120−100, 0) = 20</code>, 하락(<code>S_d = 80</code>) 시 <code>H_d = 0</code>.</p><p>- <strong>① 복제 포트폴리오 계산</strong>:</p><p>  - <code>Δ = (20 − 0) / (100 × (1.2 − 0.8)) = 20 / 40 =</code> <strong><code>0.500000</code>주</strong> 매수.</p><p>  - <code>B = (1.2 × 0 − 0.8 × 20) / (1.05 × 0.4) = −16 / 0.42 =</code> <strong><code>−38.095238</code></strong> (무위험 차입).</p><p>  - 복제 만기 검증: 상승 시 <code>0.5 × 120 − 38.095238 × 1.05 = 60 − 40 = 20 (= H_u)</code>, 하락 시 <code>0.5 × 80 − 40 = 0 (= H_d)</code> (100% 복제!).</p><p>- <strong>② 복제 비용 (= 유일한 옵션 가격)</strong>: <code>V = 0.5 × 100 − 38.095238 =</code> <strong><code>11.904762</code></strong>.</p><p>- <strong>③ 위험중립확률 교차 검산</strong>: <code>p = (1.05 − 0.8) / (1.2 − 0.8) = 0.25 / 0.40 = 0.625</code>, <code>1 − p = 0.375</code> → <code>V = (0.625 × 20 + 0.375 × 0) / 1.05 = 12.5 / 1.05 =</code> <strong><code>11.904762</code></strong> (정확 일치!).</p><p>- <strong>④ 상태가격 분해</strong>: 상승 상태가격 <code>π_u = p/R = 0.595238</code>, 하락 상태가격 <code>π_d = (1−p)/R = 0.357143</code>, 합계 <code>π_u + π_d = 0.952381 = 1/R</code>.</p><p>- <strong>⑤ 시장 괴리 시 차익거래 증명</strong>: 만약 시장에서 이 콜옵션이 <code>13.00</code>에 거래된다면, 오늘 콜을 <code>13.00</code>에 매도하고 복제 포트폴리오를 <code>11.904762</code>에 조성(주식 0.5주 매수 + <code>38.095238</code> 차입)한다. 오늘 <strong><code>+1.095238</code>의 순현금 이익이 즉시 확정</strong>되고, 만기에는 상승·하락 어느 상태에서도 복제 포트폴리오 지급이 콜 매도 의무를 정확히 상쇄해 순현금흐름이 <code>0</code>이 된다.</p></div></div>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 256" width="760" height="256" font-family="Noto Sans KR, Malgun Gothic, sans-serif">
+<rect width="760" height="256" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="380" y="28" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0F2B46">그림 3.1 · 단일 기간 이항시장 복제(Δ=0.5, B=−38.10) vs 위험중립확률(p=0.625)</text><rect x="46" y="96" width="170" height="72" rx="8" fill="#EFF6FF" stroke="#0F2B46" stroke-width="1.6"/><text x="131" y="122" text-anchor="middle" font-size="11" font-weight="700" fill="#0F2B46">t = 0 (현재)</text><text x="131" y="140" text-anchor="middle" font-size="10" fill="#475569">S₀ = 100 · R = 1.05</text><text x="131" y="157" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0D7377">V₀ = 11.9048</text><line x1="216" y1="118" x2="346" y2="82" stroke="#15803D" stroke-width="2.2"/><line x1="216" y1="146" x2="346" y2="182" stroke="#B91C1C" stroke-width="2.2"/><text x="275" y="90" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803D">p = 0.625 (u=1.2)</text><text x="275" y="178" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B91C1C">1−p = 0.375 (d=0.8)</text><rect x="348" y="54" width="180" height="58" rx="8" fill="#F0FDF4" stroke="#15803D" stroke-width="1.5"/><text x="438" y="78" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F2B46">상승: S_u = 120 · H_u = 20</text><text x="438" y="97" text-anchor="middle" font-size="9.2" fill="#15803D">상태가격 π_u = 0.5952</text><rect x="348" y="152" width="180" height="58" rx="8" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.5"/><text x="438" y="176" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F2B46">하락: S_d = 80 · H_d = 0</text><text x="438" y="195" text-anchor="middle" font-size="9.2" fill="#B91C1C">상태가격 π_d = 0.3571</text><rect x="552" y="78" width="176" height="106" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="1.5"/><text x="640" y="104" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B45309">핵심 결론</text><text x="640" y="126" text-anchor="middle" font-size="9.5" fill="#0F2B46">실제 상승확률(30%/80%)</text><text x="640" y="143" text-anchor="middle" font-size="9.5" fill="#0F2B46">무관하게 복제 비용 동일</text><text x="640" y="166" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0D7377">π_u + π_d = 1/R</text><text x="380" y="240" text-anchor="middle" font-size="9.5" fill="#475569">완비시장(d &lt; R &lt; u)에서는 복제 비용과 위험중립 할인 기대값이 정확히 일치한다.</text>
+</svg>
+<figcaption><strong>그림 3.1</strong> 단일 기간 이항시장의 복제 포트폴리오(Δ=0.5, B=−38.10)와 위험중립확률(p=0.625) 평가 등가성. 실제 상승 확률과 무관하게 복제 비용이 유일한 가격을 결정한다.</figcaption>
+</figure>
+<h2><span class="sec-num">3.3</span>상태가격, 자산가격결정 기본정리, 그리고 불완전시장 반례</h2>
+<p>단일 기간 이항시장을 <code>N</code>개의 미래 상태와 <code>M</code>개의 거래자산으로 일반화해 보자. 각 열이 자산의 상태별 만기 지급을 담는 <code>N × M</code> 지급 행렬 <code>A</code>와 오늘 가격 벡터 <code>p</code>가 주어졌을 때, <strong>상태가격 벡터(State Price Vector) <code>π = (π₁, ..., π_N)ᵀ</code></strong>는 “오직 <code>i</code>번째 상태가 발생했을 때만 <code>1</code>원을 지급하고 나머지 상태에서는 <code>0</code>원을 주는 기초 증권(Arrow–Debreu 증권)의 오늘 가격”을 뜻한다. 모든 거래자산의 오늘 가격은 상태별 지급에 상태가격을 곱해 더한 내적과 같다(식 3.2).</p>
+<div class="eq-block"><div class="eq-content"><math display="block"><mrow><msup><mi>A</mi><mi>T</mi></msup><mi>π</mi><mo>=</mo><mi>p</mi><mspace width="0.28em"/><mspace width="0.28em"/><mrow><mo stretchy="false">(</mo><mrow><msub><mi>π</mi><mi>i</mi></msub><mo>&gt;</mo><mn>0</mn></mrow><mo stretchy="false">)</mo></mrow><mo>,</mo><mspace width="1.8em"/><msub><mi>Q</mi><mi>i</mi></msub><mo>=</mo><mfrac><msub><mi>π</mi><mi>i</mi></msub><mrow><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>π</mi><mi>j</mi></msub></mrow></mfrac><mo>,</mo><mspace width="1.8em"/><mi>V</mi><mrow><mo stretchy="false">(</mo><mi>H</mi><mo stretchy="false">)</mo></mrow><mo>=</mo><msup><mi>π</mi><mi>T</mi></msup><mi>H</mi></mrow></math></div><div class="eq-num">(3.2)</div></div>
+<p>유한 상태 금융시장에서 현대 금융수학의 두 기둥인 <strong>자산가격결정 기본정리(Fundamental Theorem of Asset Pricing, FTAP)</strong>는 다음과 같이 요약된다.</p>
+<ul><li><strong>제1기본정리(무차익 ↔ 존재성)</strong>: 시장에 차익거래가 존재하지 않는 것은 엄밀히 양인 상태가격 벡터 <code>π &gt; 0</code>(동치로 동치 위험중립 측도 <code>Q</code>)가 <strong>적어도 하나 존재</strong>하는 것과 동치이다.</li><li><strong>제2기본정리(완비성 ↔ 유일성)</strong>: 무차익 시장에서 모든 가능한 만기 지급을 기존 자산으로 복제할 수 있는 것(<strong>시장 완비성, Market Completeness</strong>, 즉 <code>rank(A) = N</code>)은 위험중립 측도 <code>Q</code>가 <strong>유일하게 존재</strong>하는 것과 동치이다.</li></ul>
+<div class="callout pro"><span class="callout-title">전문 참고 · 불완전시장(Incomplete Market) 3상태 반례와 개별 지급의 복제 가능성 구분 (<code>rank(A) = 2 &lt; 3</code>)</span><p>실무에서 “불완전시장에서는 모든 파생상품의 무차익 가격이 유일하지 않다”고 단정하거나 반대로 “무차익이면 항상 유일한 가격이 나온다”고 오해하는 경우가 많다. <strong>시장 전체의 완비성(Market Completeness)</strong>과 <strong>개별 청구권의 복제 가능성(Replicability)</strong>은 엄격히 구분해야 한다. 불완전시장이라도 어떤 개별 청구권의 만기 지급 벡터가 거래자산 지급 행렬 <code>A</code>의 열공간에 속해 복제 가능하다면, 허용되는 모든 위험중립 측도 <code>Q</code>에서 동일한 기대값(유일한 무차익 가격)을 갖는다.</p><ul><li><strong>동일 3상태 시장 비교 (<code>S = 100, R = 1</code>, 미래 3상태 <code>80, 100, 120</code>, 거래자산은 주식·현금 2개뿐 → <code>rank(A) = 2 &lt; 3</code>)</strong>:</li></ul><p>  - 허용 위험중립 측도는 엄밀히 양인 확률 조건(<code>Q_i &gt; 0</code>, <code>ΣQ_i = 1</code>, <code>80Q₁ + 100Q₂ + 120Q₃ = 100</code>)을 만족하는 <code>Q = (a, 1 − 2a, a)</code> (<code>0 &lt; a &lt; 0.5</code>)로 무수히 많다.</p><p>  - <strong>비복제 지급 — <code>K = 100</code> 콜옵션 <code>(0, 0, 20)</code></strong>: 주식과 현금의 선형결합으로 복제할 수 없으므로 무차익 가격은 <strong><code>V = 20a ∈ (0, 10)</code></strong>의 <strong>열린 구간(Open Interval)</strong> 전체가 된다. 양 끝점 <code>0</code>과 <code>10</code>이 제외되는 이유는 무차익 제1기본정리가 모든 상태에 엄밀히 양인 확률(<code>Q_i &gt; 0</code>, 즉 <code>0 &lt; a &lt; 0.5</code>)을 요구하기 때문이다(끝점 <code>a = 0</code> 또는 <code>a = 0.5</code>에서는 일부 상태가격이 <code>0</code>이 되어 무차익 조건이 깨진다).</p><p>  - <strong>복제 가능 지급 — 기초자산 주식 자체 <code>(80, 100, 120)</code></strong>: 불완전시장 안에서도 주식 지급은 주식 1주로 완벽히 복제되므로, 어떤 <code>a ∈ (0, 0.5)</code>를 대입하든 <code>80a + 100(1 − 2a) + 120a =</code> <strong><code>100</code></strong>으로 유일한 무차익 가격을 갖는다.</p><ul><li><strong>실무적 시사점</strong>: 현실 시장은 점프(Jump), 확률적 변동성, 거래비용 때문에 본질적으로 불완전하다. 복제 불가능한 옵션의 가격을 정하기 위해 금융기관은 시장에서 거래되는 기준 옵션 호가에 모형 파라미터를 맞추는 <strong>보정(Calibration, CH07)</strong>을 통해 시장이 선택한 특정 위험중립 측도 <code>Q</code>를 추출한다.</li></ul></div>
+<h2><span class="sec-num">3.4</span>Put–Call Parity, Synthetic Forward와 시점별 차익거래 현금흐름 증명</h2>
+<p>무차익 복제 원리가 만들어 내는 가장 강력하고 실용적인 항등식이 <strong>풋–콜 패리티(Put–Call Parity)</strong>이다. 동일한 기초자산, 동일한 행사가 <code>K</code>, 동일한 만기 <code>T</code>를 가진 <strong>유럽형</strong> 콜옵션(<code>C</code>)과 풋옵션(<code>P</code>)을 생각해 보자. “콜 매수 + 풋 매도” 조합(<strong>합성 선도, Synthetic Long Forward</strong>)의 만기 지급은 모든 주가 구간에서 정확히 선도계약과 일치한다.</p>
+<ul><li><code>S_T ≥ K</code>일 때: <code>C_T − P_T = (S_T − K) − 0 = S_T − K</code></li><li><code>S_T &lt; K</code>일 때: <code>C_T − P_T = 0 − (K − S_T) = S_T − K</code></li></ul>
+<p>만기 지급이 모든 상태에서 기존 Long 선도계약(<code>V_long = A − B</code>)과 동일하므로, 주가가 로그정규 분포를 따르든 점프가 있든 변동성이 확률적이든 <strong>어떤 모형 가정도 없이</strong> 오늘 가격 사이에 식 (3.3)이 정확히 성립한다.</p>
+<div class="eq-block"><div class="eq-content"><math display="block"><mrow><mi>C</mi><mo>−</mo><mi>P</mi><mo>=</mo><mi>A</mi><mo>−</mo><mi>B</mi><mo>=</mo><mi>S</mi><msup><mi>e</mi><mrow><mo>−</mo><mi mathvariant="normal">qT</mi></mrow></msup><mo>−</mo><mi>K</mi><msup><mi>e</mi><mrow><mo>−</mo><mi mathvariant="normal">rT</mi></mrow></msup></mrow></math></div><div class="eq-num">(3.3)</div></div>
+<div class="example-box"><div class="example-header">예제 3.2 · Put–Call Parity 위반 시 시점별·상태별 차익거래 현금흐름 완전 증명</div><div class="example-body"><p>- <strong>교육 참고자료 기준 정상 상태</strong>: <code>A = 98.019867</code>, <code>B = 95.122942</code> → 선도 가치 <code>A − B = 2.896925</code>. 정상 BSM <code>C = 9.227006</code>, <code>P = 6.330081</code> → <code>C − P = 2.896925</code> (잔차 <code>0</code>).</p><p>- <strong>가상 시장 괴리</strong>: 시장에서 풋은 정상가 <code>P_mkt = 6.330081</code>인데 콜이 <strong><code>C_mkt = 9.800000</code></strong>으로 과대평가되었다고 하자. 그러면 <code>C_mkt − P_mkt = 3.469919 &gt; A − B = 2.896925</code>로 합성 선도가 실제 선도(현물+채권)보다 <strong><code>+0.572994</code></strong> 비싸다.</p><p>- <strong>차익거래 전략</strong>: 비싼 합성 선도를 매도(콜 매도 + 풋 매수)하고, 싼 복제 포트폴리오를 매수(주식 <code>e<sup>−0.02</sup></code>주 매수 + 채권 <code>B</code> 차입)한다.</p></div></div>
+<table class="compact-table">
+  <thead><tr><th>거래 항목</th><th class="num">오늘 (<code>t = 0</code>) 현금흐름</th><th class="num">만기 <code>S_T &lt; 100</code> (예: 80)</th><th class="num">만기 <code>S_T ≥ 100</code> (예: 120)</th></tr></thead>
+  <tbody>
+    <tr><td>① 고평가 콜 매도 (Short Call)</td><td class="num"><code>+9.800000</code></td><td class="num"><code>0.00</code></td><td class="num"><code>−(S_T − 100) = −20.00</code></td></tr>
+    <tr><td>② 풋 매수 (Long Put)</td><td class="num"><code>−6.330081</code></td><td class="num"><code>+(100 − S_T) = +20.00</code></td><td class="num"><code>0.00</code></td></tr>
+    <tr><td>③ 주식 <code>e<sup>−0.02</sup></code>주 매수 (배당 재투자)</td><td class="num"><code>−98.019867</code></td><td class="num"><code>+S_T = +80.00</code></td><td class="num"><code>+S_T = +120.00</code></td></tr>
+    <tr><td>④ 무위험 채권 <code>B = 95.122942</code> 차입</td><td class="num"><code>+95.122942</code></td><td class="num"><code>−100.00</code></td><td class="num"><code>−100.00</code></td></tr>
+    <tr><td><strong>합계 (순현금흐름)</strong></td><td class="num"><strong><code>+0.572994</code> (무위험 이익!)</strong></td><td class="num"><strong><code>0.00</code></strong></td><td class="num"><strong><code>0.00</code></strong></td></tr>
+  </tbody>
+</table>
+<ul><li><strong>만기 환산 이익 검산</strong>: 오늘 확정된 <code>+0.572994</code>를 연 <code>5%</code>로 1년 운용하면 만기 기준 <code>0.572994 × e<sup>0.05</sup> = +0.602373</code>의 무위험 이익이 된다.</li><li><strong>검증 한계 주의</strong>: Put–Call Parity는 <strong>유럽형 옵션</strong>에 대한 등식이다(미국형 옵션은 조기행사 가능성 때문에 부등식 경계로 완화된다). 또한 Parity 통과는 <code>C</code>와 <code>P</code>의 상대적 일관성만 확인해 줄 뿐, 평가 엔진 버그로 <code>C</code>와 <code>P</code>가 똑같이 <code>+1.00</code>씩 틀렸을 때는 탐지하지 못한다.</li></ul>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 256" width="760" height="256" font-family="Noto Sans KR, Malgun Gothic, sans-serif">
+<rect width="760" height="256" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="380" y="28" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0F2B46">그림 3.2 · Put–Call Parity (C − P = A − B = +2.8969) 복제 등가성</text><rect x="42" y="68" width="290" height="122" rx="8" fill="#F0FDFA" stroke="#0D7377" stroke-width="1.6"/><text x="187" y="96" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0D7377">포트폴리오 1: Synthetic Forward</text><text x="187" y="122" text-anchor="middle" font-size="10.2" fill="#0F2B46">Long Call (+9.2270) + Short Put (−6.3301)</text><text x="187" y="146" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F2B46">현재 가치 = +2.896925</text><text x="187" y="170" text-anchor="middle" font-size="9.4" fill="#475569">만기 지급 = (S_T−K)⁺ − (K−S_T)⁺ = S_T − K</text><text x="380" y="138" text-anchor="middle" font-size="24" font-weight="800" fill="#0F2B46">=</text><rect x="428" y="68" width="290" height="122" rx="8" fill="#EFF6FF" stroke="#0F2B46" stroke-width="1.6"/><text x="573" y="96" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0F2B46">포트폴리오 2: Long Forward (K=100)</text><text x="573" y="122" text-anchor="middle" font-size="10.2" fill="#0F2B46">선불주식 A (98.0199) − 할인행사가 B (95.1229)</text><text x="573" y="146" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F2B46">현재 가치 = +2.896925</text><text x="573" y="170" text-anchor="middle" font-size="9.4" fill="#475569">만기 지급 = S_T − K (모든 상태에서 동일)</text><text x="380" y="232" text-anchor="middle" font-size="9.6" fill="#475569">로그정규 분포나 BSM 가정 없이도 무차익 원리만으로 Put–Call Parity가 성립한다.</text>
+</svg>
+<figcaption><strong>그림 3.2</strong> Put–Call Parity와 Synthetic Forward 복제 구조. Long Call + Short Put은 모든 만기 상태에서 Long Forward(S_T − K)와 완벽히 동일한 지급을 만든다.</figcaption>
+</figure>
+<h2><span class="sec-num">3.5</span>연속시간 Numeraire, T-Forward 측도, 그리고 Girsanov 변환</h2>
+<p>제3.2절의 이산 상태가격 개념을 연속시간 금융수학으로 옮기면 <strong>기준자산(Numeraire)</strong>과 <strong>측도 변환(Change of Measure)</strong> 체계가 된다. Numeraire란 다른 모든 자산 가격을 재는 “화폐 단위(기준 자)” 역할을 하는 양의 가격 과정이다.</p>
+<ul><li><strong>위험중립 측도 <code>Q</code></strong>: 무위험 은행계정 <code>B_t = exp(∫₀ᵗ r<sub>s</sub> ds)</code>를 Numeraire로 선택하면, 모든 배당 재투자 자산의 할인 가격 <code>V_t / B_t</code>가 <code>Q</code> 하에서 마팅게일(미래 기대값이 현재값과 같은 공정 게임)이 된다.</li><li><strong>T-Forward 측도 <code>Q<sup>T</sup></code></strong>: 금리가 확률적으로 변할 때는 만기 <code>T</code> 무이표채 <code>P(t, T)</code>를 Numeraire로 선택하면 할인 인자 <code>P(t, T)</code>가 기댓값 바깥으로 깔끔하게 빠져나와 금리 파생상품(채권옵션·캡릿·스왑션) 평가가 극적으로 단순해진다.</li><li><strong>Girsanov 변환과 시장위험 가격 <code>λ</code></strong>: 실제 세계 측도 <code>P</code>의 브라운 운동 <code>W_t<sup>P</sup></code>와 위험중립 측도 <code>Q</code>의 브라운 운동 <code>W_t<sup>Q</sup></code>는 <code>dW_t<sup>Q</sup> = dW_t<sup>P</sup> + λ dt</code>로 연결된다. 여기서 <code>λ = (μ − r) / σ</code>는 투자자가 위험 1단위당 요구하는 초과수익률인 <strong>시장위험 가격(Market Price of Risk, 샤프 비율)</strong>이며, 측도 변환은 변동성 <code>σ</code>는 그대로 둔 채 오직 기대수익률(drift)만 <code>μ</code>에서 <code>r</code>로 평행 이동시킨다(식 3.4).</li></ul>
+<div class="eq-block"><div class="eq-content"><math display="block"><mrow><mfrac><msub><mi>V</mi><mi>t</mi></msub><msub><mi>B</mi><mi>t</mi></msub></mfrac><mo>=</mo><msup><mi>E</mi><mi>Q</mi></msup><mtext></mtext><mo>!</mo><mrow><mo>[</mo><mrow><mfrac><msub><mi>H</mi><mi>T</mi></msub><msub><mi>B</mi><mi>T</mi></msub></mfrac><mo>|</mo><msub><mi>F</mi><mi>t</mi></msub></mrow><mo>]</mo></mrow><mo>,</mo><mspace width="1.8em"/><msub><mi>V</mi><mi>t</mi></msub><mo>=</mo><mi>P</mi><mrow><mo stretchy="false">(</mo><mrow><mi>t</mi><mo>,</mo><mi>T</mi></mrow><mo stretchy="false">)</mo></mrow><msup><mi>E</mi><msup><mi>Q</mi><mi>T</mi></msup></msup><mo>[</mo><msub><mi>H</mi><mi>T</mi></msub><mo>|</mo><msub><mi>F</mi><mi>t</mi></msub><mo>]</mo><mo>,</mo><mspace width="1.8em"/><mi>λ</mi><mo>=</mo><mfrac><mrow><mi>μ</mi><mo>−</mo><mi>r</mi></mrow><mi>σ</mi></mfrac></mrow></math></div><div class="eq-num">(3.4)</div></div>
+<h3>금융 전산 무차익·복제 검증 시 4대 실무 오류 진단표</h3>
+<table class="compact-table">
+  <thead><tr><th>오류 유형</th><th>잘못된 구현·해석</th><th>실무적 위험·오차</th><th>통제 기준</th></tr></thead>
+  <tbody>
+    <tr><td><strong>① 미국형에 Parity 등식 적용</strong></td><td>미국형 옵션에 <code>C − P = A − B</code> 등식 검사 적용</td><td>정상 미국형 풋(<code>6.660</code>)이 유럽형(<code>6.330</code>)보다 비싸 오경보 발생</td><td>미국형은 부등식 경계(<code>S − K ≤ C_A − P_A ≤ S − K·D(T)</code>, 무배당 기준) 적용</td></tr>
+    <tr><td><strong>② Parity 단독 검증 과신</strong></td><td>Parity 잔차 <code>0</code>만 확인하고 평가 엔진 승인</td><td><code>C</code>와 <code>P</code>에 동일 상수 오차(<code>+1.00</code>)가 들어가도 미탐지</td><td>독립 수치 적분·이항 트리·Monte Carlo 교차 검산 병행</td></tr>
+    <tr><td><strong>③ <code>Q</code> 측도를 VaR/ES에 오용</strong></td><td>위험중립 내재분포 <code>Q</code>를 실제 손실분포 <code>P</code>로 사용</td><td>주식 위험 프리미엄 <code>λ</code>가 누락되어 장기 리스크 왜곡</td><td>평가·헤지는 <code>Q</code>, 포트폴리오 리스크(V04 VaR/ES)는 <code>P</code> 분리</td></tr>
+    <tr><td><strong>④ Mid 호가 괴리 즉시 차익 단정</strong></td><td>Bid/Ask·대차비용·증거금 없이 Mid 기준 괴리 경보</td><td>거래비용보다 작은 미세 괴리를 실행 가능 차익으로 오판</td><td>실행 가능 차익 검증 시 <code>Ask(매수) − Bid(매도) + 비용</code> 반영</td></tr>
+  </tbody>
+</table>
+<h2><span class="sec-num">3.6</span>연습문제와 상세 해설</h2>
+<h3>연습문제</h3>
+<div class="exercise-item"><span class="ex-badge">단일 기간 복제 및 실제 확률 불변성</span><code>S = 100, u = 1.2, d = 0.8, R = 1.05, K = 100</code>인 단일 기간 시장에서 (a) 풋옵션(<code>H_u = 0, H_d = 20</code>)의 복제 포트폴리오 <code>(Δ, B)</code>와 이론가격을 직접 구하고, (b) 실제 상승 확률이 <code>0.3</code>에서 <code>0.8</code>로 바뀌면 풋 가격이 어떻게 변하는지 설명하라.</div>
+<div class="exercise-item"><span class="ex-badge">무차익 경계 위반 차익거래</span>단일 기간 이항시장에서 <code>S = 100, u = 1.20, d = 0.80</code>인데 무위험 총수익 배수가 <code>R = 1.25</code>라면, 초기 순현금 투입 <code>0</code>으로 모든 상태에서 양의 이익을 얻는 구체적 거래 전략을 제시하라.</div>
+<div class="exercise-item"><span class="ex-badge">불완전시장의 가격 비유일성</span><code>S = 100, R = 1</code>, 미래 3상태 <code>(80, 100, 120)</code>에서 주식과 현금만 거래될 때, <code>K = 100</code> 콜옵션의 무차익 가격이 <code>(0, 10)</code> 구간 전체가 되는 이유를 선형대수 관점(<code>rank(A)</code>)과 상태가격 관점으로 설명하라.</div>
+<div class="exercise-item"><span class="ex-badge">Put–Call Parity 검증의 한계</span>어떤 평가 엔진의 버그로 유럽형 콜과 풋 가격이 모두 실제보다 <code>+1.00</code>씩 과대 계산되었다. Put–Call Parity 검사가 이 오류를 탐지할 수 있는지 판정하고 보완 대책을 제시하라.</div>
+<div class="exercise-item"><span class="ex-badge">Numeraire와 측도 구분</span>금리가 확률적으로 움직일 때 은행계정 <code>B_t</code> 대신 무이표채 <code>P(t, T)</code>를 Numeraire로 쓰는 <code>T</code>-Forward 측도가 유리한 이유와, 평가 측도 <code>Q</code>와 실제 측도 <code>P</code>를 구분해야 하는 이유를 설명하라.</div>
+<h3>상세 해설</h3>
+<div class="solution-item"><strong>1.</strong> <strong>해설 (1)</strong>: (a) <code>Δ = (0 − 20) / (100 × 0.4) = −0.50</code>주(공매도), <code>B = (1.2×20 − 0.8×0) / (1.05 × 0.4) = 24 / 0.42 = +57.142857</code>(채권 매입)이다. 따라서 풋 가격은 <code>V_put = −0.5 × 100 + 57.142857 = 7.142857</code>이다. 위험중립 검산: <code>(0.375 × 20) / 1.05 = 7.142857</code>, 패리티 검산: <code>C(11.904762) − P(7.142857) = 4.761905 = 100 − 100/1.05</code> (정확 일치!). (b) 복제 비용이 <code>p_real</code>에 의존하지 않으므로 풋 가격은 <code>7.142857</code>로 <strong>변하지 않는다</strong>.</div>
+<div class="solution-item"><strong>2.</strong> <strong>해설 (2)</strong>: 주식의 최대 수익배수(<code>1.20</code>)보다 무위험 수익배수(<code>1.25</code>)가 높다. 오늘 주식 <code>1</code>주를 <code>100</code>에 공매도해 현금 <code>100</code>을 확보하고 전액 무위험채권에 투자하면(초기 순비용 <code>0</code>), 만기에 채권에서 <code>125</code>를 받고 주식을 되사 갚는 비용은 최대 <code>120</code>(상승 시) 또는 <code>80</code>(하락 시)이므로, 모든 상태에서 <code>+5</code> 또는 <code>+45</code>의 무위험 이익이 확정된다.</div>
+<div class="solution-item"><strong>3.</strong> <strong>해설 (3)</strong>: 상태 수(<code>N = 3</code>)보다 독립 거래자산 수(<code>M = 2</code>)가 적어 <code>rank(A) = 2 &lt; 3</code>이므로 불완전시장이다. 상태가격 방정식의 자유도가 <code>1</code> 남아 <code>Q = (a, 1−2a, a)</code> (<code>0 &lt; a &lt; 0.5</code>)가 모두 무차익과 양립하며, <code>V = 20a ∈ (0, 10)</code>으로 유일한 가격이 정해지지 않는다.</div>
+<div class="solution-item"><strong>4.</strong> <strong>해설 (4)</strong>: <strong>탐지할 수 없다.</strong> <code>(C + 1) − (P + 1) = C − P</code>로 공통 오차가 정확히 상쇄되기 때문이다. 반드시 독립 수치 적분, CRR 이항 트리, Monte Carlo 등 별도 평가 엔진과의 교차 검산 및 경계 조건 검사를 병행해야 한다.</div>
+<div class="solution-item"><strong>5.</strong> <strong>해설 (5)</strong>: 확률적 금리에서는 <code>E<sup>Q</sup>[H_T / B_T]</code> 안에 확률적 할인인자와 지급액 <code>H_T</code>의 공분산이 얽히지만, <code>Q<sup>T</sup></code>에서는 <code>P(t, T)·E^{Q<sup>T</sup>}[H_T]</code>로 할인인자가 기댓값 밖으로 분리되어 계산이 단순해진다. 또한 <code>Q</code>는 시장위험 가격 <code>λ</code>만큼 기대수익률을 낮춘 평가용 측도이므로 실제 세계 손실 확률(VaR/ES) 추정에는 <code>P</code>를 사용해야 한다.</div>
+<div class="summary-box"><h3>제3장 핵심 요약 및 다음 학습 연결</h3><ul><li><strong>핵심 원리</strong>: 무차익(<code>d &lt; R &lt; u</code>, <code>π &gt; 0</code>)과 완비시장(<code>rank(A) = N</code>)에서는 복제 포트폴리오 조성 비용이 곧 유일한 파생상품 가격이며, 실제 상승 확률은 평가식에서 완전히 소거된다.</li><li><strong>모형 독립 항등식</strong>: Put–Call Parity(<code>C − P = A − B</code>)는 확률 모형과 무관하게 유럽형 옵션의 상대적 가격 일관성을 강제한다.</li><li><strong>다음 학습 연결</strong>: <strong>CH04(이항모형과 위험중립 평가)</strong>에서는 단일 기간 복제를 <code>n</code>단계 다기간 CRR 재결합 트리로 확장하여 유럽형 가격의 BSM 수렴과 미국형 조기행사 평가를 단계별로 구현한다.</li></ul></div>
+</body>
+</html>

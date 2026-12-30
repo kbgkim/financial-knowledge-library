@@ -1,0 +1,1109 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>CH05 채권 가격과 수익률 (Bond Price and Yield) — 금융 전문 교재</title>
+  <style>
+/* Editorial Design System v0.2 — Financial Professional Textbook (Financial Knowledge Library) */
+@page {
+  size: A4;
+  margin: 21mm 19mm 21mm 19mm;
+  @top-left {
+    content: "V01 금융상품 평가의 기초";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8pt;
+    color: #5A6B7B;
+    border-bottom: 0.5pt solid #CBD6E2;
+    padding-bottom: 4pt;
+    margin-bottom: 8pt;
+    vertical-align: bottom;
+  }
+  @top-right {
+    content: "제1장 · 금융의 시간가치 (Time Value of Money)";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8pt;
+    color: #5A6B7B;
+    border-bottom: 0.5pt solid #CBD6E2;
+    padding-bottom: 4pt;
+    margin-bottom: 8pt;
+    vertical-align: bottom;
+  }
+  @bottom-left {
+    content: "V01 CH01 주 제작 기준선 v0.2 (내부 검토용)";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 7.8pt;
+    color: #708090;
+    border-top: 0.5pt solid #DCE4EC;
+    padding-top: 5pt;
+    vertical-align: top;
+  }
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8.6pt;
+    font-weight: 700;
+    color: #162A45;
+    border-top: 0.5pt solid #DCE4EC;
+    padding-top: 5pt;
+    vertical-align: top;
+  }
+}
+
+@page :first {
+  margin: 17mm 19mm 19mm 19mm;
+  @top-left { content: none; border: none; }
+  @top-right { content: none; border: none; }
+  @bottom-left {
+    content: "Financial Knowledge Library · 교재 시리즈 금융상품 평가 및 리스크 지식 체계";
+    font-size: 7.8pt; color: #708090; border-top: 0.5pt solid #DCE4EC; padding-top: 5pt;
+  }
+  @bottom-right {
+    content: "1 / " counter(pages);
+    font-size: 8.6pt; font-weight: 700; color: #162A45; border-top: 0.5pt solid #DCE4EC; padding-top: 5pt;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  color: #182532;
+  background: #FFFFFF;
+  font-family: "Noto Serif KR", "Batang", serif;
+  font-size: 10.3pt;
+  line-height: 1.72;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ==================== CHAPTER OPENER ==================== */
+.chapter-opener {
+  page-break-after: always;
+}
+
+.series-bar {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 8.2pt;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  color: #0E6B6E;
+  text-transform: uppercase;
+  border-bottom: 1.5pt solid #162A45;
+  padding-bottom: 4pt;
+  margin-bottom: 10pt;
+  display: flex;
+  justify-content: space-between;
+}
+
+.opener-hero {
+  background: linear-gradient(135deg, #162A45 0%, #23436B 100%);
+  color: #FFFFFF;
+  padding: 17pt 21pt 15pt 21pt;
+  border-radius: 6pt;
+  margin-bottom: 11pt;
+}
+
+.opener-num {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 10.5pt;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #9ED8D6;
+  margin-bottom: 4pt;
+}
+
+.opener-title {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 24pt;
+  font-weight: 800;
+  line-height: 1.18;
+  margin: 0 0 4pt 0;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+
+.opener-en {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 11.5pt;
+  font-weight: 400;
+  color: #D2E1EE;
+  margin: 0 0 10pt 0;
+}
+
+.opener-meta {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.2pt;
+  color: #C7D8E8;
+  border-top: 0.6pt solid rgba(255,255,255,0.25);
+  padding-top: 7pt;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5pt;
+}
+
+.key-question {
+  background: #F4F7FA;
+  border-left: 3.5pt solid #0E6B6E;
+  padding: 9pt 13pt;
+  margin-bottom: 9.5pt;
+  border-radius: 0 4pt 4pt 0;
+}
+
+.key-question .kq-label {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  letter-spacing: 0.06em;
+  margin-bottom: 2.5pt;
+}
+
+.key-question p {
+  margin: 0;
+  font-size: 9.8pt;
+  font-weight: 600;
+  color: #162A45;
+  line-height: 1.54;
+  text-align: left;
+}
+
+.reader-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9pt;
+  margin-bottom: 9.5pt;
+}
+
+.reader-card {
+  border: 0.7pt solid #D4DEE8;
+  border-radius: 4pt;
+  padding: 7.5pt 10pt;
+  background: #FAFBFD;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.3pt;
+  line-height: 1.48;
+}
+
+.reader-card h4 {
+  margin: 0 0 3pt 0;
+  font-size: 8.7pt;
+  color: #162A45;
+  font-weight: 700;
+}
+
+.objectives-box {
+  border: 0.8pt solid #C8D6E3;
+  border-top: 2.5pt solid #162A45;
+  border-radius: 0 0 4pt 4pt;
+  padding: 8.5pt 12pt 8pt 12pt;
+  margin-bottom: 9.5pt;
+}
+
+.objectives-box h3 {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.6pt;
+  font-weight: 700;
+  color: #162A45;
+  margin: 0 0 5.5pt 0;
+}
+
+.objectives-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5pt 12pt;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.1pt;
+  line-height: 1.42;
+}
+
+.objectives-grid li {
+  padding-left: 15pt;
+  position: relative;
+}
+
+.objectives-grid li .obj-n {
+  position: absolute;
+  left: 0;
+  top: 0.5pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 7.8pt;
+}
+
+.toc-strip {
+  background: #F8FAFC;
+  border: 0.6pt solid #DCE4EC;
+  border-radius: 4pt;
+  padding: 7.5pt 10pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 7.9pt;
+  color: #3A5A78;
+  break-inside: avoid;
+}
+
+.toc-strip strong {
+  color: #162A45;
+  display: block;
+  margin-bottom: 3.5pt;
+  font-size: 8.3pt;
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2pt 9pt;
+}
+
+/* ==================== HEADINGS & BODY ==================== */
+h2 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 14.5pt;
+  font-weight: 800;
+  color: #162A45;
+  margin: 18pt 0 8.5pt 0;
+  padding-bottom: 4pt;
+  border-bottom: 1.5pt solid #162A45;
+  break-after: avoid;
+  page-break-after: avoid;
+  letter-spacing: -0.015em;
+}
+
+h2 .sec-num {
+  color: #0E6B6E;
+  margin-right: 5pt;
+}
+
+h3 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 11.3pt;
+  font-weight: 700;
+  color: #1E3A5F;
+  margin: 12pt 0 5pt 0;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+h4 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 10.2pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  margin: 9pt 0 4pt 0;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+p {
+  margin: 0 0 7pt 0;
+  orphans: 3;
+  widows: 3;
+  text-align: justify;
+}
+
+ul, ol {
+  margin: 3.5pt 0 8pt 0;
+  padding-left: 16pt;
+}
+
+li {
+  margin-bottom: 3.5pt;
+  orphans: 2;
+  widows: 2;
+}
+
+code {
+  font-family: "DejaVu Sans Mono", Consolas, monospace;
+  font-size: 8.8pt;
+  background: #F0F4F8;
+  color: #162A45;
+  padding: 0.8pt 3.2pt;
+  border-radius: 2.5pt;
+}
+
+/* ==================== EQUATIONS ==================== */
+.eq-group {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.eq-block {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #F6F9FC;
+  border: 0.7pt solid #D4E0EA;
+  border-left: 3pt solid #162A45;
+  border-radius: 0 4pt 4pt 0;
+  padding: 8.5pt 14pt;
+  margin: 8pt 0 9pt 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.eq-content {
+  flex: 1;
+  text-align: center;
+  font-size: 11.6pt;
+  color: #112233;
+}
+
+.eq-content math {
+  font-size: 12pt;
+}
+
+.eq-num {
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 8.8pt;
+  color: #5A6B7B;
+  margin-left: 12pt;
+  white-space: nowrap;
+}
+
+.eq-notes {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.8pt;
+  color: #36495B;
+  margin: -4pt 0 9pt 0;
+  padding: 5.5pt 10pt;
+  background: #FAFBFD;
+  border-left: 2.2pt solid #CBD6E2;
+  line-height: 1.56;
+  break-inside: avoid;
+}
+
+/* ==================== CALLOUTS & EXAMPLES ==================== */
+.callout {
+  border-radius: 4pt;
+  padding: 9pt 12pt;
+  margin: 9.5pt 0;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.1pt;
+  line-height: 1.62;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.callout p { text-align: left; margin-bottom: 4.5pt; }
+.callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+.callout ul { margin: 4pt 0; padding-left: 15pt; }
+
+.callout-title {
+  font-weight: 700;
+  font-size: 9.4pt;
+  margin-bottom: 4pt;
+  display: block;
+}
+
+.callout.core {
+  background: #EDF6F6;
+  border: 0.7pt solid #B5D9D9;
+  border-left: 3.2pt solid #0E6B6E;
+}
+.callout.core .callout-title { color: #0B5558; }
+
+.callout.warn {
+  background: #FDF5EC;
+  border: 0.7pt solid #E7C7A3;
+  border-left: 3.2pt solid #B56A1C;
+}
+.callout.warn .callout-title { color: #8F4F0F; }
+
+.callout.pro {
+  background: #F3F5F9;
+  border: 0.7pt solid #C5D2E0;
+  border-left: 3.2pt solid #162A45;
+}
+.callout.pro .callout-title { color: #162A45; }
+
+.example-box {
+  border: 0.8pt solid #B8D4D5;
+  border-radius: 5pt;
+  margin: 10pt 0;
+  overflow: hidden;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.1pt;
+  line-height: 1.62;
+}
+
+.example-header {
+  background: #0E6B6E;
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 9.5pt;
+  padding: 6pt 12pt;
+}
+
+.example-body {
+  padding: 9pt 12pt;
+  background: #F9FCFC;
+}
+
+.example-body p {
+  text-align: left;
+  margin-bottom: 5pt;
+}
+.example-body p:last-child { margin-bottom: 0; }
+
+/* ==================== TABLES (Natural Flow, Larger Text) ==================== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8.5pt 0 10pt 0;
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 8.8pt;
+  line-height: 1.48;
+  font-variant-numeric: tabular-nums;
+}
+
+thead {
+  display: table-header-group;
+}
+
+tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+table.compact-table {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+th {
+  background: #162A45;
+  color: #FFFFFF;
+  font-weight: 600;
+  padding: 5.5pt 7pt;
+  text-align: left;
+  border: 0.5pt solid #162A45;
+}
+
+th code {
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+}
+
+th.num, td.num {
+  text-align: right;
+  font-family: "DejaVu Sans Mono", "Noto Sans KR", monospace;
+  font-size: 8.4pt;
+}
+
+td {
+  padding: 5pt 7pt;
+  border-bottom: 0.5pt solid #D4DEE8;
+  vertical-align: top;
+}
+
+tbody tr:nth-child(even) {
+  background: #F7F9FB;
+}
+
+tr.total-row td {
+  background: #EBF2F7;
+  font-weight: 700;
+  border-top: 1pt solid #162A45;
+  border-bottom: 1.2pt solid #162A45;
+}
+
+tr.highlight-row td {
+  background: #EDF6F6;
+  font-weight: 600;
+}
+
+.table-note {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.2pt;
+  color: #506273;
+  margin: -6pt 0 9.5pt 0;
+  line-height: 1.48;
+  text-align: left;
+}
+
+/* ==================== FIGURES ==================== */
+figure {
+  margin: 10pt 0 11pt 0;
+  padding: 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  text-align: center;
+}
+
+figure svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+figcaption {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.4pt;
+  color: #46596C;
+  margin-top: 5pt;
+  text-align: left;
+  line-height: 1.48;
+}
+
+figcaption strong {
+  color: #162A45;
+}
+
+/* ==================== EXERCISES & SUMMARY ==================== */
+.exercise-item {
+  border-left: 2.3pt solid #3A5A78;
+  padding: 3.5pt 0 3.5pt 10pt;
+  margin-bottom: 7pt;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  font-size: 9.7pt;
+  line-height: 1.62;
+}
+
+.ex-badge {
+  display: inline-block;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 7.8pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  background: #E9F4F4;
+  border: 0.5pt solid #B5D9D9;
+  border-radius: 3pt;
+  padding: 0.5pt 5pt;
+  margin-right: 5pt;
+}
+
+.solution-item {
+  background: #F8FAFC;
+  border: 0.6pt solid #DCE4EC;
+  border-radius: 4pt;
+  padding: 6.5pt 10pt;
+  margin-bottom: 6pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.9pt;
+  line-height: 1.56;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.solution-item strong { color: #162A45; }
+
+.summary-box {
+  background: #162A45;
+  color: #FFFFFF;
+  border-radius: 5pt;
+  padding: 13pt 15pt;
+  margin: 11pt 0;
+  break-inside: avoid;
+}
+
+.summary-box h3 {
+  color: #9ED8D6;
+  margin: 0 0 7pt 0;
+  font-size: 10.8pt;
+}
+
+.summary-box ul {
+  margin: 0;
+  padding-left: 15pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9pt;
+  line-height: 1.62;
+  color: #EEF4F9;
+}
+
+.summary-box li strong { color: #FFFFFF; }
+.summary-box code { background: rgba(255, 255, 255, 0.16); color: #FFFFFF; }
+
+
+@page {
+  @top-left { content: "V01 금융상품 평가의 기초"; }
+  @top-right { content: "제5장 · 채권 가격과 수익률 (Bond Price and Yield)"; }
+  @bottom-left { content: "V01 CH05 제작본 v0.3.1 (내부 검토용)"; }
+}
+
+  </style>
+</head>
+<body>
+<!-- AUTO-GENERATED FROM chapter.md BY md_to_book.py — DO NOT EDIT MANUALLY -->
+<section class="chapter-opener">
+  <div class="series-bar">
+    <span>금융상품 평가와 리스크 관리 실무 시리즈 · VOLUME V01</span>
+    <span>V01 금융상품 평가의 기초</span>
+  </div>
+  <div class="opener-hero">
+    <div class="opener-num">CHAPTER 05</div>
+    <h1 class="opener-title">채권 가격과 수익률</h1>
+    <p class="opener-en">Bond Price and Yield</p>
+    <div class="opener-meta">
+      <span>도서: V01 금융상품 평가의 기초 — 현재가치에서 채권 평가와 금리 커브까지</span>
+      <span>연계 Academy: C01-L05 · 판본 v0.3.1 · 기준일 2026-12-28</span>
+    </div>
+  </div>
+  <div class="key-question">
+    <div class="kq-label">핵심 질문 · OPENING QUESTION</div>
+    <p>“시장에서 거래되는 채권 가격 95,670,523.33원으로부터 단일 만기수익률(YTM) 5%는 어떤 수치 알고리즘으로 역산되며, 왜 YTM은 실제 만기 실현수익률과 같지 않을 수 있을까?”</p>
+  </div>
+  <div class="reader-box">
+    <div class="reader-card">
+      <h4>주요 대상 독자</h4>
+      증권회사 및 금융기관 IT 개발·운영 담당자, 채권 트레이딩·평가·리스크 관리 실무자, 수치해법과 채권 수익률 체계를 학습하는 개발자와 입문자
+    </div>
+    <div class="reader-card">
+      <h4>선수 지식 및 범위</h4>
+      V01 제2장(현금흐름 생성), 제3장(할인계수), 제4장(채권 가격 평가와 Clean/Dirty Price)을 전제한다. 이 장은 시장 가격에서 수익률을 역산하는 수치해법과 수익률 지표 구분에 집중하며, Duration·DV01·Convexity의 심화 민감도 분석은 V02(채권 평가와 금리 위험)로 연결한다.
+    </div>
+  </div>
+  <div class="objectives-box">
+    <h3>이 장의 학습 목표 (Learning Objectives)</h3>
+    <ol class="objectives-grid">
+      <li><span class="obj-n">01</span>표면금리, 경상수익률, 만기수익률(YTM), 보유기간수익률(HPR), 실현수익률의 정의와 차이를 구분한다.</li>
+      <li><span class="obj-n">02</span>YTM이 Dirty Price를 재현하는 단일 내부수익률(IRR)임을 수식으로 정의한다.</li>
+      <li><span class="obj-n">03</span>양의 채권 현금흐름의 해 존재·유일성 조건과 혼합 부호 현금흐름의 복수 IRR 사례를 대비한다.</li>
+      <li><span class="obj-n">04</span>이분법(Bisection)과 Newton-Raphson법의 반복 공식, 초기값·탐색 구간·종료 조건·안전망을 구현한다.</li>
+      <li><span class="obj-n">05</span>표시 반올림 가격과 원시 정밀 가격의 역산 YTM 미세 차이 및 가격 잔차·금리 오차 관리를 수행한다.</li>
+      <li><span class="obj-n">06</span>쿠폰일 사이 Clean Price 입력 시 경과이자(AI)를 복원해 Dirty Price 기준으로 역산해야 하는 이유를 정량 입증한다.</li>
+      <li><span class="obj-n">07</span>YTM 계산 자체의 무가정성과 만기 실현수익률 일치 조건(재투자율·만기 보유·무부도)을 구분한다.</li>
+      <li><span class="obj-n">08</span>일정 YTM 가정 하의 만기 수렴(Pull-to-Par) 조건과 V02 Duration/DV01/Convexity 연결 지점을 설명한다.</li>
+    </ol>
+  </div>
+  <div class="toc-strip">
+    <strong>이 장의 구성 (Contents)</strong>
+    <div class="toc-grid">
+      <span>5.1 채권 가격과 수익률의 경제적 관계 및 5대 수익률 지표 구분</span>
+      <span>5.2 YTM의 내부수익률 개념과 채권 가격–수익률 함수</span>
+      <span>5.3 YTM 역산 수치해법: 이분법과 Newton-Raphson</span>
+      <span>5.4 교육 참고자료 기준채 YTM 역산 검증표 및 반올림 가격 미세 차이</span>
+      <span>5.5 연 유효수익률과 시장 호가 규약, 그리고 Clean/Dirty YTM 역산</span>
+      <span>5.6 재투자 가정, 보유기간수익률(HPR) 및 실현수익률</span>
+      <span>5.7 만기 수렴(Pull-to-Par) 조건과 V02 리스크 민감도 연결</span>
+      <span>5.8 금융 전산 수익률 계산, 실패 유형 구분 및 결과 대사</span>
+      <span>5.9 연습문제와 상세 해설</span>
+    </div>
+  </div>
+</section>
+<h2><span class="sec-num">5.1</span>채권 가격과 수익률의 경제적 관계 및 5대 수익률 지표 구분</h2>
+<p>제4장이 “주어진 할인율에서 채권 가격을 계산하는 순방향(Forward) 문제”였다면, 제5장은 <strong>“시장에서 관측된 채권 가격으로부터 투자자가 요구하는 단일 수익률을 찾아내는 역방향(Inverse) 문제”</strong>를 다룬다.</p>
+<p>실무에서 “수익률”이라는 말은 맥락에 따라 전혀 다른 다섯 가지 지표를 가리키므로 반드시 정의와 분모·포함 범위를 구분해야 한다.</p>
+<table class="compact-table">
+  <thead><tr><th>수익률 지표</th><th>산식 / 정의</th><th class="num">교육 참고자료 기준채 (<code>P₀ = 95,670,523.33원</code>)</th><th>핵심 특징 및 한계</th></tr></thead>
+  <tbody>
+    <tr><td><strong>표면금리 (Coupon Rate)</strong></td><td><code>연 쿠폰 / 액면금액</code></td><td class="num"><strong><code>4.000000%</code></strong></td><td>계약 고정 비율; 매입가격·상환차익 미반영</td></tr>
+    <tr><td><strong>경상수익률 (Current Yield)</strong></td><td><code>연 쿠폰 / 명시한 현재가격</code></td><td class="num"><strong><code>4.181016%</code></strong></td><td><code>4,000,000 / 95,670,523.33</code>; 만기 상환차익·재투자 제외</td></tr>
+    <tr><td><strong>보유기간수익률 (HPR)</strong></td><td><code>(매도가 + 수취쿠폰 − 매입가) / 매입가</code></td><td class="num"><strong><code>4.525403%</code></strong></td><td>1년 후 쿠폰 400만 + 9,600만 매도 시 단기 성과</td></tr>
+    <tr><td><strong>만기 실현수익률 (Realized)</strong></td><td><code>(만기 자산가치 / 매입가)<sup>1/T</sup> − 1</code></td><td class="num"><code>4.635877%</code> (<code>r=0%</code>) ~ <code>5.000000%</code> (<code>r=5%</code>)</td><td>실제 쿠폰 재투자율과 보유·이행 결과에 좌우</td></tr>
+    <tr><td><strong>만기수익률 (YTM)</strong></td><td><code>P(y) = P_dirty</code>를 만족하는 단일 IRR</td><td class="num"><strong><code>5.000000%</code></strong></td><td>현금흐름과 Dirty Price를 요약하는 <strong>내부수익률</strong></td></tr>
+  </tbody>
+</table>
+<p><em>※ 비교 범위 주석</em>: 위 표의 크기 순서(<code>표면금리 4.00% &lt; 경상수익률 4.18% &lt; 1년 HPR 4.53% &lt; 0% 재투자 실현수익률 4.64% &lt; YTM 5.00%</code>)는 <strong>할인채(<code>P₀ &lt; F</code>)와 명시된 매도·재투자 가정으로 구성된 본 가상 사례에 한정</strong>된다. 할증채(<code>P₀ &gt; F</code>)에서는 일반적으로 <code>표면금리 &gt; 경상수익률 &gt; YTM</code>으로 역전되며, 금리 하락 시 HPR이나 고금리 재투자 시 실현수익률이 YTM을 상회할 수 있다.</p>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 276" width="760" height="276" role="img" aria-labelledby="t d">
+  <title id="t">채권 5대 수익률 지표 비교</title><desc id="d">표면금리, 경상수익률, 1년 HPR, 재투자 0% 실현수익률, YTM 5% 비교</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", sans-serif; fill: #1D2B3A; }
+    .mono { font-family: "DejaVu Sans Mono", "Cascadia Mono", Consolas, monospace; }
+    .title { font-size: 13.5px; font-weight: 700; fill: #162A45; }
+    .sub { font-size: 10.5px; fill: #556575; }
+    .label { font-size: 11px; font-weight: 600; }
+    .small { font-size: 10px; fill: #556575; }
+    .axis { font-size: 10.5px; fill: #556575; }
+    .inv { fill: #FFFFFF !important; }
+    .c-teal { fill: #0E6B6E !important; }
+    .c-amber { fill: #A65E14 !important; }
+    .c-crimson { fill: #9E2A2B !important; }
+    .c-slate { fill: #3A5A78 !important; }
+    .c-navy { fill: #162A45 !important; }
+    .halo { paint-order: stroke; stroke: #FAFBFD; stroke-width: 4.5px; stroke-linejoin: round; }
+  </style>
+  <rect x="0.5" y="0.5" width="759" height="275" rx="6" fill="#FAFBFD" stroke="#DCE4EC"/>
+  <text x="24" y="27" class="title">그림 5.1 채권 수익률 5대 지표 비교 (교육 참고자료 기준채 · 매입가 95,670,523.33원)</text>
+  <text x="24" y="44" class="sub">같은 채권이라도 자본차익·중도 매도·쿠폰 재투자 포함 여부에 따라 수익률 수치가 4.00%에서 5.00%까지 달라진다</text>
+  <text x="190" y="84" text-anchor="end" class="small c-navy" font-weight="700">표면금리 (Coupon Rate)</text>
+  <rect x="200" y="72" width="200.0" height="18" rx="3" fill="#3A5A78"/>
+  <text x="407.0" y="85" class="small mono" style="fill:#3A5A78;font-weight:700">4.0000%</text>
+  <text x="464.0" y="85" class="small">계약 쿠폰 400만 / 액면 1억 (상환차익 제외)</text>
+  <text x="190" y="122" text-anchor="end" class="small c-navy" font-weight="700">경상수익률 (Current Yield)</text>
+  <rect x="200" y="110" width="209.1" height="18" rx="3" fill="#0E6B6E"/>
+  <text x="416.1" y="123" class="small mono" style="fill:#0E6B6E;font-weight:700">4.1810%</text>
+  <text x="473.1" y="123" class="small">연 쿠폰 400만 / 현재가 9,567만 (자본차익 제외)</text>
+  <text x="190" y="160" text-anchor="end" class="small c-navy" font-weight="700">1년 보유 HPR (9,600만 매도)</text>
+  <rect x="200" y="148" width="226.3" height="18" rx="3" fill="#A65E14"/>
+  <text x="433.3" y="161" class="small mono" style="fill:#A65E14;font-weight:700">4.5254%</text>
+  <text x="490.3" y="161" class="small">(9,600만 + 400만 − 9,567만) / 9,567만</text>
+  <text x="190" y="198" text-anchor="end" class="small c-navy" font-weight="700">실현수익률 (재투자 0% 가정)</text>
+  <rect x="200" y="186" width="231.8" height="18" rx="3" fill="#9E2A2B"/>
+  <text x="438.8" y="199" class="small mono" style="fill:#9E2A2B;font-weight:700">4.6359%</text>
+  <text x="495.8" y="199" class="small">쿠폰 재투자 수익 0원 시 만기 1.2억 연복리</text>
+  <text x="190" y="236" text-anchor="end" class="small c-navy" font-weight="700">만기수익률 (YTM · 단일 IRR)</text>
+  <rect x="200" y="224" width="250.0" height="18" rx="3" fill="#162A45"/>
+  <text x="457.0" y="237" class="small mono" style="fill:#162A45;font-weight:700">5.0000%</text>
+  <text x="514.0" y="237" class="small">Dirty Price를 재현하는 단일 IRR</text>
+  <text x="24" y="264" class="small">※ 핵심 구분: YTM(5.00%) 계산 자체에는 재투자 가정이 불필요하지만, 실제 만기 실현수익률이 5.00%가 되려면 모든 쿠폰을 5%로 재투자해야 한다</text>
+</svg>
+<figcaption><strong>그림 5.1</strong> 채권 수익률 5대 지표 비교. 같은 교육 참고자료 기준채라도 상환차익, 중도 매도, 쿠폰 재투자 포함 여부에 따라 4.00%에서 5.00%까지 달라진다.</figcaption>
+</figure>
+<h2><span class="sec-num">5.2</span>YTM의 내부수익률 개념과 채권 가격–수익률 함수</h2>
+<p><strong>만기수익률(Yield to Maturity, YTM)</strong>은 채권의 확정된 미래 현금흐름 <code>CF₁, …, CFₙ</code>을 단일 수익률 <code>y</code>로 할인해 합산했을 때 현재의 <strong>결제 대금(Dirty Price, <code>P_*</code>)</strong>과 일치하도록 만드는 <strong>내부수익률(Internal Rate of Return, IRR)</strong>이다.</p>
+<div class="eq-block"><div class="eq-content"><math display="block"><mrow><mi>P</mi><mrow><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo></mrow><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi mathvariant="normal">CF</mi><mi>i</mi></msub><mo>·</mo><msup><mrow><mo stretchy="false">(</mo><mrow><mn>1</mn><mo>+</mo><mi>y</mi></mrow><mo stretchy="false">)</mo></mrow><mrow><mo>−</mo><msub><mi>t</mi><mi>i</mi></msub></mrow></msup><mo>,</mo><mspace width="1.8em"/><mi>f</mi><mrow><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo></mrow><mo>=</mo><mi>P</mi><mrow><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo></mrow><mo>−</mo><msub><mi>P</mi><mo>*</mo></msub><mo>=</mo><mn>0</mn></mrow></math></div><div class="eq-num">(5.1)</div></div>
+<p>가격 함수 <code>P(y)</code>의 1차 도함수(기울기)는 식 (5.2)로 해석적으로 주어진다.</p>
+<div class="eq-block"><div class="eq-content"><math display="block"><mrow><mi>f</mi><mo>&#x27;</mo><mrow><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo></mrow><mo>=</mo><mi>P</mi><mo>&#x27;</mo><mrow><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo></mrow><mo>=</mo><mo>−</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>t</mi><mi>i</mi></msub><mo>·</mo><msub><mi mathvariant="normal">CF</mi><mi>i</mi></msub><mo>·</mo><msup><mrow><mo stretchy="false">(</mo><mrow><mn>1</mn><mo>+</mo><mi>y</mi></mrow><mo stretchy="false">)</mo></mrow><mrow><mo>−</mo><msub><mi>t</mi><mi>i</mi></msub><mo>−</mo><mn>1</mn></mrow></msup></mrow></math></div><div class="eq-num">(5.2)</div></div>
+<div class="callout core"><span class="callout-title">핵심 정리 · 해의 존재·유일성 vs 혼합 부호 IRR 복수 해</span><p>1. <strong>일반 채권의 유일성 조건</strong>: 정의역 <code>y &gt; −1</code>, 모든 잔존 기간 <code>tᵢ &gt; 0</code>, 모든 현금흐름 <code>CFᵢ ≥ 0</code>(최소 1개 이상 양수)이면 식 (5.2)에서 모든 <code>y &gt; −1</code>에 대해 <strong><code>P&#x27;(y) &lt; 0</code></strong>이다. 즉 <code>P(y)</code>는 연속이고 엄격히 감소하며(<code>y → −1⁺</code>일 때 <code>+∞</code>, <code>y → +∞</code>일 때 <code>0</code>), 따라서 <strong>양의 유한 목표가격 <code>P_* &gt; 0</code>마다 정확히 유일한 실수 YTM이 존재한다.</strong></p><p>2. <strong>혼합 부호 현금흐름의 복수 IRR 주의 (<code>교육 참고자료 M05</code>)</strong>: 투자·회수·재투자가 섞여 부호가 두 번 이상 바뀌는 일반 프로젝트 현금흐름(예: <code>CF = [−100, +230, −132]</code>)은 <code>NPV(r) = −100 + 230/(1+r) − 132/(1+r)² = 0</code>이 <strong><code>r = 10%</code>와 <code>r = 20%</code> 두 개의 실수 IRR</strong>을 가진다. 따라서 채권 YTM 유일성 정리를 임의의 혼합 부호 IRR 문제로 일반화해서는 안 된다.</p></div>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 296" width="760" height="296" role="img" aria-labelledby="t d">
+  <title id="t">YTM 유일성 vs 복수 IRR 비교</title><desc id="d">채권 가격 함수의 단조 감소 유일 해와 혼합 부호 현금흐름의 복수 IRR 대비</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", sans-serif; fill: #1D2B3A; }
+    .mono { font-family: "DejaVu Sans Mono", "Cascadia Mono", Consolas, monospace; }
+    .title { font-size: 13.5px; font-weight: 700; fill: #162A45; }
+    .sub { font-size: 10.5px; fill: #556575; }
+    .label { font-size: 11px; font-weight: 600; }
+    .small { font-size: 10px; fill: #556575; }
+    .axis { font-size: 10.5px; fill: #556575; }
+    .inv { fill: #FFFFFF !important; }
+    .c-teal { fill: #0E6B6E !important; }
+    .c-amber { fill: #A65E14 !important; }
+    .c-crimson { fill: #9E2A2B !important; }
+    .c-slate { fill: #3A5A78 !important; }
+    .c-navy { fill: #162A45 !important; }
+    .halo { paint-order: stroke; stroke: #FAFBFD; stroke-width: 4.5px; stroke-linejoin: round; }
+  </style>
+  <rect x="0.5" y="0.5" width="759" height="295" rx="6" fill="#FAFBFD" stroke="#DCE4EC"/>
+  <text x="24" y="27" class="title">그림 5.2 YTM 역산의 유일성(양의 채권 현금흐름) vs 혼합 부호 IRR 복수 해 대비</text>
+  <text x="24" y="44" class="sub">좌: 양의 채권 현금흐름은 엄격 감소하므로 목표가마다 유일한 YTM 존재 · 우: (−100, +230, −132)는 IRR 10%와 20% 두 해 존재</text>
+  <text x="214.0" y="62" text-anchor="middle" class="label">(a) 채권 P(y)와 목표가 P* 교점 (유일 해)</text>
+  <line x1="64" y1="246.0" x2="364" y2="246.0" stroke="#DCE4EC"/>
+  <text x="57" y="249.5" text-anchor="end" class="axis mono">80</text>
+  <line x1="64" y1="198.5" x2="364" y2="198.5" stroke="#DCE4EC"/>
+  <text x="57" y="202.0" text-anchor="end" class="axis mono">95</text>
+  <line x1="64" y1="151.1" x2="364" y2="151.1" stroke="#DCE4EC"/>
+  <text x="57" y="154.6" text-anchor="end" class="axis mono">110</text>
+  <line x1="64" y1="103.6" x2="364" y2="103.6" stroke="#DCE4EC"/>
+  <text x="57" y="107.1" text-anchor="end" class="axis mono">125</text>
+  <text x="64.0" y="261" text-anchor="middle" class="axis">-2%</text>
+  <text x="124.0" y="261" text-anchor="middle" class="axis">0%</text>
+  <text x="184.0" y="261" text-anchor="middle" class="axis">2%</text>
+  <text x="244.0" y="261" text-anchor="middle" class="axis">4%</text>
+  <text x="304.0" y="261" text-anchor="middle" class="axis">6%</text>
+  <text x="364.0" y="261" text-anchor="middle" class="axis">8%</text>
+  <line x1="64" y1="246" x2="364" y2="246" stroke="#162A45"/><line x1="64" y1="72" x2="64" y2="246" stroke="#162A45"/>
+  <polyline points="64.0,81.8 71.5,86.8 79.0,91.7 86.5,96.5 94.0,101.2 101.5,105.9 109.0,110.5 116.5,115.0 124.0,119.5 131.5,123.9 139.0,128.2 146.5,132.5 154.0,136.7 161.5,140.8 169.0,144.9 176.5,148.9 184.0,152.9 191.5,156.8 199.0,160.7 206.5,164.5 214.0,168.2 221.5,171.9 229.0,175.6 236.5,179.2 244.0,182.7 251.5,186.2 259.0,189.7 266.5,193.1 274.0,196.4 281.5,199.7 289.0,203.0 296.5,206.2 304.0,209.4 311.5,212.5 319.0,215.6 326.5,218.6 334.0,221.6 341.5,224.6 349.0,227.5 356.5,230.4 364.0,233.3" fill="none" stroke="#162A45" stroke-width="2.6"/>
+  <line x1="64" y1="196.4" x2="364" y2="196.4" stroke="#A65E14" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <line x1="274.0" y1="196.4" x2="274.0" y2="246" stroke="#0E6B6E" stroke-dasharray="3 2"/>
+  <circle cx="274.0" cy="196.4" r="4.8" fill="#0E6B6E" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="266.0" y="213.4" text-anchor="end" class="small mono halo c-teal" font-weight="700">P*=95.67M → y=5.00%</text>
+  <text x="577.0" y="62" text-anchor="middle" class="label">(b) 혼합 부호 (−100, +230, −132) 복수 IRR</text>
+  <line x1="424" y1="137.2" x2="730" y2="137.2" stroke="#3A5A78" stroke-dasharray="4 3"/>
+  <text x="417" y="227.8" text-anchor="end" class="axis mono">-2</text>
+  <text x="417" y="184.2" text-anchor="end" class="axis mono">-1</text>
+  <text x="417" y="140.8" text-anchor="end" class="axis mono">+0</text>
+  <text x="417" y="97.2" text-anchor="end" class="axis mono">+1</text>
+  <text x="424.0" y="261" text-anchor="middle" class="axis">0%</text>
+  <text x="526.0" y="261" text-anchor="middle" class="axis">10%</text>
+  <text x="628.0" y="261" text-anchor="middle" class="axis">20%</text>
+  <text x="730.0" y="261" text-anchor="middle" class="axis">30%</text>
+  <line x1="424" y1="246" x2="730" y2="246" stroke="#162A45"/><line x1="424" y1="72" x2="424" y2="246" stroke="#162A45"/>
+  <polyline points="424.0,224.2 429.1,217.0 434.2,210.2 439.3,203.6 444.4,197.5 449.5,191.6 454.6,186.0 459.7,180.8 464.8,175.9 469.9,171.2 475.0,166.8 480.1,162.8 485.2,158.9 490.3,155.4 495.4,152.1 500.5,149.0 505.6,146.2 510.7,143.6 515.8,141.3 520.9,139.2 526.0,137.3 531.1,135.6 536.2,134.1 541.3,132.8 546.4,131.7 551.5,130.8 556.6,130.1 561.7,129.6 566.8,129.2 571.9,129.0 577.0,129.0 582.1,129.2 587.2,129.5 592.3,130.0 597.4,130.6 602.5,131.3 607.6,132.3 612.7,133.3 617.8,134.5 622.9,135.8 628.0,137.2 633.1,138.8 638.2,140.5 643.3,142.3 648.4,144.3 653.5,146.3 658.6,148.5 663.7,150.7 668.8,153.1 673.9,155.6 679.0,158.1 684.1,160.8 689.2,163.6 694.3,166.4 699.4,169.3 704.5,172.4 709.6,175.5 714.7,178.7 719.8,181.9 724.9,185.3 730.0,188.7" fill="none" stroke="#9E2A2B" stroke-width="2.6"/>
+  <circle cx="526.0" cy="137.2" r="4.6" fill="#9E2A2B" stroke="#FFFFFF" stroke-width="1.4"/>
+  <text x="518.0" y="126.2" text-anchor="end" class="small mono halo c-crimson" font-weight="700">IRR=10%</text>
+  <circle cx="628.0" cy="137.2" r="4.6" fill="#9E2A2B" stroke="#FFFFFF" stroke-width="1.4"/>
+  <text x="636.0" y="126.2" text-anchor="start" class="small mono halo c-crimson" font-weight="700">IRR=20%</text>
+  <text x="24" y="280" class="small">※ 해의 유일성 조건: y &gt; −1, 모든 tᵢ &gt; 0, 모든 CFᵢ ≥ 0(최소 1개 &gt; 0)일 때 f'(y) &lt; 0이므로 양의 유한 목표가격마다 유일한 YTM이 존재한다</text>
+</svg>
+<figcaption><strong>그림 5.2</strong> YTM 역산의 유일성(양의 채권 현금흐름) vs 혼합 부호 IRR 복수 해 대비. 양의 채권 현금흐름은 엄격 감소해 유일한 교점을 가지지만, (−100, +230, −132)는 10%와 20% 두 해를 가진다.</figcaption>
+</figure>
+<h2><span class="sec-num">5.3</span>YTM 역산 수치해법: 이분법과 Newton-Raphson</h2>
+<p>만기가 2기간을 넘는 이표채의 방정식 <code>f(y) = P(y) − P_* = 0</code>은 고차 다항식이므로 사칙연산 닫힌 공식으로 풀 수 없다. 금융 전산에서는 <strong>이분법(Bisection Method)</strong>과 <strong>Newton-Raphson법</strong>을 결합한 하이브리드 수치해법을 표준으로 사용한다.</p>
+<h3>1) 이분법 (Bisection Method) — 절대 안정적인 구간 축소</h3>
+<p><code>f(y_lo) &gt; 0</code>이고 <code>f(y_hi) &lt; 0</code>인 탐색 구간 <code>[y_lo, y_hi]</code>에서 중점 <code>y_mid = (y_lo + y_hi) / 2</code>를 계산한다. <code>P(y)</code>가 감소 함수이므로 <strong>모형 가격이 목표가보다 높으면(<code>f(y_mid) &gt; 0</code>) 하한을 올리고(<code>y_lo ← y_mid</code>), 낮으면 상한을 내린다(<code>y_hi ← y_mid</code>).</strong> 매 반복마다 구간 폭이 정확히 절반으로 줄어들므로 초기 구간만 해를 포함하면 100% 수렴이 보장된다(선형 수렴, 약 45~58회 반복).</p>
+<h3>2) Newton-Raphson법 — 해석적 도함수를 이용한 2차 수렴</h3>
+<p>현재 추정값 <code>yₖ</code>에서 접선과 가로축의 교점으로 다음 추정값 <code>yₖ₊₁</code>을 갱신한다(식 5.3).</p>
+<div class="eq-group"><div class="eq-block"><div class="eq-content"><math display="block"><mrow><msub><mi>y</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>y</mi><mi>k</mi></msub><mo>−</mo><mfrac><mrow><mi>f</mi><mrow><mo stretchy="false">(</mo><msub><mi>y</mi><mi>k</mi></msub><mo stretchy="false">)</mo></mrow></mrow><mrow><mi>f</mi><mo>&#x27;</mo><mrow><mo stretchy="false">(</mo><msub><mi>y</mi><mi>k</mi></msub><mo stretchy="false">)</mo></mrow></mrow></mfrac></mrow></math></div><div class="eq-num">(5.3)</div></div><div class="eq-notes"><strong>초기값, 탐색 구간, 안전망 및 종료 조건 (<code>교육 참고자료 M05</code> 기준)</strong>:<br>- <strong>권장 초기 설정</strong>: 탐색 구간 <code>[−50%, +50%]</code>(필요 시 자동 확장), Newton 초기값 <code>y₀ = c</code>(기준채 <code>4%</code>) 또는 경상수익률.<br>- <strong>안전망(Safeguard)</strong>: Newton 갱신값 <code>yₖ₊₁</code>이 정의역(<code>y ≤ −1</code>)을 이탈하거나 현재 브래킷 <code>[y_lo, y_hi]</code> 밖으로 튀거나 기울기 <code>|f&#x27;(y)|</code>가 극도로 작으면, 해당 단계만 이분법 중점으로 자동 대체한다.<br>- <strong>이중 종료 조건</strong>: <strong>절대 가격 잔차 <code>|P(ŷ) − P_*| ≤ 1e-5원</code></strong>(또는 <code>1e-9원</code>)과 <strong>금리 수정량/구간 폭 <code>≤ 1e-13</code></strong>을 함께 관리한다. (시장 호가 표시 자리수인 소수 2~4자리와 솔버 내부 수렴 허용차를 혼동하지 않는다.)</div></div>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 286" width="760" height="286" role="img" aria-labelledby="t d">
+  <title id="t">이분법 vs Newton-Raphson 수렴 비교</title><desc id="d">이분법과 Newton-Raphson 수치해법의 반복 횟수별 가격 잔차 수렴 속도 비교</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", sans-serif; fill: #1D2B3A; }
+    .mono { font-family: "DejaVu Sans Mono", "Cascadia Mono", Consolas, monospace; }
+    .title { font-size: 13.5px; font-weight: 700; fill: #162A45; }
+    .sub { font-size: 10.5px; fill: #556575; }
+    .label { font-size: 11px; font-weight: 600; }
+    .small { font-size: 10px; fill: #556575; }
+    .axis { font-size: 10.5px; fill: #556575; }
+    .inv { fill: #FFFFFF !important; }
+    .c-teal { fill: #0E6B6E !important; }
+    .c-amber { fill: #A65E14 !important; }
+    .c-crimson { fill: #9E2A2B !important; }
+    .c-slate { fill: #3A5A78 !important; }
+    .c-navy { fill: #162A45 !important; }
+    .halo { paint-order: stroke; stroke: #FAFBFD; stroke-width: 4.5px; stroke-linejoin: round; }
+  </style>
+  <rect x="0.5" y="0.5" width="759" height="285" rx="6" fill="#FAFBFD" stroke="#DCE4EC"/>
+  <text x="24" y="27" class="title">그림 5.3 수치해법 수렴 속도 비교: 이분법(선형 수렴) vs Newton-Raphson(2차 수렴)</text>
+  <text x="24" y="44" class="sub">교육 참고자료 기준채 목표가 95,670,523.33원 (초기 구간 −50~+50%, Newton 초기값 4%) · 가격 잔차 |P(y) − P*| 로그 스케일</text>
+  <line x1="78" y1="232.0" x2="724" y2="232.0" stroke="#DCE4EC"/>
+  <text x="70" y="236.0" text-anchor="end" class="axis mono">10^-10</text>
+  <line x1="78" y1="188.3" x2="724" y2="188.3" stroke="#0E6B6E" stroke-dasharray="4 3"/>
+  <text x="70" y="192.3" text-anchor="end" class="axis mono">10^-5</text>
+  <line x1="78" y1="144.6" x2="724" y2="144.6" stroke="#DCE4EC"/>
+  <text x="70" y="148.6" text-anchor="end" class="axis mono">10^0</text>
+  <line x1="78" y1="100.9" x2="724" y2="100.9" stroke="#DCE4EC"/>
+  <text x="70" y="104.9" text-anchor="end" class="axis mono">10^5</text>
+  <text x="78.0" y="248" text-anchor="middle" class="axis">1회</text>
+  <text x="131.8" y="248" text-anchor="middle" class="axis">5회</text>
+  <text x="199.1" y="248" text-anchor="middle" class="axis">10회</text>
+  <text x="333.7" y="248" text-anchor="middle" class="axis">20회</text>
+  <text x="468.3" y="248" text-anchor="middle" class="axis">30회</text>
+  <text x="602.9" y="248" text-anchor="middle" class="axis">40회</text>
+  <text x="710.5" y="248" text-anchor="middle" class="axis">48회</text>
+  <line x1="78" y1="232" x2="724" y2="232" stroke="#162A45"/><line x1="78" y1="66" x2="78" y2="232" stroke="#162A45"/>
+  <polyline points="78.0,80.1 91.5,77.2 104.9,79.9 118.4,86.0 131.8,84.2 145.3,91.1 158.8,89.7 172.2,96.4 185.7,94.9 199.1,101.7 212.6,100.2 226.0,107.0 239.5,105.4 253.0,112.2 266.4,110.7 279.9,117.5 293.3,115.9 306.8,122.7 320.2,121.2 333.7,128.0 347.2,126.5 360.6,133.3 374.1,131.7 387.5,138.5 401.0,137.0 414.5,143.8 427.9,142.2 441.4,149.0 454.8,147.5 468.3,154.3 481.8,152.8 495.2,159.6 508.7,158.0 522.1,164.8 535.6,163.3 549.0,170.1 562.5,168.5 576.0,175.3 589.4,173.8 602.9,180.6 616.3,179.1 629.8,185.9 643.2,184.3 656.7,191.1 670.2,189.6 683.6,196.4 697.1,194.8 710.5,201.6 724.0,200.1" fill="none" stroke="#A65E14" stroke-width="2.4"/>
+  <circle cx="78.0" cy="86.7" r="4.2" fill="#162A45" stroke="#FFFFFF" stroke-width="1.3"/>
+  <circle cx="91.5" cy="100.4" r="4.2" fill="#162A45" stroke="#FFFFFF" stroke-width="1.3"/>
+  <circle cx="104.9" cy="127.6" r="4.2" fill="#162A45" stroke="#FFFFFF" stroke-width="1.3"/>
+  <circle cx="118.4" cy="182.1" r="4.2" fill="#162A45" stroke="#FFFFFF" stroke-width="1.3"/>
+  <circle cx="131.8" cy="232.0" r="4.2" fill="#162A45" stroke="#FFFFFF" stroke-width="1.3"/>
+  <polyline points="78.0,86.7 91.5,100.4 104.9,127.6 118.4,182.1 131.8,232.0" fill="none" stroke="#162A45" stroke-width="2.8"/>
+  <text x="153.3" y="214.5" class="small mono halo c-navy" font-weight="700">Newton: 5회 만에 잔차 &lt; 10⁻⁹원 수렴!</text>
+  <text x="414.5" y="125.4" class="small mono halo c-amber" font-weight="700">이분법: 매회 구간 1/2 축소 (58회 수렴)</text>
+  <text x="718" y="183.3" text-anchor="end" class="small c-teal">허용 잔차 기준 10⁻⁵원</text>
+  <text x="24" y="272" class="small">※ 실무 표준: 빠른 Newton-Raphson을 우선 적용하되, 정의역(y ≤ −1) 이탈·구간 밖 점프 시 안전망(Safeguard)으로 이분법 단계로 자동 전환한다</text>
+</svg>
+<figcaption><strong>그림 5.3</strong> 수치해법 수렴 속도 비교. Newton-Raphson은 4~5회 만에 잔차 10⁻⁹원 이하로 2차 수렴하며, 이분법은 매회 구간을 절반씩 줄여 안정적으로 수렴한다.</figcaption>
+</figure>
+<h2><span class="sec-num">5.4</span>교육 참고자료 기준채 YTM 역산 검증표 및 반올림 가격 미세 차이</h2>
+<p>액면 <code>1억 원</code>, 표면금리 <code>4%</code>, 만기 <code>5년</code>, 연 1회 지급(쿠폰 지급 직후) 기준채에 대해 이분법과 Newton-Raphson으로 독립 역산한 결과는 다음과 같다(두 해법 간 최대 금리 차이 <code>2.18e-18</code> 미만).</p>
+<table>
+  <thead><tr><th class="num">목표 Dirty 가격 <code>P_*</code> (원)</th><th class="num">역산 유효 연 YTM (%)</th><th class="num">Newton 반복</th><th class="num">이분법 반복</th><th>비고</th></tr></thead>
+  <tbody>
+    <tr><td class="num"><code>90,000,000.00</code></td><td class="num"><code>6.39984455%</code></td><td class="num">5회</td><td class="num">55회</td><td>심화 할인채</td></tr>
+    <tr><td class="num"><code>91,575,272.43</code></td><td class="num"><strong><code>5.9999999997%</code> (<code>≈ 6%</code>)</strong></td><td class="num">5회</td><td class="num">57회</td><td><code>6%</code> 표시 반올림 가격</td></tr>
+    <tr><td class="num"><code>95,000,000.00</code></td><td class="num"><code>5.15998615%</code></td><td class="num">5회</td><td class="num">57회</td><td>할인채</td></tr>
+    <tr><td class="num"><strong><code>95,670,523.33</code> (표시 반올림)</strong></td><td class="num"><strong><code>4.999999999850%</code></strong></td><td class="num"><strong>5회</strong></td><td class="num"><strong>58회</strong></td><td><strong>원시 가격 대비 <code>−1.50e-10</code> 차이</strong></td></tr>
+    <tr><td class="num"><strong><code>95,670,523.329369…</code> (원시 정밀)</strong></td><td class="num"><strong><code>5.000000000000%</code></strong></td><td class="num"><strong>5회</strong></td><td class="num"><strong>58회</strong></td><td>기준 <code>5%</code> 정확 복원</td></tr>
+    <tr><td class="num"><code>96,014,490.07</code> (Spot 3~5% 평가액)</td><td class="num"><strong><code>4.91847887%</code></strong></td><td class="num">5회</td><td class="num">57회</td><td>우상향 Spot 커브의 단일 요약 YTM</td></tr>
+    <tr><td class="num"><code>100,000,000.00</code> (액면가)</td><td class="num"><strong><code>4.00000000%</code></strong></td><td class="num">1회</td><td class="num">57회</td><td><code>y₀ = 4%</code> 1회 즉각 수렴</td></tr>
+    <tr><td class="num"><code>104,579,707.19</code></td><td class="num"><strong><code>2.9999999994%</code> (<code>≈ 3%</code>)</strong></td><td class="num">5회</td><td class="num">58회</td><td>할증채 (<code>3%</code>)</td></tr>
+    <tr><td class="num"><code>105,000,000.00</code></td><td class="num"><code>2.91100001%</code></td><td class="num">5회</td><td class="num">58회</td><td>할증채</td></tr>
+    <tr><td class="num"><code>110,000,000.00</code></td><td class="num"><code>1.88546364%</code></td><td class="num">5회</td><td class="num">57회</td><td>할증채</td></tr>
+    <tr><td class="num"><strong><code>120,000,000.00</code></strong></td><td class="num"><strong><code>0.00000000%</code></strong></td><td class="num"><strong>6회</strong></td><td class="num"><strong>59회</strong></td><td>미할인 총 지급액 (<code>YTM = 0%</code>)</td></tr>
+    <tr><td class="num"><strong><code>125,767,856.41</code></strong></td><td class="num"><strong><code>−1.0000000006%</code> (<code>≈ −1%</code>)</strong></td><td class="num"><strong>6회</strong></td><td class="num"><strong>58회</strong></td><td><strong>음의 수익률 (미할인 합 초과)</strong></td></tr>
+  </tbody>
+</table>
+<div class="callout warn"><span class="callout-title">실무 주의 · 표시 반올림 가격 역산 vs 원시 정밀 가격 역산</span><p>기준채의 <code>5%</code> 원시 가격은 <code>95,670,523.329369…원</code>이지만 소수 2자리로 반올림하면 <code>95,670,523.33원</code>(<code>+0.00063원</code> 반올림)이 된다. 반올림된 가격에서 역산하면 YTM이 정확히 <code>5.000000000000%</code>가 아니라 <strong><code>4.999999999850%</code></strong>로 미세하게 낮아진다. 전산 회귀 테스트에서 정밀도 허용차를 설정할 때 <strong>입력 가격의 반올림 민감도(<code>Δy ≈ ΔP / P&#x27;(y)</code>)</strong>를 반드시 고려해야 한다.</p></div>
+<h2><span class="sec-num">5.5</span>연 유효수익률과 시장 호가 규약, 그리고 Clean/Dirty YTM 역산</h2>
+<h3>1) 시장 호가 YTM 규약 구분</h3>
+<p>이 장의 기준 YTM은 <strong>연 유효수익률(Effective Annual Yield)</strong>이다. 그러나 미국 국채(Street Convention, 반기 명목 연율 <code>j₂</code>), 유로본드(연복리), 한국 장외채권(분기·반기 단리/복리 관행) 등 시장별 호가 규약이 다르므로, 제3장 식 (3.3)의 등가 환산(<code>1 + R = (1 + j<sub>m</sub> / m)<sup>m</sup></code>)과 함께 수익률 규약(<code>yield_convention</code>)을 반드시 명시해야 한다. 예컨대 연 유효 YTM <code>5%</code>는 반기 명목 호가 <strong><code>4.93901532%</code></strong>(<code>q₂ = 2.46950766%</code>)에 대응한다.</p>
+<h3>2) 쿠폰일 사이 Clean Price 입력 시 경과이자 복원 필수</h3>
+<p>시장에서는 Clean Price로 호가하지만, <strong>YTM은 실제 결제 대금인 Dirty Price를 재현하는 수익률</strong>이다. 따라서 Clean Price가 입력되면 반드시 해당 결제일과 Day Count 규약의 경과이자(<code>AI</code>)를 더해 <code>P_dirty = P_clean + AI</code>로 복원한 뒤 역산해야 한다(식 5.4).</p>
+<div class="eq-block"><div class="eq-content"><math display="block"><mrow><msub><mi>P</mi><mtext>dirty</mtext></msub><mo>=</mo><msub><mi>P</mi><mtext>clean</mtext></msub><mo>+</mo><mi mathvariant="normal">AI</mi><mo>,</mo><mspace width="1.8em"/><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi mathvariant="normal">CF</mi><mi>i</mi></msub><mo>·</mo><msup><mrow><mo stretchy="false">(</mo><mrow><mn>1</mn><mo>+</mo><mi>y</mi></mrow><mo stretchy="false">)</mo></mrow><mrow><mo>−</mo><mrow><mo stretchy="false">(</mo><mrow><mi>w</mi><mo>+</mo><mi>i</mi><mo>−</mo><mn>1</mn></mrow><mo stretchy="false">)</mo></mrow></mrow></msup><mo>=</mo><msub><mi>P</mi><mtext>dirty</mtext></msub></mrow></math></div><div class="eq-num">(5.4)</div></div>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 248" width="760" height="248" role="img" aria-labelledby="t d">
+  <title id="t">Clean vs Dirty YTM 역산 비교</title><desc id="d">2027-04-15 Clean Price 직접 역산 시 +24.98bp 오류와 Dirty 복원 정상 역산 비교</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", sans-serif; fill: #1D2B3A; }
+    .mono { font-family: "DejaVu Sans Mono", "Cascadia Mono", Consolas, monospace; }
+    .title { font-size: 13.5px; font-weight: 700; fill: #162A45; }
+    .sub { font-size: 10.5px; fill: #556575; }
+    .label { font-size: 11px; font-weight: 600; }
+    .small { font-size: 10px; fill: #556575; }
+    .axis { font-size: 10.5px; fill: #556575; }
+    .inv { fill: #FFFFFF !important; }
+    .c-teal { fill: #0E6B6E !important; }
+    .c-amber { fill: #A65E14 !important; }
+    .c-crimson { fill: #9E2A2B !important; }
+    .c-slate { fill: #3A5A78 !important; }
+    .c-navy { fill: #162A45 !important; }
+    .halo { paint-order: stroke; stroke: #FAFBFD; stroke-width: 4.5px; stroke-linejoin: round; }
+  </style>
+  <rect x="0.5" y="0.5" width="759" height="247" rx="6" fill="#FAFBFD" stroke="#DCE4EC"/>
+  <text x="24" y="27" class="title">그림 5.4 쿠폰 지급일 사이(2027-04-15) Clean Price 직접 역산 오류 (+24.97bp 왜곡)</text>
+  <text x="24" y="44" class="sub">YTM은 실제 결제 대금인 Dirty Price를 재현하는 내부수익률이므로 Clean 입력 시 경과이자(AI)를 반드시 복원해야 한다</text>
+  <rect x="24" y="64" width="346" height="128" rx="6" fill="#FCECEC" stroke="#9E2A2B" stroke-width="1.4"/>
+  <rect x="24" y="64" width="346" height="25" rx="6" fill="#9E2A2B"/>
+  <text x="197" y="81" text-anchor="middle" class="small inv" font-weight="700">✕ 오류 경로: Clean Price를 YTM 역산에 직접 입력</text>
+  <text x="36" y="111" class="small" style="">• 입력 Clean Price: 95,844,614.42원 (AI 100만 누락)</text>
+  <text x="36" y="131" class="small" style="">• 잔존 만기 t = 0.75, 1.75, 2.75, 3.75, 4.75년 적용</text>
+  <text x="36" y="151" class="small" style="">• 역산 결과 YTM = 5.249740% (실제 5.000000%)</text>
+  <text x="36" y="171" class="small" style="fill:#9E2A2B;font-weight:700">• 치명적 수익률 왜곡: +24.97bp 과대 산출!</text>
+  <rect x="390" y="64" width="346" height="128" rx="6" fill="#E9F4F4" stroke="#0E6B6E" stroke-width="1.4"/>
+  <rect x="390" y="64" width="346" height="25" rx="6" fill="#0E6B6E"/>
+  <text x="563" y="81" text-anchor="middle" class="small inv" font-weight="700">✓ 정상 경로: Dirty = Clean + AI 복원 후 역산</text>
+  <text x="402" y="111" class="small" style="">• Clean 95,844,614.42 + AI 1,000,000.00 (30E/360)</text>
+  <text x="402" y="131" class="small" style="">• 복원된 Dirty Price = 96,844,614.42원</text>
+  <text x="402" y="151" class="small" style="fill:#0E6B6E;font-weight:700">• 잔존 만기 0.75~4.75년 역산 → YTM = 5.00000000%</text>
+  <text x="402" y="171" class="small" style="">• 정밀도 참고: 표시 반올림 가격 역산 = 4.999999999905%</text>
+  <rect x="24" y="206" width="712" height="28" rx="4" fill="#FFFFFF" stroke="#162A45"/>
+  <text x="380" y="224" text-anchor="middle" class="small c-navy" font-weight="700">전산 필수 통제: YTM API는 price_type(CLEAN | DIRTY)과 accrual_day_count를 필수 인자로 받아 내부에서 Dirty Price로 정규화</text>
+</svg>
+<figcaption><strong>그림 5.4</strong> 쿠폰 지급일 사이(2027-04-15) Clean Price 직접 역산 오류. AI 100만 원을 누락하고 Clean Price를 바로 역산하면 YTM이 5.249740%로 +24.97bp 왜곡된다.</figcaption>
+</figure>
+<h2><span class="sec-num">5.6</span>재투자 가정, 보유기간수익률(HPR) 및 실현수익률</h2>
+<p>채권 입문서에서 가장 자주 오해되는 문장이 “YTM은 만기까지 보유하면 얻는 수익률”이라는 표현이다. 정확한 구분은 다음과 같다:</p>
+<ul><li><strong>YTM 계산 자체에는 쿠폰 재투자 가정이 필요하지 않다.</strong> YTM은 현재의 Dirty Price와 약정 현금흐름을 연결하는 순수한 수학적 내부수익률이다.</li><li>그러나 <strong>투자자가 5년 만기 말에 실제로 손에 쥐는 복리 실현수익률(Realized Compound Yield)이 초기 YTM(<code>5%</code>)과 같아지기 위한 대표적인 충분조건</strong>은 ① 발행자의 약정 현금흐름 전액 이행(무부도·조기상환 없음), ② 만기까지 중도 매도 없이 보유, ③ 세금·거래비용 미적용, ④ <strong>수취한 모든 중간 쿠폰을 초기 YTM과 동일한 <code>5%</code>로 재투자</strong>하는 것이다. (수학적으로 쿠폰별 재투자율이 시점마다 다르더라도 만기 말 총재투자 자산가치가 <code>P₀(1 + y)<sup>T</sup></code>와 우연히 같아지면 실현수익률이 YTM과 일치할 수 있으므로, 동일 YTM 재투자는 필요조건이 아니라 <strong>대표적인 충분조건</strong>으로 정확히 구분한다.)</li></ul>
+<h3>보유기간수익률(HPR)과 만기 자산가치·실현수익률 산식</h3>
+<div class="eq-block"><div class="eq-content"><math display="block"><mrow><mtext>HPR</mtext><mo>=</mo><mfrac><mrow><msub><mi>P</mi><mtext>sell</mtext></msub><mo>+</mo><msub><mi>C</mi><mtext>cum</mtext></msub><mo>−</mo><msub><mi>P</mi><mtext>buy</mtext></msub></mrow><msub><mi>P</mi><mtext>buy</mtext></msub></mfrac></mrow></math></div><div class="eq-num">(5.5)</div></div>
+<div class="eq-block"><div class="eq-content"><math display="block"><mrow><msub><mi>W</mi><mi>T</mi></msub><mo>=</mo><mi>F</mi><mo>+</mo><mi>C</mi><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>T</mi><mo>−</mo><mn>1</mn></mrow></munderover><msup><mrow><mo stretchy="false">(</mo><mrow><mn>1</mn><mo>+</mo><msub><mi>r</mi><mtext>reinv</mtext></msub></mrow><mo stretchy="false">)</mo></mrow><mi>k</mi></msup><mo>,</mo><mspace width="1.8em"/><msub><mi>y</mi><mtext>realized</mtext></msub><mo>=</mo><msup><mrow><mo>(</mo><mfrac><msub><mi>W</mi><mi>T</mi></msub><msub><mi>P</mi><mn>0</mn></msub></mfrac><mo>)</mo></mrow><mrow><mn>1</mn><mo>/</mo><mi>T</mi></mrow></msup><mo>−</mo><mn>1</mn></mrow></math></div><div class="eq-num">(5.6)</div></div>
+<h3>교육 참고자료 기준채(<code>P₀ = 95,670,523.33원</code>, YTM <code>5%</code>) 재투자율별 실현수익률 (<code>교육 참고자료 M05</code>)</h3>
+<table class="compact-table">
+  <thead><tr><th class="num">쿠폰 재투자율 <code>r<sub>reinv</sub></code></th><th class="num">만기 말 자산가치 <code>W₅</code> (원)</th><th class="num">5년 복리 실현수익률 (%)</th><th class="num">초기 YTM(<code>5%</code>) 대비 차이</th></tr></thead>
+  <tbody>
+    <tr><td class="num"><code>0.0%</code> (재투자 없음)</td><td class="num"><code>120,000,000.00</code></td><td class="num"><strong><code>4.635877%</code></strong></td><td class="num"><code>−36.41bp</code></td></tr>
+    <tr><td class="num"><code>3.0%</code> (금리 하락 환경)</td><td class="num"><code>121,236,543.24</code></td><td class="num"><strong><code>4.850638%</code></strong></td><td class="num"><code>−14.94bp</code></td></tr>
+    <tr><td class="num"><strong><code>5.0%</code> (YTM과 동일)</strong></td><td class="num"><strong><code>122,102,525.00</code></strong></td><td class="num"><strong><code>5.000000%</code></strong></td><td class="num"><strong><code>0.00bp</code> (정확 일치)</strong></td></tr>
+    <tr><td class="num"><code>7.0%</code> (금리 상승 환경)</td><td class="num"><code>123,002,956.04</code></td><td class="num"><code>5.154407%</code></td><td class="num"><code>+15.44bp</code></td></tr>
+  </tbody>
+</table>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 286" width="760" height="286" role="img" aria-labelledby="t d">
+  <title id="t">재투자율과 실현수익률 비교</title><desc id="d">쿠폰 재투자율 0~7% 변화에 따른 5년 만기 실현수익률과 YTM 5% 비교</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", sans-serif; fill: #1D2B3A; }
+    .mono { font-family: "DejaVu Sans Mono", "Cascadia Mono", Consolas, monospace; }
+    .title { font-size: 13.5px; font-weight: 700; fill: #162A45; }
+    .sub { font-size: 10.5px; fill: #556575; }
+    .label { font-size: 11px; font-weight: 600; }
+    .small { font-size: 10px; fill: #556575; }
+    .axis { font-size: 10.5px; fill: #556575; }
+    .inv { fill: #FFFFFF !important; }
+    .c-teal { fill: #0E6B6E !important; }
+    .c-amber { fill: #A65E14 !important; }
+    .c-crimson { fill: #9E2A2B !important; }
+    .c-slate { fill: #3A5A78 !important; }
+    .c-navy { fill: #162A45 !important; }
+    .halo { paint-order: stroke; stroke: #FAFBFD; stroke-width: 4.5px; stroke-linejoin: round; }
+  </style>
+  <rect x="0.5" y="0.5" width="759" height="285" rx="6" fill="#FAFBFD" stroke="#DCE4EC"/>
+  <text x="24" y="27" class="title">그림 5.5 쿠폰 재투자율(0%~7%)에 따른 5년 만기 실현수익률 vs YTM 5.00%</text>
+  <text x="24" y="44" class="sub">YTM은 미래 실현수익률을 보장하지 않으며, 오직 모든 쿠폰을 YTM과 같은 5%로 재투자할 때만 실현수익률이 5.00%와 일치한다</text>
+  <line x1="74" y1="230.0" x2="724" y2="230.0" stroke="#DCE4EC"/>
+  <text x="66" y="234.0" text-anchor="end" class="axis mono">4.50%</text>
+  <line x1="74" y1="176.0" x2="724" y2="176.0" stroke="#DCE4EC"/>
+  <text x="66" y="180.0" text-anchor="end" class="axis mono">4.75%</text>
+  <line x1="74" y1="122.0" x2="724" y2="122.0" stroke="#A65E14" stroke-dasharray="5 3"/>
+  <text x="66" y="126.0" text-anchor="end" class="axis mono">5.00%</text>
+  <line x1="74" y1="68.0" x2="724" y2="68.0" stroke="#DCE4EC"/>
+  <text x="66" y="72.0" text-anchor="end" class="axis mono">5.25%</text>
+  <line x1="74" y1="230" x2="724" y2="230" stroke="#162A45"/><line x1="74" y1="68" x2="74" y2="230" stroke="#162A45"/>
+  <rect x="93.6" y="200.7" width="42" height="29.3" rx="3" fill="#3A5A78"/>
+  <text x="114.6" y="195.7" text-anchor="middle" class="small mono" style="font-size:9px;fill:#3A5A78;font-weight:700">4.636%</text>
+  <text x="114.6" y="246" text-anchor="middle" class="axis">재투자 0%</text>
+  <rect x="174.9" y="185.5" width="42" height="44.5" rx="3" fill="#3A5A78"/>
+  <text x="195.9" y="180.5" text-anchor="middle" class="small mono" style="font-size:9px;fill:#3A5A78;font-weight:700">4.706%</text>
+  <text x="195.9" y="246" text-anchor="middle" class="axis">재투자 1%</text>
+  <rect x="256.1" y="170.0" width="42" height="60.0" rx="3" fill="#3A5A78"/>
+  <text x="277.1" y="165.0" text-anchor="middle" class="small mono" style="font-size:9px;fill:#3A5A78;font-weight:700">4.778%</text>
+  <text x="277.1" y="246" text-anchor="middle" class="axis">재투자 2%</text>
+  <rect x="337.4" y="154.3" width="42" height="75.7" rx="3" fill="#3A5A78"/>
+  <text x="358.4" y="149.3" text-anchor="middle" class="small mono" style="font-size:9px;fill:#3A5A78;font-weight:700">4.851%</text>
+  <text x="358.4" y="246" text-anchor="middle" class="axis">재투자 3%</text>
+  <rect x="418.6" y="138.3" width="42" height="91.7" rx="3" fill="#3A5A78"/>
+  <text x="439.6" y="133.3" text-anchor="middle" class="small mono" style="font-size:9px;fill:#3A5A78;font-weight:700">4.925%</text>
+  <text x="439.6" y="246" text-anchor="middle" class="axis">재투자 4%</text>
+  <rect x="499.9" y="122.0" width="42" height="108.0" rx="3" fill="#162A45"/>
+  <text x="520.9" y="117.0" text-anchor="middle" class="small mono" style="font-size:9px;fill:#162A45;font-weight:700">5.000%</text>
+  <text x="520.9" y="246" text-anchor="middle" class="axis">재투자 5%</text>
+  <rect x="581.1" y="105.5" width="42" height="124.5" rx="3" fill="#0E6B6E"/>
+  <text x="602.1" y="100.5" text-anchor="middle" class="small mono" style="font-size:9px;fill:#0E6B6E;font-weight:700">5.077%</text>
+  <text x="602.1" y="246" text-anchor="middle" class="axis">재투자 6%</text>
+  <rect x="662.4" y="88.6" width="42" height="141.4" rx="3" fill="#0E6B6E"/>
+  <text x="683.4" y="83.6" text-anchor="middle" class="small mono" style="font-size:9px;fill:#0E6B6E;font-weight:700">5.154%</text>
+  <text x="683.4" y="246" text-anchor="middle" class="axis">재투자 7%</text>
+  <text x="84" y="115.0" class="small c-amber" font-weight="700">기준 YTM = 5.0000%</text>
+  <text x="24" y="272" class="small">※ 만기 자산가치: 재투자 0% = 1억 2,000.0만 원(4.6359%) · 재투자 3% = 1억 2,123.7만 원(4.8506%) · 재투자 5% = 1억 2,210.3만 원(5.0000%)</text>
+</svg>
+<figcaption><strong>그림 5.5</strong> 쿠폰 재투자율에 따른 5년 만기 실현수익률 vs YTM 5.00%. 재투자율이 5%보다 낮으면 실현수익률도 YTM에 미달하며, 재투자 위험(Reinvestment Risk)을 직관적으로 보여준다.</figcaption>
+</figure>
+<h2><span class="sec-num">5.7</span>만기 수렴(Pull-to-Par) 조건과 V02 리스크 민감도 연결</h2>
+<h3>1) Pull-to-Par의 적용 조건</h3>
+<p>할인채(<code>95.67M</code>)는 시간이 흐르면서 올라가고 할증채(<code>104.58M</code>)와 음금리 채권(<code>125.77M</code>)은 내려오며, 만기 시점에는 모든 채권의 Clean Price가 액면가(<code>1억 원</code>)로 수렴하는 현상을 <strong>만기 수렴(Pull-to-Par)</strong>이라 한다. 단, 이는 <strong>시장 YTM이 일정하게 유지되고 발행자 부도·신용 스프레드 급변이 없다는 조건</strong> 하에서의 시간 경과 효과이며, 실제 시장에서는 금리 변동으로 인해 만기 전 가격이 액면에서 멀어질 수도 있다.</p>
+<h3>2) V02 Duration · DV01 · Convexity와의 수학적 연결</h3>
+<p>식 (5.2)에서 Newton-Raphson 역산에 사용한 가격의 1차 도함수 <code>P&#x27;(y)</code>는 곧바로 채권 금리 위험 측정의 출발점인 <strong>수정 듀레이션(Modified Duration, <code>D_mod</code>)</strong>으로 이어진다(식 5.7).</p>
+<div class="eq-block"><div class="eq-content"><math display="block"><mrow><msub><mi>D</mi><mtext>mod</mtext></msub><mo>=</mo><mo>−</mo><mfrac><mrow><mi>P</mi><mo>&#x27;</mo><mrow><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></mrow><mrow><mi>P</mi><mrow><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></mrow></mfrac><mo>,</mo><mspace width="1.8em"/><mfrac><mrow><mi>Δ</mi><mi>P</mi></mrow><mi>P</mi></mfrac><mo>≈</mo><mo>−</mo><msub><mi>D</mi><mtext>mod</mtext></msub><mo>·</mo><mi>Δ</mi><mi>y</mi></mrow></math></div><div class="eq-num">(5.7)</div></div>
+<p>교육 참고자료 기준채(<code>YTM = 5%</code>)에서 <code>P&#x27;(0.05) = −420,979,673.31원</code>, <code>P(0.05) = 95,670,523.33원</code>이므로 수정 듀레이션은 약 <strong><code>4.4003년</code></strong>(금리 <code>+1bp</code> 상승 시 가격 약 <code>−42,098원</code> 변동 = <code>DV01</code>)이다. Macaulay/Modified Duration, Key Rate Duration, Convexity 2차 보정의 상세 체계는 <strong>V02(채권 평가와 금리 위험)</strong>에서 본격적으로 다룬다.</p>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 294" width="760" height="294" role="img" aria-labelledby="t d">
+  <title id="t">만기 수렴과 전산 수익률 대사</title><desc id="d">일정 YTM -1%, 3%, 4%, 5% 채권의 만기 수렴 궤적 및 전산 수익률 수렴 검증 기준</desc>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", sans-serif; fill: #1D2B3A; }
+    .mono { font-family: "DejaVu Sans Mono", "Cascadia Mono", Consolas, monospace; }
+    .title { font-size: 13.5px; font-weight: 700; fill: #162A45; }
+    .sub { font-size: 10.5px; fill: #556575; }
+    .label { font-size: 11px; font-weight: 600; }
+    .small { font-size: 10px; fill: #556575; }
+    .axis { font-size: 10.5px; fill: #556575; }
+    .inv { fill: #FFFFFF !important; }
+    .c-teal { fill: #0E6B6E !important; }
+    .c-amber { fill: #A65E14 !important; }
+    .c-crimson { fill: #9E2A2B !important; }
+    .c-slate { fill: #3A5A78 !important; }
+    .c-navy { fill: #162A45 !important; }
+    .halo { paint-order: stroke; stroke: #FAFBFD; stroke-width: 4.5px; stroke-linejoin: round; }
+  </style>
+  <rect x="0.5" y="0.5" width="759" height="293" rx="6" fill="#FAFBFD" stroke="#DCE4EC"/>
+  <text x="24" y="27" class="title">그림 5.6 일정 YTM 조건의 만기 수렴(Pull-to-Par) 궤적 및 전산 수익률 검증 기준</text>
+  <text x="24" y="44" class="sub">YTM이 불변이고 부도가 없다는 가정 하에 할증·할인·음금리 채권의 Clean Price는 만기 접근 시 모두 액면(1억 원)으로 수렴한다</text>
+  <line x1="72" y1="203.3" x2="722" y2="203.3" stroke="#DCE4EC"/>
+  <text x="64" y="207.3" text-anchor="end" class="axis mono">95</text>
+  <line x1="72" y1="182.2" x2="722" y2="182.2" stroke="#3A5A78" stroke-dasharray="4 3"/>
+  <text x="64" y="186.2" text-anchor="end" class="axis mono">100</text>
+  <line x1="72" y1="140.0" x2="722" y2="140.0" stroke="#DCE4EC"/>
+  <text x="64" y="144.0" text-anchor="end" class="axis mono">110</text>
+  <line x1="72" y1="97.8" x2="722" y2="97.8" stroke="#DCE4EC"/>
+  <text x="64" y="101.8" text-anchor="end" class="axis mono">120</text>
+  <text x="72.0" y="232" text-anchor="middle" class="axis">잔존 5년</text>
+  <text x="202.0" y="232" text-anchor="middle" class="axis">잔존 4년</text>
+  <text x="332.0" y="232" text-anchor="middle" class="axis">잔존 3년</text>
+  <text x="462.0" y="232" text-anchor="middle" class="axis">잔존 2년</text>
+  <text x="592.0" y="232" text-anchor="middle" class="axis">잔존 1년</text>
+  <text x="722.0" y="232" text-anchor="middle" class="axis">잔존 0년</text>
+  <line x1="72" y1="216" x2="722" y2="216" stroke="#162A45"/><line x1="72" y1="64" x2="72" y2="216" stroke="#162A45"/>
+  <polyline points="72.0,73.4 202.0,95.6 332.0,117.6 462.0,139.4 592.0,160.9 722.0,182.2" fill="none" stroke="#9E2A2B" stroke-width="2.4"/>
+  <text x="82" y="66.4" class="small mono halo" style="fill:#9E2A2B;font-weight:700">YTM −1% (125.77→100M)</text>
+  <polyline points="72.0,162.9 202.0,166.5 332.0,170.3 462.0,174.1 592.0,178.1 722.0,182.2" fill="none" stroke="#0E6B6E" stroke-width="2.4"/>
+  <text x="82" y="155.9" class="small mono halo" style="fill:#0E6B6E;font-weight:700">YTM 3% (104.58→100M)</text>
+  <polyline points="72.0,182.2 202.0,182.2 332.0,182.2 462.0,182.2 592.0,182.2 722.0,182.2" fill="none" stroke="#3A5A78" stroke-width="2.4"/>
+  <text x="82" y="176.2" class="small mono halo" style="fill:#3A5A78;font-weight:700">YTM 4% (액면 100M)</text>
+  <polyline points="72.0,200.5 202.0,197.2 332.0,193.7 462.0,190.1 592.0,186.2 722.0,182.2" fill="none" stroke="#A65E14" stroke-width="2.4"/>
+  <text x="82" y="213.5" class="small mono halo" style="fill:#A65E14;font-weight:700">YTM 5% (95.67→100M)</text>
+  <rect x="24" y="244" width="712" height="38" rx="4" fill="#FFFFFF" stroke="#162A45"/>
+  <text x="380" y="260" text-anchor="middle" class="small mono c-navy" font-weight="700">대사 기준: ① |P(ŷ)−P*| ≤ 1e-5원 &amp; Δy ≤ 1e-13   ② Newton+이분법 하이브리드   ③ 미포착·수치실패·부존재 분리</text>
+  <text x="380" y="275" text-anchor="middle" class="small">※ Pull-to-Par는 시장 금리 변동·신용 이벤트 발생 시 성립하지 않으며, 가격 민감도(Modified Duration = −P'/P, DV01, Convexity) 상세는 V02 범위</text>
+</svg>
+<figcaption><strong>그림 5.6</strong> 일정 YTM 조건의 만기 수렴(Pull-to-Par) 궤적 및 전산 수익률 검증 기준. YTM 불변·무부도 가정 하에 모든 채권이 액면 1억 원으로 수렴하며, 전산 솔버는 잔차·구간·상태 코드를 엄격히 구분한다.</figcaption>
+</figure>
+<h2><span class="sec-num">5.8</span>금융 전산 수익률 계산, 실패 유형 구분 및 결과 대사</h2>
+<p>금융 전산 YTM 솔버는 단순히 숫자 하나를 반환하지 않고, 다음 <strong>세 가지 비정상 상태를 명확히 분리해 오류 코드</strong>로 반환해야 한다:</p>
+<ol><li><strong>해 부존재 (<code>NO_REAL_ROOT</code>)</strong>: 입력 Dirty Price가 <code>0</code> 이하(<code>P_* ≤ 0</code>)이거나 모든 현금흐름이 <code>0</code> 이하인 경우.</li><li><strong>초기 구간 미포착 (<code>BRACKET_NOT_FOUND</code>)</strong>: 초고금리·초저금리 등으로 기본 구간 <code>[−50%, +50%]</code> 밖에 해가 있는 경우 → 자동 구간 확장(예: <code>[−95%, +500%]</code>) 후 재탐색.</li><li><strong>수치 수렴 실패 (<code>CONVERGENCE_FAILED</code>)</strong>: 혼합 부호 현금흐름, 극단 기울기(<code>f&#x27;(y) ≈ 0</code>), 최대 반복 횟수 초과 → 이분법 안전망 전환 및 진단 로그 기록.</li></ol>
+<p><strong>필수 전산 대사 4항목</strong>: ① 역산된 <code>ŷ</code>를 다시 정방향 가격 함수 <code>P(ŷ)</code>에 대입해 <strong>재평가 가격 잔차 <code>|P(ŷ) − P_*| ≤ 1e-5원</code></strong> 확인, ② Newton과 이분법의 교차 검산 차이 <code>≤ 1e-13</code>, ③ Clean 입력 시 <code>AI</code> 가산 여부(<code>price_type</code>) 검증, ④ 표시 반올림 가격 입력과 원시 가격 입력의 잔차 분리 기록.</p>
+<h2><span class="sec-num">5.9</span>연습문제와 상세 해설</h2>
+<h3>연습문제</h3>
+<div class="exercise-item"><span class="ex-badge">개념 1</span>교육 참고자료 기준채(<code>P₀ = 95,670,523.33원</code>, 연 쿠폰 <code>4%</code>)에서 표면금리(<code>4.00%</code>), 경상수익률(<code>4.1810%</code>), YTM(<code>5.00%</code>)이 서로 다른 순서(<code>표면 &lt; 경상 &lt; YTM</code>)를 보이는 경제적 이유를 설명하라.</div>
+<div class="exercise-item"><span class="ex-badge">유일성 2</span>일반 양의 채권 현금흐름에서 YTM의 유일성이 보장되는 수학적 조건 3가지를 제시하고, 현금흐름 <code>[−100, +230, −132]</code>이 왜 복수의 IRR을 갖는지 확인하라.</div>
+<div class="exercise-item"><span class="ex-badge">수치해법 3</span>이분법에서 현재 중점 <code>y_mid</code>의 모형 가격 <code>P(y_mid)</code>가 목표 가격 <code>P_*</code>보다 크다면(<code>f(y_mid) &gt; 0</code>), 다음 탐색 구간은 <code>[y_lo, y_mid]</code>와 <code>[y_mid, y_hi]</code> 중 어느 쪽을 선택해야 하는가? 또한 Newton-Raphson에 이분법 안전망이 필요한 이유를 설명하라.</div>
+<div class="exercise-item"><span class="ex-badge">역산 정밀도 4</span>교육 참고자료 기준채의 표시 반올림 가격 <code>95,670,523.33원</code>에서 역산한 YTM(<code>4.999999999850%</code>)이 정확히 <code>5.000000000000%</code>보다 미세하게 낮은 이유를 설명하라. 또한 가격 <code>120,000,000원</code>과 <code>125,767,856.41원</code>의 YTM은 각각 얼마인가?</div>
+<div class="exercise-item"><span class="ex-badge">Clean/Dirty 5</span><code>2027-04-15</code>(<code>30E/360</code>, <code>AI = 1,000,000원</code>)에 시장 Clean Price <code>95,844,614.42원</code>이 주어졌을 때, <code>AI</code>를 더하지 않고 Clean Price를 그대로 YTM 솔버에 넣으면 수익률이 어느 방향으로 얼마나 왜곡되는가?</div>
+<div class="exercise-item"><span class="ex-badge">HPR &amp; 실현 6</span>기준채를 <code>95,670,523.33원</code>에 매입해 1년 뒤 쿠폰 <code>4,000,000원</code>을 받고 <code>96,000,000원</code>에 매도했을 때의 1년 HPR을 구하고, 만기까지 보유하되 쿠폰을 <code>0%</code>로 재투자했을 때의 실현수익률(<code>4.6359%</code>)이 YTM(<code>5%</code>)보다 낮은 이유를 설명하라.</div>
+<div class="exercise-item"><span class="ex-badge">Pull-to-Par 7</span>할인채의 Clean Price가 만기에 가까워질수록 액면가로 수렴하는 Pull-to-Par 현상이 실제 시장에서 깨질 수 있는 두 가지 원인을 제시하라.</div>
+<div class="exercise-item"><span class="ex-badge">전산 진단 8</span>채권 수익률 API에서 <code>P_* = −500원</code> 입력, 기본 구간 <code>[0%, 20%]</code>에서 음의 수익률(<code>−1%</code>) 채권 입력, 그리고 <code>f&#x27;(y)</code>가 0에 근접한 특수 현금흐름 입력이 들어왔을 때 각각 어떤 오류 상태(해 부존재 / 구간 미포착 / 수치 실패)로 분류·대응해야 하는가?</div>
+<h3>상세 해설</h3>
+<div class="solution-item"><strong>1.</strong> 할인채(<code>95.67M &lt; 1억</code>)이므로 분모가 액면보다 작아 경상수익률(<code>4.1810%</code>)이 표면금리(<code>4.00%</code>)보다 크며, YTM(<code>5.00%</code>)은 여기에 만기 상환차익(<code>+4,329,476.67원</code>)의 연율 효과까지 포함하므로 가장 높다.</div>
+<div class="solution-item"><strong>2.</strong> <code>y &gt; −1</code>, 모든 <code>tᵢ &gt; 0</code>, 모든 <code>CFᵢ ≥ 0</code>(최소 1개 <code>&gt; 0</code>)이면 <code>P&#x27;(y) &lt; 0</code>으로 엄격 감소해 양의 유한 가격마다 유일 해가 존재한다. 반면 <code>[−100, +230, −132]</code>는 <code>−100(1+r)² + 230(1+r) − 132 = −100(r−0.1)(r−0.2) = 0</code>이므로 <code>10%</code>와 <code>20%</code> 두 실수 해를 가진다.</div>
+<div class="solution-item"><strong>3.</strong> <code>P(y)</code>가 감소 함수이므로 가격을 낮추려면 금리를 올려야 한다 → <strong><code>[y_mid, y_hi]</code></strong> 선택(<code>y_lo ← y_mid</code>). Newton-Raphson은 2차 수렴으로 빠르지만 초기값이 멀면 <code>y ≤ −1</code> 정의역 이탈이나 발산 위험이 있어 이분법 안전망이 필수다.</div>
+<div class="solution-item"><strong>4.</strong> 원시 가격(<code>95,670,523.329369…원</code>)보다 반올림 가격(<code>.33원</code>)이 <code>+0.00063원</code> 높으므로 역관계에 따라 YTM이 <code>−1.50e-10</code>만큼 미세하게 낮아진다. <code>120,000,000원 → YTM 0%</code>, <code>125,767,856.41원 → YTM −1%</code>.</div>
+<div class="solution-item"><strong>5.</strong> 실제 결제 대금(Dirty <code>96.84M</code>)보다 <code>100만 원</code> 낮은 가격(<code>95.84M</code>)을 입력하므로, 역관계에 따라 YTM이 <strong><code>5.249740%</code>로 <code>+24.97bp</code> 과대 왜곡</strong>된다.</div>
+<div class="solution-item"><strong>6.</strong> <code>HPR = (96,000,000 + 4,000,000 − 95,670,523.33) / 95,670,523.33 = 4.525403%</code>. 쿠폰을 <code>0%</code>로 재투자하면 만기 자산이 <code>120,000,000원</code>(5% 재투자 시 <code>122,102,525원</code> 대비 <code>−210.25만 원</code>)에 그쳐 실현수익률이 <code>4.635877%</code>로 낮아진다.</div>
+<div class="solution-item"><strong>7.</strong> ① 보유 기간 중 시장 금리(YTM) 상승 또는 하락 변동, ② 발행자의 신용등급 강등·채무불이행(신용 스프레드 급등).</div>
+<div class="solution-item"><strong>8.</strong> <code>P_* = −500원</code> → <strong>해 부존재(<code>NO_REAL_ROOT</code>)</strong> 차단; <code>[0%, 20%]</code>에서 <code>−1%</code> 채권 → <strong>초기 구간 미포착(<code>BRACKET_NOT_FOUND</code>)</strong>이므로 음의 구간(<code>[−50%, +50%]</code>)으로 자동 확장 재탐색; <code>f&#x27;(y) ≈ 0</code> → <strong>수치 수렴 위험</strong>이므로 이분법 안전망 전환 및 로그 기록.</div>
+<div class="summary-box"><h3>제5장 핵심 요약 및 다음 학습 안내</h3><ul><li><strong>수익률 지표의 엄격한 구분</strong>: 표면금리 ≠ 경상수익률 ≠ HPR ≠ 실현수익률 ≠ YTM. YTM 계산 자체에는 재투자 가정이 없으며, 약정 현금흐름 지급·만기 보유·추가 비용(세금·거래비용) 없음 등의 조건에서 <strong>동일 YTM 재투자는 만기 실현수익률이 YTM과 일치하기 위한 대표적인 충분조건</strong>이다(개별 쿠폰의 재투자율이 시점마다 다르더라도 최종 만기 자산가치가 <code>P₀(1 + y)<sup>T</sup></code>에 도달하면 실현수익률이 YTM과 일치할 수 있음).</li><li><strong>수치해법과 정밀도</strong>: 양의 채권 현금흐름의 유일성을 바탕으로 Newton-Raphson + 이분법 안전망을 결합하고, 가격 잔차(<code>≤ 1e-5원</code>)·금리 오차(<code>≤ 1e-13</code>)·Clean 입력 시 AI 복원(<code>+24.97bp</code> 오류 방지)을 통제한다.</li><li><strong>다음 학습 연결</strong>: 시장 채권 가격에서 기간구조 커브를 구축·보간하는 <strong>V01 제6장(기간구조와 금리 커브)</strong>, 그리고 식 (5.7)의 <code>Modified Duration = −P&#x27;/P</code>에서 출발하는 <strong>V02(채권 평가와 금리 위험)</strong> 및 연계 Academy <code>learning.html</code>(<code>C01-L05</code>)로 이어진다.</li></ul></div>
+<div class="callout pro"><span class="callout-title">원천 추적 · 교재 편집 기준 적용 프로필 · 출판 권리 고지</span><p><strong>원천</strong>: <code>제작 시 참조한 검토 자료</code>(SHA-256 일치 검증) <code>M05</code>(<code>CONSOLIDATED</code>, 중심)·<code>M02</code>·<code>M03</code>·<code>M04</code>·<code>M06</code>·<code>M07</code>, <code>TA-04</code> Duration 연결 경계, 실무 보강 <code>S01</code>, <code>TA-10</code> 출판 기획, <code>CH01 v0.2</code>·<code>CH02 v0.1</code>·<code>CH03 v0.1</code>·<code>CH04 v0.2</code> 기준선.</p><p><strong>교재 편집 기준 속성</strong>: Knowledge Type <code>concept/formula/process/implementation</code> · Format <code>guided-learning + technical-reference</code> · Language <code>publication-ko</code> · Depth <code>D1–D3</code> · Level <code>L0–L3</code> · Presentation <code>Single-Source Markdown → PDF/SVG</code> · Verification <code>V1–V3 검증 / V4 설계 검토(객관적 학습 효과 NOT_VERIFIED)</code>.</p><p><strong>권리</strong>: 서술, SVG 도식 6종, 이중 솔버 수치 사례 및 연습문제는 연구 원천에 기반해 자체 작성·재계산했으며 비공개 자료를 포함하지 않는다. 본 판본은 내부 제작본(<code>v0.3.1</code>)이며 외부 공개·출판 승인은 별도 절차 대상이다.</p></div>
+</body>
+</html>

@@ -1,0 +1,842 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>CH08 SBM Delta 위험 (SBM Delta Risk) — 금융 전문 교재</title>
+  <style>
+/* Editorial Design System v0.2 — Financial Professional Textbook (Financial Knowledge Library) */
+@page {
+  size: A4;
+  margin: 21mm 19mm 21mm 19mm;
+  @top-left {
+    content: "V01 금융상품 평가의 기초";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8pt;
+    color: #5A6B7B;
+    border-bottom: 0.5pt solid #CBD6E2;
+    padding-bottom: 4pt;
+    margin-bottom: 8pt;
+    vertical-align: bottom;
+  }
+  @top-right {
+    content: "제1장 · 금융의 시간가치 (Time Value of Money)";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8pt;
+    color: #5A6B7B;
+    border-bottom: 0.5pt solid #CBD6E2;
+    padding-bottom: 4pt;
+    margin-bottom: 8pt;
+    vertical-align: bottom;
+  }
+  @bottom-left {
+    content: "V01 CH01 주 제작 기준선 v0.2 (내부 검토용)";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 7.8pt;
+    color: #708090;
+    border-top: 0.5pt solid #DCE4EC;
+    padding-top: 5pt;
+    vertical-align: top;
+  }
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8.6pt;
+    font-weight: 700;
+    color: #162A45;
+    border-top: 0.5pt solid #DCE4EC;
+    padding-top: 5pt;
+    vertical-align: top;
+  }
+}
+
+@page :first {
+  margin: 17mm 19mm 19mm 19mm;
+  @top-left { content: none; border: none; }
+  @top-right { content: none; border: none; }
+  @bottom-left {
+    content: "Financial Knowledge Library · 교재 시리즈 금융상품 평가 및 리스크 지식 체계";
+    font-size: 7.8pt; color: #708090; border-top: 0.5pt solid #DCE4EC; padding-top: 5pt;
+  }
+  @bottom-right {
+    content: "1 / " counter(pages);
+    font-size: 8.6pt; font-weight: 700; color: #162A45; border-top: 0.5pt solid #DCE4EC; padding-top: 5pt;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  color: #182532;
+  background: #FFFFFF;
+  font-family: "Noto Serif KR", "Batang", serif;
+  font-size: 10.3pt;
+  line-height: 1.72;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ==================== CHAPTER OPENER ==================== */
+.chapter-opener {
+  page-break-after: always;
+}
+
+.series-bar {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 8.2pt;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  color: #0E6B6E;
+  text-transform: uppercase;
+  border-bottom: 1.5pt solid #162A45;
+  padding-bottom: 4pt;
+  margin-bottom: 10pt;
+  display: flex;
+  justify-content: space-between;
+}
+
+.opener-hero {
+  background: linear-gradient(135deg, #162A45 0%, #23436B 100%);
+  color: #FFFFFF;
+  padding: 17pt 21pt 15pt 21pt;
+  border-radius: 6pt;
+  margin-bottom: 11pt;
+}
+
+.opener-num {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 10.5pt;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #9ED8D6;
+  margin-bottom: 4pt;
+}
+
+.opener-title {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 24pt;
+  font-weight: 800;
+  line-height: 1.18;
+  margin: 0 0 4pt 0;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+
+.opener-en {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 11.5pt;
+  font-weight: 400;
+  color: #D2E1EE;
+  margin: 0 0 10pt 0;
+}
+
+.opener-meta {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.2pt;
+  color: #C7D8E8;
+  border-top: 0.6pt solid rgba(255,255,255,0.25);
+  padding-top: 7pt;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5pt;
+}
+
+.key-question {
+  background: #F4F7FA;
+  border-left: 3.5pt solid #0E6B6E;
+  padding: 9pt 13pt;
+  margin-bottom: 9.5pt;
+  border-radius: 0 4pt 4pt 0;
+}
+
+.key-question .kq-label {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  letter-spacing: 0.06em;
+  margin-bottom: 2.5pt;
+}
+
+.key-question p {
+  margin: 0;
+  font-size: 9.8pt;
+  font-weight: 600;
+  color: #162A45;
+  line-height: 1.54;
+  text-align: left;
+}
+
+.reader-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9pt;
+  margin-bottom: 9.5pt;
+}
+
+.reader-card {
+  border: 0.7pt solid #D4DEE8;
+  border-radius: 4pt;
+  padding: 7.5pt 10pt;
+  background: #FAFBFD;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.3pt;
+  line-height: 1.48;
+}
+
+.reader-card h4 {
+  margin: 0 0 3pt 0;
+  font-size: 8.7pt;
+  color: #162A45;
+  font-weight: 700;
+}
+
+.objectives-box {
+  border: 0.8pt solid #C8D6E3;
+  border-top: 2.5pt solid #162A45;
+  border-radius: 0 0 4pt 4pt;
+  padding: 8.5pt 12pt 8pt 12pt;
+  margin-bottom: 9.5pt;
+}
+
+.objectives-box h3 {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.6pt;
+  font-weight: 700;
+  color: #162A45;
+  margin: 0 0 5.5pt 0;
+}
+
+.objectives-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5pt 12pt;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.1pt;
+  line-height: 1.42;
+}
+
+.objectives-grid li {
+  padding-left: 15pt;
+  position: relative;
+}
+
+.objectives-grid li .obj-n {
+  position: absolute;
+  left: 0;
+  top: 0.5pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 7.8pt;
+}
+
+.toc-strip {
+  background: #F8FAFC;
+  border: 0.6pt solid #DCE4EC;
+  border-radius: 4pt;
+  padding: 7.5pt 10pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 7.9pt;
+  color: #3A5A78;
+  break-inside: avoid;
+}
+
+.toc-strip strong {
+  color: #162A45;
+  display: block;
+  margin-bottom: 3.5pt;
+  font-size: 8.3pt;
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2pt 9pt;
+}
+
+/* ==================== HEADINGS & BODY ==================== */
+h2 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 14.5pt;
+  font-weight: 800;
+  color: #162A45;
+  margin: 18pt 0 8.5pt 0;
+  padding-bottom: 4pt;
+  border-bottom: 1.5pt solid #162A45;
+  break-after: avoid;
+  page-break-after: avoid;
+  letter-spacing: -0.015em;
+}
+
+h2 .sec-num {
+  color: #0E6B6E;
+  margin-right: 5pt;
+}
+
+h3 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 11.3pt;
+  font-weight: 700;
+  color: #1E3A5F;
+  margin: 12pt 0 5pt 0;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+h4 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 10.2pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  margin: 9pt 0 4pt 0;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+p {
+  margin: 0 0 7pt 0;
+  orphans: 3;
+  widows: 3;
+  text-align: justify;
+}
+
+ul, ol {
+  margin: 3.5pt 0 8pt 0;
+  padding-left: 16pt;
+}
+
+li {
+  margin-bottom: 3.5pt;
+  orphans: 2;
+  widows: 2;
+}
+
+code {
+  font-family: "DejaVu Sans Mono", Consolas, monospace;
+  font-size: 8.8pt;
+  background: #F0F4F8;
+  color: #162A45;
+  padding: 0.8pt 3.2pt;
+  border-radius: 2.5pt;
+}
+
+/* ==================== EQUATIONS ==================== */
+.eq-group {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.eq-block {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #F6F9FC;
+  border: 0.7pt solid #D4E0EA;
+  border-left: 3pt solid #162A45;
+  border-radius: 0 4pt 4pt 0;
+  padding: 8.5pt 14pt;
+  margin: 8pt 0 9pt 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.eq-content {
+  flex: 1;
+  text-align: center;
+  font-size: 11.6pt;
+  color: #112233;
+}
+
+.eq-content math {
+  font-size: 12pt;
+}
+
+.eq-num {
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 8.8pt;
+  color: #5A6B7B;
+  margin-left: 12pt;
+  white-space: nowrap;
+}
+
+.eq-notes {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.8pt;
+  color: #36495B;
+  margin: -4pt 0 9pt 0;
+  padding: 5.5pt 10pt;
+  background: #FAFBFD;
+  border-left: 2.2pt solid #CBD6E2;
+  line-height: 1.56;
+  break-inside: avoid;
+}
+
+/* ==================== CALLOUTS & EXAMPLES ==================== */
+.callout {
+  border-radius: 4pt;
+  padding: 9pt 12pt;
+  margin: 9.5pt 0;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.1pt;
+  line-height: 1.62;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.callout p { text-align: left; margin-bottom: 4.5pt; }
+.callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+.callout ul { margin: 4pt 0; padding-left: 15pt; }
+
+.callout-title {
+  font-weight: 700;
+  font-size: 9.4pt;
+  margin-bottom: 4pt;
+  display: block;
+}
+
+.callout.core {
+  background: #EDF6F6;
+  border: 0.7pt solid #B5D9D9;
+  border-left: 3.2pt solid #0E6B6E;
+}
+.callout.core .callout-title { color: #0B5558; }
+
+.callout.warn {
+  background: #FDF5EC;
+  border: 0.7pt solid #E7C7A3;
+  border-left: 3.2pt solid #B56A1C;
+}
+.callout.warn .callout-title { color: #8F4F0F; }
+
+.callout.pro {
+  background: #F3F5F9;
+  border: 0.7pt solid #C5D2E0;
+  border-left: 3.2pt solid #162A45;
+}
+.callout.pro .callout-title { color: #162A45; }
+
+.example-box {
+  border: 0.8pt solid #B8D4D5;
+  border-radius: 5pt;
+  margin: 10pt 0;
+  overflow: hidden;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.1pt;
+  line-height: 1.62;
+}
+
+.example-header {
+  background: #0E6B6E;
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 9.5pt;
+  padding: 6pt 12pt;
+}
+
+.example-body {
+  padding: 9pt 12pt;
+  background: #F9FCFC;
+}
+
+.example-body p {
+  text-align: left;
+  margin-bottom: 5pt;
+}
+.example-body p:last-child { margin-bottom: 0; }
+
+/* ==================== TABLES (Natural Flow, Larger Text) ==================== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8.5pt 0 10pt 0;
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 8.8pt;
+  line-height: 1.48;
+  font-variant-numeric: tabular-nums;
+}
+
+thead {
+  display: table-header-group;
+}
+
+tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+table.compact-table {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+th {
+  background: #162A45;
+  color: #FFFFFF;
+  font-weight: 600;
+  padding: 5.5pt 7pt;
+  text-align: left;
+  border: 0.5pt solid #162A45;
+}
+
+th code {
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+}
+
+th.num, td.num {
+  text-align: right;
+  font-family: "DejaVu Sans Mono", "Noto Sans KR", monospace;
+  font-size: 8.4pt;
+}
+
+td {
+  padding: 5pt 7pt;
+  border-bottom: 0.5pt solid #D4DEE8;
+  vertical-align: top;
+}
+
+tbody tr:nth-child(even) {
+  background: #F7F9FB;
+}
+
+tr.total-row td {
+  background: #EBF2F7;
+  font-weight: 700;
+  border-top: 1pt solid #162A45;
+  border-bottom: 1.2pt solid #162A45;
+}
+
+tr.highlight-row td {
+  background: #EDF6F6;
+  font-weight: 600;
+}
+
+.table-note {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.2pt;
+  color: #506273;
+  margin: -6pt 0 9.5pt 0;
+  line-height: 1.48;
+  text-align: left;
+}
+
+/* ==================== FIGURES ==================== */
+figure {
+  margin: 10pt 0 11pt 0;
+  padding: 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  text-align: center;
+}
+
+figure svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+figcaption {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.4pt;
+  color: #46596C;
+  margin-top: 5pt;
+  text-align: left;
+  line-height: 1.48;
+}
+
+figcaption strong {
+  color: #162A45;
+}
+
+/* ==================== EXERCISES & SUMMARY ==================== */
+.exercise-item {
+  border-left: 2.3pt solid #3A5A78;
+  padding: 3.5pt 0 3.5pt 10pt;
+  margin-bottom: 7pt;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  font-size: 9.7pt;
+  line-height: 1.62;
+}
+
+.ex-badge {
+  display: inline-block;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 7.8pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  background: #E9F4F4;
+  border: 0.5pt solid #B5D9D9;
+  border-radius: 3pt;
+  padding: 0.5pt 5pt;
+  margin-right: 5pt;
+}
+
+.solution-item {
+  background: #F8FAFC;
+  border: 0.6pt solid #DCE4EC;
+  border-radius: 4pt;
+  padding: 6.5pt 10pt;
+  margin-bottom: 6pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.9pt;
+  line-height: 1.56;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.solution-item strong { color: #162A45; }
+
+.summary-box {
+  background: #162A45;
+  color: #FFFFFF;
+  border-radius: 5pt;
+  padding: 13pt 15pt;
+  margin: 11pt 0;
+  break-inside: avoid;
+}
+
+.summary-box h3 {
+  color: #9ED8D6;
+  margin: 0 0 7pt 0;
+  font-size: 10.8pt;
+}
+
+.summary-box ul {
+  margin: 0;
+  padding-left: 15pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9pt;
+  line-height: 1.62;
+  color: #EEF4F9;
+}
+
+.summary-box li strong { color: #FFFFFF; }
+.summary-box code { background: rgba(255, 255, 255, 0.16); color: #FFFFFF; }
+
+
+@page {
+  @top-left { content: "V05 금융 규제와 위험액 산출"; }
+  @top-right { content: "제8장 · SBM Delta 위험 (SBM Delta Risk)"; }
+  @bottom-left { content: "V05 CH08 전문 보강판 v0.2 (교재 편집 기준)"; }
+}
+@page :first {
+  @bottom-left { content: "Financial Knowledge Library · V05 금융 규제와 위험액 산출 · 교육용 공개판"; }
+}
+.eq-box math { font-size: 10.4pt; }
+mtable mtd { padding: 1.5pt 5pt; text-align: center; }
+th code, .summary-box code { color: #E2F1F1 !important; background: rgba(255,255,255,0.16) !important; }
+.svg-wrap svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+.eq-box { overflow-x: visible; }
+table { table-layout: auto; word-break: normal; }
+td { word-break: keep-all; }
+td.num { text-align: right; font-family: "DejaVu Sans Mono", Consolas, monospace; font-size: 8.3pt; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  </style>
+</head>
+<body>
+<!-- AUTO-GENERATED FROM chapter.md BY md_to_book.py — DO NOT EDIT MANUALLY -->
+<section class="chapter-opener">
+  <div class="series-bar">
+    <span>금융상품 평가와 리스크 관리 실무 시리즈 · VOLUME V05</span>
+    <span>V05 금융 규제와 위험액 산출</span>
+  </div>
+  <div class="opener-hero">
+    <div class="opener-num">CHAPTER 08</div>
+    <h1 class="opener-title">SBM Delta 위험</h1>
+    <p class="opener-en">SBM Delta Risk</p>
+    <div class="opener-meta">
+      <span>도서: V05 금융 규제와 위험액 산출 — 국내 NCR에서 Basel III·FRTB 표준방법·내부모형법과 통합 전산 체계까지</span>
+      <span>연계 Academy: C05-L08 (V05 연계 후보) · 판본 v0.2 · 기준일 2026-12-29</span>
+    </div>
+  </div>
+  <div class="key-question">
+    <div class="kq-label">핵심 질문 · OPENING QUESTION</div>
+    <p>“금리 절대 변화(1bp)와 주가·FX 상대 변화(1%)의 규제 민감도 좌표는 어떻게 다르며, 동일 위험요인 상계 순서와 Bucket 내 상관 집계가 위험액을 어떻게 결정하는가?”</p>
+  </div>
+  <div class="reader-box">
+    <div class="reader-card">
+      <h4>주요 대상 독자</h4>
+      은행 시장리스크·퀀트·IT 실무자, FRTB SBM 구현 및 민감도 검증 담당자
+    </div>
+    <div class="reader-card">
+      <h4>선수 지식 및 범위</h4>
+      제7장 FRTB 체계, V02 DV01(<code>g_y</code> vs <code>g_b</code> 좌표 구분), V03 Equity Delta 개념을 전제한다.
+    </div>
+  </div>
+  <div class="objectives-box">
+    <h3>이 장의 학습 목표 (Learning Objectives)</h3>
+    <ol class="objectives-grid">
+      <li><span class="obj-n">01</span>금리·스프레드 절대 변화 좌표(<code>1bp = 10⁻⁴</code>)와 주가·FX 상대 변화 좌표(<code>h = 1%</code>)를 정확히 변환한다.</li>
+      <li><span class="obj-n">02</span>V02 기준채의 <code>g_y</code>, <code>g_b</code>, <code>DV01</code> 부호 규약을 규제 민감도 <code>s_r</code>과 일관되게 연결한다.</li>
+      <li><span class="obj-n">03</span>동일 위험요인 순민감도 상계 후 가중치 적용(<code>WS = RW × Σ s</code>)과 잘못된 총합 가중(<code>35</code> vs <code>5</code>)의 차이를 증명한다.</li>
+      <li><span class="obj-n">04</span>일반 Bucket 산식 <code>K_b</code>와 가상 사례(<code>WS = (150, −100), ρ = 0.6 → 120.415946</code>)를 재현한다.</li>
+    </ol>
+  </div>
+  <div class="toc-strip">
+    <strong>이 장의 구성 (Contents)</strong>
+    <div class="toc-grid">
+      <span>8.1 규제 메타 명세 및 검증 한계</span>
+      <span>8.2 도입 목적과 충격 좌표: 절대 변화(1bp) vs 상대 변화(1%)</span>
+      <span>8.3 동일 위험요인 상계 순서와 Bucket 집계</span>
+      <span>8.4 핵심 요약</span>
+      <span>8.5 연습문제 및 해설</span>
+    </div>
+  </div>
+</section>
+<h2><span class="sec-num">8.1</span>규제 메타 명세 및 검증 한계</h2>
+<div class="callout warn"><span class="callout-title">규제 원천 · 기준일 · 검증 한계 고지</span><ul><li><strong>관할 / 적용 기관</strong>: BCBS 국제 기준 → 관할별 법제화된 은행 FRTB SA</li><li><strong>공식 원천 참조</strong>: BIS <code>MAR21.4~14</code>, <code>MAR21.17~38</code> (게시 <code>2026-03-23</code>, inforce 표시 <code>2023-01-01</code>)</li><li><strong>확인 기준일</strong>: 연구 기준 <code>2026-12-28</code> / 제작 기준 <code>2026-12-29</code></li><li><strong>검증 한계</strong>: 본 장의 위험값(<code>1.5%</code>, <code>10%</code>)과 상관계수(<code>0.6</code>)는 <strong>교육용 가상 파라미터</strong>다. 7개 클래스 전체 규제 <code>RW</code>·상관계수 표 및 특수 Bucket 규칙은 본 장에 전수 수록하지 않았으며 운영 전 <code>MAR21</code> 원문 대조(<strong><code>NOT_VERIFIED</code></strong>)가 필요하다.</li></ul></div>
+<h2><span class="sec-num">8.2</span>도입 목적과 충격 좌표: 절대 변화(1bp) vs 상대 변화(1%)</h2>
+<p>FRTB 표준방법의 핵심인 <strong>SBM(Sensitivities-Based Method)</strong>은 기존 규정표 기반 표준방법이 포트폴리오의 헤지·분산 효과를 거의 반영하지 못했던 한계를 극복하기 위해, <strong>금융 민감도(Delta·Vega·Curvature)</strong>를 공통 언어로 삼아 위험액을 산출한다. 그 첫 단계인 <strong>Delta 위험</strong>은 시장 가격·금리의 1차 선형 민감도를 측정한다.</p>
+<p>실무에서 가장 치명적인 구현 함정은 <strong>충격 좌표의 혼용</strong>이다. 금리와 신용스프레드는 음의 금리도 가능하므로 <strong>절대 변화(<code>Δr = 0.0001 = 1bp</code>)</strong> 좌표를 쓰며, 주가·FX·상품가격은 가격 수준에 비례해 움직이므로 <strong>상대 변화(<code>x → x(1+h)</code>, 예: <code>h = 1%</code>)</strong> 좌표를 사용한다.</p>
+<div class="eq-group"><div class="eq-block"><div class="eq-content"><math display="block"><mrow><msub><mi>s</mi><mi>r</mi></msub><mo>=</mo><mfrac><mrow><mi>V</mi><mrow><mo stretchy="false">(</mo><mrow><mi>r</mi><mo>+</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>4</mn></mrow></msup></mrow><mo stretchy="false">)</mo></mrow><mo>−</mo><mi>V</mi><mrow><mo stretchy="false">(</mo><mi>r</mi><mo stretchy="false">)</mo></mrow></mrow><msup><mn>10</mn><mrow><mo>−</mo><mn>4</mn></mrow></msup></mfrac><mo>,</mo><mspace width="1.8em"/><msub><mi>s</mi><mi>x</mi></msub><mo>=</mo><mfrac><mrow><mi>V</mi><mrow><mo stretchy="false">(</mo><mrow><mi>x</mi><mrow><mo stretchy="false">(</mo><mrow><mn>1</mn><mo>+</mo><mi>h</mi></mrow><mo stretchy="false">)</mo></mrow></mrow><mo stretchy="false">)</mo></mrow><mo>−</mo><mi>V</mi><mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></mrow><mi>h</mi></mfrac></mrow></math></div><div class="eq-num">(8.1)</div></div><div class="eq-notes">- <code>s_r</code>: 금리 <strong>소수 단위(<code>1.00 = 100%</code>)</strong>당 가격 변화 (단위: 원/소수 금리). V02 및 교재 편집 기준의 소수 금리 민감도 <strong><code>g_y = dV/dy</code></strong>와 같은 좌표이며, bp 좌표 민감도 <strong><code>g_b = dV/db = 10⁻⁴ × g_y</code></strong>, 그리고 반대 부호 국소 민감도 <strong><code>DV01 = −g_b</code></strong>와 연결된다.<br>- <strong>GIRR 10개 만기 노드</strong>: <code>0.25, 0.5, 1, 2, 3, 5, 10, 15, 20, 30년</code> (<code>3M~30Y</code>). 커브 보정 호가 민감도와 규제 노드 민감도는 다르며 필요 시 Jacobian 변환(V02)을 점검한다.<br>- <code>h</code>: 규제상 정의된 상대 충격 크기(예: Equity spot·FX <code>1%</code>). 주가가 <code>100 → 101</code>이면 <code>ΔS = 1</code>, <code>200 → 202</code>이면 <code>ΔS = 2</code>다.</div></div>
+<figure>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 230" width="720" height="230" role="img" aria-label="절대 vs 상대 충격 좌표">
+  <title>절대 vs 상대 충격 좌표</title>
+  <desc>절대 vs 상대 충격 좌표</desc>
+  <defs>
+    <pattern id="hatchTeal" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#0E6B6E" stroke-width="1.4" stroke-opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchAmber" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B56A1C" stroke-width="1.4" stroke-opacity="0.5"/>
+    </pattern>
+    <pattern id="hatchRed" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#A62626" stroke-width="1.5" stroke-opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchNavy" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#162A45" stroke-width="1.3" stroke-opacity="0.35"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#162A45"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0E6B6E"/>
+    </marker>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13.5px; font-weight:700; fill:#162A45; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.8px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.3px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:9.1px; font-weight:700; fill:#162A45; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.8px; font-weight:600; fill:#162A45; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.6px; font-weight:700; fill:#FFFFFF !important; }
+      .halo { paint-order:stroke fill; stroke:#FFFFFF; stroke-width:3px; stroke-linejoin:round; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="720" height="230" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="22" y="26" class="t-title">그림 8.1 · SBM Delta 충격 좌표: 절대 1bp vs 상대 1%</text><text x="22" y="42" class="t-sub">동일 bump 함수 혼용 금지 · V02 g_y = dV/dy = −DV01_loss / 10⁻⁴</text><line x1="20" y1="50" x2="700" y2="50" stroke="#DCE4EC" stroke-width="1"/><rect x="24" y="74" width="326" height="110" rx="6" fill="#EBF6F6" stroke="#0E6B6E" stroke-width="1.8"/><text x="187.0" y="124.0" text-anchor="middle" class="t-lbl">절대 변화 좌표 (GIRR · CSR)</text><text x="187.0" y="140.0" text-anchor="middle" class="t-ax">Δr = 0.0001 (1bp) → s_r = (V(r+1bp)−V(r)) / 0.0001</text><rect x="370" y="74" width="326" height="110" rx="6" fill="#FDF6EC" stroke="#B56A1C" stroke-width="1.8"/><text x="533.0" y="124.0" text-anchor="middle" class="t-lbl">상대 변화 좌표 (Equity · FX · Commodity)</text><text x="533.0" y="140.0" text-anchor="middle" class="t-ax">x→x(1+h), h=1% → s_x = (V(x(1+h))−V(x)) / h</text><text x="187" y="156" text-anchor="middle" class="t-val">예: −10,000원/bp → s = −100,000,000</text><text x="533" y="156" text-anchor="middle" class="t-val">예: 주가 100→101, 200→202</text><text x="22" y="219" class="t-ax">V02 기준채 검산: 해석적 DV01 = 42,097.9673원/bp, g_b = −42,097.9673원/bp (단위 검증용)</text>
+</svg>
+<figcaption>금리 절대 변화(1bp) vs 주가 상대 변화(1%) 민감도 변환 흐름</figcaption>
+</figure>
+<div class="example-box"><div class="example-header">단계별 단위 변환 및 V02 기준채 검산 연결</div><div class="example-body"><p>- <strong>예시 A (1bp 손실 → 소수 금리 민감도 → 가중 민감도)</strong>:</p><p>  1. <code>1bp</code>(<code>0.0001</code>) 금리 상승 시 손실이 <code>10,000원</code>이면 가격 변화는 <code>V(r+1bp) − V(r) = −10,000원</code>.</p><p>  2. 규제 민감도는 <code>s_r = −10,000 / 0.0001 = −100,000,000원/소수금리</code>.</p><p>  3. 가상 위험값 <code>RW = 1.5%</code>(<code>0.015</code>)를 곱하면 <code>WS = −100,000,000 × 0.015 = −1,500,000원</code>.</p><p>  <em>(만약 <code>÷ 0.0001</code>을 누락해 <code>−10,000 × 0.015 = −150원</code>으로 계산하면 <strong>10,000배 과소</strong> 오류!)</em></p><p>- <strong>V02 기준채 검산 연결</strong>: 액면 <code>1억</code>, 쿠폰 <code>4%</code>, 만기 <code>5년</code>, 연복리 YTM <code>5%</code> 채권의 평가액은 <code>95,670,523.33원</code>, 해석적 <code>DV01 = 42,097.9673원/bp</code>, 부호 있는 <code>g_b = −42,097.9673원/bp</code>, <code>+1bp</code> 유한 손실 <code>42,086.2635원</code>이다. <em>(※ 이 채권의 YTM 전진차분 민감도는 단위·좌표 검증용이며 실제 GIRR 커브 노드 확정값이 아니다.)</em></p></div></div>
+<h2><span class="sec-num">8.3</span>동일 위험요인 상계 순서와 Bucket 집계</h2>
+<p>동일한 규제 위험요인 키(통화·커브·만기 등)에 속한 반대 방향 포지션은 <strong>위험가중치(<code>RW</code>)를 곱하기 전에 먼저 순합산</strong>한다. 키가 다르면 순합산할 수 없으며 Bucket 내 상관계수 <code>ρ_kl</code>을 통해 이차형식으로 집계한다.</p>
+<div class="eq-block"><div class="eq-content"><math display="block"><mrow><msub><mi mathvariant="normal">WS</mi><mi>k</mi></msub><mo>=</mo><msub><mi mathvariant="normal">RW</mi><mi>k</mi></msub><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>s</mi><mi mathvariant="normal">ik</mi></msub><mo>,</mo><mspace width="1.8em"/><msub><mi>K</mi><mi>b</mi></msub><mo>=</mo><msqrt><mrow><mi mathvariant="normal">max</mi><mrow><mo>(</mo><mrow><mn>0</mn><mo>,</mo><mspace width="0.25em"/><munder><mo>∑</mo><mi>k</mi></munder><msubsup><mi mathvariant="normal">WS</mi><mi>k</mi><mn>2</mn></msubsup><mo>+</mo><munder><mo>∑</mo><mrow><mi>k</mi><mo>≠</mo><mi>l</mi></mrow></munder><msub><mi>ρ</mi><mi mathvariant="normal">kl</mi></msub><msub><mi mathvariant="normal">WS</mi><mi>k</mi></msub><msub><mi mathvariant="normal">WS</mi><mi>l</mi></msub></mrow><mo>)</mo></mrow></mrow></msqrt></mrow></math></div><div class="eq-num">(8.2)</div></div>
+<div class="callout core"><span class="callout-title">상계 순서와 부호가 반대인 포지션의 상관관계 역설</span><p>1. <strong>상계 순서 (<code>5.0</code> vs <code>35.0</code>)</strong>: 동일 위험요인 민감도 <code>+200, −50, −100</code>, 가상 <code>RW = 10%</code>일 때 순민감도 후 가중은 <code>|200 − 50 − 100| × 0.10 = 5.0</code>이지만, 개별 절댓값 후 가중하면 <code>(200 + 50 + 100) × 0.10 = 35.0</code>으로 <strong>7배 과대</strong> 계상된다.</p><p>2. <strong>반대 부호와 상관관계</strong>: <code>WS_1 = +150</code>, <code>WS_2 = −100</code>처럼 헤지된 포트폴리오에서는 <code>WS_1 · WS_2 &lt; 0</code>이므로 상관계수 <code>ρ</code>가 <strong>높을수록</strong> 교차항이 더 크게 음수가 되어 <code>K_b</code>가 작아진다. 이것이 제11장에서 <code>Low</code> 상관 시나리오가 더 큰 위험액을 만들 수 있는 수학적 이유다.</p></div>
+<figure>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 220" width="720" height="220" role="img" aria-label="상계 순서 오류 비교">
+  <title>상계 순서 오류 비교</title>
+  <desc>상계 순서 오류 비교</desc>
+  <defs>
+    <pattern id="hatchTeal" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#0E6B6E" stroke-width="1.4" stroke-opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchAmber" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B56A1C" stroke-width="1.4" stroke-opacity="0.5"/>
+    </pattern>
+    <pattern id="hatchRed" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#A62626" stroke-width="1.5" stroke-opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchNavy" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#162A45" stroke-width="1.3" stroke-opacity="0.35"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#162A45"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0E6B6E"/>
+    </marker>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13.5px; font-weight:700; fill:#162A45; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.8px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.3px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:9.1px; font-weight:700; fill:#162A45; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.8px; font-weight:600; fill:#162A45; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.6px; font-weight:700; fill:#FFFFFF !important; }
+      .halo { paint-order:stroke fill; stroke:#FFFFFF; stroke-width:3px; stroke-linejoin:round; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="720" height="220" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="22" y="26" class="t-title">그림 8.2 · 동일 위험요인 상계 순서 오류 비교 (RW = 10%)</text><text x="22" y="42" class="t-sub">민감도 (+200, −50, −100): 순합산 후 가중(5.0) vs 총합 가중(35.0 — 7배 과대)</text><line x1="20" y1="50" x2="700" y2="50" stroke="#DCE4EC" stroke-width="1"/><text x="200" y="102" text-anchor="end" class="t-lbl">올바름: |200−50−100| × 10%</text><rect x="210" y="84" width="55.0" height="28" rx="3" fill="#0E6B6E"/><text x="273.0" y="102" class="t-val">5.0</text><text x="200" y="156" text-anchor="end" class="t-lbl">오류: (200+50+100) × 10%</text><rect x="210" y="138" width="385.0" height="28" rx="3" fill="#A62626"/><rect x="210" y="138" width="385.0" height="28" rx="3" fill="url(#hatchRed)"/><text x="603.0" y="156" class="t-val">35.0</text><text x="22" y="209" class="t-ax">통화·커브·만기 규제 키가 동일할 때만 순민감도 상계 허용</text>
+</svg>
+<figcaption>동일 위험요인 상계 순서 오류(35 vs 5) 비교</figcaption>
+</figure>
+<ul><li><strong>2요인 Bucket <code>K_b</code> 단계별 검산 (<code>WS_1 = 150, WS_2 = −100, ρ = 0.6</code>)</strong>:</li></ul>
+<ol><li>제곱항 합: <code>150² + (−100)² = 22,500 + 10,000 = 32,500</code></li><li>교차항(삼각합 × 2): <code>2 × 0.6 × 150 × (−100) = −18,000</code></li><li>근호 내부: <code>Q = 32,500 − 18,000 = 14,500</code></li><li>Bucket 위험액: <code>K_b = √14,500 = 120.415946</code></li></ol>
+<figure>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 265" width="720" height="265" role="img" aria-label="Bucket K_b 곡선">
+  <title>Bucket K_b 곡선</title>
+  <desc>Bucket K_b 곡선</desc>
+  <defs>
+    <pattern id="hatchTeal" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#0E6B6E" stroke-width="1.4" stroke-opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchAmber" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B56A1C" stroke-width="1.4" stroke-opacity="0.5"/>
+    </pattern>
+    <pattern id="hatchRed" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#A62626" stroke-width="1.5" stroke-opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchNavy" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#162A45" stroke-width="1.3" stroke-opacity="0.35"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#162A45"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0E6B6E"/>
+    </marker>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13.5px; font-weight:700; fill:#162A45; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.8px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.3px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:9.1px; font-weight:700; fill:#162A45; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.8px; font-weight:600; fill:#162A45; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.6px; font-weight:700; fill:#FFFFFF !important; }
+      .halo { paint-order:stroke fill; stroke:#FFFFFF; stroke-width:3px; stroke-linejoin:round; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="720" height="265" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="22" y="26" class="t-title">그림 8.3 · 가중 민감도 WS = (150, −100)의 상관계수 ρ별 Bucket K_b</text><text x="22" y="42" class="t-sub">반대 부호 포트폴리오에서는 상관관계가 높을수록 헤지 효과가 커져 K_b 감소</text><line x1="20" y1="50" x2="700" y2="50" stroke="#DCE4EC" stroke-width="1"/><line x1="64" y1="214.0" x2="674" y2="214.0" stroke="#DCE4EC" stroke-width="0.9"/><text x="56" y="217.0" text-anchor="end" class="t-val">0</text><line x1="64" y1="186.30769230769232" x2="674" y2="186.30769230769232" stroke="#DCE4EC" stroke-width="0.9"/><text x="56" y="189.30769230769232" text-anchor="end" class="t-val">50</text><line x1="64" y1="158.6153846153846" x2="674" y2="158.6153846153846" stroke="#DCE4EC" stroke-width="0.9"/><text x="56" y="161.6153846153846" text-anchor="end" class="t-val">100</text><line x1="64" y1="130.92307692307693" x2="674" y2="130.92307692307693" stroke="#DCE4EC" stroke-width="0.9"/><text x="56" y="133.92307692307693" text-anchor="end" class="t-val">150</text><line x1="64" y1="103.23076923076923" x2="674" y2="103.23076923076923" stroke="#DCE4EC" stroke-width="0.9"/><text x="56" y="106.23076923076923" text-anchor="end" class="t-val">200</text><line x1="64" y1="75.53846153846155" x2="674" y2="75.53846153846155" stroke="#DCE4EC" stroke-width="0.9"/><text x="56" y="78.53846153846155" text-anchor="end" class="t-val">250</text><text x="64.0" y="229" text-anchor="middle" class="t-val">0.00</text><text x="186.0" y="229" text-anchor="middle" class="t-val">0.20</text><text x="338.5" y="229" text-anchor="middle" class="t-val">0.45</text><text x="430.0" y="229" text-anchor="middle" class="t-val">0.60</text><text x="521.5" y="229" text-anchor="middle" class="t-val">0.75</text><text x="674.0" y="229" text-anchor="middle" class="t-val">1.00</text><polyline points="64.00,114.15 70.10,114.62 76.20,115.08 82.30,115.55 88.40,116.01 94.50,116.49 100.60,116.96 106.70,117.43 112.80,117.91 118.90,118.39 125.00,118.87 131.10,119.36 137.20,119.85 143.30,120.34 149.40,120.83 155.50,121.32 161.60,121.82 167.70,122.32 173.80,122.83 179.90,123.33 186.00,123.84 192.10,124.35 198.20,124.87 204.30,125.38 210.40,125.91 216.50,126.43 222.60,126.96 228.70,127.49 234.80,128.02 240.90,128.56 247.00,129.10 253.10,129.64 259.20,130.19 265.30,130.74 271.40,131.29 277.50,131.85 283.60,132.41 289.70,132.98 295.80,133.55 301.90,134.12 308.00,134.70 314.10,135.28 320.20,135.87 326.30,136.46 332.40,137.06 338.50,137.66 344.60,138.26 350.70,138.87 356.80,139.49 362.90,140.11 369.00,140.73 375.10,141.36 381.20,142.00 387.30,142.64 393.40,143.29 399.50,143.94 405.60,144.60 411.70,145.27 417.80,145.94 423.90,146.62 430.00,147.31 436.10,148.00 442.20,148.70 448.30,149.41 454.40,150.13 460.50,150.85 466.60,151.58 472.70,152.33 478.80,153.08 484.90,153.84 491.00,154.61 497.10,155.39 503.20,156.18 509.30,156.98 515.40,157.79 521.50,158.62 527.60,159.45 533.70,160.30 539.80,161.17 545.90,162.04 552.00,162.94 558.10,163.85 564.20,164.77 570.30,165.72 576.40,166.68 582.50,167.66 588.60,168.67 594.70,169.69 600.80,170.74 606.90,171.82 613.00,172.93 619.10,174.06 625.20,175.23 631.30,176.44 637.40,177.68 643.50,178.97 649.60,180.31 655.70,181.71 661.80,183.16 667.90,184.69 674.00,186.31" fill="none" stroke="#162A45" stroke-width="2.4"/><circle cx="338.5" cy="137.65757614226953" r="4.5" fill="#B56A1C" stroke="#FFFFFF" stroke-width="1.5"/><text x="338.5" y="127.65757614226953" text-anchor="middle" class="t-val halo">Low 137.84</text><circle cx="430.0" cy="147.3080915636119" r="4.5" fill="#0E6B6E" stroke="#FFFFFF" stroke-width="1.5"/><text x="430.0" y="137.3080915636119" text-anchor="middle" class="t-val halo">Med 120.42</text><circle cx="521.5" cy="158.6153846153846" r="4.5" fill="#475569" stroke="#FFFFFF" stroke-width="1.5"/><text x="521.5" y="148.6153846153846" text-anchor="middle" class="t-val halo">High 100.00</text><text x="22" y="254" class="t-ax">주의: 이중합(k≠l) 사용 시 2를 또 곱하지 말 것 (교차항 중복 시 Q=−3,500 오류 발생)</text>
+</svg>
+<figcaption>가중 민감도 (150, -100)의 상관계수 ρ 변화에 따른 Bucket K_b 곡선</figcaption>
+</figure>
+<div class="callout pro"><span class="callout-title">실무 전산 구현 3대 체크포인트</span><p>1. <strong>이중합 <code>2</code>배 중복 차단</strong>: <code>∑_{k ≠ l}</code> 전체 이중합은 <code>(k, l)</code>과 <code>(l, k)</code>를 이미 두 번 더하므로 별도로 <code>2</code>를 곱하면 교차항이 2배로 왜곡된다. 상삼각합(<code>k &lt; l</code>)에만 <code>2</code>를 곱한다.</p><p>2. <strong>단위 계약(<code>unit_contract</code>) 검증</strong>: <code>s_r</code>과 <code>s_x</code>를 같은 테이블에 적재할 때 <code>shock_coord_type ∈ {ABS_1BP, REL_1PCT}</code> 메타 컬럼을 강제한다.</p><p>3. <strong>비유한·음수 근호 방어</strong>: <code>Q &lt; 0</code>은 <code>max(0, Q)</code>로 방어하되 수치 오차 범위 밖의 큰 음수가 나오면 상관행렬 비-PSD 또는 이중합 버그를 즉시 경보한다.</p></div>
+<h2><span class="sec-num">8.4</span>핵심 요약</h2>
+<div class="summary-box"><h3>제8장 핵심 정리</h3><ul><li>1. <strong>좌표 구분</strong>: 금리 절대 <code>1bp</code>(<code>÷0.0001</code>)와 주가/FX 상대 <code>1%</code>(<code>÷0.01</code>)를 같은 bump 함수에 섞지 않는다.</li><li>2. <strong>V02 부호 일치</strong>: <code>s_r = −DV01_loss / 10⁻⁴ = g_y = 10⁴ × g_b</code> 관계를 유지한다.</li><li>3. <strong>상계 순서</strong>: 규제 키가 완전히 같을 때만 위험값 적용 전 순합산하며, 교차항 <code>2</code>배 중복 계산을 차단한다.</li></ul></div>
+<h2><span class="sec-num">8.5</span>연습문제 및 해설</h2>
+<h3>Q1. [계산] <code>1bp</code> 금리 상승 시 <code>10,000원</code> 손실이 나는 포지션의 <code>s_r</code>과 <code>RW = 1.5%</code> 적용 <code>WS</code>는?</h3>
+<ul><li><strong>해설</strong>: <code>s_r = −10,000 / 0.0001 = −100,000,000원/소수금리</code>, <code>WS = −100,000,000 × 0.015 = −1,500,000원</code>.</li></ul>
+<h3>Q2. [상계 오류] 동일 요인 민감도 <code>+200, −50, −100</code>에 <code>RW = 10%</code>를 적용할 때 <code>35</code>와 <code>5</code> 중 무엇이 맞으며, 키가 다른 통화라면?</h3>
+<ul><li><strong>해설</strong>: 동일 규제 키라면 순민감도 <code>50 × 0.10 = 5</code>가 맞다. 그러나 <strong>서로 다른 통화/커브/만기 키</strong>라면 순민감도로 합산할 수 없고 Bucket·상관계수 집계를 거쳐야 한다.</li></ul>
+<h3>Q3. [교차항 점검] <code>WS = (150, −100)</code>, <code>ρ = 0.6</code>일 때 <code>Q</code>를 구하는 과정에서 전체 이중합(<code>k≠l</code>)을 쓰면서 또 <code>2</code>를 곱하면 어떤 값이 나오는가?</h3>
+<ul><li><strong>해설</strong>: 교차항이 <code>−18,000</code> 대신 <code>−36,000</code>이 되어 <code>Q = −3,500</code>이 되고 <code>max(0, Q)</code> 때문에 위험액이 <code>0</code>으로 증발한다. 상삼각합에만 <code>2</code>를 곱한다.</li></ul>
+<h3>Q4. [상관 민감도] <code>WS = (150, −100)</code>에서 상관계수 <code>ρ</code>가 <code>0.6 → 0.45</code>로 낮아지면 <code>K_b</code>는 커지는가 작아지는가?</h3>
+<ul><li><strong>해설</strong>: <code>Q = 32,500 + 2 × 0.45 × 150 × (−100) = 32,500 − 13,500 = 19,000</code>, <code>K_b = √19,000 = 137.840488</code>로 기존 <code>120.415946</code>보다 <strong>커진다</strong>(헤지 상관 약화).</li></ul>
+<h3>Q5. [좌표 오류] 주가가 <code>200원</code>인 주식의 상대 <code>1%</code> 충격을 <code>200 → 201원</code>으로 잘못 입력했다. <code>s_x</code>는 몇 배 왜곡되는가?</h3>
+<ul><li><strong>해설</strong>: <code>200원</code>의 <code>1%</code> 상대 충격은 <code>+2원</code>(<code>200 → 202원</code>)이다. <code>+1원</code>만 충격하고 <code>÷ 0.01</code>하면 실제 민감도의 <strong>절반(0.5배)</strong>으로 과소 산정된다.</li></ul>
+</body>
+</html>

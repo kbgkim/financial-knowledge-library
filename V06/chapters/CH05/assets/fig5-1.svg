@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" width="760" height="290" role="img" aria-label="사업단위별 RAROC 및 EP 비교">
+  <title>사업단위별 RAROC 및 EP 비교</title>
+  <desc>사업단위별 RAROC 및 EP 비교</desc>
+  <defs>
+    <pattern id="hatchTeal" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#0F766E" stroke-width="1.4" stroke-opacity="0.42"/>
+    </pattern>
+    <pattern id="hatchAmber" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B45309" stroke-width="1.4" stroke-opacity="0.48"/>
+    </pattern>
+    <pattern id="hatchRed" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B91C1C" stroke-width="1.5" stroke-opacity="0.42"/>
+    </pattern>
+    <pattern id="hatchNavy" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#13294B" stroke-width="1.3" stroke-opacity="0.34"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#13294B"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+    </marker>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13.2px; font-weight:700; fill:#13294B; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.6px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.1px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:8.9px; font-weight:700; fill:#13294B; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.6px; font-weight:600; fill:#13294B; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.3px; font-weight:700; fill:#FFFFFF !important; }
+      .halo { paint-order:stroke fill; stroke:#FFFFFF; stroke-width:3px; stroke-linejoin:round; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="760" height="290" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="22" y="25" class="t-title">그림 5.1 · 사업단위별 세후 조정이익 · Euler 배분자본 · RAROC 비교</text><text x="22" y="41" class="t-sub">세율 25% · 목표 수익률(h) 12.00% · 전사 RAROC=13.74% (단위 비율 단순평균 13.94% 아님!)</text><line x1="20" y1="49" x2="740" y2="49" stroke="#DCE4EC" stroke-width="1"/><line x1="62" y1="226.0" x2="698" y2="226.0" stroke="#DCE4EC" stroke-width="0.8"/><text x="54" y="229.0" text-anchor="end" class="t-ax">0%</text><line x1="62" y1="187.0" x2="698" y2="187.0" stroke="#DCE4EC" stroke-width="0.8"/><text x="54" y="190.0" text-anchor="end" class="t-ax">5%</text><line x1="62" y1="148.0" x2="698" y2="148.0" stroke="#DCE4EC" stroke-width="0.8"/><text x="54" y="151.0" text-anchor="end" class="t-ax">10%</text><line x1="62" y1="109.0" x2="698" y2="109.0" stroke="#DCE4EC" stroke-width="0.8"/><text x="54" y="112.0" text-anchor="end" class="t-ax">15%</text><line x1="62" y1="70.0" x2="698" y2="70.0" stroke="#DCE4EC" stroke-width="0.8"/><text x="54" y="73.0" text-anchor="end" class="t-ax">20%</text><line x1="62" y1="132.4" x2="698" y2="132.4" stroke="#B91C1C" stroke-dasharray="5,3" stroke-width="1.3"/><text x="694" y="128.4" text-anchor="end" class="t-ax" fill="#B91C1C">목표 자본비용 h=12.00%</text><line x1="62" y1="118.8" x2="698" y2="118.8" stroke="#13294B" stroke-dasharray="2,2" stroke-width="1.1"/><rect x="97.5" y="94.9" width="88" height="131.1" fill="#0F766E" rx="3" stroke="#13294B" stroke-width="0.8"/><text x="141.5" y="88.9" text-anchor="middle" class="t-val">16.81%</text><text x="141.5" y="241" text-anchor="middle" class="t-lbl">시장</text><text x="141.5" y="255" text-anchor="middle" class="t-ax">EP=+0.966억</text><rect x="256.5" y="131.5" width="88" height="94.5" fill="#3730A3" rx="3" stroke="#13294B" stroke-width="0.8"/><text x="300.5" y="125.5" text-anchor="middle" class="t-val">12.11%</text><text x="300.5" y="241" text-anchor="middle" class="t-lbl">신용</text><text x="300.5" y="255" text-anchor="middle" class="t-ax">EP=+0.037억</text><rect x="415.5" y="125.3" width="88" height="100.7" fill="#B45309" rx="3" stroke="#13294B" stroke-width="0.8"/><text x="459.5" y="119.3" text-anchor="middle" class="t-val">12.91%</text><text x="459.5" y="241" text-anchor="middle" class="t-lbl">운영</text><text x="459.5" y="255" text-anchor="middle" class="t-ax">EP=+0.090억</text><rect x="574.5" y="118.8" width="88" height="107.2" fill="#13294B" rx="3" stroke="#13294B" stroke-width="0.8"/><text x="618.5" y="112.8" text-anchor="middle" class="t-val">13.74%</text><text x="618.5" y="241" text-anchor="middle" class="t-lbl">전사(가중)</text><text x="618.5" y="255" text-anchor="middle" class="t-ax">EP=+1.093억</text><text x="22" y="280" class="t-ax">출처: v06_data.py (교육 참고자료 M05 §3) · 신용은 이익(3.975억) 최대이나 자본(32.82억) 부담으로 RAROC(12.11%)는 가장 낮음</text>
+</svg>

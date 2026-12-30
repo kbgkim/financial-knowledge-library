@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 275" width="680" height="275" role="img" aria-label="그림 2.2 EWMA 가중치 감쇠 곡선">
+  <title>그림 2.2 EWMA 가중치 감쇠 곡선</title>
+  <desc>그림 2.2 EWMA 가중치 감쇠 곡선</desc>
+  <defs>
+    <pattern id="hatchTeal" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#0E6B6E" stroke-width="1.4" stroke-opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchAmber" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B56A1C" stroke-width="1.4" stroke-opacity="0.5"/>
+    </pattern>
+    <pattern id="hatchRed" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#A62626" stroke-width="1.5" stroke-opacity="0.45"/>
+    </pattern>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13.5px; font-weight:700; fill:#162A45; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:10px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:9.3px; font-weight:700; fill:#162A45; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:10px; font-weight:600; fill:#162A45; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.8px; font-weight:700; fill:#FFFFFF !important; }
+      .halo { paint-order:stroke fill; stroke:#FFFFFF; stroke-width:3px; stroke-linejoin:round; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="680" height="275" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="60" y="22" class="t-title">그림 2.2 · EWMA 감쇠 계수(λ)별 과거 관측 가중치 감쇠</text>
+<text x="60" y="37" class="t-sub">w_k = (1−λ)λᵏ · λ=0.94 반감기 11.20일, λ=0.97 반감기 22.76일, λ=0.90 반감기 6.58일</text>
+<line x1="60" y1="229.0" x2="540" y2="229.0" stroke="#DCE4EC"/>
+<text x="52" y="232.0" text-anchor="end" class="t-ax">0%</text>
+<line x1="60" y1="196.1" x2="540" y2="196.1" stroke="#DCE4EC"/>
+<text x="52" y="199.1" text-anchor="end" class="t-ax">2%</text>
+<line x1="60" y1="163.2" x2="540" y2="163.2" stroke="#DCE4EC"/>
+<text x="52" y="166.2" text-anchor="end" class="t-ax">4%</text>
+<line x1="60" y1="130.3" x2="540" y2="130.3" stroke="#DCE4EC"/>
+<text x="52" y="133.3" text-anchor="end" class="t-ax">6%</text>
+<line x1="60" y1="97.4" x2="540" y2="97.4" stroke="#DCE4EC"/>
+<text x="52" y="100.4" text-anchor="end" class="t-ax">8%</text>
+<line x1="60" y1="64.5" x2="540" y2="64.5" stroke="#DCE4EC"/>
+<text x="52" y="67.5" text-anchor="end" class="t-ax">10%</text>
+<text x="60.0" y="245" text-anchor="middle" class="t-ax">0일</text>
+<text x="140.0" y="245" text-anchor="middle" class="t-ax">10일</text>
+<text x="220.0" y="245" text-anchor="middle" class="t-ax">20일</text>
+<text x="300.0" y="245" text-anchor="middle" class="t-ax">30일</text>
+<text x="380.0" y="245" text-anchor="middle" class="t-ax">40일</text>
+<text x="460.0" y="245" text-anchor="middle" class="t-ax">50일</text>
+<text x="540.0" y="245" text-anchor="middle" class="t-ax">60일</text>
+<polyline points="60.0,64.5 68.0,80.9 76.0,95.7 84.0,109.0 92.0,121.0 100.0,131.8 108.0,141.6 116.0,150.3 124.0,158.2 132.0,165.3 140.0,171.6 148.0,177.4 156.0,182.5 164.0,187.2 172.0,191.4 180.0,195.1 188.0,198.5 196.0,201.6 204.0,204.3 212.0,206.8 220.0,209.0 228.0,211.0 236.0,212.8 244.0,214.4 252.0,215.9 260.0,217.2 268.0,218.4 276.0,219.4 284.0,220.4 292.0,221.2 300.0,222.0 308.0,222.7 316.0,223.4 324.0,223.9 332.0,224.4 340.0,224.9 348.0,225.3 356.0,225.7 364.0,226.0 372.0,226.3 380.0,226.6 388.0,226.8 396.0,227.0 404.0,227.2 412.0,227.4 420.0,227.6 428.0,227.7 436.0,227.8 444.0,228.0 452.0,228.1 460.0,228.2 468.0,228.2 476.0,228.3 484.0,228.4 492.0,228.4 500.0,228.5 508.0,228.5 516.0,228.6 524.0,228.6 532.0,228.7 540.0,228.7" fill="none" stroke="#A62626" stroke-width="2.4" stroke-dasharray="6,4"/>
+<polyline points="60.0,130.3 68.0,136.2 76.0,141.8 84.0,147.0 92.0,151.9 100.0,156.5 108.0,160.9 116.0,165.0 124.0,168.8 132.0,172.4 140.0,175.8 148.0,179.0 156.0,182.0 164.0,184.8 172.0,187.5 180.0,190.0 188.0,192.3 196.0,194.5 204.0,196.6 212.0,198.5 220.0,200.4 228.0,202.1 236.0,203.7 244.0,205.2 252.0,206.6 260.0,208.0 268.0,209.2 276.0,210.4 284.0,211.5 292.0,212.6 300.0,213.6 308.0,214.5 316.0,215.4 324.0,216.2 332.0,217.0 340.0,217.7 348.0,218.4 356.0,219.0 364.0,219.6 372.0,220.2 380.0,220.7 388.0,221.2 396.0,221.7 404.0,222.1 412.0,222.5 420.0,222.9 428.0,223.3 436.0,223.6 444.0,223.9 452.0,224.2 460.0,224.5 468.0,224.8 476.0,225.0 484.0,225.3 492.0,225.5 500.0,225.7 508.0,225.9 516.0,226.1 524.0,226.3 532.0,226.4 540.0,226.6" fill="none" stroke="#0E6B6E" stroke-width="2.4" />
+<polyline points="60.0,179.6 68.0,181.1 76.0,182.6 84.0,183.9 92.0,185.3 100.0,186.6 108.0,187.9 116.0,189.1 124.0,190.3 132.0,191.5 140.0,192.6 148.0,193.7 156.0,194.7 164.0,195.8 172.0,196.8 180.0,197.7 188.0,198.7 196.0,199.6 204.0,200.5 212.0,201.3 220.0,202.2 228.0,203.0 236.0,203.7 244.0,204.5 252.0,205.2 260.0,205.9 268.0,206.6 276.0,207.3 284.0,208.0 292.0,208.6 300.0,209.2 308.0,209.8 316.0,210.4 324.0,210.9 332.0,211.5 340.0,212.0 348.0,212.5 356.0,213.0 364.0,213.5 372.0,214.0 380.0,214.4 388.0,214.8 396.0,215.3 404.0,215.7 412.0,216.1 420.0,216.5 428.0,216.8 436.0,217.2 444.0,217.6 452.0,217.9 460.0,218.2 468.0,218.6 476.0,218.9 484.0,219.2 492.0,219.5 500.0,219.8 508.0,220.0 516.0,220.3 524.0,220.6 532.0,220.8 540.0,221.1" fill="none" stroke="#162A45" stroke-width="2.4" stroke-dasharray="2,2"/>
+<circle cx="149.6" cy="179.6" r="4.5" fill="#B56A1C" stroke="#fff" stroke-width="1.5"/>
+<text x="155.6" y="170.6" class="t-val halo" fill="#B56A1C">반감기 11.2일</text>
+<line x1="60" y1="48" x2="60" y2="229" stroke="#162A45" stroke-width="1.2"/>
+<line x1="60" y1="229" x2="540" y2="229" stroke="#162A45" stroke-width="1.2"/>
+<rect x="550" y="60" width="122" height="78" rx="5" fill="#FAFBFD" stroke="#CBD5E1"/>
+<line x1="558" y1="78" x2="578" y2="78" stroke="#A62626" stroke-width="2.2" stroke-dasharray="6,4"/>
+<text x="583" y="81" class="t-ax">λ=0.90 (6.6일)</text>
+<line x1="558" y1="100" x2="578" y2="100" stroke="#0E6B6E" stroke-width="2.2" />
+<text x="583" y="103" class="t-ax">λ=0.94 (11.2일)</text>
+<line x1="558" y1="122" x2="578" y2="122" stroke="#162A45" stroke-width="2.2" stroke-dasharray="2,2"/>
+<text x="583" y="125" class="t-ax">λ=0.97 (22.8일)</text>
+<text x="300.0" y="263" text-anchor="middle" class="t-lbl">과거 시차 k (거래일)</text>
+</svg>

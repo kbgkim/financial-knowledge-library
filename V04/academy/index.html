@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none';">
+<title>Financial Knowledge Academy · C04 포트폴리오 리스크 관리 (V04 v0.2.3)</title>
+<style>
+  :root { --navy:#162A45; --teal:#0E6B6E; --amber:#B56A1C; --bg:#F6F8FB; --card:#FFFFFF; --line:#CBD5E1; --text:#1E293B; --muted:#475569; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; background:var(--bg); color:var(--text); line-height:1.6; max-width:100%; overflow-x:hidden; }
+  header { background:linear-gradient(135deg,#162A45 0%,#0E6B6E 100%); color:#fff; padding:26px 20px 22px; }
+  .wrap { max-width:1080px; margin:0 auto; }
+  .badges { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
+  .badge { font-size:11px; font-weight:700; padding:3px 10px; border-radius:999px; background:rgba(255,255,255,0.16); border:1px solid rgba(255,255,255,0.28); }
+  main { padding:22px 20px 44px; }
+  .note { background:#FFFBEB; border-left:4px solid var(--amber); padding:10px 14px; border-radius:6px; font-size:12.5px; margin-bottom:16px; color:#78350F; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:14px; }
+  .lesson { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; display:flex; flex-direction:column; justify-content:space-between; gap:10px; }
+  .l-top { display:flex; justify-content:space-between; align-items:center; }
+  .l-id { font-size:11px; font-weight:800; color:var(--teal); background:#E6F4F4; padding:2px 8px; border-radius:999px; }
+  .l-ver { font-size:11px; color:var(--muted); font-weight:700; }
+  .l-actions { display:flex; gap:7px; flex-wrap:wrap; }
+  a.btn { text-decoration:none; font-size:12px; font-weight:700; padding:7px 11px; border-radius:7px; border:1px solid var(--line); color:var(--navy); background:#fff; }
+  a.btn.primary { background:var(--navy); color:#fff; border-color:var(--navy); }
+  a.btn.teal { background:var(--teal); color:#fff; border-color:var(--teal); }
+  footer { text-align:center; font-size:11.5px; color:var(--muted); padding:16px; border-top:1px solid var(--line); background:#fff; }
+  @media (max-width:600px) { .grid { grid-template-columns:1fr; } h1 { font-size:20px; } }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="badges">
+    <span class="badge">Financial Knowledge Academy · Course C04 후보</span>
+    <span class="badge">V04 v0.2.3 · 교재 편집 기준</span>
+    <span class="badge">오프라인 file:// 독립 실행 · 11개 고유 Financial Lab</span>
+  </div>
+  <h1>C04 · 포트폴리오 리스크 관리</h1>
+  <p style="font-size:13.5px;color:#E2F1F1;margin-top:6px;">공분산·PSD·위험요인 매핑에서 VaR, 모수적/HS/FHS/MC, Expected Shortfall, Euler 배분, 백테스팅(Kupiec/Christoffersen) 및 통합 포트폴리오 사례까지 전 11개 Lesson 포털입니다.</p>
+</div></header>
+<main class="wrap">
+  <div class="note"><strong>안내</strong>: 본 과정은 CH08 수치 일관성 보완본(v0.2.3, 내부 검토용)이며 실습 수치는 교육용 합성 데이터입니다. 객관적 학습 효과·사용자 평가·WCAG 감사·외부 출판은 미실시/미승인 상태입니다.</div>
+  <div class="grid" id="lessonGrid"></div>
+</main>
+<footer>Financial Knowledge Library · V04 포트폴리오 리스크 관리 Academy 통합 포털 v0.2.3 (내부 검토용)</footer>
+<script>
+const LESSONS = [
+  { id:'C04-L01', ch:'CH01', ver:'v0.2.1', title:'포트폴리오 위험관리의 기초', desc:'분산투자 이차형식·상관(ρ)·최소분산 해·쿠폰(+CF) 손익 부호 분해기', href:'../chapters/CH01/learning.html' },
+  { id:'C04-L02', ch:'CH02', ver:'v0.2.1', title:'분산·공분산·상관관계', desc:'PSD/비-PSD 판정·Cholesky 실패·EWMA 반감기·Shrinkage 조건수 실험실', href:'../chapters/CH02/learning.html' },
+  { id:'C04-L03', ch:'CH03', ver:'v0.2.1', title:'위험요인과 위험 매핑', desc:'DV01↔Gradient·Chain Rule(Delta Hessian)·Vega 스케일·PCA 누락 위험 분해기', href:'../chapters/CH03/learning.html' },
+  { id:'C04-L04', ch:'CH04', ver:'v0.2.1', title:'Value at Risk의 이론과 구조', desc:'이산 비부분가법성 반례(0+0<100)·분위수 순위·AR(1) 보유기간 스케일링 실험실', href:'../chapters/CH04/learning.html' },
+  { id:'C04-L05', ch:'CH05', ver:'v0.2.1', title:'모수적 VaR', desc:'Delta-Normal·Delta-Gamma 모멘트(−½tr(HΣ))·Student-t 자유도(ν>2) 실험실', href:'../chapters/CH05/learning.html' },
+  { id:'C04-L06', ch:'CH06', ver:'v0.2.1', title:'Historical Simulation', desc:'합성 250일 동일가중 HS·지수가중 HS(n_eff)·FHS·Window Effect 비교 실험실', href:'../chapters/CH06/learning.html' },
+  { id:'C04-L07', ch:'CH07', ver:'v0.2.1', title:'Monte Carlo Simulation', desc:'재현형 Seed(Mulberry32)·Linear/Δ-Γ/Full BSM·Antithetic 시뮬레이터', href:'../chapters/CH07/learning.html' },
+  { id:'C04-L08', ch:'CH08', ver:'v0.2.3', title:'Expected Shortfall', desc:'이산 ES 경계 질량(80 vs 100 vs 4) & Rockafellar–Uryasev J(a) 볼록곡선 실험실', href:'../chapters/CH08/learning.html' },
+  { id:'C04-L09', ch:'CH09', ver:'v0.2.1', title:'위험 기여도와 위험 배분', desc:'Euler 합산(ΣCR_i=VaR/ES)·Vol 음의 헤지 기여·s=0 예외 검증기', href:'../chapters/CH09/learning.html' },
+  { id:'C04-L10', ch:'CH10', ver:'v0.2.1', title:'위험 측정 모형의 검증', desc:'Kupiec LR_uc · Christoffersen LR_ind/LR_cc 전이행렬 · 0 ln 0 경계 실험실', href:'../chapters/CH10/learning.html' },
+  { id:'C04-L11', ch:'CH11', ver:'v0.2.1', title:'통합 포트폴리오 위험관리 사례', desc:'채권·주식·옵션 복합 스트레스(Full Reval vs 근사) & 6대 모형 대시보드', href:'../chapters/CH11/learning.html' },
+];
+const grid = document.getElementById('lessonGrid');
+LESSONS.forEach((l, i) => {
+  const prev = i>0 ? LESSONS[i-1].href : null, next = i<LESSONS.length-1 ? LESSONS[i+1].href : null;
+  const el = document.createElement('article'); el.className = 'lesson';
+  el.innerHTML = `<div><div class="l-top"><span class="l-id">${l.id} · ${l.ch}</span><span class="l-ver">${l.ver}</span></div><h2 style="font-size:15.5px;color:#162A45;margin-top:8px;">${l.title}</h2><p style="font-size:12.3px;color:#475569;margin-top:4px;">${l.desc}</p></div><div class="l-actions"><a class="btn primary" href="${l.href}">학습 시작 →</a><a class="btn teal" href="${l.href}#track-lab">Lab 열기</a>${prev?`<a class="btn" href="${prev}">← 이전</a>`:''}${next?`<a class="btn" href="${next}">다음 →</a>`:''}</div>`;
+  grid.appendChild(el);
+});
+</script>
+</body></html>

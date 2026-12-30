@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 315" width="760" height="315">
+
+<style>
+  text { font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #0F172A; }
+  .title { font-size: 13.5px; font-weight: 700; fill: #13294B; }
+  .sub { font-size: 10.2px; fill: #64748B; }
+  .lbl { font-size: 10.5px; font-weight: 600; fill: #13294B; }
+  .sm { font-size: 9.5px; fill: #334E68; }
+  .xs { font-size: 8.6px; fill: #64748B; }
+  .mono { font-family: 'DejaVu Sans Mono', Consolas, monospace; font-size: 9.2px; fill: #13294B; }
+  .inv { fill: #FFFFFF !important; }
+  .halo { paint-order: stroke; stroke: #FFFFFF; stroke-width: 3.5px; stroke-linejoin: round; }
+</style>
+
+<rect x="0" y="0" width="760" height="315" fill="#FFFFFF" rx="4"/>
+
+    <text x="20" y="24" class="title">평가 기준일 변화(시간 경과 · Carry)와 시장 금리 충격(+50bp)의 가격·손익 분해</text>
+    <text x="20" y="40" class="sub">교육 참고자료/교육 참고자료/교육 참고자료 공통 시나리오: 2027-01-15(YTM 5.0%) → 2027-04-15(YTM 5.5%, 30E/360) · 총 경제적 손익 -814,746.84원</text>
+
+    <rect x="20" y="48" width="720" height="214" fill="#F8FAFC" stroke="#CBD5E1" rx="4"/>
+    <line x1="78" y1="232.0" x2="725" y2="232.0" stroke="#E2E8F0"/><text x="71" y="235.5" text-anchor="end" class="xs">94.0M</text><line x1="78" y1="207.0" x2="725" y2="207.0" stroke="#E2E8F0"/><text x="71" y="210.5" text-anchor="end" class="xs">94.5M</text><line x1="78" y1="182.0" x2="725" y2="182.0" stroke="#E2E8F0"/><text x="71" y="185.5" text-anchor="end" class="xs">95.0M</text><line x1="78" y1="157.0" x2="725" y2="157.0" stroke="#E2E8F0"/><text x="71" y="160.5" text-anchor="end" class="xs">95.5M</text><line x1="78" y1="132.0" x2="725" y2="132.0" stroke="#E2E8F0"/><text x="71" y="135.5" text-anchor="end" class="xs">96.0M</text><line x1="78" y1="107.0" x2="725" y2="107.0" stroke="#E2E8F0"/><text x="71" y="110.5" text-anchor="end" class="xs">96.5M</text><line x1="78" y1="82.0" x2="725" y2="82.0" stroke="#E2E8F0"/><text x="71" y="85.5" text-anchor="end" class="xs">97.0M</text>
+    <line x1="78" y1="62" x2="78" y2="232" stroke="#334E68" stroke-width="1.2"/>
+    <line x1="78" y1="232" x2="725" y2="232" stroke="#334E68" stroke-width="1.2"/>
+    <rect x="96" y="148.5" width="78" height="83.5" fill="#13294B" rx="3"/><text x="135.0" y="142.5" text-anchor="middle" class="xs halo" style="fill:#13294B;font-weight:700;">95,670,523.33</text><text x="135.0" y="248" text-anchor="middle" class="xs">기준 (1/15, 5.0%)</text><rect x="204" y="98.5" width="78" height="50.0" fill="#15803D" rx="3"/><text x="243.0" y="92.5" text-anchor="middle" class="xs halo" style="fill:#15803D;font-weight:700;">+1,000,000.00</text><text x="243.0" y="248" text-anchor="middle" class="xs">+경과이자(AI)</text><rect x="312" y="89.8" width="78" height="8.7" fill="#0E7490" rx="3"/><text x="351.0" y="83.8" text-anchor="middle" class="xs halo" style="fill:#0E7490;font-weight:700;">+174,091.09</text><text x="351.0" y="248" text-anchor="middle" class="xs">+Clean 수렴</text><rect x="420" y="89.8" width="78" height="142.2" fill="#334E68" rx="3"/><text x="459.0" y="83.8" text-anchor="middle" class="xs halo" style="fill:#334E68;font-weight:700;">96,844,614.42</text><text x="459.0" y="248" text-anchor="middle" class="xs">시간경과 후 (4/15)</text><rect x="528" y="89.8" width="78" height="99.4" fill="#B91C1C" rx="3"/><text x="567.0" y="83.8" text-anchor="middle" class="xs halo" style="fill:#B91C1C;font-weight:700;">-1,988,837.93</text><text x="567.0" y="248" text-anchor="middle" class="xs">금리 +50bp 충격</text><rect x="636" y="189.2" width="78" height="42.8" fill="#B45309" rx="3"/><text x="675.0" y="183.2" text-anchor="middle" class="xs halo" style="fill:#B45309;font-weight:700;">94,855,776.49</text><text x="675.0" y="248" text-anchor="middle" class="xs">최종 (4/15, 5.5%)</text>
+
+    <rect x="20" y="272" width="720" height="30" fill="#13294B" rx="4"/>
+    <text x="380" y="291" text-anchor="middle" class="sm inv">손익 분해 합계: 시간 경과(Carry +1,174,091.09원 = AI 100만 + Clean +17.4만) + 금리 +50bp(-1,988,837.93원) = 순손익 -814,746.84원 (V02/V06 연계)</text>
+    
+</svg>

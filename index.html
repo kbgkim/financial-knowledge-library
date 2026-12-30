@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:;">
+  <title>금융상품 평가와 리스크 관리 실무 시리즈 · 통합 라이브러리 (V01–V07)</title>
+  <style>
+    :root {
+      --navy: #1B365D;
+      --navy-deep: #102442;
+      --teal: #0F766E;
+      --teal-soft: #F0FDFA;
+      --gold: #B45309;
+      --gold-soft: #FFFBEB;
+      --ink: #0F172A;
+      --slate: #334155;
+      --muted: #64748B;
+      --border: #CBD5E1;
+      --bg: #F1F5F9;
+      --surface: #FFFFFF;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 68px; overflow-x: clip; }
+    body {
+      margin: 0;
+      font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--ink);
+      background: var(--bg);
+      overflow-x: clip;
+    }
+    .skip-link {
+      position: absolute; left: -9999px; top: 8px; z-index: 999;
+      background: var(--navy); color: #fff; padding: 8px 14px; border-radius: 6px;
+      text-decoration: none; font-weight: 700;
+    }
+    .skip-link:focus { left: 12px; }
+
+    /* Header */
+    .site-header {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--navy-deep); color: #fff;
+      border-bottom: 2px solid var(--teal);
+    }
+    .header-inner {
+      max-width: 1320px; margin: 0 auto; padding: 0 20px;
+      height: 58px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; min-width: 0; }
+    .brand-mark {
+      background: var(--teal); color: #fff; font-size: 11px; font-weight: 800;
+      padding: 4px 8px; border-radius: 5px; letter-spacing: 0.04em; white-space: nowrap;
+    }
+    .brand-name { font-size: 14.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .top-nav { display: flex; align-items: center; gap: 6px; }
+    .top-nav a {
+      color: #E2E8F0; text-decoration: none; font-size: 13px; font-weight: 600;
+      padding: 6px 10px; border-radius: 6px; white-space: nowrap;
+    }
+    .top-nav a:hover { background: rgba(255,255,255,0.12); color: #fff; }
+    .nav-toggle {
+      display: none; background: rgba(255,255,255,0.12); color: #fff;
+      border: 1px solid rgba(255,255,255,0.28); border-radius: 6px;
+      padding: 6px 10px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    a:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 2px solid #38BDF8; outline-offset: 2px;
+    }
+
+    /* Container */
+    .container { max-width: 1320px; margin: 0 auto; padding: 0 20px; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 58%, #1E4D6B 100%);
+      color: #fff; padding: 42px 0 38px; border-bottom: 1px solid #0F172A;
+    }
+    .hero-kicker {
+      display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em;
+      color: #99F6E4; background: rgba(15,118,110,0.3); border: 1px solid rgba(153,246,228,0.35);
+      padding: 3px 10px; border-radius: 999px; margin-bottom: 12px;
+    }
+    .hero h1 { margin: 0 0 10px; font-size: 30px; line-height: 1.25; }
+    .hero-sub { margin: 0 0 22px; max-width: 820px; font-size: 15px; color: #CBD5E1; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px;
+    }
+    .kpi-card {
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 8px; padding: 12px 14px;
+    }
+    .kpi-val { font-size: 22px; font-weight: 800; color: #fff; line-height: 1.15; }
+    .kpi-lbl { font-size: 11.5px; color: #CBD5E1; margin-top: 3px; }
+
+    /* Sections */
+    .section { padding: 36px 0 10px; }
+    .sec-head { margin-bottom: 18px; }
+    .sec-kicker { font-size: 11.5px; font-weight: 800; color: var(--teal); letter-spacing: 0.06em; text-transform: uppercase; }
+    .sec-head h2 { margin: 3px 0 6px; font-size: 22px; color: var(--navy); }
+    .sec-head p { margin: 0; color: var(--slate); font-size: 14px; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 14px; border-radius: 7px; font-size: 13px; font-weight: 700;
+      text-decoration: none; cursor: pointer; border: 1px solid transparent; transition: 0.15s;
+    }
+    .btn-primary { background: var(--navy); color: #fff; }
+    .btn-primary:hover { background: #142A4A; }
+    .btn-teal { background: var(--teal); color: #fff; }
+    .btn-teal:hover { background: #0C5F58; }
+    .btn-light { background: #fff; color: var(--navy); }
+    .btn-light:hover { background: #E2E8F0; }
+    .btn-outline-light { background: transparent; color: #fff; border-color: rgba(255,255,255,0.4); }
+    .btn-outline-light:hover { background: rgba(255,255,255,0.12); }
+    .btn-ghost { background: #F8FAFC; color: var(--navy); border-color: var(--border); }
+    .btn-ghost:hover { background: #EFF6FF; border-color: var(--navy); }
+
+    /* Volume Cards */
+    .vol-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 18px;
+    }
+    .vol-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      padding: 20px 22px; display: flex; flex-direction: column;
+      box-shadow: 0 1px 3px rgba(15,23,42,0.05);
+    }
+    .vol-card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .vol-num {
+      font-size: 11.5px; font-weight: 800; color: var(--teal);
+      background: var(--teal-soft); border: 1px solid #99F6E4;
+      padding: 2px 8px; border-radius: 4px;
+    }
+    .vol-ver {
+      font-family: "Consolas", monospace; font-size: 12px; font-weight: 700;
+      color: var(--navy); background: #EFF6FF; padding: 2px 8px; border-radius: 4px;
+    }
+    .vol-title { margin: 0 0 2px; font-size: 18px; color: var(--navy); }
+    .vol-en { margin: 0 0 10px; font-size: 12.5px; color: var(--muted); }
+    .vol-desc { margin: 0 0 10px; font-size: 13.6px; color: var(--slate); flex-grow: 1; }
+    .v-note {
+      display: inline-block; margin-bottom: 10px; font-size: 11.8px; font-weight: 700;
+      color: var(--gold); background: var(--gold-soft); border: 1px solid #FDE68A;
+      padding: 4px 8px; border-radius: 5px;
+    }
+    .vol-meta {
+      margin: 0 0 12px; padding: 10px 12px; background: #F8FAFC;
+      border: 1px solid #E2E8F0; border-radius: 7px; font-size: 12.5px;
+    }
+    .vol-meta > div { display: grid; grid-template-columns: 64px 1fr; gap: 6px; margin-bottom: 4px; }
+    .vol-meta > div:last-child { margin-bottom: 0; }
+    .vol-meta dt { font-weight: 700; color: var(--navy); }
+    .vol-meta dd { margin: 0; color: var(--slate); }
+    .vol-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 14px; }
+    .term-tag {
+      font-size: 11.5px; color: var(--slate); background: #F1F5F9;
+      border: 1px solid #E2E8F0; border-radius: 999px; padding: 2px 8px; cursor: pointer;
+    }
+    .term-tag:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .vol-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* Search & Unified Explorer */
+    .explorer-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 22px 24px; box-shadow: 0 1px 4px rgba(15,23,42,0.06);
+    }
+    .search-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+    .search-input {
+      flex: 1 1 320px; padding: 11px 14px; font-size: 14.5px;
+      border: 1.5px solid var(--border); border-radius: 8px; color: var(--ink);
+    }
+    .search-input:focus { border-color: var(--teal); outline: none; box-shadow: 0 0 0 3px rgba(15,118,110,0.15); }
+    .filter-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 12px;
+    }
+    .vol-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .v-pill {
+      padding: 5px 11px; font-size: 12.5px; font-weight: 700; border-radius: 999px;
+      background: #F1F5F9; color: var(--slate); border: 1px solid var(--border); cursor: pointer;
+    }
+    .v-pill.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .quick-terms { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-bottom: 16px; }
+    .qt-label { font-size: 12px; font-weight: 700; color: var(--muted); margin-right: 4px; }
+    .qt-btn {
+      font-size: 11.8px; background: var(--teal-soft); color: var(--teal);
+      border: 1px solid #99F6E4; border-radius: 999px; padding: 3px 9px; cursor: pointer; font-weight: 600;
+    }
+    .qt-btn:hover { background: var(--teal); color: #fff; }
+
+    .idx-tabs { display: flex; flex-wrap: wrap; gap: 8px; border-bottom: 2px solid #E2E8F0; margin-bottom: 14px; }
+    .idx-tab {
+      background: transparent; border: 0; border-bottom: 3px solid transparent;
+      padding: 9px 14px; font-size: 14px; font-weight: 700; color: var(--muted);
+      cursor: pointer; margin-bottom: -2px;
+    }
+    .idx-tab.active { color: var(--navy); border-bottom-color: var(--teal); }
+    .cnt-badge {
+      display: inline-block; margin-left: 6px; font-size: 11.5px;
+      background: #E2E8F0; color: var(--ink); padding: 1px 7px; border-radius: 999px;
+    }
+    .idx-tab.active .cnt-badge { background: var(--navy); color: #fff; }
+    .result-status { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+
+    /* Tables */
+    .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid #E2E8F0; border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; background: #fff; }
+    thead th {
+      background: var(--navy); color: #fff; text-align: left;
+      padding: 9px 11px; font-weight: 700; white-space: nowrap;
+    }
+    tbody td { padding: 8px 11px; border-top: 1px solid #E2E8F0; vertical-align: middle; }
+    tbody tr:nth-child(even) { background: #F8FAFC; }
+    td.num { text-align: right; font-family: "Consolas", monospace; white-space: nowrap; }
+    .v-chip {
+      display: inline-block; font-family: "Consolas", monospace; font-size: 11.5px; font-weight: 700;
+      padding: 2px 7px; border-radius: 4px; background: #EFF6FF; color: var(--navy);
+    }
+    .tbl-links { display: flex; flex-wrap: wrap; gap: 6px; }
+    .mini-link {
+      display: inline-block; font-size: 12px; font-weight: 700; text-decoration: none;
+      padding: 3px 8px; border-radius: 5px; white-space: nowrap;
+    }
+    .ml-pdf { background: #EFF6FF; color: var(--navy); border: 1px solid #BFDBFE; }
+    .ml-pdf:hover { background: var(--navy); color: #fff; }
+    .ml-acad { background: var(--teal-soft); color: var(--teal); border: 1px solid #99F6E4; }
+    .ml-acad:hover { background: var(--teal); color: #fff; }
+    .ml-lab { background: var(--gold-soft); color: var(--gold); border: 1px solid #FDE68A; }
+    .ml-lab:hover { background: var(--gold); color: #fff; }
+    .empty-msg { padding: 28px; text-align: center; color: var(--muted); font-size: 14px; }
+
+    /* Roadmap & Role Paths */
+    .roadmap-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      padding: 18px; margin-bottom: 20px; overflow: hidden;
+    }
+    .roadmap-card svg { width: 100%; max-width: 100%; height: auto; display: block; margin: 0 auto; }
+    .role-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+    .role-card {
+      background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--teal);
+      border-radius: 9px; padding: 16px 18px;
+    }
+    .role-card h3 { margin: 0 0 6px; font-size: 15.5px; color: var(--navy); }
+    .role-path { font-family: "Consolas", monospace; font-size: 12.5px; font-weight: 700; color: var(--teal); margin-bottom: 8px; }
+    .role-card p { margin: 0 0 10px; font-size: 13px; color: var(--slate); }
+    .role-links { display: flex; flex-wrap: wrap; gap: 5px; }
+
+    /* Governance / Notice */
+    .notice-box {
+      background: var(--gold-soft); border: 1px solid #FDE68A; border-left: 4px solid var(--gold);
+      border-radius: 8px; padding: 16px 20px; margin-top: 16px; font-size: 13.5px; color: var(--ink);
+    }
+    .notice-box h3 { margin: 0 0 6px; font-size: 15px; color: var(--gold); }
+    .notice-box ul { margin: 0; padding-left: 20px; }
+    .notice-box li { margin-bottom: 4px; }
+
+    /* Footer */
+    .site-footer {
+      margin-top: 44px; background: var(--navy-deep); color: #CBD5E1;
+      padding: 24px 0; font-size: 12.5px;
+    }
+    .footer-inner {
+      max-width: 1320px; margin: 0 auto; padding: 0 20px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .vol-grid { grid-template-columns: 1fr; }
+      .nav-toggle { display: inline-flex; }
+      .top-nav {
+        display: none; position: absolute; top: 58px; left: 0; right: 0;
+        background: var(--navy-deep); flex-direction: column; align-items: stretch;
+        padding: 10px 16px; border-bottom: 2px solid var(--teal);
+      }
+      .top-nav.open { display: flex; }
+      .hero h1 { font-size: 23px; }
+      .explorer-box { padding: 16px; }
+    }
+    @media (max-width: 540px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">본문으로 바로가기</a>
+
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark">Financial Knowledge Library</span>
+        <span class="brand-name">금융상품 평가와 리스크 관리 실무 시리즈 (V01–V07)</span>
+      </a>
+      <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="topNav">☰ 메뉴</button>
+      <nav class="top-nav" id="topNav" aria-label="주요 섹션 이동">
+        <a href="#volumes">7개 Volume</a>
+        <a href="#explorer">통합 검색·인덱스</a>
+        <a href="#roadmap">학습 로드맵</a>
+        <a href="#roles">직무별 탐색</a>
+        <a href="#baselines">기준판·제한</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="container">
+      <span class="hero-kicker">Financial Knowledge Library</span>
+      <h1>금융상품 평가와 리스크 관리 실무 시리즈</h1>
+      <p class="hero-sub">
+        시간가치·채권 평가(V01)부터 금리 민감도(V02), 파생상품·Greeks(V03), 포트폴리오 VaR/ES(V04), 국내 NCR·Basel III·FRTB 규제(V05), 자본·위험·손익(V06), 금융 전산 운영 실무(V07)까지
+        <strong>단일 원천 출판 PDF</strong>와 <strong>오프라인 Academy·Financial Lab</strong>을 하나로 연결하는 통합 진입점입니다.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-light" href="#explorer">통합 검색 바로가기</a>
+        <a class="btn btn-teal" href="#volumes">7개 Volume 둘러보기</a>
+        <a class="btn btn-outline-light" href="#roadmap">학습 로드맵 보기</a>
+      </div>
+      <div class="kpi-grid" aria-label="시리즈 제작 성과">
+        <div class="kpi-card"><div class="kpi-val">7 Volumes</div><div class="kpi-lbl">V01–V07 전권 완결</div></div>
+        <div class="kpi-card"><div class="kpi-val">477p</div><div class="kpi-lbl">통합 출판 PDF 총 분량</div></div>
+        <div class="kpi-card"><div class="kpi-val">67</div><div class="kpi-lbl">전문 교재 Chapter</div></div>
+        <div class="kpi-card"><div class="kpi-val">69</div><div class="kpi-lbl">Academy Lesson</div></div>
+        <div class="kpi-card"><div class="kpi-val">110종</div><div class="kpi-lbl">Financial Lab 실습</div></div>
+        <div class="kpi-card"><div class="kpi-val">225종</div><div class="kpi-lbl">금융 SVG 도식</div></div>
+      </div>
+    </div>
+  </section>
+
+  <main id="main-content" class="container" role="main">
+    <!-- 7 Volumes -->
+    <section class="section" id="volumes" aria-labelledby="h-volumes">
+      <div class="sec-head">
+        <div class="sec-kicker">VOLUMES V01 – V07</div>
+        <h2 id="h-volumes">7개 Volume 시리즈 소개</h2>
+        <p>각 권의 최종 기준판 통합 PDF와 Academy 포털을 즉시 열거나, 해당 권의 Chapter·Lesson·Lab 목록으로 바로 필터링할 수 있습니다.</p>
+      </div>
+      <div class="vol-grid">
+      <article class="vol-card" id="vol-V01">
+        <div class="vol-card-top">
+          <span class="vol-num">VOLUME 01</span>
+          <span class="vol-ver">v0.2.1 · 82p</span>
+        </div>
+        <h3 class="vol-title">금융상품 평가의 기초</h3>
+        <p class="vol-en">Foundations of Financial Valuation</p>
+        <p class="vol-desc">시간가치, 할인계수, 채권 현금흐름·Day Count·영업일 조정(BDC), Clean/Dirty 가격, YTM·수익률, 금리 기간구조 부트스트래핑 및 보간까지 평가의 핵심 원리와 전산 정밀도를 다룬다.</p>
+        
+        <dl class="vol-meta">
+          <div><dt>자산 구성</dt><dd><strong>7</strong> Chapters · <strong>9</strong> Lessons · <strong>26</strong> Labs</dd></div>
+          <div><dt>대상 독자</dt><dd>금융 입문자, 채권·자금·리스크 실무자, 금융 IT 개발·운영 담당자</dd></div>
+          <div><dt>선수지식</dt><dd>선수지식 불필요 (기초 사칙연산·지수/로그 수준)</dd></div>
+        </dl>
+        <div class="vol-tags" aria-label="주요 금융 용어"><button type="button" class="term-tag" data-term="시간가치">시간가치</button><button type="button" class="term-tag" data-term="TVM">TVM</button><button type="button" class="term-tag" data-term="할인계수">할인계수</button><button type="button" class="term-tag" data-term="DF">DF</button><button type="button" class="term-tag" data-term="단리">단리</button><button type="button" class="term-tag" data-term="복리">복리</button></div>
+        <div class="vol-actions">
+          <a class="btn btn-primary" href="V01/volume/V01-financial-valuation-foundations.pdf" target="_blank" rel="noopener">통합 PDF (82p)</a>
+          <a class="btn btn-teal" href="V01/academy/index.html">Academy 포털</a>
+          <button type="button" class="btn btn-ghost" data-filter-vol="V01">목차 보기 →</button>
+        </div>
+      </article>
+      <article class="vol-card" id="vol-V02">
+        <div class="vol-card-top">
+          <span class="vol-num">VOLUME 02</span>
+          <span class="vol-ver">v0.3.1 · 48p</span>
+        </div>
+        <h3 class="vol-title">금리 위험과 채권 민감도 분석</h3>
+        <p class="vol-en">Interest Rate Risk &amp; Bond Sensitivity Analysis</p>
+        <p class="vol-desc">Macaulay·Modified Duration, DV01/PV01, Convexity, Key Rate Duration(KRD), 수치 미분(유한차분·복소수 스텝·자동미분)과 금리 시나리오별 헤지·P&amp;L 분해를 체계화한다.</p>
+        <span class="v-note">※ V02 v0.3.2는 별도 Academy Quiz 유지보수 후보판</span>
+        <dl class="vol-meta">
+          <div><dt>자산 구성</dt><dd><strong>8</strong> Chapters · <strong>8</strong> Lessons · <strong>30</strong> Labs</dd></div>
+          <div><dt>대상 독자</dt><dd>채권 트레이더·운용역, ALM·리스크 실무자, 금리 민감도 전산 개발자</dd></div>
+          <div><dt>선수지식</dt><dd>V01 채권 평가, YTM, 금리 기간구조 기초</dd></div>
+        </dl>
+        <div class="vol-tags" aria-label="주요 금융 용어"><button type="button" class="term-tag" data-term="Duration">Duration</button><button type="button" class="term-tag" data-term="Macaulay">Macaulay</button><button type="button" class="term-tag" data-term="Modified Duration">Modified Duration</button><button type="button" class="term-tag" data-term="DV01">DV01</button><button type="button" class="term-tag" data-term="PV01">PV01</button><button type="button" class="term-tag" data-term="Convexity">Convexity</button></div>
+        <div class="vol-actions">
+          <a class="btn btn-primary" href="V02/volume/V02-book.pdf" target="_blank" rel="noopener">통합 PDF (48p)</a>
+          <a class="btn btn-teal" href="V02/academy/index.html">Academy 포털</a>
+          <button type="button" class="btn btn-ghost" data-filter-vol="V02">목차 보기 →</button>
+        </div>
+      </article>
+      <article class="vol-card" id="vol-V03">
+        <div class="vol-card-top">
+          <span class="vol-num">VOLUME 03</span>
+          <span class="vol-ver">v0.2.5 · 71p</span>
+        </div>
+        <h3 class="vol-title">파생상품 평가와 변동성·Greeks</h3>
+        <p class="vol-en">Derivatives Valuation, Volatility &amp; Greeks</p>
+        <p class="vol-desc">선도·선물·IRS 다중커브 평가, 옵션 손익·무차익 복제, CRR 이항 트리, Black-Scholes-Merton(BSM), Put-Call Parity, 내재변동성(IV) 역산, 변동성 표면, 1·2차 Greeks 및 다중 헤지·Shapley 귀속을 다룬다.</p>
+        
+        <dl class="vol-meta">
+          <div><dt>자산 구성</dt><dd><strong>10</strong> Chapters · <strong>10</strong> Lessons · <strong>12</strong> Labs</dd></div>
+          <div><dt>대상 독자</dt><dd>파생상품 프론트·미들오피스, 퀀트, 파생 평가·민감도 IT 담당자</dd></div>
+          <div><dt>선수지식</dt><dd>V01 현재가치·커브, V02 민감도·테일러 근사 기초</dd></div>
+        </dl>
+        <div class="vol-tags" aria-label="주요 금융 용어"><button type="button" class="term-tag" data-term="선도">선도</button><button type="button" class="term-tag" data-term="선물">선물</button><button type="button" class="term-tag" data-term="IRS">IRS</button><button type="button" class="term-tag" data-term="다중커브">다중커브</button><button type="button" class="term-tag" data-term="옵션">옵션</button><button type="button" class="term-tag" data-term="무차익">무차익</button></div>
+        <div class="vol-actions">
+          <a class="btn btn-primary" href="V03/volume/V03-book.pdf" target="_blank" rel="noopener">통합 PDF (71p)</a>
+          <a class="btn btn-teal" href="V03/academy/index.html">Academy 포털</a>
+          <button type="button" class="btn btn-ghost" data-filter-vol="V03">목차 보기 →</button>
+        </div>
+      </article>
+      <article class="vol-card" id="vol-V04">
+        <div class="vol-card-top">
+          <span class="vol-num">VOLUME 04</span>
+          <span class="vol-ver">v0.2.3 · 85p</span>
+        </div>
+        <h3 class="vol-title">포트폴리오 리스크 관리</h3>
+        <p class="vol-en">Portfolio Risk Management</p>
+        <p class="vol-desc">다자산 포트폴리오 손실분포, 상관·공분산 행렬과 Cholesky 분해, Delta-Normal·Historical·Monte Carlo VaR 및 Expected Shortfall(ES), Euler 리스크 배분, 스트레스 테스트와 백테스팅을 실무 중심으로 정리한다.</p>
+        
+        <dl class="vol-meta">
+          <div><dt>자산 구성</dt><dd><strong>11</strong> Chapters · <strong>11</strong> Lessons · <strong>11</strong> Labs</dd></div>
+          <div><dt>대상 독자</dt><dd>시장리스크 담당자, 포트폴리오 매니저, 리스크 엔진 개발·검증 담당자</dd></div>
+          <div><dt>선수지식</dt><dd>V01~V03 평가·DV01·Greeks, 기초 확률·통계·행렬</dd></div>
+        </dl>
+        <div class="vol-tags" aria-label="주요 금융 용어"><button type="button" class="term-tag" data-term="포트폴리오">포트폴리오</button><button type="button" class="term-tag" data-term="공분산">공분산</button><button type="button" class="term-tag" data-term="상관계수">상관계수</button><button type="button" class="term-tag" data-term="Cholesky">Cholesky</button><button type="button" class="term-tag" data-term="VaR">VaR</button><button type="button" class="term-tag" data-term="Expected Shortfall">Expected Shortfall</button></div>
+        <div class="vol-actions">
+          <a class="btn btn-primary" href="V04/volume/V04-book.pdf" target="_blank" rel="noopener">통합 PDF (85p)</a>
+          <a class="btn btn-teal" href="V04/academy/index.html">Academy 포털</a>
+          <button type="button" class="btn btn-ghost" data-filter-vol="V04">목차 보기 →</button>
+        </div>
+      </article>
+      <article class="vol-card" id="vol-V05">
+        <div class="vol-card-top">
+          <span class="vol-num">VOLUME 05</span>
+          <span class="vol-ver">v0.2.5 · 69p</span>
+        </div>
+        <h3 class="vol-title">금융 규제와 위험액 산출</h3>
+        <p class="vol-en">Financial Prudential Regulation &amp; Risk Capital</p>
+        <p class="vol-desc">국내 증권사 NCR(영업용순자본·시장/신용/운영위험액)과 국제 Basel III·FRTB 표준방법(SBM·DRC·RRAO)·내부모형법(IMA·PLA·RFET), 유동성(LCR/NSFR)·레버리지 비율 및 규제 자격 판정 분리를 체계화한다.</p>
+        
+        <dl class="vol-meta">
+          <div><dt>자산 구성</dt><dd><strong>14</strong> Chapters · <strong>14</strong> Lessons · <strong>14</strong> Labs</dd></div>
+          <div><dt>대상 독자</dt><dd>증권·은행 리스크·컴플라이언스 실무자, 규제 보고·엔진 IT 담당자</dd></div>
+          <div><dt>선수지식</dt><dd>V01~V04 평가·민감도·포트폴리오 VaR/ES 기초</dd></div>
+        </dl>
+        <div class="vol-tags" aria-label="주요 금융 용어"><button type="button" class="term-tag" data-term="NCR">NCR</button><button type="button" class="term-tag" data-term="영업용순자본">영업용순자본</button><button type="button" class="term-tag" data-term="필요유지자기자본">필요유지자기자본</button><button type="button" class="term-tag" data-term="Basel III">Basel III</button><button type="button" class="term-tag" data-term="CET1">CET1</button><button type="button" class="term-tag" data-term="RWA">RWA</button></div>
+        <div class="vol-actions">
+          <a class="btn btn-primary" href="V05/volume/V05-book.pdf" target="_blank" rel="noopener">통합 PDF (69p)</a>
+          <a class="btn btn-teal" href="V05/academy/index.html">Academy 포털</a>
+          <button type="button" class="btn btn-ghost" data-filter-vol="V05">목차 보기 →</button>
+        </div>
+      </article>
+      <article class="vol-card" id="vol-V06">
+        <div class="vol-card-top">
+          <span class="vol-num">VOLUME 06</span>
+          <span class="vol-ver">v0.2.1 · 62p</span>
+        </div>
+        <h3 class="vol-title">금융기관의 자본·위험·손익</h3>
+        <p class="vol-en">Capital, Risk &amp; P&amp;L for Financial Institutions</p>
+        <p class="vol-desc">회계자본·규제자본·경제적 자본(EC)·유동성의 엄격한 구분, 자본변동 브리지, P&amp;L Explain(Clean/Dirty/Hypothetical), 자본배분(Euler/Shapley), RAROC·EVA, 내부자금이체가격(FTP)과 통합 대사 체계를 다룬다.</p>
+        
+        <dl class="vol-meta">
+          <div><dt>자산 구성</dt><dd><strong>8</strong> Chapters · <strong>8</strong> Lessons · <strong>8</strong> Labs</dd></div>
+          <div><dt>대상 독자</dt><dd>재무·경영기획·리스크·ALM 실무자, 성과평가·대사 시스템 담당자</dd></div>
+          <div><dt>선수지식</dt><dd>V01~V05 평가·리스크·규제자본 기초</dd></div>
+        </dl>
+        <div class="vol-tags" aria-label="주요 금융 용어"><button type="button" class="term-tag" data-term="자기자본">자기자본</button><button type="button" class="term-tag" data-term="규제자본">규제자본</button><button type="button" class="term-tag" data-term="경제적 자본">경제적 자본</button><button type="button" class="term-tag" data-term="EC">EC</button><button type="button" class="term-tag" data-term="자본변동 브리지">자본변동 브리지</button><button type="button" class="term-tag" data-term="P&amp;L Explain">P&amp;L Explain</button></div>
+        <div class="vol-actions">
+          <a class="btn btn-primary" href="V06/volume/V06-book.pdf" target="_blank" rel="noopener">통합 PDF (62p)</a>
+          <a class="btn btn-teal" href="V06/academy/index.html">Academy 포털</a>
+          <button type="button" class="btn btn-ghost" data-filter-vol="V06">목차 보기 →</button>
+        </div>
+      </article>
+      <article class="vol-card" id="vol-V07">
+        <div class="vol-card-top">
+          <span class="vol-num">VOLUME 07</span>
+          <span class="vol-ver">v0.2.2 · 60p</span>
+        </div>
+        <h3 class="vol-title">금융 전산 및 위험관리 실무</h3>
+        <p class="vol-en">Financial Computing &amp; Risk Management Operations</p>
+        <p class="vol-desc">금융 전산 아키텍처, 원천·시장데이터 스냅샷과 버전 통제, 배치 DAG·재처리·멱등성, 수치 정밀도·예외 상태 머신, Front-to-Back 대사, 감사 추적(Audit Trail)과 장애 대응 운영 실무를 완성한다.</p>
+        
+        <dl class="vol-meta">
+          <div><dt>자산 구성</dt><dd><strong>9</strong> Chapters · <strong>9</strong> Lessons · <strong>9</strong> Labs</dd></div>
+          <div><dt>대상 독자</dt><dd>금융 IT 아키텍트·개발자·배치 운영자, 모델 검증·리스크 운영 담당자</dd></div>
+          <div><dt>선수지식</dt><dd>V01~V06 금융 평가·리스크·규제·자본 구조 이해</dd></div>
+        </dl>
+        <div class="vol-tags" aria-label="주요 금융 용어"><button type="button" class="term-tag" data-term="금융 전산">금융 전산</button><button type="button" class="term-tag" data-term="배치">배치</button><button type="button" class="term-tag" data-term="Batch">Batch</button><button type="button" class="term-tag" data-term="DAG">DAG</button><button type="button" class="term-tag" data-term="멱등성">멱등성</button><button type="button" class="term-tag" data-term="재처리">재처리</button></div>
+        <div class="vol-actions">
+          <a class="btn btn-primary" href="V07/volume/V07-book.pdf" target="_blank" rel="noopener">통합 PDF (60p)</a>
+          <a class="btn btn-teal" href="V07/academy/index.html">Academy 포털</a>
+          <button type="button" class="btn btn-ghost" data-filter-vol="V07">목차 보기 →</button>
+        </div>
+      </article>
+      </div>
+    </section>
+
+    <!-- Unified Search & Index -->
+    <section class="section" id="explorer" aria-labelledby="h-explorer">
+      <div class="sec-head">
+        <div class="sec-kicker">UNIFIED CATALOG &amp; SEARCH</div>
+        <h2 id="h-explorer">통합 검색 · 전체 Chapter(67) · Academy Lesson(69) · Financial Lab(110)</h2>
+        <p>Volume, Chapter, Lesson, Lab 제목 및 주요 금융 용어로 즉시 필터링하고 개별 PDF, Academy HTML, Lab 앵커로 이동합니다.</p>
+      </div>
+      <div class="explorer-box">
+        <div class="search-row">
+          <input type="search" id="searchInput" class="search-input" placeholder="검색어 입력 (예: DV01, BSM, VaR, NCR, FRTB, RAROC, V05, CH01, 부트스트래핑, 대사...)" aria-label="Volume, Chapter, Lesson, Lab 및 금융 용어 검색">
+          <button type="button" id="resetBtn" class="btn btn-ghost">검색 초기화</button>
+        </div>
+        <div class="filter-row">
+          <div class="vol-pills" id="volPills" role="group" aria-label="Volume 필터">
+            <button type="button" class="v-pill active" data-vol="ALL">전체 (V01–V07)</button>
+            <button type="button" class="v-pill" data-vol="V01">V01</button>
+            <button type="button" class="v-pill" data-vol="V02">V02</button>
+            <button type="button" class="v-pill" data-vol="V03">V03</button>
+            <button type="button" class="v-pill" data-vol="V04">V04</button>
+            <button type="button" class="v-pill" data-vol="V05">V05</button>
+            <button type="button" class="v-pill" data-vol="V06">V06</button>
+            <button type="button" class="v-pill" data-vol="V07">V07</button>
+          </div>
+        </div>
+        <div class="quick-terms" aria-label="주요 금융 용어 빠른 검색">
+          <span class="qt-label">주요 금융 용어:</span>
+          <button type="button" class="qt-btn" data-term="YTM">YTM</button>
+          <button type="button" class="qt-btn" data-term="부트스트래핑">부트스트래핑</button>
+          <button type="button" class="qt-btn" data-term="DV01">DV01</button>
+          <button type="button" class="qt-btn" data-term="Convexity">Convexity</button>
+          <button type="button" class="qt-btn" data-term="KRD">KRD</button>
+          <button type="button" class="qt-btn" data-term="BSM">BSM</button>
+          <button type="button" class="qt-btn" data-term="Greeks">Greeks</button>
+          <button type="button" class="qt-btn" data-term="내재변동성">내재변동성</button>
+          <button type="button" class="qt-btn" data-term="VaR">VaR</button>
+          <button type="button" class="qt-btn" data-term="Expected Shortfall">Expected Shortfall</button>
+          <button type="button" class="qt-btn" data-term="Monte Carlo">Monte Carlo</button>
+          <button type="button" class="qt-btn" data-term="NCR">NCR</button>
+          <button type="button" class="qt-btn" data-term="FRTB">FRTB</button>
+          <button type="button" class="qt-btn" data-term="Basel III">Basel III</button>
+          <button type="button" class="qt-btn" data-term="RAROC">RAROC</button>
+          <button type="button" class="qt-btn" data-term="FTP">FTP</button>
+          <button type="button" class="qt-btn" data-term="P&amp;L">P&amp;L</button>
+          <button type="button" class="qt-btn" data-term="대사">대사</button>
+          <button type="button" class="qt-btn" data-term="배치">배치</button>
+        </div>
+
+        <div class="idx-tabs" role="tablist" aria-label="인덱스 탭">
+          <button type="button" role="tab" class="idx-tab active" id="tab-chapters" aria-selected="true" data-tab="chapters">
+            Chapter Index <span class="cnt-badge" id="cnt-chapters">67</span>
+          </button>
+          <button type="button" role="tab" class="idx-tab" id="tab-lessons" aria-selected="false" data-tab="lessons">
+            Academy Lesson Index <span class="cnt-badge" id="cnt-lessons">69</span>
+          </button>
+          <button type="button" role="tab" class="idx-tab" id="tab-labs" aria-selected="false" data-tab="labs">
+            Financial Lab Index <span class="cnt-badge" id="cnt-labs">110</span>
+          </button>
+        </div>
+
+        <div class="result-status" id="resultStatus" aria-live="polite">전체 67개 Chapter 표시 중</div>
+        <div class="table-wrap" id="indexTableWrap"></div>
+      </div>
+    </section>
+
+    <!-- Roadmap -->
+    <section class="section" id="roadmap" aria-labelledby="h-roadmap">
+      <div class="sec-head">
+        <div class="sec-kicker">LEARNING ROADMAP</div>
+        <h2 id="h-roadmap">금융 지식 학습 로드맵 (V01 → V07)</h2>
+        <p>평가 기초에서 파생·포트폴리오 리스크, 규제·자본·손익, 그리고 실제 금융 전산 운영으로 이어지는 3단계 계층 구조입니다.</p>
+      </div>
+      <div class="roadmap-card">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 265" role="img" aria-label="V01부터 V07까지 3단계 금융 지식 학습 로드맵">
+          <title>금융 지식 학습 로드맵 (V01–V07)</title>
+          <defs>
+            <marker id="rm-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+            </marker>
+          </defs>
+          <rect x="0" y="0" width="1020" height="265" rx="8" fill="#F8FAFC"/>
+          <!-- Stage 1 -->
+          <rect x="16" y="16" width="290" height="232" rx="8" fill="#EFF6FF" stroke="#1B365D" stroke-width="1.5"/>
+          <text x="32" y="42" font-size="13" font-weight="700" fill="#1B365D">STEP 1 · 평가 및 민감도 기초</text>
+          <a href="#vol-V01"><rect x="30" y="58" width="262" height="78" rx="6" fill="#FFFFFF" stroke="#1B365D"/>
+          <text x="42" y="81" font-size="13" font-weight="700" fill="#1B365D">V01 · 금융상품 평가의 기초 (82p)</text>
+          <text x="42" y="101" font-size="11" fill="#334155">TVM · Day Count · 채권 평가 · YTM · 커브</text>
+          <text x="42" y="121" font-size="10.5" fill="#0F766E">7 Ch · 9 Lessons · 26 Labs</text></a>
+          <a href="#vol-V02"><rect x="30" y="152" width="262" height="78" rx="6" fill="#FFFFFF" stroke="#1B365D"/>
+          <text x="42" y="175" font-size="13" font-weight="700" fill="#1B365D">V02 · 금리 위험과 민감도 (48p)</text>
+          <text x="42" y="195" font-size="11" fill="#334155">Duration · DV01 · Convexity · KRD · 헤지</text>
+          <text x="42" y="215" font-size="10.5" fill="#0F766E">8 Ch · 8 Lessons · 30 Labs</text></a>
+          <!-- Arrow 1->2 -->
+          <line x1="306" y1="132" x2="346" y2="132" stroke="#0F766E" stroke-width="2.5" marker-end="url(#rm-arr)"/>
+          <!-- Stage 2 -->
+          <rect x="352" y="16" width="290" height="232" rx="8" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.5"/>
+          <text x="368" y="42" font-size="13" font-weight="700" fill="#0F766E">STEP 2 · 파생상품 및 포트폴리오 리스크</text>
+          <a href="#vol-V03"><rect x="366" y="58" width="262" height="78" rx="6" fill="#FFFFFF" stroke="#0F766E"/>
+          <text x="378" y="81" font-size="13" font-weight="700" fill="#1B365D">V03 · 파생상품·변동성·Greeks (71p)</text>
+          <text x="378" y="101" font-size="11" fill="#334155">IRS · CRR · BSM · IV 표면 · 1·2차 Greeks</text>
+          <text x="378" y="121" font-size="10.5" fill="#0F766E">10 Ch · 10 Lessons · 12 Labs</text></a>
+          <a href="#vol-V04"><rect x="366" y="152" width="262" height="78" rx="6" fill="#FFFFFF" stroke="#0F766E"/>
+          <text x="378" y="175" font-size="13" font-weight="700" fill="#1B365D">V04 · 포트폴리오 리스크 관리 (85p)</text>
+          <text x="378" y="195" font-size="11" fill="#334155">공분산 · VaR/ES · MC · Euler · 백테스팅</text>
+          <text x="378" y="215" font-size="10.5" fill="#0F766E">11 Ch · 11 Lessons · 11 Labs</text></a>
+          <!-- Arrow 2->3 -->
+          <line x1="642" y1="132" x2="682" y2="132" stroke="#0F766E" stroke-width="2.5" marker-end="url(#rm-arr)"/>
+          <!-- Stage 3 -->
+          <rect x="688" y="16" width="316" height="232" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="1.5"/>
+          <text x="704" y="42" font-size="13" font-weight="700" fill="#B45309">STEP 3 · 규제·자본·손익 및 금융 전산</text>
+          <a href="#vol-V05"><rect x="702" y="54" width="288" height="54" rx="6" fill="#FFFFFF" stroke="#B45309"/>
+          <text x="714" y="75" font-size="12.5" font-weight="700" fill="#1B365D">V05 · 금융 규제와 위험액 산출 (69p)</text>
+          <text x="714" y="96" font-size="10.5" fill="#334155">국내 NCR · Basel III · FRTB · 14 Ch · 14 Labs</text></a>
+          <a href="#vol-V06"><rect x="702" y="118" width="288" height="54" rx="6" fill="#FFFFFF" stroke="#B45309"/>
+          <text x="714" y="139" font-size="12.5" font-weight="700" fill="#1B365D">V06 · 자본·위험·손익 (62p)</text>
+          <text x="714" y="160" font-size="10.5" fill="#334155">EC · P&amp;L Explain · RAROC · FTP · 8 Ch · 8 Labs</text></a>
+          <a href="#vol-V07"><rect x="702" y="182" width="288" height="54" rx="6" fill="#FFFFFF" stroke="#B45309"/>
+          <text x="714" y="203" font-size="12.5" font-weight="700" fill="#1B365D">V07 · 금융 전산·위험관리 실무 (60p)</text>
+          <text x="714" y="224" font-size="10.5" fill="#334155">배치 DAG · 스냅샷 · 대사 · 운영 · 9 Ch · 9 Labs</text></a>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Role-based paths -->
+    <section class="section" id="roles" aria-labelledby="h-roles">
+      <div class="sec-head">
+        <div class="sec-kicker">RECOMMENDED TRACKS</div>
+        <h2 id="h-roles">직무 및 학습 목적별 권장 탐색 순서</h2>
+        <p>담당 직무에 맞는 핵심 권과 진입점을 선택해 우선 학습할 수 있습니다.</p>
+      </div>
+      <div class="role-grid">
+        <article class="role-card">
+          <h3>금융 입문자 · 신입 실무자</h3>
+          <div class="role-path">V01 → V02 → V03 → V04</div>
+          <p>시간가치와 채권 평가 기초에서 출발해 금리 민감도, 파생상품 원리, 포트폴리오 VaR/ES까지 순서대로 기초 체력을 다집니다.</p>
+          <div class="role-links">
+            <a class="mini-link ml-acad" href="V01/academy/index.html">V01 시작</a>
+            <a class="mini-link ml-pdf" href="V01/volume/V01-financial-valuation-foundations.pdf" target="_blank" rel="noopener">V01 PDF</a>
+          </div>
+        </article>
+        <article class="role-card">
+          <h3>채권·파생 트레이더 · 퀀트</h3>
+          <div class="role-path">V02 → V03 → V04 → V06</div>
+          <p>KRD·Convexity, 다중커브 IRS·BSM·변동성 표면·2차 Greeks, Monte Carlo VaR/ES와 P&amp;L Explain·Shapley 귀속을 연결합니다.</p>
+          <div class="role-links">
+            <a class="mini-link ml-acad" href="V02/academy/index.html">V02 시작</a>
+            <a class="mini-link ml-acad" href="V03/academy/index.html">V03 포털</a>
+          </div>
+        </article>
+        <article class="role-card">
+          <h3>리스크관리 · 규제 보고 실무자</h3>
+          <div class="role-path">V04 → V05 → V06 → V07</div>
+          <p>VaR/ES와 백테스팅, 국내 NCR·Basel III·FRTB 위험액 산출, 규제·경제적 자본 대사와 배치·감사 추적 체계를 통합 파악합니다.</p>
+          <div class="role-links">
+            <a class="mini-link ml-acad" href="V05/academy/index.html">V05 시작</a>
+            <a class="mini-link ml-pdf" href="V05/volume/V05-book.pdf" target="_blank" rel="noopener">V05 PDF</a>
+          </div>
+        </article>
+        <article class="role-card">
+          <h3>재무 · 경영기획 · ALM 담당자</h3>
+          <div class="role-path">V01 → V02 → V06 → V05</div>
+          <p>금리 기간구조와 듀레이션 면역화, 회계·규제·경제적 자본 브리지, RAROC·FTP 성과배분 및 자본규제 영향을 중심으로 탐색합니다.</p>
+          <div class="role-links">
+            <a class="mini-link ml-acad" href="V06/academy/index.html">V06 시작</a>
+            <a class="mini-link ml-pdf" href="V06/volume/V06-book.pdf" target="_blank" rel="noopener">V06 PDF</a>
+          </div>
+        </article>
+        <article class="role-card">
+          <h3>금융 IT 개발 · 배치 운영 담당자</h3>
+          <div class="role-path">V07 → V01 → V05 → V06</div>
+          <p>금융 전산 아키텍처·배치 DAG·스냅샷·정밀도 통제(V07)를 먼저 파악한 뒤 평가 규약(V01), 규제 자격 판정(V05), 대사(V06)로 확장합니다.</p>
+          <div class="role-links">
+            <a class="mini-link ml-acad" href="V07/academy/index.html">V07 시작</a>
+            <a class="mini-link ml-pdf" href="V07/volume/V07-book.pdf" target="_blank" rel="noopener">V07 PDF</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Baselines & Restrictions -->
+    <section class="section" id="baselines" aria-labelledby="h-baselines">
+      <div class="sec-head">
+        <div class="sec-kicker">BASELINES &amp; GOVERNANCE</div>
+        <h2 id="h-baselines">공개 기준판 및 이용 안내</h2>
+        <p>아래 7개 기준판이 공식 종결된 시리즈 기준선이며, 모든 산출물은 기존 원고와 PDF를 변경하지 않고 읽기 전용으로 연결됩니다.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Volume</th>
+              <th>도서명</th>
+              <th>최종 기준판</th>
+              <th class="num">통합 PDF</th>
+              <th class="num">Chapter</th>
+              <th class="num">Lesson</th>
+              <th class="num">Lab</th>
+              <th>바로가기</th>
+              <th>비고</th>
+            </tr>
+          </thead>
+          <tbody>
+          <tr>
+            <td><strong>V01</strong></td>
+            <td>금융상품 평가의 기초</td>
+            <td><code>v0.2.1</code></td>
+            <td class="num">82p</td>
+            <td class="num">7</td>
+            <td class="num">9</td>
+            <td class="num">26</td>
+            <td><a href="V01/volume/V01-financial-valuation-foundations.pdf" target="_blank" rel="noopener">통합 PDF</a> · <a href="V01/academy/index.html">Academy</a></td>
+            <td>최종 기준판</td>
+          </tr>
+          <tr>
+            <td><strong>V02</strong></td>
+            <td>금리 위험과 채권 민감도 분석</td>
+            <td><code>v0.3.1</code></td>
+            <td class="num">48p</td>
+            <td class="num">8</td>
+            <td class="num">8</td>
+            <td class="num">30</td>
+            <td><a href="V02/volume/V02-book.pdf" target="_blank" rel="noopener">통합 PDF</a> · <a href="V02/academy/index.html">Academy</a></td>
+            <td>최종 기준판 (v0.3.2는 별도 Academy Quiz 유지보수 후보판)</td>
+          </tr>
+          <tr>
+            <td><strong>V03</strong></td>
+            <td>파생상품 평가와 변동성·Greeks</td>
+            <td><code>v0.2.5</code></td>
+            <td class="num">71p</td>
+            <td class="num">10</td>
+            <td class="num">10</td>
+            <td class="num">12</td>
+            <td><a href="V03/volume/V03-book.pdf" target="_blank" rel="noopener">통합 PDF</a> · <a href="V03/academy/index.html">Academy</a></td>
+            <td>최종 기준판</td>
+          </tr>
+          <tr>
+            <td><strong>V04</strong></td>
+            <td>포트폴리오 리스크 관리</td>
+            <td><code>v0.2.3</code></td>
+            <td class="num">85p</td>
+            <td class="num">11</td>
+            <td class="num">11</td>
+            <td class="num">11</td>
+            <td><a href="V04/volume/V04-book.pdf" target="_blank" rel="noopener">통합 PDF</a> · <a href="V04/academy/index.html">Academy</a></td>
+            <td>최종 기준판</td>
+          </tr>
+          <tr>
+            <td><strong>V05</strong></td>
+            <td>금융 규제와 위험액 산출</td>
+            <td><code>v0.2.5</code></td>
+            <td class="num">69p</td>
+            <td class="num">14</td>
+            <td class="num">14</td>
+            <td class="num">14</td>
+            <td><a href="V05/volume/V05-book.pdf" target="_blank" rel="noopener">통합 PDF</a> · <a href="V05/academy/index.html">Academy</a></td>
+            <td>최종 기준판</td>
+          </tr>
+          <tr>
+            <td><strong>V06</strong></td>
+            <td>금융기관의 자본·위험·손익</td>
+            <td><code>v0.2.1</code></td>
+            <td class="num">62p</td>
+            <td class="num">8</td>
+            <td class="num">8</td>
+            <td class="num">8</td>
+            <td><a href="V06/volume/V06-book.pdf" target="_blank" rel="noopener">통합 PDF</a> · <a href="V06/academy/index.html">Academy</a></td>
+            <td>최종 기준판</td>
+          </tr>
+          <tr>
+            <td><strong>V07</strong></td>
+            <td>금융 전산 및 위험관리 실무</td>
+            <td><code>v0.2.2</code></td>
+            <td class="num">60p</td>
+            <td class="num">9</td>
+            <td class="num">9</td>
+            <td class="num">9</td>
+            <td><a href="V07/volume/V07-book.pdf" target="_blank" rel="noopener">통합 PDF</a> · <a href="V07/academy/index.html">Academy</a></td>
+            <td>최종 기준판</td>
+          </tr>
+          </tbody>
+          <tfoot>
+            <tr style="background:#EFF6FF;font-weight:700;">
+              <td colspan="3">합계 (V01–V07 전권 기준판)</td>
+              <td class="num">477p</td>
+              <td class="num">67</td>
+              <td class="num">69</td>
+              <td class="num">110</td>
+              <td colspan="2">V01–V07 공개 기준판</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <div class="notice-box" role="note" aria-label="교육과 이용 범위">
+        <h3>교육과 이용 범위</h3>
+        <ul>
+          <li>이 시리즈는 금융 지식 학습과 교육을 위해 공개하며 특정 금융상품에 대한 투자 권유를 목적으로 하지 않습니다. 저작권과 이용 조건은 <a href="NOTICE.md">권리 안내</a>를 참조하세요.</li>
+          <li><strong>V02 판본 구분</strong>: V02 공식 최종 기준판은 <code>V02 v0.3.1 (48p)</code>이며, <code>V02 v0.3.2</code>는 별도 Academy Quiz 유지보수 후보판으로 기준판과 구분 관리합니다.</li>
+          <li>Financial Lab은 교육용 모델입니다. 실제 금융기관 운영 시스템의 정확성이나 운영 적합성을 인증하지 않습니다. 규제와 회계 기준은 적용 시점과 관할에 따라 달라질 수 있으므로 실제 업무 적용 전 최신 공식 기준을 확인하세요.</li>
+          <li>실제 학습자를 대상으로 한 학습 효과 실증과 정식 웹 접근성 감사(WCAG)는 기존 검증 범위에 포함되지 않았습니다.</li>
+          <li><strong>오프라인 실행</strong>: 본 <code>index.html</code>은 외부 서버·DB·CDN 없이 로컬 <code>file://</code> 환경에서 상대 경로로 동작합니다.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <span>Financial Knowledge Library · 금융상품 평가와 리스크 관리 실무 시리즈 통합 Index (V01–V07)</span>
+      <span>Financial Knowledge Library · 67 Chapters · 69 Lessons · 110 Labs · 477p</span>
+    </div>
+  </footer>
+
+  <script>
+    const DATA = {"volumes": [{"id": "V01", "num": "VOLUME 01", "title": "금융상품 평가의 기초", "title_en": "Foundations of Financial Valuation", "version": "v0.2.1", "pages": 82, "vol_pdf": "V01/volume/V01-financial-valuation-foundations.pdf", "academy_portal": "V01/academy/index.html", "summary": "시간가치, 할인계수, 채권 현금흐름·Day Count·영업일 조정(BDC), Clean/Dirty 가격, YTM·수익률, 금리 기간구조 부트스트래핑 및 보간까지 평가의 핵심 원리와 전산 정밀도를 다룬다.", "audience": "금융 입문자, 채권·자금·리스크 실무자, 금융 IT 개발·운영 담당자", "prereq": "선수지식 불필요 (기초 사칙연산·지수/로그 수준)", "terms": ["시간가치", "TVM", "할인계수", "DF", "단리", "복리", "EAR", "Day Count", "BDC", "Clean Price", "Dirty Price", "경과이자", "YTM", "IRR", "Spot Curve", "부트스트래핑", "보간", "IEEE-754", "BigInt"], "badge_note": "최종 기준판", "ch_count": 7, "lesson_count": 9, "lab_count": 26}, {"id": "V02", "num": "VOLUME 02", "title": "금리 위험과 채권 민감도 분석", "title_en": "Interest Rate Risk & Bond Sensitivity Analysis", "version": "v0.3.1", "pages": 48, "vol_pdf": "V02/volume/V02-book.pdf", "academy_portal": "V02/academy/index.html", "summary": "Macaulay·Modified Duration, DV01/PV01, Convexity, Key Rate Duration(KRD), 수치 미분(유한차분·복소수 스텝·자동미분)과 금리 시나리오별 헤지·P&L 분해를 체계화한다.", "audience": "채권 트레이더·운용역, ALM·리스크 실무자, 금리 민감도 전산 개발자", "prereq": "V01 채권 평가, YTM, 금리 기간구조 기초", "terms": ["Duration", "Macaulay", "Modified Duration", "DV01", "PV01", "Convexity", "Key Rate Duration", "KRD", "Level", "Slope", "Curvature", "유한차분", "테일러 근사", "면역화", "헤지", "P&L 분해"], "badge_note": "최종 기준판 (v0.3.2는 별도 Academy Quiz 유지보수 후보판)", "ch_count": 8, "lesson_count": 8, "lab_count": 30}, {"id": "V03", "num": "VOLUME 03", "title": "파생상품 평가와 변동성·Greeks", "title_en": "Derivatives Valuation, Volatility & Greeks", "version": "v0.2.5", "pages": 71, "vol_pdf": "V03/volume/V03-book.pdf", "academy_portal": "V03/academy/index.html", "summary": "선도·선물·IRS 다중커브 평가, 옵션 손익·무차익 복제, CRR 이항 트리, Black-Scholes-Merton(BSM), Put-Call Parity, 내재변동성(IV) 역산, 변동성 표면, 1·2차 Greeks 및 다중 헤지·Shapley 귀속을 다룬다.", "audience": "파생상품 프론트·미들오피스, 퀀트, 파생 평가·민감도 IT 담당자", "prereq": "V01 현재가치·커브, V02 민감도·테일러 근사 기초", "terms": ["선도", "선물", "IRS", "다중커브", "옵션", "무차익", "CRR", "이항트리", "BSM", "Put-Call Parity", "내재변동성", "IV", "변동성 표면", "Delta", "Gamma", "Vega", "Theta", "Rho", "Vanna", "Volga", "Shapley"], "badge_note": "최종 기준판", "ch_count": 10, "lesson_count": 10, "lab_count": 12}, {"id": "V04", "num": "VOLUME 04", "title": "포트폴리오 리스크 관리", "title_en": "Portfolio Risk Management", "version": "v0.2.3", "pages": 85, "vol_pdf": "V04/volume/V04-book.pdf", "academy_portal": "V04/academy/index.html", "summary": "다자산 포트폴리오 손실분포, 상관·공분산 행렬과 Cholesky 분해, Delta-Normal·Historical·Monte Carlo VaR 및 Expected Shortfall(ES), Euler 리스크 배분, 스트레스 테스트와 백테스팅을 실무 중심으로 정리한다.", "audience": "시장리스크 담당자, 포트폴리오 매니저, 리스크 엔진 개발·검증 담당자", "prereq": "V01~V03 평가·DV01·Greeks, 기초 확률·통계·행렬", "terms": ["포트폴리오", "공분산", "상관계수", "Cholesky", "VaR", "Expected Shortfall", "ES", "CVaR", "Delta-Normal", "Historical Simulation", "Monte Carlo", "Euler 배분", "Component VaR", "Stress Testing", "Backtesting", "Kupiec"], "badge_note": "최종 기준판", "ch_count": 11, "lesson_count": 11, "lab_count": 11}, {"id": "V05", "num": "VOLUME 05", "title": "금융 규제와 위험액 산출", "title_en": "Financial Prudential Regulation & Risk Capital", "version": "v0.2.5", "pages": 69, "vol_pdf": "V05/volume/V05-book.pdf", "academy_portal": "V05/academy/index.html", "summary": "국내 증권사 NCR(영업용순자본·시장/신용/운영위험액)과 국제 Basel III·FRTB 표준방법(SBM·DRC·RRAO)·내부모형법(IMA·PLA·RFET), 유동성(LCR/NSFR)·레버리지 비율 및 규제 자격 판정 분리를 체계화한다.", "audience": "증권·은행 리스크·컴플라이언스 실무자, 규제 보고·엔진 IT 담당자", "prereq": "V01~V04 평가·민감도·포트폴리오 VaR/ES 기초", "terms": ["NCR", "영업용순자본", "필요유지자기자본", "Basel III", "CET1", "RWA", "FRTB", "SBM", "DRC", "RRAO", "IMA", "PLA", "RFET", "SA-CCR", "CVA", "LCR", "NSFR", "레버리지 비율", "Eligibility Gate"], "badge_note": "최종 기준판", "ch_count": 14, "lesson_count": 14, "lab_count": 14}, {"id": "V06", "num": "VOLUME 06", "title": "금융기관의 자본·위험·손익", "title_en": "Capital, Risk & P&L for Financial Institutions", "version": "v0.2.1", "pages": 62, "vol_pdf": "V06/volume/V06-book.pdf", "academy_portal": "V06/academy/index.html", "summary": "회계자본·규제자본·경제적 자본(EC)·유동성의 엄격한 구분, 자본변동 브리지, P&L Explain(Clean/Dirty/Hypothetical), 자본배분(Euler/Shapley), RAROC·EVA, 내부자금이체가격(FTP)과 통합 대사 체계를 다룬다.", "audience": "재무·경영기획·리스크·ALM 실무자, 성과평가·대사 시스템 담당자", "prereq": "V01~V05 평가·리스크·규제자본 기초", "terms": ["자기자본", "규제자본", "경제적 자본", "EC", "자본변동 브리지", "P&L Explain", "RAROC", "EVA", "FTP", "내부자금이체가격", "자본배분", "ALM", "대사", "Reconciliation"], "badge_note": "최종 기준판", "ch_count": 8, "lesson_count": 8, "lab_count": 8}, {"id": "V07", "num": "VOLUME 07", "title": "금융 전산 및 위험관리 실무", "title_en": "Financial Computing & Risk Management Operations", "version": "v0.2.2", "pages": 60, "vol_pdf": "V07/volume/V07-book.pdf", "academy_portal": "V07/academy/index.html", "summary": "금융 전산 아키텍처, 원천·시장데이터 스냅샷과 버전 통제, 배치 DAG·재처리·멱등성, 수치 정밀도·예외 상태 머신, Front-to-Back 대사, 감사 추적(Audit Trail)과 장애 대응 운영 실무를 완성한다.", "audience": "금융 IT 아키텍트·개발자·배치 운영자, 모델 검증·리스크 운영 담당자", "prereq": "V01~V06 금융 평가·리스크·규제·자본 구조 이해", "terms": ["금융 전산", "배치", "Batch", "DAG", "멱등성", "재처리", "스냅샷", "시장데이터", "정밀도", "상태 머신", "Front-to-Back", "대사", "감사 추적", "Audit Trail", "장애 대응", "운영 통제"], "badge_note": "최종 기준판", "ch_count": 9, "lesson_count": 9, "lab_count": 9}], "chapters": [{"vol": "V01", "ch": "CH01", "title": "금융의 시간가치", "title_en": "Time Value of Money (TVM)", "version": "v0.2", "pdf": "V01/chapters/CH01/chapter.pdf", "lesson_url": "V01/chapters/CH01/learning.html"}, {"vol": "V01", "ch": "CH02", "title": "채권의 구조와 현금흐름", "title_en": "Bond Structure and Cash Flows", "version": "v0.2", "pdf": "V01/chapters/CH02/chapter.pdf", "lesson_url": "V01/chapters/CH02/learning.html"}, {"vol": "V01", "ch": "CH03", "title": "현재가치와 할인계수", "title_en": "Present Value and Discount Factors", "version": "v0.2", "pdf": "V01/chapters/CH03/chapter.pdf", "lesson_url": "V01/chapters/CH03/learning.html"}, {"vol": "V01", "ch": "CH04", "title": "채권 평가", "title_en": "Bond Valuation", "version": "v0.2", "pdf": "V01/chapters/CH04/chapter.pdf", "lesson_url": "V01/chapters/CH04/learning.html"}, {"vol": "V01", "ch": "CH05", "title": "채권 가격과 수익률", "title_en": "Bond Price and Yield", "version": "v0.3.1", "pdf": "V01/chapters/CH05/chapter.pdf", "lesson_url": "V01/chapters/CH05/learning.html"}, {"vol": "V01", "ch": "CH06", "title": "금리 기간구조와 금리 커브", "title_en": "Term Structure of Interest Rates and Yield Curves", "version": "v0.2", "pdf": "V01/chapters/CH06/chapter.pdf", "lesson_url": "V01/chapters/CH06/learning.html"}, {"vol": "V01", "ch": "CH07", "title": "금융상품 평가 종합 실무", "title_en": "Integrated Financial Instrument Valuation Practice", "version": "v0.3", "pdf": "V01/chapters/CH07/chapter.pdf", "lesson_url": "V01/chapters/CH07/learning.html"}, {"vol": "V02", "ch": "CH01", "title": "금리 위험의 기초", "title_en": "Interest Rate Risk Fundamentals", "version": "v0.3.1", "pdf": "V02/chapters/CH01/chapter.pdf", "lesson_url": "V02/chapters/CH01/learning.html"}, {"vol": "V02", "ch": "CH02", "title": "Macaulay Duration과 면역화", "title_en": "Macaulay Duration and Immunization", "version": "v0.3", "pdf": "V02/chapters/CH02/chapter.pdf", "lesson_url": "V02/chapters/CH02/learning.html"}, {"vol": "V02", "ch": "CH03", "title": "Modified Duration과 Effective Duration", "title_en": "Modified Duration and Effective Duration", "version": "v0.3.1", "pdf": "V02/chapters/CH03/chapter.pdf", "lesson_url": "V02/chapters/CH03/learning.html"}, {"vol": "V02", "ch": "CH04", "title": "DV01 및 PVBP (금액 금리 민감도)", "title_en": "DV01 and PVBP", "version": "v0.3.1", "pdf": "V02/chapters/CH04/chapter.pdf", "lesson_url": "V02/chapters/CH04/learning.html"}, {"vol": "V02", "ch": "CH05", "title": "Convexity 및 고차 금리 민감도", "title_en": "Convexity and Higher-Order Risk", "version": "v0.3.1", "pdf": "V02/chapters/CH05/chapter.pdf", "lesson_url": "V02/chapters/CH05/learning.html"}, {"vol": "V02", "ch": "CH06", "title": "금리 커브 위험 (Curve Sensitivity)", "title_en": "Curve Sensitivity and Key Rate Risk", "version": "v0.3.1", "pdf": "V02/chapters/CH06/chapter.pdf", "lesson_url": "V02/chapters/CH06/learning.html"}, {"vol": "V02", "ch": "CH07", "title": "금리 위험 측정 방법 (민감도 계산 방법론)", "title_en": "Sensitivity Measurement Methodology", "version": "v0.3", "pdf": "V02/chapters/CH07/chapter.pdf", "lesson_url": "V02/chapters/CH07/learning.html"}, {"vol": "V02", "ch": "CH08", "title": "금리 위험 종합 실무", "title_en": "Integrated Interest Rate Risk", "version": "v0.3.1", "pdf": "V02/chapters/CH08/chapter.pdf", "lesson_url": "V02/chapters/CH08/learning.html"}, {"vol": "V03", "ch": "CH01", "title": "파생상품의 기초 및 금융 업무", "title_en": "Derivatives Fundamentals and Financial Operations", "version": "v0.3.1", "pdf": "V03/chapters/CH01/chapter.pdf", "lesson_url": "V03/chapters/CH01/learning.html"}, {"vol": "V03", "ch": "CH02", "title": "옵션 계약의 구조와 손익", "title_en": "Option Contract Structure, Payoffs, and Bounds", "version": "v0.2.1", "pdf": "V03/chapters/CH02/chapter.pdf", "lesson_url": "V03/chapters/CH02/learning.html"}, {"vol": "V03", "ch": "CH03", "title": "무차익거래와 복제 포트폴리오", "title_en": "No-Arbitrage, Replication, and Risk-Neutral Valuation", "version": "v0.2.1", "pdf": "V03/chapters/CH03/chapter.pdf", "lesson_url": "V03/chapters/CH03/learning.html"}, {"vol": "V03", "ch": "CH04", "title": "이항모형과 위험중립 평가", "title_en": "Binomial Model, CRR Tree, and Early Exercise", "version": "v0.2.3", "pdf": "V03/chapters/CH04/chapter.pdf", "lesson_url": "V03/chapters/CH04/learning.html"}, {"vol": "V03", "ch": "CH05", "title": "Black–Scholes–Merton 모형", "title_en": "Black–Scholes–Merton Model and Continuous-Time Pricing", "version": "v0.2.1", "pdf": "V03/chapters/CH05/chapter.pdf", "lesson_url": "V03/chapters/CH05/learning.html"}, {"vol": "V03", "ch": "CH06", "title": "변동성 측정, 예측 및 내재변동성 역산", "title_en": "Volatility Measurement, Forecasting, and Implied Volatility", "version": "v0.2.1", "pdf": "V03/chapters/CH06/chapter.pdf", "lesson_url": "V03/chapters/CH06/learning.html"}, {"vol": "V03", "ch": "CH07", "title": "변동성 표면, 정적 무차익 및 모형 보정", "title_en": "Volatility Surface, Static No-Arbitrage, and Calibration", "version": "v0.2.1", "pdf": "V03/chapters/CH07/chapter.pdf", "lesson_url": "V03/chapters/CH07/learning.html"}, {"vol": "V03", "ch": "CH08", "title": "1차 Greeks와 위험요인 좌표", "title_en": "First-Order Greeks and Risk-Factor Coordinates", "version": "v0.2.1", "pdf": "V03/chapters/CH08/chapter.pdf", "lesson_url": "V03/chapters/CH08/learning.html"}, {"vol": "V03", "ch": "CH09", "title": "고차 및 교차 Greeks와 2차 Taylor 근사", "title_en": "Higher-Order Greeks, Hessian, and Cross Sensitivities", "version": "v0.2.1", "pdf": "V03/chapters/CH09/chapter.pdf", "lesson_url": "V03/chapters/CH09/learning.html"}, {"vol": "V03", "ch": "CH10", "title": "통합 옵션 위험관리, 동적 헤지 및 손익 귀속", "title_en": "Integrated Option Risk, Dynamic Hedging, and P&L Attribution", "version": "v0.2.3", "pdf": "V03/chapters/CH10/chapter.pdf", "lesson_url": "V03/chapters/CH10/learning.html"}, {"vol": "V04", "ch": "CH01", "title": "포트폴리오 위험관리의 기초", "title_en": "Foundations of Portfolio Risk Management", "version": "v0.2.1", "pdf": "V04/chapters/CH01/chapter.pdf", "lesson_url": "V04/chapters/CH01/learning.html"}, {"vol": "V04", "ch": "CH02", "title": "분산·공분산·상관관계", "title_en": "Variance, Covariance, and Correlation Estimation", "version": "v0.2", "pdf": "V04/chapters/CH02/chapter.pdf", "lesson_url": "V04/chapters/CH02/learning.html"}, {"vol": "V04", "ch": "CH03", "title": "위험요인과 위험 매핑", "title_en": "Risk Factors and Risk Mapping", "version": "v0.2.1", "pdf": "V04/chapters/CH03/chapter.pdf", "lesson_url": "V04/chapters/CH03/learning.html"}, {"vol": "V04", "ch": "CH04", "title": "Value at Risk의 이론과 구조", "title_en": "Theory and Structure of Value at Risk", "version": "v0.2.1", "pdf": "V04/chapters/CH04/chapter.pdf", "lesson_url": "V04/chapters/CH04/learning.html"}, {"vol": "V04", "ch": "CH05", "title": "모수적 VaR", "title_en": "Parametric VaR and Delta-Gamma Methods", "version": "v0.2", "pdf": "V04/chapters/CH05/chapter.pdf", "lesson_url": "V04/chapters/CH05/learning.html"}, {"vol": "V04", "ch": "CH06", "title": "Historical Simulation", "title_en": "Historical Simulation and Filtered Historical Simulation", "version": "v0.2.1", "pdf": "V04/chapters/CH06/chapter.pdf", "lesson_url": "V04/chapters/CH06/learning.html"}, {"vol": "V04", "ch": "CH07", "title": "Monte Carlo Simulation", "title_en": "Monte Carlo Simulation for Portfolio Risk", "version": "v0.2.1", "pdf": "V04/chapters/CH07/chapter.pdf", "lesson_url": "V04/chapters/CH07/learning.html"}, {"vol": "V04", "ch": "CH08", "title": "Expected Shortfall", "title_en": "Expected Shortfall and Coherent Risk Measures", "version": "v0.2.1", "pdf": "V04/chapters/CH08/chapter.pdf", "lesson_url": "V04/chapters/CH08/learning.html"}, {"vol": "V04", "ch": "CH09", "title": "위험 기여도와 위험 배분", "title_en": "Risk Contributions and Euler Allocation", "version": "v0.2.1", "pdf": "V04/chapters/CH09/chapter.pdf", "lesson_url": "V04/chapters/CH09/learning.html"}, {"vol": "V04", "ch": "CH10", "title": "위험 측정 모형의 검증", "title_en": "Risk Model Validation, Backtesting, and Stress Testing", "version": "v0.2", "pdf": "V04/chapters/CH10/chapter.pdf", "lesson_url": "V04/chapters/CH10/learning.html"}, {"vol": "V04", "ch": "CH11", "title": "통합 포트폴리오 위험관리 사례", "title_en": "Integrated Portfolio Risk Management Case Study", "version": "v0.2", "pdf": "V04/chapters/CH11/chapter.pdf", "lesson_url": "V04/chapters/CH11/learning.html"}, {"vol": "V05", "ch": "CH01", "title": "금융 건전성 규제 체계", "title_en": "Financial Prudential Regulatory Framework", "version": "v0.2", "pdf": "V05/chapters/CH01/chapter.pdf", "lesson_url": "V05/chapters/CH01/learning.html"}, {"vol": "V05", "ch": "CH02", "title": "국내 NCR 산정 구조", "title_en": "Korea NCR Capital & Ratio Structure", "version": "v0.2.1", "pdf": "V05/chapters/CH02/chapter.pdf", "lesson_url": "V05/chapters/CH02/learning.html"}, {"vol": "V05", "ch": "CH03", "title": "NCR 시장위험액", "title_en": "NCR Market Risk Capital Charge", "version": "v0.2.1", "pdf": "V05/chapters/CH03/chapter.pdf", "lesson_url": "V05/chapters/CH03/learning.html"}, {"vol": "V05", "ch": "CH04", "title": "NCR 신용위험액", "title_en": "NCR Credit Risk Capital Charge", "version": "v0.2", "pdf": "V05/chapters/CH04/chapter.pdf", "lesson_url": "V05/chapters/CH04/learning.html"}, {"vol": "V05", "ch": "CH05", "title": "NCR 운영위험액", "title_en": "NCR Operational Risk Capital Charge", "version": "v0.2.1", "pdf": "V05/chapters/CH05/chapter.pdf", "lesson_url": "V05/chapters/CH05/learning.html"}, {"vol": "V05", "ch": "CH06", "title": "Basel 자본 규제와 RWA", "title_en": "Basel Capital Framework & RWA", "version": "v0.2", "pdf": "V05/chapters/CH06/chapter.pdf", "lesson_url": "V05/chapters/CH06/learning.html"}, {"vol": "V05", "ch": "CH07", "title": "FRTB 시장위험 규제 체계", "title_en": "FRTB Market Risk Regulatory Framework", "version": "v0.2.2", "pdf": "V05/chapters/CH07/chapter.pdf", "lesson_url": "V05/chapters/CH07/learning.html"}, {"vol": "V05", "ch": "CH08", "title": "SBM Delta 위험", "title_en": "SBM Delta Risk", "version": "v0.2", "pdf": "V05/chapters/CH08/chapter.pdf", "lesson_url": "V05/chapters/CH08/learning.html"}, {"vol": "V05", "ch": "CH09", "title": "SBM Vega 위험", "title_en": "SBM Vega Risk", "version": "v0.2.2", "pdf": "V05/chapters/CH09/chapter.pdf", "lesson_url": "V05/chapters/CH09/learning.html"}, {"vol": "V05", "ch": "CH10", "title": "SBM Curvature 위험", "title_en": "SBM Curvature Risk", "version": "v0.2", "pdf": "V05/chapters/CH10/chapter.pdf", "lesson_url": "V05/chapters/CH10/learning.html"}, {"vol": "V05", "ch": "CH11", "title": "SBM 위험액 집계와 상관관계", "title_en": "SBM Aggregation & Correlation Scenarios", "version": "v0.2.1", "pdf": "V05/chapters/CH11/chapter.pdf", "lesson_url": "V05/chapters/CH11/learning.html"}, {"vol": "V05", "ch": "CH12", "title": "DRC와 RRAO", "title_en": "Default Risk Charge & Residual Risk Add-on", "version": "v0.2.2", "pdf": "V05/chapters/CH12/chapter.pdf", "lesson_url": "V05/chapters/CH12/learning.html"}, {"vol": "V05", "ch": "CH13", "title": "FRTB 내부모형법 (IMA)", "title_en": "FRTB Internal Models Approach (IMA)", "version": "v0.2.1", "pdf": "V05/chapters/CH13/chapter.pdf", "lesson_url": "V05/chapters/CH13/learning.html"}, {"vol": "V05", "ch": "CH14", "title": "NCR·Basel·FRTB 통합 전산 체계", "title_en": "Integrated Regulatory Risk Architecture", "version": "v0.2.2", "pdf": "V05/chapters/CH14/chapter.pdf", "lesson_url": "V05/chapters/CH14/learning.html"}, {"vol": "V06", "ch": "CH01", "title": "금융기관의 자본 개념", "title_en": "Capital Fundamentals for Financial Institutions", "version": "v0.2.1", "pdf": "V06/chapters/CH01/chapter.pdf", "lesson_url": "V06/chapters/CH01/learning.html"}, {"vol": "V06", "ch": "CH02", "title": "규제자본과 경제적 자본", "title_en": "Regulatory Capital and Economic Capital", "version": "v0.2.1", "pdf": "V06/chapters/CH02/chapter.pdf", "lesson_url": "V06/chapters/CH02/learning.html"}, {"vol": "V06", "ch": "CH03", "title": "기대손실과 비기대손실", "title_en": "Expected Loss, Unexpected Loss and ECL", "version": "v0.2.1", "pdf": "V06/chapters/CH03/chapter.pdf", "lesson_url": "V06/chapters/CH03/learning.html"}, {"vol": "V06", "ch": "CH04", "title": "자본 배분 방법론", "title_en": "Risk Contribution and Capital Allocation", "version": "v0.2.1", "pdf": "V06/chapters/CH04/chapter.pdf", "lesson_url": "V06/chapters/CH04/learning.html"}, {"vol": "V06", "ch": "CH05", "title": "RAROC와 위험조정 성과", "title_en": "RAROC, RORAC and Risk-Adjusted Performance", "version": "v0.2.1", "pdf": "V06/chapters/CH05/chapter.pdf", "lesson_url": "V06/chapters/CH05/learning.html"}, {"vol": "V06", "ch": "CH06", "title": "금융상품별 손익", "title_en": "Financial P&L by Instrument", "version": "v0.2.1", "pdf": "V06/chapters/CH06/chapter.pdf", "lesson_url": "V06/chapters/CH06/learning.html"}, {"vol": "V06", "ch": "CH07", "title": "P&L Explain", "title_en": "P&L Explain and Regulatory PLA", "version": "v0.2.1", "pdf": "V06/chapters/CH07/chapter.pdf", "lesson_url": "V06/chapters/CH07/learning.html"}, {"vol": "V06", "ch": "CH08", "title": "자본·위험·손익 통합 사례", "title_en": "Integrated Capital, Risk and P&L Reconciliation", "version": "v0.2.1", "pdf": "V06/chapters/CH08/chapter.pdf", "lesson_url": "V06/chapters/CH08/learning.html"}, {"vol": "V07", "ch": "CH01", "title": "금융 전산 및 위험관리 업무 체계", "title_en": "Financial Computing and Risk Operations Architecture", "version": "v0.2.1", "pdf": "V07/chapters/CH01/chapter.pdf", "lesson_url": "V07/chapters/CH01/learning.html"}, {"vol": "V07", "ch": "CH02", "title": "금융상품 현금흐름과 일정 처리", "title_en": "Instrument Schedules, Day Count and Cashflow Generation", "version": "v0.2.1", "pdf": "V07/chapters/CH02/chapter.pdf", "lesson_url": "V07/chapters/CH02/learning.html"}, {"vol": "V07", "ch": "CH03", "title": "시장 데이터 및 위험 데이터 관리", "title_en": "Market Data, Risk Scenarios and Quality Governance", "version": "v0.2.1", "pdf": "V07/chapters/CH03/chapter.pdf", "lesson_url": "V07/chapters/CH03/learning.html"}, {"vol": "V07", "ch": "CH04", "title": "금리 커브·멀티커브·담보부 평가", "title_en": "Multi-Curve Interest Rate Pricing and Collateralized Discounting", "version": "v0.2.1", "pdf": "V07/chapters/CH04/chapter.pdf", "lesson_url": "V07/chapters/CH04/learning.html"}, {"vol": "V07", "ch": "CH05", "title": "거래상대방 신용위험과 CVA·PFE", "title_en": "Counterparty Credit Risk, PFE and Unilateral CVA", "version": "v0.2.1", "pdf": "V07/chapters/CH05/chapter.pdf", "lesson_url": "V07/chapters/CH05/learning.html"}, {"vol": "V07", "ch": "CH06", "title": "외환상품 및 FX 계산 규약", "title_en": "FX Conventions, Forward Pricing and Corporate Actions", "version": "v0.2.1", "pdf": "V07/chapters/CH06/chapter.pdf", "lesson_url": "V07/chapters/CH06/learning.html"}, {"vol": "V07", "ch": "CH07", "title": "금융 수치 계산 및 모델 검증 실무", "title_en": "Numerical Computation, Precision Governance and Model Verification", "version": "v0.2.1", "pdf": "V07/chapters/CH07/chapter.pdf", "lesson_url": "V07/chapters/CH07/learning.html"}, {"vol": "V07", "ch": "CH08", "title": "손익·회계·위험·자본 대사", "title_en": "End-to-End Reconciliation of P&L, Accounting, Risk and Capital", "version": "v0.2.1", "pdf": "V07/chapters/CH08/chapter.pdf", "lesson_url": "V07/chapters/CH08/learning.html"}, {"vol": "V07", "ch": "CH09", "title": "금융 위험관리 시스템 통합 사례", "title_en": "Integrated Risk Management System End-to-End Case", "version": "v0.2.1", "pdf": "V07/chapters/CH09/chapter.pdf", "lesson_url": "V07/chapters/CH09/learning.html"}], "lessons": [{"vol": "V01", "code": "C01-L01", "ch": "CH01", "title": "금융의 시간가치", "url": "V01/academy/lesson.html?lesson=L01", "lab_url": "V01/academy/lesson.html?lesson=L01&mode=lab"}, {"vol": "V01", "code": "C01-L02", "ch": "CH03", "title": "현재가치와 할인계수", "url": "V01/academy/lesson.html?lesson=L02", "lab_url": "V01/academy/lesson.html?lesson=L02&mode=lab"}, {"vol": "V01", "code": "C01-L03", "ch": "CH02", "title": "채권의 구조와 현금흐름", "url": "V01/academy/lesson.html?lesson=L03", "lab_url": "V01/academy/lesson.html?lesson=L03&mode=lab"}, {"vol": "V01", "code": "C01-L04", "ch": "CH04", "title": "채권 평가", "url": "V01/academy/lesson.html?lesson=L04", "lab_url": "V01/academy/lesson.html?lesson=L04&mode=lab"}, {"vol": "V01", "code": "C01-L05", "ch": "CH05", "title": "채권 가격과 수익률", "url": "V01/academy/lesson.html?lesson=L05", "lab_url": "V01/academy/lesson.html?lesson=L05&mode=lab"}, {"vol": "V01", "code": "C01-L06", "ch": "CH06", "title": "금리 기간구조", "url": "V01/academy/lesson.html?lesson=L06", "lab_url": "V01/academy/lesson.html?lesson=L06&mode=lab"}, {"vol": "V01", "code": "C01-L07", "ch": "CH06", "title": "금리 커브 구축", "url": "V01/academy/lesson.html?lesson=L07", "lab_url": "V01/academy/lesson.html?lesson=L07&mode=lab"}, {"vol": "V01", "code": "C01-L08", "ch": "CH07", "title": "금융상품 평가 종합 실무", "url": "V01/academy/lesson.html?lesson=L08", "lab_url": "V01/academy/lesson.html?lesson=L08&mode=lab"}, {"vol": "V01", "code": "C01-L09", "ch": "CH07", "title": "종합 복습 및 실습", "url": "V01/academy/lesson.html?lesson=L09", "lab_url": "V01/academy/lesson.html?lesson=L09&mode=lab"}, {"vol": "V02", "code": "C02-L01", "ch": "CH01", "title": "금리 위험의 기초", "url": "V02/chapters/CH01/learning.html", "lab_url": "V02/chapters/CH01/learning.html#track-lab"}, {"vol": "V02", "code": "C02-L02", "ch": "CH02", "title": "Macaulay Duration과 면역화", "url": "V02/chapters/CH02/learning.html", "lab_url": "V02/chapters/CH02/learning.html#track-lab"}, {"vol": "V02", "code": "C02-L03", "ch": "CH03", "title": "Modified Duration과 Effective Duration", "url": "V02/chapters/CH03/learning.html", "lab_url": "V02/chapters/CH03/learning.html#track-lab"}, {"vol": "V02", "code": "C02-L04", "ch": "CH04", "title": "DV01 및 PVBP (금액 금리 민감도)", "url": "V02/chapters/CH04/learning.html", "lab_url": "V02/chapters/CH04/learning.html#track-lab"}, {"vol": "V02", "code": "C02-L05", "ch": "CH05", "title": "Convexity 및 고차 금리 민감도", "url": "V02/chapters/CH05/learning.html", "lab_url": "V02/chapters/CH05/learning.html#track-lab"}, {"vol": "V02", "code": "C02-L06", "ch": "CH06", "title": "금리 커브 위험 (Curve Sensitivity)", "url": "V02/chapters/CH06/learning.html", "lab_url": "V02/chapters/CH06/learning.html#track-lab"}, {"vol": "V02", "code": "C02-L07", "ch": "CH07", "title": "금리 위험 측정 방법 (민감도 계산 방법론)", "url": "V02/chapters/CH07/learning.html", "lab_url": "V02/chapters/CH07/learning.html#track-lab"}, {"vol": "V02", "code": "C02-L08", "ch": "CH08", "title": "금리 위험 종합 실무", "url": "V02/chapters/CH08/learning.html", "lab_url": "V02/chapters/CH08/learning.html#track-lab"}, {"vol": "V03", "code": "C03-L01", "ch": "CH01", "title": "파생상품의 기초 및 금융 업무", "url": "V03/chapters/CH01/learning.html", "lab_url": "V03/chapters/CH01/learning.html#track-lab"}, {"vol": "V03", "code": "C03-L02", "ch": "CH02", "title": "옵션 계약의 구조와 손익", "url": "V03/chapters/CH02/learning.html", "lab_url": "V03/chapters/CH02/learning.html#track-lab"}, {"vol": "V03", "code": "C03-L03", "ch": "CH03", "title": "무차익거래와 복제 포트폴리오", "url": "V03/chapters/CH03/learning.html", "lab_url": "V03/chapters/CH03/learning.html#track-lab"}, {"vol": "V03", "code": "C03-L04", "ch": "CH04", "title": "이항모형과 위험중립 평가", "url": "V03/chapters/CH04/learning.html", "lab_url": "V03/chapters/CH04/learning.html#track-lab"}, {"vol": "V03", "code": "C03-L05", "ch": "CH05", "title": "Black–Scholes–Merton 모형", "url": "V03/chapters/CH05/learning.html", "lab_url": "V03/chapters/CH05/learning.html#track-lab"}, {"vol": "V03", "code": "C03-L06", "ch": "CH06", "title": "변동성 측정, 예측 및 내재변동성 역산", "url": "V03/chapters/CH06/learning.html", "lab_url": "V03/chapters/CH06/learning.html#track-lab"}, {"vol": "V03", "code": "C03-L07", "ch": "CH07", "title": "변동성 표면, 정적 무차익 및 모형 보정", "url": "V03/chapters/CH07/learning.html", "lab_url": "V03/chapters/CH07/learning.html#track-lab"}, {"vol": "V03", "code": "C03-L08", "ch": "CH08", "title": "1차 Greeks와 위험요인 좌표", "url": "V03/chapters/CH08/learning.html", "lab_url": "V03/chapters/CH08/learning.html#track-lab"}, {"vol": "V03", "code": "C03-L09", "ch": "CH09", "title": "고차 및 교차 Greeks와 2차 Taylor 근사", "url": "V03/chapters/CH09/learning.html", "lab_url": "V03/chapters/CH09/learning.html#track-lab"}, {"vol": "V03", "code": "C03-L10", "ch": "CH10", "title": "통합 옵션 위험관리, 동적 헤지 및 손익 귀속", "url": "V03/chapters/CH10/learning.html", "lab_url": "V03/chapters/CH10/learning.html#track-lab"}, {"vol": "V04", "code": "C04-L01", "ch": "CH01", "title": "포트폴리오 위험관리의 기초", "url": "V04/chapters/CH01/learning.html", "lab_url": "V04/chapters/CH01/learning.html#track-lab"}, {"vol": "V04", "code": "C04-L02", "ch": "CH02", "title": "분산·공분산·상관관계", "url": "V04/chapters/CH02/learning.html", "lab_url": "V04/chapters/CH02/learning.html#track-lab"}, {"vol": "V04", "code": "C04-L03", "ch": "CH03", "title": "위험요인과 위험 매핑", "url": "V04/chapters/CH03/learning.html", "lab_url": "V04/chapters/CH03/learning.html#track-lab"}, {"vol": "V04", "code": "C04-L04", "ch": "CH04", "title": "Value at Risk의 이론과 구조", "url": "V04/chapters/CH04/learning.html", "lab_url": "V04/chapters/CH04/learning.html#track-lab"}, {"vol": "V04", "code": "C04-L05", "ch": "CH05", "title": "모수적 VaR", "url": "V04/chapters/CH05/learning.html", "lab_url": "V04/chapters/CH05/learning.html#track-lab"}, {"vol": "V04", "code": "C04-L06", "ch": "CH06", "title": "Historical Simulation", "url": "V04/chapters/CH06/learning.html", "lab_url": "V04/chapters/CH06/learning.html#track-lab"}, {"vol": "V04", "code": "C04-L07", "ch": "CH07", "title": "Monte Carlo Simulation", "url": "V04/chapters/CH07/learning.html", "lab_url": "V04/chapters/CH07/learning.html#track-lab"}, {"vol": "V04", "code": "C04-L08", "ch": "CH08", "title": "Expected Shortfall", "url": "V04/chapters/CH08/learning.html", "lab_url": "V04/chapters/CH08/learning.html#track-lab"}, {"vol": "V04", "code": "C04-L09", "ch": "CH09", "title": "위험 기여도와 위험 배분", "url": "V04/chapters/CH09/learning.html", "lab_url": "V04/chapters/CH09/learning.html#track-lab"}, {"vol": "V04", "code": "C04-L10", "ch": "CH10", "title": "위험 측정 모형의 검증", "url": "V04/chapters/CH10/learning.html", "lab_url": "V04/chapters/CH10/learning.html#track-lab"}, {"vol": "V04", "code": "C04-L11", "ch": "CH11", "title": "통합 포트폴리오 위험관리 사례", "url": "V04/chapters/CH11/learning.html", "lab_url": "V04/chapters/CH11/learning.html#track-lab"}, {"vol": "V05", "code": "C05-L01", "ch": "CH01", "title": "금융 건전성 규제 체계", "url": "V05/chapters/CH01/learning.html", "lab_url": "V05/chapters/CH01/learning.html#track-lab"}, {"vol": "V05", "code": "C05-L02", "ch": "CH02", "title": "국내 NCR 산정 구조", "url": "V05/chapters/CH02/learning.html", "lab_url": "V05/chapters/CH02/learning.html#track-lab"}, {"vol": "V05", "code": "C05-L03", "ch": "CH03", "title": "NCR 시장위험액", "url": "V05/chapters/CH03/learning.html", "lab_url": "V05/chapters/CH03/learning.html#track-lab"}, {"vol": "V05", "code": "C05-L04", "ch": "CH04", "title": "NCR 신용위험액", "url": "V05/chapters/CH04/learning.html", "lab_url": "V05/chapters/CH04/learning.html#track-lab"}, {"vol": "V05", "code": "C05-L05", "ch": "CH05", "title": "NCR 운영위험액", "url": "V05/chapters/CH05/learning.html", "lab_url": "V05/chapters/CH05/learning.html#track-lab"}, {"vol": "V05", "code": "C05-L06", "ch": "CH06", "title": "Basel 자본 규제와 RWA", "url": "V05/chapters/CH06/learning.html", "lab_url": "V05/chapters/CH06/learning.html#track-lab"}, {"vol": "V05", "code": "C05-L07", "ch": "CH07", "title": "FRTB 시장위험 규제 체계", "url": "V05/chapters/CH07/learning.html", "lab_url": "V05/chapters/CH07/learning.html#track-lab"}, {"vol": "V05", "code": "C05-L08", "ch": "CH08", "title": "SBM Delta 위험", "url": "V05/chapters/CH08/learning.html", "lab_url": "V05/chapters/CH08/learning.html#track-lab"}, {"vol": "V05", "code": "C05-L09", "ch": "CH09", "title": "SBM Vega 위험", "url": "V05/chapters/CH09/learning.html", "lab_url": "V05/chapters/CH09/learning.html#track-lab"}, {"vol": "V05", "code": "C05-L10", "ch": "CH10", "title": "SBM Curvature 위험", "url": "V05/chapters/CH10/learning.html", "lab_url": "V05/chapters/CH10/learning.html#track-lab"}, {"vol": "V05", "code": "C05-L11", "ch": "CH11", "title": "SBM 위험액 집계와 상관관계", "url": "V05/chapters/CH11/learning.html", "lab_url": "V05/chapters/CH11/learning.html#track-lab"}, {"vol": "V05", "code": "C05-L12", "ch": "CH12", "title": "DRC와 RRAO", "url": "V05/chapters/CH12/learning.html", "lab_url": "V05/chapters/CH12/learning.html#track-lab"}, {"vol": "V05", "code": "C05-L13", "ch": "CH13", "title": "FRTB 내부모형법 (IMA)", "url": "V05/chapters/CH13/learning.html", "lab_url": "V05/chapters/CH13/learning.html#track-lab"}, {"vol": "V05", "code": "C05-L14", "ch": "CH14", "title": "NCR·Basel·FRTB 통합 전산 체계", "url": "V05/chapters/CH14/learning.html", "lab_url": "V05/chapters/CH14/learning.html#track-lab"}, {"vol": "V06", "code": "C06-L01", "ch": "CH01", "title": "금융기관의 자본 개념", "url": "V06/chapters/CH01/learning.html", "lab_url": "V06/chapters/CH01/learning.html#track-lab"}, {"vol": "V06", "code": "C06-L02", "ch": "CH02", "title": "규제자본과 경제적 자본", "url": "V06/chapters/CH02/learning.html", "lab_url": "V06/chapters/CH02/learning.html#track-lab"}, {"vol": "V06", "code": "C06-L03", "ch": "CH03", "title": "기대손실과 비기대손실", "url": "V06/chapters/CH03/learning.html", "lab_url": "V06/chapters/CH03/learning.html#track-lab"}, {"vol": "V06", "code": "C06-L04", "ch": "CH04", "title": "자본 배분 방법론", "url": "V06/chapters/CH04/learning.html", "lab_url": "V06/chapters/CH04/learning.html#track-lab"}, {"vol": "V06", "code": "C06-L05", "ch": "CH05", "title": "RAROC와 위험조정 성과", "url": "V06/chapters/CH05/learning.html", "lab_url": "V06/chapters/CH05/learning.html#track-lab"}, {"vol": "V06", "code": "C06-L06", "ch": "CH06", "title": "금융상품별 손익", "url": "V06/chapters/CH06/learning.html", "lab_url": "V06/chapters/CH06/learning.html#track-lab"}, {"vol": "V06", "code": "C06-L07", "ch": "CH07", "title": "P&L Explain", "url": "V06/chapters/CH07/learning.html", "lab_url": "V06/chapters/CH07/learning.html#track-lab"}, {"vol": "V06", "code": "C06-L08", "ch": "CH08", "title": "자본·위험·손익 통합 사례", "url": "V06/chapters/CH08/learning.html", "lab_url": "V06/chapters/CH08/learning.html#track-lab"}, {"vol": "V07", "code": "C07-L01", "ch": "CH01", "title": "금융 전산 및 위험관리 업무 체계", "url": "V07/chapters/CH01/learning.html", "lab_url": "V07/chapters/CH01/learning.html#track-lab"}, {"vol": "V07", "code": "C07-L02", "ch": "CH02", "title": "금융상품 현금흐름과 일정 처리", "url": "V07/chapters/CH02/learning.html", "lab_url": "V07/chapters/CH02/learning.html#track-lab"}, {"vol": "V07", "code": "C07-L03", "ch": "CH03", "title": "시장 데이터 및 위험 데이터 관리", "url": "V07/chapters/CH03/learning.html", "lab_url": "V07/chapters/CH03/learning.html#track-lab"}, {"vol": "V07", "code": "C07-L04", "ch": "CH04", "title": "금리 커브·멀티커브·담보부 평가", "url": "V07/chapters/CH04/learning.html", "lab_url": "V07/chapters/CH04/learning.html#track-lab"}, {"vol": "V07", "code": "C07-L05", "ch": "CH05", "title": "거래상대방 신용위험과 CVA·PFE", "url": "V07/chapters/CH05/learning.html", "lab_url": "V07/chapters/CH05/learning.html#track-lab"}, {"vol": "V07", "code": "C07-L06", "ch": "CH06", "title": "외환상품 및 FX 계산 규약", "url": "V07/chapters/CH06/learning.html", "lab_url": "V07/chapters/CH06/learning.html#track-lab"}, {"vol": "V07", "code": "C07-L07", "ch": "CH07", "title": "금융 수치 계산 및 모델 검증 실무", "url": "V07/chapters/CH07/learning.html", "lab_url": "V07/chapters/CH07/learning.html#track-lab"}, {"vol": "V07", "code": "C07-L08", "ch": "CH08", "title": "손익·회계·위험·자본 대사", "url": "V07/chapters/CH08/learning.html", "lab_url": "V07/chapters/CH08/learning.html#track-lab"}, {"vol": "V07", "code": "C07-L09", "ch": "CH09", "title": "금융 위험관리 시스템 통합 사례", "url": "V07/chapters/CH09/learning.html", "lab_url": "V07/chapters/CH09/learning.html#track-lab"}], "labs": [{"vol": "V01", "ch": "CH01", "ch_title": "금융의 시간가치", "lab_no": "V01-CH01-L1", "title": "Lab 1 · 시간가치·시간축", "url": "V01/chapters/CH01/learning.html#panel-lab1"}, {"vol": "V01", "ch": "CH01", "ch_title": "금융의 시간가치", "lab_no": "V01-CH01-L2", "title": "Lab 2 · 단리·복리 분해", "url": "V01/chapters/CH01/learning.html#panel-lab2"}, {"vol": "V01", "ch": "CH01", "ch_title": "금융의 시간가치", "lab_no": "V01-CH01-L3", "title": "Lab 3 · 복리 규약 A/B", "url": "V01/chapters/CH01/learning.html#panel-lab3"}, {"vol": "V01", "ch": "CH01", "ch_title": "금융의 시간가치", "lab_no": "V01-CH01-L4", "title": "Lab 4 · 기준채 YTM·Spot", "url": "V01/chapters/CH01/learning.html#panel-lab4"}, {"vol": "V01", "ch": "CH01", "ch_title": "금융의 시간가치", "lab_no": "V01-CH01-L5", "title": "Lab 5 · 전산 정밀도·DEF-001", "url": "V01/chapters/CH01/learning.html#panel-lab5"}, {"vol": "V01", "ch": "CH02", "ch_title": "채권의 구조와 현금흐름", "lab_no": "V01-CH02-L1", "title": "Lab 1. 계약·현금흐름 생성기", "url": "V01/chapters/CH02/learning.html#panel-lab1"}, {"vol": "V01", "ch": "CH02", "ch_title": "채권의 구조와 현금흐름", "lab_no": "V01-CH02-L2", "title": "Lab 2. 실제 날짜·Day Count·Stub", "url": "V01/chapters/CH02/learning.html#panel-lab2"}, {"vol": "V01", "ch": "CH02", "ch_title": "채권의 구조와 현금흐름", "lab_no": "V01-CH02-L3", "title": "Lab 3. 영업일 조정(BDC)·월말 앵커", "url": "V01/chapters/CH02/learning.html#panel-lab3"}, {"vol": "V01", "ch": "CH02", "ch_title": "채권의 구조와 현금흐름", "lab_no": "V01-CH02-L4", "title": "Lab 4. 전산 Schedule 오류 진단", "url": "V01/chapters/CH02/learning.html#panel-lab4"}, {"vol": "V01", "ch": "CH03", "ch_title": "현재가치와 할인계수", "lab_no": "V01-CH03-L1", "title": "Lab 1. 규약별 DF & EAR 환산", "url": "V01/chapters/CH03/learning.html#panel-lab1"}, {"vol": "V01", "ch": "CH03", "ch_title": "현재가치와 할인계수", "lab_no": "V01-CH03-L2", "title": "Lab 2. 실제 날짜 할인 기간", "url": "V01/chapters/CH03/learning.html#panel-lab2"}, {"vol": "V01", "ch": "CH03", "ch_title": "현재가치와 할인계수", "lab_no": "V01-CH03-L3", "title": "Lab 3. 복수 CF·Spot·조건부 DF", "url": "V01/chapters/CH03/learning.html#panel-lab3"}, {"vol": "V01", "ch": "CH03", "ch_title": "현재가치와 할인계수", "lab_no": "V01-CH03-L4", "title": "Lab 4. 전산 DF 오류 진단", "url": "V01/chapters/CH03/learning.html#panel-lab4"}, {"vol": "V01", "ch": "CH04", "ch_title": "채권 평가", "lab_no": "V01-CH04-L1", "title": "Lab 1 · 계약·유형별 평가", "url": "V01/chapters/CH04/learning.html#panel-lab1"}, {"vol": "V01", "ch": "CH04", "ch_title": "채권 평가", "lab_no": "V01-CH04-L2", "title": "Lab 2 · YTM vs Spot 커브", "url": "V01/chapters/CH04/learning.html#panel-lab2"}, {"vol": "V01", "ch": "CH04", "ch_title": "채권 평가", "lab_no": "V01-CH04-L3", "title": "Lab 3 · 결제일·경과이자·Clean/Dirty", "url": "V01/chapters/CH04/learning.html#panel-lab3"}, {"vol": "V01", "ch": "CH04", "ch_title": "채권 평가", "lab_no": "V01-CH04-L4", "title": "Lab 4 · 전산 오류 4종 진단", "url": "V01/chapters/CH04/learning.html#panel-lab4"}, {"vol": "V01", "ch": "CH05", "ch_title": "채권 가격과 수익률", "lab_no": "V01-CH05-L1", "title": "Lab 1. YTM 역산 & 수렴 비교", "url": "V01/chapters/CH05/learning.html#panel-lab1"}, {"vol": "V01", "ch": "CH05", "ch_title": "채권 가격과 수익률", "lab_no": "V01-CH05-L2", "title": "Lab 2. Clean vs Dirty YTM", "url": "V01/chapters/CH05/learning.html#panel-lab2"}, {"vol": "V01", "ch": "CH05", "ch_title": "채권 가격과 수익률", "lab_no": "V01-CH05-L3", "title": "Lab 3. 재투자율·HPR·실현수익률", "url": "V01/chapters/CH05/learning.html#panel-lab3"}, {"vol": "V01", "ch": "CH05", "ch_title": "채권 가격과 수익률", "lab_no": "V01-CH05-L4", "title": "Lab 4. 수렴 실패·복수 IRR 진단", "url": "V01/chapters/CH05/learning.html#panel-lab4"}, {"vol": "V01", "ch": "CH06", "ch_title": "금리 기간구조와 금리 커브", "lab_no": "V01-CH06-L1", "title": "Lab 1. Spot·Fwd·Par·DF & 커브 형태", "url": "V01/chapters/CH06/learning.html#lab1"}, {"vol": "V01", "ch": "CH06", "ch_title": "금리 기간구조와 금리 커브", "lab_no": "V01-CH06-L2", "title": "Lab 2. Par Bond 순차 부트스트래핑", "url": "V01/chapters/CH06/learning.html#lab2"}, {"vol": "V01", "ch": "CH06", "ch_title": "금리 기간구조와 금리 커브", "lab_no": "V01-CH06-L3", "title": "Lab 3. 3대 보간 & 7년 외삽 발산", "url": "V01/chapters/CH06/learning.html#lab3"}, {"vol": "V01", "ch": "CH06", "ch_title": "금리 기간구조와 금리 커브", "lab_no": "V01-CH06-L4", "title": "Lab 4. 커브 구축·재현 오류 진단", "url": "V01/chapters/CH06/learning.html#lab4"}, {"vol": "V01", "ch": "CH07", "ch_title": "금융상품 평가 종합 실무", "lab_no": "V01-CH07-L1", "title": "통합 Financial Lab · 계약 → 일정 → 현금흐름 → 할인 → 역산 → 손익 분해 → 오류 주입", "url": "V01/chapters/CH07/learning.html#track-lab"}, {"vol": "V02", "ch": "CH01", "ch_title": "금리 위험의 기초", "lab_no": "V02-CH01-L1", "title": "Lab 1. 금리 충격 & 평가손익", "url": "V02/chapters/CH01/learning.html#lab1"}, {"vol": "V02", "ch": "CH01", "ch_title": "금리 위험의 기초", "lab_no": "V02-CH01-L2", "title": "Lab 2. 만기·쿠폰별 위험 비교", "url": "V02/chapters/CH01/learning.html#lab2"}, {"vol": "V02", "ch": "CH01", "ch_title": "금리 위험의 기초", "lab_no": "V02-CH01-L3", "title": "Lab 3. 상승·하락 비대칭", "url": "V02/chapters/CH01/learning.html#lab3"}, {"vol": "V02", "ch": "CH01", "ch_title": "금리 위험의 기초", "lab_no": "V02-CH01-L4", "title": "Lab 4. 완전 재평가 vs 1·2차 근사", "url": "V02/chapters/CH01/learning.html#lab4"}, {"vol": "V02", "ch": "CH02", "ch_title": "Macaulay Duration과 면역화", "lab_no": "V02-CH02-L1", "title": "Lab 1. PV 가중치 & 시소 균형점", "url": "V02/chapters/CH02/learning.html#lab1"}, {"vol": "V02", "ch": "CH02", "ch_title": "Macaulay Duration과 면역화", "lab_no": "V02-CH02-L2", "title": "Lab 2. 쿠폰·상환구조 비교", "url": "V02/chapters/CH02/learning.html#lab2"}, {"vol": "V02", "ch": "CH02", "ch_title": "Macaulay Duration과 면역화", "lab_no": "V02-CH02-L3", "title": "Lab 3. YTM·경과기간(a) 변화", "url": "V02/chapters/CH02/learning.html#lab3"}, {"vol": "V02", "ch": "CH02", "ch_title": "Macaulay Duration과 면역화", "lab_no": "V02-CH02-L4", "title": "Lab 4. Barbell 면역화 실험", "url": "V02/chapters/CH02/learning.html#lab4"}, {"vol": "V02", "ch": "CH03", "ch_title": "Modified Duration과 Effective Duration", "lab_no": "V02-CH03-L1", "title": "Lab 1. 복리 좌표별 D_mod & DV01", "url": "V02/chapters/CH03/learning.html#lab1"}, {"vol": "V02", "ch": "CH03", "ch_title": "Modified Duration과 Effective Duration", "lab_no": "V02-CH03-L2", "title": "Lab 2. 선형 근사 vs 완전 재평가", "url": "V02/chapters/CH03/learning.html#lab2"}, {"vol": "V02", "ch": "CH03", "ch_title": "Modified Duration과 Effective Duration", "lab_no": "V02-CH03-L3", "title": "Lab 3. 중앙차분 h별 수렴 속도", "url": "V02/chapters/CH03/learning.html#lab3"}, {"vol": "V02", "ch": "CH03", "ch_title": "Modified Duration과 Effective Duration", "lab_no": "V02-CH03-L4", "title": "Lab 4. 비미분 상환 상한 반례", "url": "V02/chapters/CH03/learning.html#lab4"}, {"vol": "V02", "ch": "CH04", "ch_title": "DV01 및 PVBP (금액 금리 민감도)", "lab_no": "V02-CH04-L1", "title": "Lab 1. 해석식 vs ±1bp 차분", "url": "V02/chapters/CH04/learning.html#lab1"}, {"vol": "V02", "ch": "CH04", "ch_title": "DV01 및 PVBP (금액 금리 민감도)", "lab_no": "V02-CH04-L2", "title": "Lab 2. Long/Short Net vs Gross", "url": "V02/chapters/CH04/learning.html#lab2"}, {"vol": "V02", "ch": "CH04", "ch_title": "DV01 및 PVBP (금액 금리 민감도)", "lab_no": "V02-CH04-L3", "title": "Lab 3. 2년 할인채 헤지 시뮬레이터", "url": "V02/chapters/CH04/learning.html#lab3"}, {"vol": "V02", "ch": "CH04", "ch_title": "DV01 및 PVBP (금액 금리 민감도)", "lab_no": "V02-CH04-L4", "title": "Lab 4. YTM vs Spot vs 호가 DV01", "url": "V02/chapters/CH04/learning.html#lab4"}, {"vol": "V02", "ch": "CH05", "ch_title": "Convexity 및 고차 금리 민감도", "lab_no": "V02-CH05-L1", "title": "Lab 1. 1·2·3차 근사 vs 완전 재평가", "url": "V02/chapters/CH05/learning.html#lab1"}, {"vol": "V02", "ch": "CH05", "ch_title": "Convexity 및 고차 금리 민감도", "lab_no": "V02-CH05-L2", "title": "Lab 2. 복리 좌표별 Convexity", "url": "V02/chapters/CH05/learning.html#lab2"}, {"vol": "V02", "ch": "CH05", "ch_title": "Convexity 및 고차 금리 민감도", "lab_no": "V02-CH05-L3", "title": "Lab 3. DV01 헤지 잔여손익 (2차)", "url": "V02/chapters/CH05/learning.html#lab3"}, {"vol": "V02", "ch": "CH05", "ch_title": "Convexity 및 고차 금리 민감도", "lab_no": "V02-CH05-L4", "title": "Lab 4. 음의 Convexity 상한 반례", "url": "V02/chapters/CH05/learning.html#lab4"}, {"vol": "V02", "ch": "CH06", "ch_title": "금리 커브 위험 (Curve Sensitivity)", "lab_no": "V02-CH06-L1", "title": "Lab 1. Level·Slope·Curvature 충격", "url": "V02/chapters/CH06/learning.html#lab1"}, {"vol": "V02", "ch": "CH06", "ch_title": "금리 커브 위험 (Curve Sensitivity)", "lab_no": "V02-CH06-L2", "title": "Lab 2. Spot vs Par Quote 노드", "url": "V02/chapters/CH06/learning.html#lab2"}, {"vol": "V02", "ch": "CH06", "ch_title": "금리 커브 위험 (Curve Sensitivity)", "lab_no": "V02-CH06-L3", "title": "Lab 3. 보간 방식별 반기채 위험", "url": "V02/chapters/CH06/learning.html#lab3"}, {"vol": "V02", "ch": "CH06", "ch_title": "금리 커브 위험 (Curve Sensitivity)", "lab_no": "V02-CH06-L4", "title": "Lab 4. 근사 vs 완전 재평가", "url": "V02/chapters/CH06/learning.html#lab4"}, {"vol": "V02", "ch": "CH07", "ch_title": "금리 위험 측정 방법 (민감도 계산 방법론)", "lab_no": "V02-CH07-L1", "title": "Lab 1. 충격 폭(h)별 오차 실험 (JS float64)", "url": "V02/chapters/CH07/learning.html#lab1"}, {"vol": "V02", "ch": "CH07", "ch_title": "금리 위험 측정 방법 (민감도 계산 방법론)", "lab_no": "V02-CH07-L2", "title": "Lab 2. 5대 미분 방법 비교표", "url": "V02/chapters/CH07/learning.html#lab2"}, {"vol": "V02", "ch": "CH07", "ch_title": "금리 위험 측정 방법 (민감도 계산 방법론)", "lab_no": "V02-CH07-L3", "title": "Lab 3. 민감도 근사 vs 완전 재평가", "url": "V02/chapters/CH07/learning.html#lab3"}, {"vol": "V02", "ch": "CH08", "ch_title": "금리 위험 종합 실무", "lab_no": "V02-CH08-L1", "title": "Lab 1. 헤지 전략별 5대 시나리오", "url": "V02/chapters/CH08/learning.html#lab1"}, {"vol": "V02", "ch": "CH08", "ch_title": "금리 위험 종합 실무", "lab_no": "V02-CH08-L2", "title": "Lab 2. 노드별 잔여 노출", "url": "V02/chapters/CH08/learning.html#lab2"}, {"vol": "V02", "ch": "CH08", "ch_title": "금리 위험 종합 실무", "lab_no": "V02-CH08-L3", "title": "Lab 3. 1년 보유기간 P&L 분해", "url": "V02/chapters/CH08/learning.html#lab3"}, {"vol": "V03", "ch": "CH01", "ch_title": "파생상품의 기초 및 금융 업무", "lab_no": "V03-CH01-L1", "title": "Lab 1 · 선도가격 & 기존 계약 평가", "url": "V03/chapters/CH01/learning.html#lab1"}, {"vol": "V03", "ch": "CH01", "ch_title": "파생상품의 기초 및 금융 업무", "lab_no": "V03-CH01-L2", "title": "Lab 2 · 선물 일일 정산(VM) 시뮬레이터", "url": "V03/chapters/CH01/learning.html#lab2"}, {"vol": "V03", "ch": "CH01", "ch_title": "파생상품의 기초 및 금융 업무", "lab_no": "V03-CH01-L3", "title": "Lab 3 · 3년 IRS 단일 vs 다중커브", "url": "V03/chapters/CH01/learning.html#lab3"}, {"vol": "V03", "ch": "CH02", "ch_title": "옵션 계약의 구조와 손익", "lab_no": "V03-CH02-L1", "title": "Financial Lab · 옵션 손익·조달비용·전략 시뮬레이터", "url": "V03/chapters/CH02/learning.html#track-lab"}, {"vol": "V03", "ch": "CH03", "ch_title": "무차익거래와 복제 포트폴리오", "lab_no": "V03-CH03-L1", "title": "Financial Lab · 단일 기간 무차익 복제 및 차익거래 검증기", "url": "V03/chapters/CH03/learning.html#track-lab"}, {"vol": "V03", "ch": "CH04", "ch_title": "이항모형과 위험중립 평가", "lab_no": "V03-CH04-L1", "title": "Financial Lab · CRR 이항 트리 · 미국형 조기행사 · σ=0 경계 실험실", "url": "V03/chapters/CH04/learning.html#track-lab"}, {"vol": "V03", "ch": "CH05", "ch_title": "Black–Scholes–Merton 모형", "lab_no": "V03-CH05-L1", "title": "Financial Lab · BSM 폐형식 평가 · Put–Call Parity · 경계 처리", "url": "V03/chapters/CH05/learning.html#track-lab"}, {"vol": "V03", "ch": "CH06", "ch_title": "변동성 측정, 예측 및 내재변동성 역산", "lab_no": "V03-CH06-L1", "title": "Financial Lab · 내재변동성(IV) 수치 역산 및 경계 진단기", "url": "V03/chapters/CH06/learning.html#track-lab"}, {"vol": "V03", "ch": "CH07", "ch_title": "변동성 표면, 정적 무차익 및 모형 보정", "lab_no": "V03-CH07-L1", "title": "Financial Lab · 변동성 표면 보간(총분산 vs IV) 및 표면 동학 비교기", "url": "V03/chapters/CH07/learning.html#track-lab"}, {"vol": "V03", "ch": "CH08", "ch_title": "1차 Greeks와 위험요인 좌표", "lab_no": "V03-CH08-L1", "title": "Financial Lab · 1차 Greeks 단위 변환 · 포지션 집계 · 재평가 비교", "url": "V03/chapters/CH08/learning.html#track-lab"}, {"vol": "V03", "ch": "CH09", "ch_title": "고차 및 교차 Greeks와 2차 Taylor 근사", "lab_no": "V03-CH09-L1", "title": "Financial Lab · 복합 충격 2차 Taylor 항별 분해 및 완전 재평가 비교", "url": "V03/chapters/CH09/learning.html#track-lab"}, {"vol": "V03", "ch": "CH10", "ch_title": "통합 옵션 위험관리, 동적 헤지 및 손익 귀속", "lab_no": "V03-CH10-L1", "title": "Financial Lab · 다중 헤지 수량 산출 · 동일 만기 반례 · Shapley 손익 귀속", "url": "V03/chapters/CH10/learning.html#track-lab"}, {"vol": "V04", "ch": "CH01", "ch_title": "포트폴리오 위험관리의 기초", "lab_no": "V04-CH01-L1", "title": "Financial Lab · 포트폴리오 분산·상관·손익 부호 분해기 합성 데이터 · 교육용", "url": "V04/chapters/CH01/learning.html#track-lab"}, {"vol": "V04", "ch": "CH02", "ch_title": "분산·공분산·상관관계", "lab_no": "V04-CH02-L1", "title": "Financial Lab · 3요인 PSD · Cholesky · EWMA 반감기 · Shrinkage 실험실 합성 데이터 · 교육용", "url": "V04/chapters/CH02/learning.html#track-lab"}, {"vol": "V04", "ch": "CH03", "ch_title": "위험요인과 위험 매핑", "lab_no": "V04-CH03-L1", "title": "Financial Lab · 좌표 매핑 단위·Chain Rule·PCA 누락 위험 분해기 합성 데이터 · 교육용", "url": "V04/chapters/CH03/learning.html#track-lab"}, {"vol": "V04", "ch": "CH04", "ch_title": "Value at Risk의 이론과 구조", "lab_no": "V04-CH04-L1", "title": "Financial Lab · 이산 반례(비부분가법성) · 분위수 순위 · 기간 스케일링 실험실 합성 데이터 · 교육용", "url": "V04/chapters/CH04/learning.html#track-lab"}, {"vol": "V04", "ch": "CH05", "ch_title": "모수적 VaR", "lab_no": "V04-CH05-L1", "title": "Financial Lab · Delta-Normal · Delta-Gamma 모멘트 · Student-t 보정 실험실 합성 데이터 · 교육용", "url": "V04/chapters/CH05/learning.html#track-lab"}, {"vol": "V04", "ch": "CH06", "ch_title": "Historical Simulation", "lab_no": "V04-CH06-L1", "title": "Financial Lab · 합성 과거 표본 HS · 지수가중 HS · FHS 비교 실험실 합성 데이터 · 교육용", "url": "V04/chapters/CH06/learning.html#track-lab"}, {"vol": "V04", "ch": "CH07", "ch_title": "Monte Carlo Simulation", "lab_no": "V04-CH07-L1", "title": "Financial Lab · 재현형 Monte Carlo 시뮬레이터 (Linear vs Delta-Gamma vs Full BSM) 합성 데이터 · 교육용", "url": "V04/chapters/CH07/learning.html#track-lab"}, {"vol": "V04", "ch": "CH08", "ch_title": "Expected Shortfall", "lab_no": "V04-CH08-L1", "title": "Financial Lab · 이산 ES 경계 확률질량 & Rockafellar–Uryasev 볼록곡선 실험실 합성 데이터 · 교육용", "url": "V04/chapters/CH08/learning.html#track-lab"}, {"vol": "V04", "ch": "CH09", "ch_title": "위험 기여도와 위험 배분", "lab_no": "V04-CH09-L1", "title": "Financial Lab · Euler 위험 기여도 배분 & 합산 일관성 검증기 합성 데이터 · 교육용", "url": "V04/chapters/CH09/learning.html#track-lab"}, {"vol": "V04", "ch": "CH10", "ch_title": "위험 측정 모형의 검증", "lab_no": "V04-CH10-L1", "title": "Financial Lab · Kupiec & Christoffersen 백테스팅 전이행렬 실험실 합성 데이터 · 교육용", "url": "V04/chapters/CH10/learning.html#track-lab"}, {"vol": "V04", "ch": "CH11", "ch_title": "통합 포트폴리오 위험관리 사례", "lab_no": "V04-CH11-L1", "title": "Financial Lab · 채권·주식·옵션 통합 포트폴리오 스트레스 & 리스크 대시보드 합성 데이터 · 교육용", "url": "V04/chapters/CH11/learning.html#track-lab"}, {"vol": "V05", "ch": "CH01", "ch_title": "금융 건전성 규제 체계", "lab_no": "V05-CH01-L1", "title": "관할·법인·기준일·규칙버전 라우팅 판정기 합성 사례 · 운영 금지", "url": "V05/chapters/CH01/learning.html#track-lab"}, {"vol": "V05", "ch": "CH02", "ch_title": "국내 NCR 산정 구조", "lab_no": "V05-CH02-L1", "title": "NCR · ONCR 정확 유리수(BigInt) 계산기 합성 사례 · 운영 금지", "url": "V05/chapters/CH02/learning.html#track-lab"}, {"vol": "V05", "ch": "CH03", "ch_title": "NCR 시장위험액", "lab_no": "V05-CH03-L1", "title": "주식 개별위험(조건부) & 상계 자격 판정기 합성 사례 · 운영 금지", "url": "V05/chapters/CH03/learning.html#track-lab"}, {"vol": "V05", "ch": "CH04", "ch_title": "NCR 신용위험액", "lab_no": "V05-CH04-L1", "title": "신용환산액 · 담보 경감 · 집중 기준(NC 20%) 판정기 합성 사례 · 운영 금지", "url": "V05/chapters/CH04/learning.html#track-lab"}, {"vol": "V05", "ch": "CH05", "ch_title": "NCR 운영위험액", "lab_no": "V05-CH05-L1", "title": "NCR 운영위험액 MAX(A, 0.1·C_min) & 이력 결측 실험실 합성 사례 · 운영 금지", "url": "V05/chapters/CH05/learning.html#track-lab"}, {"vol": "V05", "ch": "CH06", "ch_title": "Basel 자본 규제와 RWA", "lab_no": "V05-CH06-L1", "title": "Basel III 자본비율 · 12.5 환산 · 이중환산 진단기 합성 사례 · 운영 금지", "url": "V05/chapters/CH06/learning.html#track-lab"}, {"vol": "V05", "ch": "CH07", "ch_title": "FRTB 시장위험 규제 체계", "lab_no": "V05-CH07-L1", "title": "FRTB SA/IMA 라우팅 & 복수 클래스 매핑기 합성 사례 · 운영 금지", "url": "V05/chapters/CH07/learning.html#track-lab"}, {"vol": "V05", "ch": "CH08", "ch_title": "SBM Delta 위험", "lab_no": "V05-CH08-L1", "title": "SBM Delta 상계 순서 & Bucket K_b 곡선 실험실 합성 사례 · 운영 금지", "url": "V05/chapters/CH08/learning.html#track-lab"}, {"vol": "V05", "ch": "CH09", "ch_title": "SBM Vega 위험", "lab_no": "V05-CH09-L1", "title": "BSM Vega 단위 변환 & LH 위험값 실험실 합성 사례 · 운영 금지", "url": "V05/chapters/CH09/learning.html#track-lab"}, {"vol": "V05", "ch": "CH10", "ch_title": "SBM Curvature 위험", "lab_no": "V05-CH10-L1", "title": "BSM Curvature 양방향 재평가 & ψ(a,b) 실험실 합성 사례 · 운영 금지", "url": "V05/chapters/CH10/learning.html#track-lab"}, {"vol": "V05", "ch": "CH11", "ch_title": "SBM 위험액 집계와 상관관계", "lab_no": "V05-CH11-L1", "title": "SBM L/M/H 상관 시나리오 & 음수 Q 대체식 실험실 합성 사례 · 운영 금지", "url": "V05/chapters/CH11/learning.html#track-lab"}, {"vol": "V05", "ch": "CH12", "ch_title": "DRC와 RRAO", "lab_no": "V05-CH12-L1", "title": "비유동화 DRC(HBR 무가중 분모) & RRAO 예외 판정기 합성 사례 · 운영 금지", "url": "V05/chapters/CH12/learning.html#track-lab"}, {"vol": "V05", "ch": "CH13", "ch_title": "FRTB 내부모형법 (IMA)", "lab_no": "V05-CH13-L1", "title": "IMA LH 조정 · 스트레스 보정 · PLA 정확 경계 실험실 합성 사례 · 운영 금지", "url": "V05/chapters/CH13/learning.html#track-lab"}, {"vol": "V05", "ch": "CH14", "ch_title": "NCR·Basel·FRTB 통합 전산 체계", "lab_no": "V05-CH14-L1", "title": "단위 100배/10,000배 오류 & 운영 이상 진단 대시보드 합성 사례 · 운영 금지", "url": "V05/chapters/CH14/learning.html#track-lab"}, {"vol": "V06", "ch": "CH01", "ch_title": "금융기관의 자본 개념", "lab_no": "V06-CH01-L1", "title": "Financial Lab · 대차대조표 · 레버리지 충격 · 자본변동 브리지 합성 사례 · 운영 금지 VP2", "url": "V06/chapters/CH01/learning.html#track-lab"}, {"vol": "V06", "ch": "CH02", "ch_title": "규제자본과 경제적 자본", "lab_no": "V06-CH02-L1", "title": "Financial Lab · NCR · Basel(12.5 버그 진단) · EC 상관집계 3체계 합성 사례 · 운영 금지 VP2", "url": "V06/chapters/CH02/learning.html#track-lab"}, {"vol": "V06", "ch": "CH03", "ch_title": "기대손실과 비기대손실", "lab_no": "V06-CH03-L1", "title": "Financial Lab · 이산 신용손실 EL/UL/VaR/ES · WWR · 부도상관 합성 사례 · 운영 금지 VP2", "url": "V06/chapters/CH03/learning.html#track-lab"}, {"vol": "V06", "ch": "CH04", "ch_title": "자본 배분 방법론", "lab_no": "V06-CH04-L1", "title": "Financial Lab · 비례 · Euler · Shapley(n=2~5, 비영 v(∅) 대사) 합성 사례 · 운영 금지 VP2", "url": "V06/chapters/CH04/learning.html#track-lab"}, {"vol": "V06", "ch": "CH05", "ch_title": "RAROC와 위험조정 성과", "lab_no": "V06-CH05-L1", "title": "Financial Lab · RAROC · EP · R_req · 신규 거래 증분 역설 합성 사례 · 운영 금지 VP2", "url": "V06/chapters/CH05/learning.html#track-lab"}, {"vol": "V06", "ch": "CH06", "ch_title": "금융상품별 손익", "lab_no": "V06-CH06-L1", "title": "Financial Lab · 기준채 Carry/금리 · 주식(FIFO) · FX 교차항 · 선물 VM 합성 사례 · 운영 금지 VP2", "url": "V06/chapters/CH06/learning.html#track-lab"}, {"vol": "V06", "ch": "CH07", "ch_title": "P&L Explain", "lab_no": "V06-CH07-L1", "title": "Financial Lab · BSM 콜 7항 Greeks Explain & 단위 오류 진단기 합성 사례 · 운영 금지 VP2", "url": "V06/chapters/CH07/learning.html#track-lab"}, {"vol": "V06", "ch": "CH08", "ch_title": "자본·위험·손익 통합 사례", "lab_no": "V06-CH08-L1", "title": "Financial Lab · 별개 사례 NCR 브리지 & V06-DEMO 통합 대사기 합성 사례 · 운영 금지 VP2", "url": "V06/chapters/CH08/learning.html#track-lab"}, {"vol": "V07", "ch": "CH01", "ch_title": "금융 전산 및 위험관리 업무 체계", "lab_no": "V07-CH01-L1", "title": "Lab 1. 배치 완전성 & 조용한 누락(Silent Exclusion) 진단기 합성 사례 · 운영 금지 VP2", "url": "V07/chapters/CH01/learning.html#track-lab"}, {"vol": "V07", "ch": "CH02", "ch_title": "금융상품 현금흐름과 일정 처리", "lab_no": "V07-CH02-L1", "title": "Lab 2. 영업일 조정(BDC) · Day Count · 스터브 계산기 합성 사례 · 운영 금지 VP2", "url": "V07/chapters/CH02/learning.html#track-lab"}, {"vol": "V07", "ch": "CH03", "ch_title": "시장 데이터 및 위험 데이터 관리", "lab_no": "V07-CH03-L1", "title": "Lab 3. 이산 경험적 VaR · 정확 분위 적분 ES 비교기 합성 사례 · 운영 금지 VP2", "url": "V07/chapters/CH03/learning.html#track-lab"}, {"vol": "V07", "ch": "CH04", "ch_title": "금리 커브·멀티커브·담보부 평가", "lab_no": "V07-CH04-L1", "title": "Lab 4. 멀티커브 2기간 스왑 · Fixing 잠금 · +1bp 범프 합성 사례 · 운영 금지 VP2", "url": "V07/chapters/CH04/learning.html#track-lab"}, {"vol": "V07", "ch": "CH05", "ch_title": "거래상대방 신용위험과 CVA·PFE", "lab_no": "V07-CH05-L1", "title": "Lab 5. 네팅·담보 RC & 단방향 CVA (MPD vs CumPD 오용 탐지) 합성 사례 · 운영 금지 VP2", "url": "V07/chapters/CH05/learning.html#track-lab"}, {"vol": "V07", "ch": "CH06", "ch_title": "외환상품 및 FX 계산 규약", "lab_no": "V07-CH06-L1", "title": "Lab 6. FX 선물환(CIP) · 3원 손익 분해(Local / FX / Cross) 합성 사례 · 운영 금지 VP2", "url": "V07/chapters/CH06/learning.html#track-lab"}, {"vol": "V07", "ch": "CH07", "ch_title": "금융 수치 계산 및 모델 검증 실무", "lab_no": "V07-CH07-L1", "title": "Lab 7. DEF-001 정확 반올림 & TA09-F01 표시 비교기 합성 사례 · 운영 금지 VP2", "url": "V07/chapters/CH07/learning.html#track-lab"}, {"vol": "V07", "ch": "CH08", "ch_title": "손익·회계·위험·자본 대사", "lab_no": "V07-CH08-L1", "title": "Lab 8. 변동 분모 NCR 3요인 브리지 대사기 합성 사례 · 운영 금지 VP2", "url": "V07/chapters/CH08/learning.html#track-lab"}, {"vol": "V07", "ch": "CH09", "ch_title": "금융 위험관리 시스템 통합 사례", "lab_no": "V07-CH09-L1", "title": "Lab 9. 10단계 E2E 야간 배치 게이트 & 감사 키 재현성 시뮬레이터 합성 사례 · 운영 금지 VP2", "url": "V07/chapters/CH09/learning.html#track-lab"}]};
+    (function () {
+      let activeVol = "ALL";
+      let activeTab = "chapters";
+      let query = "";
+
+      const searchInput = document.getElementById("searchInput");
+      const resetBtn = document.getElementById("resetBtn");
+      const volPills = Array.from(document.querySelectorAll(".v-pill"));
+      const idxTabs = Array.from(document.querySelectorAll(".idx-tab"));
+      const tableWrap = document.getElementById("indexTableWrap");
+      const statusEl = document.getElementById("resultStatus");
+      const cntCh = document.getElementById("cnt-chapters");
+      const cntLes = document.getElementById("cnt-lessons");
+      const cntLab = document.getElementById("cnt-labs");
+      const navToggle = document.getElementById("navToggle");
+      const topNav = document.getElementById("topNav");
+
+      if (navToggle && topNav) {
+        navToggle.addEventListener("click", () => {
+          const open = topNav.classList.toggle("open");
+          navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+        topNav.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => {
+          topNav.classList.remove("open");
+          navToggle.setAttribute("aria-expanded", "false");
+        }));
+      }
+
+      const volTermMap = {};
+      DATA.volumes.forEach((v) => {
+        volTermMap[v.id] = (v.title + " " + v.title_en + " " + v.summary + " " + v.terms.join(" ")).toLowerCase();
+      });
+
+      function esc(s) {
+        return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function matches(vol, text) {
+        if (activeVol !== "ALL" && vol !== activeVol) return false;
+        if (!query) return true;
+        const hay = (vol + " " + text + " " + (volTermMap[vol] || "")).toLowerCase();
+        return query.split(/\s+/).every((tok) => hay.includes(tok));
+      }
+
+      function render() {
+        const fCh = DATA.chapters.filter((c) => matches(c.vol, c.ch + " " + c.title + " " + c.title_en + " " + c.version));
+        const fLes = DATA.lessons.filter((l) => matches(l.vol, l.code + " " + l.ch + " " + l.title));
+        const fLab = DATA.labs.filter((lb) => matches(lb.vol, lb.lab_no + " " + lb.ch + " " + lb.ch_title + " " + lb.title));
+
+        cntCh.textContent = fCh.length;
+        cntLes.textContent = fLes.length;
+        cntLab.textContent = fLab.length;
+
+        const scopeTxt = activeVol === "ALL" ? "전체 V01–V07" : activeVol;
+        const qTxt = query ? ` · 검색어 "${query}"` : "";
+
+        if (activeTab === "chapters") {
+          statusEl.textContent = `${scopeTxt}${qTxt} — Chapter ${fCh.length} / ${DATA.chapters.length}건`;
+          if (!fCh.length) {
+            tableWrap.innerHTML = '<div class="empty-msg">조건에 일치하는 Chapter가 없습니다.</div>';
+            return;
+          }
+          tableWrap.innerHTML = `<table><thead><tr><th>Vol</th><th>Chapter</th><th>제목</th><th>판본</th><th>바로가기</th></tr></thead><tbody>` +
+            fCh.map((c) => `<tr>
+              <td><span class="v-chip">${esc(c.vol)}</span></td>
+              <td><code>${esc(c.ch)}</code></td>
+              <td><strong>${esc(c.title)}</strong>${c.title_en ? `<div style="font-size:12px;color:#64748B">${esc(c.title_en)}</div>` : ""}</td>
+              <td><code>${esc(c.version)}</code></td>
+              <td><div class="tbl-links">
+                <a class="mini-link ml-pdf" href="${esc(c.pdf)}" target="_blank" rel="noopener">Chapter PDF</a>
+                <a class="mini-link" href="${esc(c.pdf.replace(/[^/]+$/, 'chapter.md'))}">원고 (Markdown)</a>
+                <a class="mini-link ml-acad" href="${esc(c.lesson_url)}">Academy HTML</a>
+              </div></td>
+            </tr>`).join("") + `</tbody></table>`;
+        } else if (activeTab === "lessons") {
+          statusEl.textContent = `${scopeTxt}${qTxt} — Academy Lesson ${fLes.length} / ${DATA.lessons.length}건`;
+          if (!fLes.length) {
+            tableWrap.innerHTML = '<div class="empty-msg">조건에 일치하는 Academy Lesson이 없습니다.</div>';
+            return;
+          }
+          tableWrap.innerHTML = `<table><thead><tr><th>Vol</th><th>Lesson ID</th><th>연계 장</th><th>강의 제목</th><th>바로가기</th></tr></thead><tbody>` +
+            fLes.map((l) => `<tr>
+              <td><span class="v-chip">${esc(l.vol)}</span></td>
+              <td><code>${esc(l.code)}</code></td>
+              <td><code>${esc(l.ch)}</code></td>
+              <td><strong>${esc(l.title)}</strong></td>
+              <td><div class="tbl-links">
+                <a class="mini-link ml-acad" href="${esc(l.url)}">Lesson 열기</a>
+                <a class="mini-link ml-lab" href="${esc(l.lab_url)}">Lab 바로가기</a>
+              </div></td>
+            </tr>`).join("") + `</tbody></table>`;
+        } else {
+          statusEl.textContent = `${scopeTxt}${qTxt} — Financial Lab ${fLab.length} / ${DATA.labs.length}건`;
+          if (!fLab.length) {
+            tableWrap.innerHTML = '<div class="empty-msg">조건에 일치하는 Financial Lab이 없습니다.</div>';
+            return;
+          }
+          tableWrap.innerHTML = `<table><thead><tr><th>Vol</th><th>Lab ID</th><th>연계 장</th><th>Financial Lab 명칭</th><th>실행</th></tr></thead><tbody>` +
+            fLab.map((lb) => `<tr>
+              <td><span class="v-chip">${esc(lb.vol)}</span></td>
+              <td><code>${esc(lb.lab_no)}</code></td>
+              <td><code>${esc(lb.ch)}</code> <span style="font-size:12px;color:#64748B">${esc(lb.ch_title)}</span></td>
+              <td><strong>${esc(lb.title)}</strong></td>
+              <td><a class="mini-link ml-lab" href="${esc(lb.url)}">Lab 실행 →</a></td>
+            </tr>`).join("") + `</tbody></table>`;
+        }
+      }
+
+      function setVol(v) {
+        activeVol = v;
+        volPills.forEach((p) => p.classList.toggle("active", p.dataset.vol === v));
+        render();
+      }
+
+      function setTab(t) {
+        activeTab = t;
+        idxTabs.forEach((b) => {
+          const on = b.dataset.tab === t;
+          b.classList.toggle("active", on);
+          b.setAttribute("aria-selected", on ? "true" : "false");
+        });
+        render();
+      }
+
+      searchInput.addEventListener("input", () => {
+        query = searchInput.value.trim().toLowerCase();
+        render();
+      });
+
+      resetBtn.addEventListener("click", () => {
+        searchInput.value = "";
+        query = "";
+        setVol("ALL");
+      });
+
+      volPills.forEach((p) => p.addEventListener("click", () => setVol(p.dataset.vol)));
+      idxTabs.forEach((b) => b.addEventListener("click", () => setTab(b.dataset.tab)));
+
+      document.querySelectorAll("[data-filter-vol]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          setVol(btn.dataset.filterVol);
+          document.getElementById("explorer").scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      document.querySelectorAll("[data-term]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          searchInput.value = btn.dataset.term;
+          query = btn.dataset.term.toLowerCase();
+          setVol("ALL");
+          document.getElementById("explorer").scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

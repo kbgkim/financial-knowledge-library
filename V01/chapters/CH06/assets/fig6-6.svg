@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 295" width="760" height="295">
+
+<style>
+  text { font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #0F172A; }
+  .title { font-size: 13.5px; font-weight: 700; fill: #13294B; }
+  .sub { font-size: 10.5px; fill: #64748B; }
+  .lbl { font-size: 10.5px; font-weight: 600; fill: #13294B; }
+  .sm { font-size: 9.5px; fill: #334E68; }
+  .xs { font-size: 8.8px; fill: #64748B; }
+  .mono { font-family: 'DejaVu Sans Mono', Consolas, monospace; font-size: 9.5px; fill: #13294B; }
+  .inv { fill: #FFFFFF !important; }
+  .halo { paint-order: stroke; stroke: #FFFFFF; stroke-width: 3.5px; stroke-linejoin: round; }
+</style>
+
+<rect x="0" y="0" width="760" height="295" fill="#FFFFFF" rx="4"/>
+
+    <text x="20" y="24" class="title">금융 전산 금리 커브 구축 파이프라인 및 할인 커브 · 전망 커브 분리 구조</text>
+    <text x="20" y="40" class="sub">시장 호가 정규화에서 부트스트래핑, 이중 커브(Multi-Curve) 적용, 시장 재현 검증까지의 참조 흐름</text>
+
+    <!-- Top Row: 4 stages -->
+    <rect x="20" y="58" width="160" height="82" fill="#F8FAFC" stroke="#13294B" stroke-width="1.4" rx="4"/>
+    <rect x="20" y="58" width="160" height="22" fill="#13294B" rx="4"/>
+    <text x="100" y="73" text-anchor="middle" class="xs inv" style="font-weight:700;">1. 시장 호가 &amp; 규약</text>
+    <text x="30" y="95" class="xs">· 예금·채권·FRA·Swap·OIS</text>
+    <text x="30" y="110" class="xs">· 통화·기준일·결제일·DC</text>
+    <text x="30" y="125" class="xs">· 정체/누락 호가 필터링</text>
+
+    <line x1="180" y1="99" x2="202" y2="99" stroke="#334E68" stroke-width="1.8"/>
+    <polygon points="204,99 197,95 197,103" fill="#334E68"/>
+
+    <rect x="206" y="58" width="166" height="82" fill="#F8FAFC" stroke="#0E7490" stroke-width="1.4" rx="4"/>
+    <rect x="206" y="58" width="166" height="22" fill="#0E7490" rx="4"/>
+    <text x="289" y="73" text-anchor="middle" class="xs inv" style="font-weight:700;">2. 부트스트래핑 &amp; 보정</text>
+    <text x="216" y="95" class="xs">· 단기→장기 순차 DF 추출</text>
+    <text x="216" y="110" class="xs">· 다중 미지수 수치 보정</text>
+    <text x="216" y="125" class="xs">· 보간/외삽 정책 바인딩</text>
+
+    <line x1="372" y1="99" x2="394" y2="99" stroke="#334E68" stroke-width="1.8"/>
+    <polygon points="396,99 389,95 389,103" fill="#334E68"/>
+
+    <!-- Split box: Discount vs Projection -->
+    <rect x="398" y="54" width="176" height="42" fill="#EFF6FF" stroke="#13294B" stroke-width="1.4" rx="4"/>
+    <text x="486" y="70" text-anchor="middle" class="xs" style="fill:#13294B;font-weight:700;">3A. 할인 커브 (Discount)</text>
+    <text x="486" y="85" text-anchor="middle" class="xs">OIS/담보 기준 현금흐름 할인</text>
+
+    <rect x="398" y="102" width="176" height="42" fill="#FFFBEB" stroke="#B45309" stroke-width="1.4" rx="4"/>
+    <text x="486" y="118" text-anchor="middle" class="xs" style="fill:#B45309;font-weight:700;">3B. 전망 커브 (Projection)</text>
+    <text x="486" y="133" text-anchor="middle" class="xs">미확정 변동 쿠폰 선도금리 추정</text>
+
+    <line x1="574" y1="99" x2="594" y2="99" stroke="#334E68" stroke-width="1.8"/>
+    <polygon points="596,99 589,95 589,103" fill="#334E68"/>
+
+    <rect x="598" y="58" width="142" height="82" fill="#F0FDF4" stroke="#15803D" stroke-width="1.4" rx="4"/>
+    <rect x="598" y="58" width="142" height="22" fill="#15803D" rx="4"/>
+    <text x="669" y="73" text-anchor="middle" class="xs inv" style="font-weight:700;">4. 커브 품질 검증 게이트</text>
+    <text x="606" y="95" class="xs">· 시장 호가 재현 잔차≈0</text>
+    <text x="606" y="110" class="xs">· D(t)&gt;0 · 스파이크 점검</text>
+    <text x="606" y="125" class="xs">· 버전·스냅샷 메타 보존</text>
+
+    <!-- Bottom Detail Box: Single vs Multi-Curve Comparison -->
+    <rect x="20" y="160" width="720" height="84" fill="#F8FAFC" stroke="#CBD5E1" rx="4"/>
+    <text x="34" y="180" class="lbl">단일 커브(Single-Curve)와 멀티 커브(Multi-Curve) 적용 경계 (V01 학습 범위 구분)</text>
+    <line x1="34" y1="188" x2="726" y2="188" stroke="#E2E8F0"/>
+    <text x="34" y="205" class="sm" style="fill:#13294B;font-weight:700;">· V01 기초(고정금리채):</text>
+    <text x="176" y="205" class="xs">확정 현금흐름이므로 동일 통화·신용 등급의 단일 할인 커브 D(t)만으로 평가 완결</text>
+    <text x="34" y="222" class="sm" style="fill:#B45309;font-weight:700;">· 멀티 커브(변동금리·스왑):</text>
+    <text x="176" y="222" class="xs">미확정 변동 쿠폰은 테너별 전망 커브(예: 3M CD/SOFR)로 추정하고, PV 할인은 OIS/담보 할인 커브로 분리</text>
+    <text x="34" y="238" class="xs" style="fill:#64748B;">※ 상세 멀티 커브 스왑 부트스트래핑·기초 스프레드(Basis)·담보 통화별 CSA 할인은 후속 전문 권(V02/V03)에서 다룬다.</text>
+
+    <rect x="20" y="254" width="720" height="28" fill="#13294B" rx="4"/>
+    <text x="380" y="272" text-anchor="middle" class="sm inv">운영 핵심: 모든 금융상품에 하나의 무위험 커브를 무차별 적용하지 않고, 통화·신용·담보·테너별로 승인된 커브 ID를 매핑한다.</text>
+    
+</svg>

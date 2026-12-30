@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:;">
+<title>Financial Knowledge Academy · V02-CH03 Modified Duration v0.3.1</title>
+<style>
+  :root { --navy:#0F2B46; --teal:#0D7377; --amber:#B45309; --bg:#F8FAFC; --card:#FFFFFF; --line:#CBD5E1; --text:#1E293B; --muted:#475569; --green:#15803D; --red:#B91C1C; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Noto Sans KR", "Malgun Gothic", -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.62; }
+  header { background: linear-gradient(135deg, #0F2B46 0%, #164E63 100%); color: #fff; padding: 20px 24px 16px; }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .badge { font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28); }
+  h1 { font-size: 24px; margin-bottom: 4px; }
+  .subtitle { font-size: 13.5px; color: #E2E8F0; }
+  .prog-row { margin-top: 12px; display: flex; align-items: center; gap: 12px; font-size: 12px; background: rgba(0,0,0,0.22); padding: 7px 12px; border-radius: 8px; }
+  .prog-bar { flex: 1; height: 8px; background: rgba(255,255,255,0.22); border-radius: 999px; overflow: hidden; }
+  .prog-fill { height: 100%; width: 0%; background: #F59E0B; transition: width .25s ease; }
+  nav.tracks { background: #fff; border-bottom: 1px solid var(--line); padding: 10px 24px; position: sticky; top: 0; z-index: 10; }
+  .track-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .track-btn, .lab-tab, .c-tab, .ld-btn, .preset-btn { cursor: pointer; border: 1px solid var(--line); background: #fff; color: var(--navy); border-radius: 8px; font-weight: 700; font-size: 12.5px; padding: 7px 14px; transition: .15s; }
+  .track-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .lab-tab.active, .ld-btn.active, .preset-btn.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+  .c-tab.active { background: #E0F2FE; border-color: var(--teal); color: var(--navy); }
+  main { padding: 20px 24px 48px; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; margin-bottom: 16px; }
+  .card h2 { font-size: 17px; color: var(--navy); margin-bottom: 10px; }
+  .card h3 { font-size: 14.5px; color: var(--navy); margin: 8px 0 6px; }
+  .callout { background: #F0F9FF; border-left: 4px solid var(--teal); padding: 10px 14px; border-radius: 6px; font-size: 13px; margin: 10px 0; }
+  .callout.warn { background: #FFFBEB; border-left-color: var(--amber); }
+  .ld-controls { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0 12px; align-items: center; }
+  .ld-group { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .ld-label { font-size: 12px; font-weight: 700; color: var(--muted); }
+  .ld-btn { padding: 5px 10px; font-size: 12px; border-radius: 999px; }
+  .ld-out { background: #F8FAFC; border: 1px solid #CBD5E1; border-left: 4px solid var(--teal); border-radius: 8px; padding: 13px 16px; font-size: 13.5px; }
+  .lab-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .lab-pane { display: none; }
+  .lab-pane.active { display: block; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin: 12px 0; }
+  .kpi { background: #F8FAFC; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+  .k-lbl { font-size: 11px; color: var(--muted); font-weight: 700; }
+  .k-val { font-size: 16px; font-weight: 800; color: var(--navy); font-variant-numeric: tabular-nums; margin-top: 2px; }
+  .k-val.neg { color: var(--red); }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 8px; }
+  th, td { border-bottom: 1px solid #E2E8F0; padding: 7px 9px; text-align: right; font-variant-numeric: tabular-nums; }
+  th { background: var(--navy); color: #fff; font-weight: 700; }
+  th:first-child, td:first-child { text-align: left; }
+  tr:nth-child(even) td { background: #F8FAFC; }
+  .mono { font-family: Consolas, "Courier New", monospace; }
+  input[type="range"] { width: 100%; accent-color: var(--teal); }
+  .slider-row { display: grid; grid-template-columns: 200px 1fr 120px; gap: 12px; align-items: center; margin: 8px 0; font-size: 13px; }
+  .q-item { border: 1px solid var(--line); border-radius: 10px; padding: 14px; margin-bottom: 12px; background: #fff; }
+  .q-opt { display: block; width: 100%; text-align: left; margin-top: 6px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 7px; background: #F8FAFC; cursor: pointer; font-size: 13px; }
+  .q-opt.selected { border-color: var(--navy); background: #E0F2FE; font-weight: 700; }
+  .q-opt.correct { border-color: var(--green); background: #DCFCE7; }
+  .q-opt.wrong { border-color: var(--red); background: #FEE2E2; }
+  .q-fb { margin-top: 8px; padding: 8px 12px; border-radius: 6px; font-size: 12.5px; background: #F1F5F9; display: none; }
+  .q-fb.show { display: block; }
+  footer { text-align: center; font-size: 11.5px; color: var(--muted); padding: 16px; border-top: 1px solid var(--line); background: #fff; }
+
+@media (max-width: 600px) {
+  body, html { overflow-x: hidden; max-width: 100%; }
+  main, .wrap, .card, .panel, header, nav.tracks { max-width: 100%; overflow-x: hidden; }
+  table { display: block; width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .slider-row { grid-template-columns: 1fr; gap: 4px; }
+  .ld-controls { flex-direction: column; align-items: flex-start; }
+  pre, code { overflow-wrap: anywhere; word-break: break-word; }
+}
+.portal-back { display:inline-block; text-decoration:none; font-size:11.5px; font-weight:700; color:#fff; background:rgba(255,255,255,0.2); border:1px solid rgba(255,255,255,0.4); padding:3px 10px; border-radius:999px; }
+.portal-back:hover, .portal-back:focus-visible { background:rgba(255,255,255,0.34); outline:2px solid #FDE68A; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="badges"><a class="portal-back" href="../../academy/index.html">← C02 과정 홈</a>
+      <span class="badge">Financial Knowledge Academy · V02-CH03 (C02-L03 후보)</span>
+      <span class="badge">v0.3.1 · 교재 편집 기준</span>
+      <span class="badge">교재 편집 기준 L0–L3 × D1–D3 · 오프라인 독립 실행</span>
+    </div>
+    <h1>V02 제3장. Modified Duration과 Effective Duration</h1>
+    <p class="subtitle">Macaulay Duration(4.6203년)을 상대 가격 민감도(4.4003)로 변환하고, 복리 좌표·수치 미분·옵션 경계를 직접 실험합니다.</p>
+    <div class="prog-row">
+      <strong>학습 진행률</strong>
+      <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+      <span id="progText">17% (1/3 트랙 · 퀴즈 0/7)</span>
+    </div>
+  </div>
+</header>
+
+<nav class="tracks">
+  <div class="wrap track-row">
+    <button class="track-btn active" data-track="core">1. 핵심 학습 (Core · 시나리오·L×D·퀴즈)</button>
+    <button class="track-btn" data-track="lab">2. Financial Lab (4종 민감도·복리 실험)</button>
+    <button class="track-btn" data-track="ref">3. 전문 참고 (Reference · 산식·규약·연결)</button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section id="track-core" class="panel active">
+    <div class="card">
+      <h2>도입 사례 · “4.6203년에서 ‘+1%p → −4.40%’로 번역하기”</h2>
+      <p>교육 참고자료 기준채(유효 연 YTM <strong>5.00%</strong>, <code>D_Mac = 4.6203223480년</code>)를 <code>(1 + y) = 1.05</code>로 나눈 <strong>Modified Duration은 <code>4.4003069981</code></strong>입니다. 작은 금리 충격 <code>Δy</code>(소수)에서 상대 가격 변화율은 약 <code>−4.4003 × Δy</code>로 근사됩니다.</p>
+      <div class="callout warn"><strong>필수 규율:</strong> 복리 규약(<code>m=1,2,4,12</code>, 연속복리 <code>z</code>)과 가격 분모(Dirty vs Clean)를 명시해야 하며, <code>V₀ = 0</code>인 파 스왑에는 정규화 Duration을 쓰지 않습니다.</div>
+    </div>
+
+    <div class="card">
+      <h2>교재 편집 기준 통합 개념 탐색기 (L0~L3 학습 수준 × D1~D3 설명 깊이)</h2>
+      <div class="lab-tabs">
+        <button class="c-tab active" data-cid="c1">개념 1. 정규화 1차 미분</button>
+        <button class="c-tab" data-cid="c2">개념 2. 복리 좌표 변환</button>
+        <button class="c-tab" data-cid="c3">개념 3. Dirty vs Clean · V₀=0</button>
+        <button class="c-tab" data-cid="c4">개념 4. Effective D &amp; 비미분 경계</button>
+      </div>
+      <div class="ld-controls">
+        <div class="ld-group"><span class="ld-label">학습 수준:</span>
+          <button class="ld-btn" data-lvl="L0">L0 입문 직관</button>
+          <button class="ld-btn" data-lvl="L1">L1 금융 개념</button>
+          <button class="ld-btn active" data-lvl="L2">L2 산식·실무</button>
+          <button class="ld-btn" data-lvl="L3">L3 전문·예외</button>
+        </div>
+        <div class="ld-group"><span class="ld-label">설명 깊이:</span>
+          <button class="ld-btn" data-dep="D1">D1 핵심</button>
+          <button class="ld-btn" data-dep="D2">D2 원리·사례</button>
+          <button class="ld-btn active" data-dep="D3">D3 심화·한계</button>
+        </div>
+      </div>
+      <div class="ld-out" id="ldOut"></div>
+    </div>
+
+    <div class="card">
+      <h2>오개념 교정형 퀴즈 (7문항 · 선택 즉시 해설)</h2>
+      <div id="quizBox"></div>
+      <div style="display:flex;gap:10px;margin-top:10px;align-items:center;">
+        <button class="track-btn active" id="btnGradeQuiz">채점하기</button>
+        <button class="track-btn" id="btnResetQuiz">초기화</button>
+        <span id="quizScore" style="font-size:13px;font-weight:700;color:var(--navy);"></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="track-lab" class="panel">
+    <div class="card">
+      <h2>Financial Lab · 4대 Modified / Effective Duration 실험실</h2>
+      <div class="lab-tabs">
+        <button class="lab-tab active" data-lab="lab1" id="tabLab1">Lab 1. 복리 좌표별 D_mod &amp; DV01</button>
+        <button class="lab-tab" data-lab="lab2" id="tabLab2">Lab 2. 선형 근사 vs 완전 재평가</button>
+        <button class="lab-tab" data-lab="lab3" id="tabLab3">Lab 3. 중앙차분 h별 수렴 속도</button>
+        <button class="lab-tab" data-lab="lab4" id="tabLab4">Lab 4. 비미분 상환 상한 반례</button>
+      </div>
+
+      <div id="lab1" class="lab-pane active">
+        <h3>Lab 1. 동일 가격·지급구조에서 복리 좌표(m) 선택</h3>
+        <div class="lab-tabs">
+          <button class="preset-btn active" data-m="1">m=1 (유효 연율)</button>
+          <button class="preset-btn" data-m="2">m=2 (반기 복리)</button>
+          <button class="preset-btn" data-m="4">m=4 (분기 복리)</button>
+          <button class="preset-btn" data-m="12">m=12 (월 복리)</button>
+          <button class="preset-btn" data-m="inf">연속복리 (z)</button>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="k-lbl">동일 경제적 금리</div><div class="k-val" id="l1Rate">—</div></div>
+          <div class="kpi"><div class="k-lbl">D_Mac (불변)</div><div class="k-val">4.620322년</div></div>
+          <div class="kpi"><div class="k-lbl">좌표별 D_mod</div><div class="k-val" id="l1Dmod">—</div></div>
+          <div class="kpi"><div class="k-lbl">좌표별 DV01 (원/bp)</div><div class="k-val" id="l1Dv01">—</div></div>
+        </div>
+        <div class="callout" id="l1Note">복리 좌표를 바꾸어도 기준 가격(95,670,523.33원)과 D_Mac은 같지만, 해당 금리를 1bp 움직일 때의 민감도는 달라집니다.</div>
+      </div>
+
+      <div id="lab2" class="lab-pane">
+        <h3>Lab 2. 충격 폭(Δy)에 따른 상대 가격 선형 근사 오차</h3>
+        <div class="slider-row"><strong>YTM 충격 (bp)</strong><input type="range" id="l2Bp" min="-300" max="300" step="10" value="100"><span class="mono" id="l2BpLbl">+100bp</span></div>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="k-lbl">실제 변동률 (%)</div><div class="k-val" id="l2ExactPct">—</div></div>
+          <div class="kpi"><div class="k-lbl">1차 근사 (−D_mod·Δy)</div><div class="k-val" id="l2LinPct">—</div></div>
+          <div class="kpi"><div class="k-lbl">금액 손익 (완전 재평가)</div><div class="k-val neg" id="l2ExactPnl">—</div></div>
+          <div class="kpi"><div class="k-lbl">1차 근사 오차 (원)</div><div class="k-val" id="l2Err">—</div></div>
+        </div>
+      </div>
+
+      <div id="lab3" class="lab-pane">
+        <h3>Lab 3. 중앙차분 Effective Duration의 충격 폭(h)별 수렴 (기준채)</h3>
+        <table>
+          <thead><tr><th>충격 폭 h (bp)</th><th>중앙차분 D_eff</th><th>해석적 D_mod (4.4003069981)</th><th>절대 오차</th></tr></thead>
+          <tbody id="l3Body"></tbody>
+        </table>
+      </div>
+
+      <div id="lab4" class="lab-pane">
+        <h3>Lab 4. 비미분 상환 상한 반례: V(y) = min(P(y), 1억 원) · y = 4% 꺾임점</h3>
+        <table>
+          <thead><tr><th>충격 폭 h (bp)</th><th>하락 가격 V(4%−h)</th><th>상승 가격 V(4%+h)</th><th>D_eff</th><th>C_eff</th></tr></thead>
+          <tbody id="l4Body"></tbody>
+        </table>
+        <div class="callout warn"><strong>주의:</strong> y=4%에서 좌미분=0, 우미분&lt;0이므로 h→0일 때 C_eff가 큰 음수로 발산합니다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="track-ref" class="panel">
+    <div class="card">
+      <h2>핵심 산식 참조표</h2>
+      <table>
+        <thead><tr><th>식</th><th>항목</th><th>Plain Text 수식</th><th>적용 조건</th></tr></thead>
+        <tbody>
+          <tr><td>(3.1)</td><td>Modified Duration</td><td class="mono">D_mod = -(1/P) dP/dy = -d ln P/dy</td><td>P &gt; 0, 미분 가능</td></tr>
+          <tr><td>(3.2)</td><td>Macaulay 관계</td><td class="mono">D_mod = D_Mac / (1 + y)</td><td>유효 연복리, 고정 CF</td></tr>
+          <tr><td>(3.3)</td><td>복리 좌표 변환</td><td class="mono">D_mod,j = D_Mac/(1+j_m/m), D_mod,z = D_Mac</td><td>1+y=(1+j_m/m)^m=e^z</td></tr>
+          <tr><td>(3.4)</td><td>Effective D / C</td><td class="mono">D_eff = (V- - V+)/(2 V0 h)</td><td>옵션·비평탄 커브 재평가</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h2>연속 학습 경로 (V02 핵심 3부작)</h2>
+      <p style="font-size:13.5px;">CH02 Macaulay Duration → <strong>CH03 Modified Duration (상대 가격 민감도)</strong> → CH04 DV01 &amp; PVBP (금액 위험·집계·헤지)</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Financial Knowledge Library · V02-CH03 Modified Duration과 Effective Duration v0.3.1 (교재 편집 기준 · 교육용 공개판)
+</footer>
+
+<script>
+(() => {
+  const normZero = x => Math.abs(x) < 0.005 ? 0 : x;
+  const fmtWon = x => normZero(x).toLocaleString('ko-KR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '원';
+  const fmtSWon = x => { const v = normZero(x); return (v >= 0 ? '+' : '') + fmtWon(v); };
+  const CFS = [[1,4e6],[2,4e6],[3,4e6],[4,4e6],[5,104e6]];
+  const priceY = y => CFS.reduce((s,[t,cf]) => s + cf/Math.pow(1+y,t), 0);
+  const P0 = priceY(0.05), DMAC = 4.620322347961, DMOD = DMAC / 1.05;
+
+  const visited = new Set(['core']), quizDone = new Set();
+  const updateProg = () => {
+    const pct = Math.round(((visited.size/3)*0.5 + (quizDone.size/7)*0.5)*100);
+    document.getElementById('progFill').style.width = pct + '%';
+    document.getElementById('progText').textContent = `${pct}% (${visited.size}/3 트랙 · 퀴즈 ${quizDone.size}/7)`;
+  };
+  document.querySelectorAll('.track-btn[data-track]').forEach(btn => btn.addEventListener('click', () => {
+    visited.add(btn.dataset.track);
+    document.querySelectorAll('.track-btn[data-track]').forEach(b=>b.classList.toggle('active',b===btn));
+    document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id==='track-'+btn.dataset.track));
+    updateProg();
+  }));
+
+  const CONCEPTS = {
+    c1: { title: '정규화 1차 미분(Modified Duration)',
+      L: { L0: '금리가 조금 움직일 때 채권 가격이 몇 퍼센트 오르내리는지 알려주는 배율입니다.',
+           L1: 'D_mod = −(1/P)·dP/dy로, 기준채 유효 연 좌표에서 4.4003069981입니다.',
+           L2: '유효 연복리 고정 CF에서 D_mod = D_Mac/(1+y)가 성립하며 ΔP/P ≈ −D_mod·Δy입니다.',
+           L3: '단위는 엄밀히 "입력 금리 단위의 역수"이며 음의 금리·0%에서는 탄력성(ln y)을 쓰지 않습니다.' },
+      D: { D1: '핵심: D_mod = D_Mac/(1+y) (유효 연 좌표).', D2: '기준채 +100bp 근사 −4.4003%, 실제 −4.2806%.', D3: '한계: CF가 금리에 의존(FRN·옵션)하면 적용 불가.' } },
+    c2: { title: '복리 좌표 변환',
+      L: { L0: '금리를 연 1번 복리로 말하느냐 반기·연속복리로 말하느냐에 따라 기울기 숫자가 달라집니다.',
+           L1: '1+y=(1+j_m/m)^m=e^z로 같은 가격을 유지해도 미분 좌표별 D_mod와 DV01이 달라집니다.',
+           L2: 'm=1: 4.4003, m=2: 4.5090, 연속복리(z): D_Mac과 동일한 4.6203(DV01 44,202.87원/bp).',
+           L3: '2차 변환에는 dy/dq뿐 아니라 d²y/dq² 곡률 항이 추가됩니다.' },
+      D: { D1: '핵심: D_mod,j = D_Mac/(1+j_m/m).', D2: '좌표 변환 시 기준가격과 D_Mac은 변하지 않습니다.', D3: '한계: 전산 저장 시 compounding_convention 필수.' } },
+    c3: { title: 'Dirty vs Clean 분모와 V₀=0 포지션',
+      L: { L0: '같은 금액 변화라도 작은 가격으로 나누면 퍼센트 변화가 더 커 보입니다.',
+           L1: '고정 AI 조건에서 P′는 같지만 Dirty(96.84M) vs Clean(95.84M) 분모 때문에 D가 다릅니다.',
+           L2: '2027-04-15 기준 Dirty D=4.1622, Clean D=4.2056(DV01은 둘 다 40,308.78원/bp).',
+           L3: '초기 가치 0인 파 스왑·상쇄 포트폴리오는 정규화 Duration이 발산하므로 DV01을 보고합니다.' },
+      D: { D1: '핵심: 표준 분모는 Dirty Price.', D2: 'Clean 보고 규약을 쓰는 시장은 기준을 명시해야 합니다.', D3: '한계: V₀=0이면 정규화 Duration은 비정의.' } },
+    c4: { title: 'Effective Duration & 비미분 옵션 경계',
+      L: { L0: '공식으로 미분하기 어려운 상품은 금리를 살짝 내리고 올려 직접 다시 평가해 기울기를 구합니다.',
+           L1: '단일 YTM 수치 미분(해석적 D_mod 수렴 검증)과 시장 커브 충격 기반 Effective Duration(옵션·멀티커브 재평가)은 평가 대상이 다릅니다.',
+           L2: '매끄러운 함수에서 중앙차분 절단오차는 O(h²)이나, h가 지나치게 작으면 자릿수 상쇄 수치오차가 커질 수 있습니다.',
+           L3: '옵션 모형에서 시장가에 맞춰 OAS를 재보정하면 위험이 사라지는 왜곡이 생깁니다.' },
+      D: { D1: '핵심: 양쪽 재평가 가격과 bump 크기를 보존.', D2: '상환 상한 y=4%에서 C_eff가 큰 음수로 발산.', D3: '한계: 단일 도함수 존재성을 반드시 점검.' } }
+  };
+  let cid='c1', lvl='L2', dep='D3';
+  const renderLD = () => { const c=CONCEPTS[cid]; document.getElementById('ldOut').innerHTML=`<strong>${c.title} · ${lvl} × ${dep}</strong><br>${c.L[lvl]}<br><span style="color:var(--muted);font-size:12.5px;">[${dep}] ${c.D[dep]}</span>`; };
+  document.querySelectorAll('.c-tab').forEach(b=>b.addEventListener('click',()=>{cid=b.dataset.cid;document.querySelectorAll('.c-tab').forEach(x=>x.classList.toggle('active',x===b));renderLD();}));
+  document.querySelectorAll('[data-lvl]').forEach(b=>b.addEventListener('click',()=>{lvl=b.dataset.lvl;document.querySelectorAll('[data-lvl]').forEach(x=>x.classList.toggle('active',x===b));renderLD();}));
+  document.querySelectorAll('[data-dep]').forEach(b=>b.addEventListener('click',()=>{dep=b.dataset.dep;document.querySelectorAll('[data-dep]').forEach(x=>x.classList.toggle('active',x===b));renderLD();}));
+  renderLD();
+
+  document.querySelectorAll('.lab-tab').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('.lab-tab').forEach(x=>x.classList.toggle('active',x===b));
+    document.querySelectorAll('.lab-pane').forEach(p=>p.classList.toggle('active',p.id===b.dataset.lab));
+  }));
+
+  function updateLab1(mStr) {
+    let rate, dm;
+    if (mStr === 'inf') { rate = Math.log(1.05); dm = DMAC; }
+    else { const m = Number(mStr); rate = m * (Math.pow(1.05, 1/m) - 1); dm = DMAC / (1 + rate / m); }
+    const dv01 = P0 * dm * 0.0001;
+    document.getElementById('l1Rate').textContent = (rate * 100).toFixed(6) + '%';
+    document.getElementById('l1Dmod').textContent = dm.toFixed(6);
+    document.getElementById('l1Dv01').textContent = dv01.toLocaleString('ko-KR',{minimumFractionDigits:2,maximumFractionDigits:2}) + '원/bp';
+  }
+  document.querySelectorAll('.preset-btn[data-m]').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('.preset-btn[data-m]').forEach(x=>x.classList.toggle('active',x===b));
+    updateLab1(b.dataset.m);
+  }));
+  updateLab1('1');
+
+  function updateLab2() {
+    const bp = Number(document.getElementById('l2Bp').value);
+    const dy = bp / 10000;
+    document.getElementById('l2BpLbl').textContent = (bp>=0?'+':'') + bp + 'bp';
+    const exPnl = priceY(0.05 + dy) - P0;
+    const linPnl = -P0 * DMOD * dy;
+    document.getElementById('l2ExactPct').textContent = (exPnl / P0 * 100).toFixed(4) + '%';
+    document.getElementById('l2LinPct').textContent = (-DMOD * dy * 100).toFixed(4) + '%';
+    document.getElementById('l2ExactPnl').textContent = fmtSWon(exPnl);
+    document.getElementById('l2ExactPnl').className = 'k-val ' + (exPnl >= 0 ? 'pos' : 'neg');
+    document.getElementById('l2Err').textContent = fmtSWon(linPnl - exPnl);
+  }
+  document.getElementById('l2Bp').addEventListener('input', updateLab2);
+  updateLab2();
+
+  document.getElementById('l3Body').innerHTML = [100,10,1,0.1,0.01].map(hbp => {
+    const h = hbp / 10000;
+    const deff = (priceY(0.05 - h) - priceY(0.05 + h)) / (2 * P0 * h);
+    return `<tr><td>${hbp.toFixed(2)}bp</td><td class="mono">${deff.toFixed(12)}</td><td class="mono">${DMOD.toFixed(10)}</td><td class="mono">${Math.abs(deff - DMOD).toExponential(2)}</td></tr>`;
+  }).join('');
+
+  document.getElementById('l4Body').innerHTML = [100,10,1,0.1].map(hbp => {
+    const h = hbp / 10000;
+    const v0 = Math.min(priceY(0.04), 1e8);
+    const vm = Math.min(priceY(0.04 - h), 1e8);
+    const vp = Math.min(priceY(0.04 + h), 1e8);
+    const deff = (vm - vp) / (2 * v0 * h);
+    const ceff = (vm + vp - 2 * v0) / (v0 * h * h);
+    return `<tr><td>${hbp.toFixed(2)}bp</td><td class="mono">${fmtWon(vm)}</td><td class="mono">${fmtWon(vp)}</td><td class="mono">${deff.toFixed(6)}</td><td class="mono">${ceff.toLocaleString('ko-KR',{minimumFractionDigits:2,maximumFractionDigits:2})}</td></tr>`;
+  }).join('');
+
+  const QUIZ = [
+    { q: '1. 유효 연복리 기준채(D_Mac=4.6203년, y=5%)의 Modified Duration은?',
+      opts: ['4.6203년', '4.4003년 (4.6203 / 1.05)', '4.8513년 (4.6203 × 1.05)'], ans: 1,
+      fb: ['4.6203은 연속복리 좌표에서의 D_mod,z입니다.', '정확합니다! 유효 연복리에서 D_mod = D_Mac/(1+y)입니다.', '1+y로 곱하는 것이 아니라 나누어야 합니다.'] },
+    { q: '2. 동일 채권의 미분 좌표를 m=1(연 1회)에서 연속복리(z)로 바꾸면?',
+      opts: ['가격과 D_Mac이 모두 바뀐다', '가격·D_Mac은 같고 D_mod와 DV01은 커진다', 'D_mod는 변하지 않는다'], ans: 1,
+      fb: ['복리 표현 좌표만 바꾸면 경제적 가격과 D_Mac은 불변입니다.', '정확합니다! 연속복리에서는 D_mod,z = D_Mac = 4.6203, DV01은 44,202.87원/bp입니다.', '입력 금리 1bp당 유효 금리 변화폭이 달라져 D_mod가 바뀝니다.'] },
+    { q: '3. 고정 경과이자(AI) 조건에서 Dirty vs Clean 기준 정규화 Duration 비교로 옳은 것은?',
+      opts: ['Clean 기준이 Dirty 기준보다 크다', '항상 동일하다', 'Dirty 기준이 Clean 기준보다 크다'], ans: 0,
+      fb: ['정확합니다! P′는 같으나 분모인 Clean Price가 작아 D_clean이 더 큽니다.', '분모 가격이 다르므로 정규화 D는 다릅니다.', 'Dirty Price가 분모로 더 크므로 D_dirty가 더 작습니다.'] },
+    { q: '4. 초기 가치 V₀=0인 파(Par) 스왑의 Modified Duration은?',
+      opts: ['항상 0이다', '분모 0으로 정의되지 않으므로 DV01을 사용한다', '만기와 같다'], ans: 1,
+      fb: ['가치가 0이어도 금리 위험(DV01)은 매우 클 수 있습니다.', '정확합니다! V₀=0에서는 원/bp 금액 민감도를 보고해야 합니다.', '만기와 무관하게 분모가 0이어서 정의되지 않습니다.'] },
+    { q: '5. 중앙차분 Effective Duration에서 h를 10bp→1bp로 줄이면 절대 오차는 대략?',
+      opts: ['1/10로 줄어든다', '1/100로 줄어든다 (O(h²))', '오차가 커진다'], ans: 1,
+      fb: ['1/10은 전진·후진 차분(O(h)) 특성입니다.', '정확합니다! 매끄러운 함수에서 중앙차분 절단오차는 O(h²)입니다(단, h가 극도로 작으면 부동소수점 수치오차 증가).', '수치 반올림 한계 전까지 h를 줄이면 오차가 감소합니다.'] },
+    { q: '6. 현재 금리 5%에서 "상대적으로 1% 상승"과 "절대 +1%p 상승"은 각각?',
+      opts: ['둘 다 +100bp', '상대 1% = +5bp, 절대 +1%p = +100bp', '상대 1% = +1bp, 절대 +1%p = +10bp'], ans: 1,
+      fb: ['상대 1%는 5%×0.01=0.05%(5bp)입니다.', '정확합니다! 두 표현을 혼동하면 20배 오류가 발생합니다.', '단위 환산이 잘못되었습니다.'] },
+    { q: '7. 비미분 경계 V(y)=min(P(y), 1억 원)의 y=4%에서 C_eff가 큰 음수로 발산하는 이유는?',
+      opts: ['좌·우 1차 미분이 달라 단일 도함수가 존재하지 않기 때문', '양의 볼록성이 커졌기 때문', '할인계수가 음수이기 때문'], ans: 0,
+      fb: ['정확합니다! 좌미분=0, 우미분<0인 꺾임점에서 O(1/h)로 음수 발산합니다.', '반대로 상한이 걸려 음의 볼록성 효과가 발생합니다.', 'y=4%에서 할인계수는 모두 양수입니다.'] }
+  ];
+  const sel = {}, qBox = document.getElementById('quizBox');
+  QUIZ.forEach((it, qi) => {
+    const d = document.createElement('div'); d.className = 'q-item';
+    d.innerHTML = `<strong>${it.q}</strong>` + it.opts.map((o,oi)=>`<button class="q-opt" data-q="${qi}" data-o="${oi}">${oi+1}. ${o}</button>`).join('') + `<div class="q-fb" id="qfb-${qi}"></div>`;
+    qBox.appendChild(d);
+  });
+  qBox.querySelectorAll('.q-opt').forEach(btn => btn.addEventListener('click', () => {
+    const qi=Number(btn.dataset.q), oi=Number(btn.dataset.o); sel[qi]=oi; quizDone.add(qi);
+    btn.parentElement.querySelectorAll('.q-opt').forEach(b=>b.classList.remove('selected','correct','wrong'));
+    btn.classList.add('selected', oi===QUIZ[qi].ans ? 'correct' : 'wrong');
+    const fb=document.getElementById('qfb-'+qi); fb.textContent=QUIZ[qi].fb[oi]; fb.classList.add('show'); updateProg();
+  }));
+  document.getElementById('btnGradeQuiz').addEventListener('click', () => {
+    let ok=0; QUIZ.forEach((it,qi)=>{if(sel[qi]===it.ans)ok++;});
+    document.getElementById('quizScore').textContent=`점수: ${ok} / ${QUIZ.length}`;
+  });
+  document.getElementById('btnResetQuiz').addEventListener('click', () => {
+    Object.keys(sel).forEach(k=>delete sel[k]); quizDone.clear();
+    qBox.querySelectorAll('.q-opt').forEach(b=>b.classList.remove('selected','correct','wrong'));
+    qBox.querySelectorAll('.q-fb').forEach(f=>{f.textContent='';f.classList.remove('show');});
+    document.getElementById('quizScore').textContent=''; updateProg();
+  });
+  updateProg();
+
+  function applyHash() {
+    const h = (location.hash || '').replace('#', '');
+    if (h === 'track-lab' || h === 'track-ref' || h === 'track-core') {
+      const btn = document.querySelector('.track-btn[data-track="' + h.replace('track-', '') + '"]');
+      if (btn) btn.click();
+    }
+  }
+  applyHash();
+  window.addEventListener('hashchange', applyHash);
+})();
+</script>
+</body>
+</html>

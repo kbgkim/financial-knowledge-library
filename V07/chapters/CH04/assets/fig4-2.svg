@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" width="760" height="260" role="img" aria-label="반기 스왑 PV 비교">
+  <title>반기 스왑 PV 비교</title>
+  <desc>반기 스왑 PV 비교</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111D2E"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4E89"/>
+    </marker>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13px; font-weight:700; fill:#111D2E; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:8.8px; font-weight:700; fill:#111D2E; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; font-weight:600; fill:#111D2E; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.1px; font-weight:700; fill:#FFFFFF !important; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="760" height="260" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="22" y="25" class="t-title">그림 4.2 · 가상 반기 스왑(명목 1억, 2회, α=0.5, K=4.5%) 현금흐름·PV 비교</text><text x="22" y="40" class="t-sub">Par Swap Rate K* = 4.492228% · 확정 1회차 Fixing 3.8% 적용 시 변동 PV = 4,237,000원</text><line x1="20" y1="48" x2="740" y2="48" stroke="#DCE4EC" stroke-width="1"/><text x="200" y="82" text-anchor="end" class="t-lbl">1회 변동 (4%→200만)</text><rect x="210" y="68" width="161.9" height="20" fill="#1D4E89" rx="3"/><text x="379.9" y="82" class="t-val">1,960,000원</text><text x="200" y="114" text-anchor="end" class="t-lbl">2회 변동 (5%→250만)</text><rect x="210" y="100" width="196.2" height="20" fill="#0D7377" rx="3"/><text x="414.2" y="114" class="t-val">2,375,000원</text><text x="200" y="146" text-anchor="end" class="t-lbl">변동 합계 (DF 적용)</text><rect x="210" y="132" width="358.1" height="20" fill="#111D2E" rx="3"/><text x="576.1" y="146" class="t-val">4,335,000원</text><text x="200" y="178" text-anchor="end" class="t-lbl">고정 합계 (4.5%)</text><rect x="210" y="164" width="358.7" height="20" fill="#B45309" rx="3"/><text x="576.7" y="178" class="t-val">4,342,500원</text><text x="200" y="210" text-anchor="end" class="t-lbl">1회 3.8% 확정시 변동합</text><rect x="210" y="196" width="350.0" height="20" fill="#3730A3" rx="3"/><text x="568.0" y="210" class="t-val">4,237,000원</text><text x="22" y="250" class="t-ax">출처: v07_data.py (S03) · Projection 노드 2개 동시 +1bp 상승(DF 고정) 시 PV +9,650원</text>
+</svg>

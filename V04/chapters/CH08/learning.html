@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none';">
+<title>Financial Knowledge Academy · V04-CH08 Expected Shortfall (v0.2.3)</title>
+<style>
+  :root { --navy:#162A45; --teal:#0E6B6E; --amber:#B56A1C; --bg:#F6F8FB; --card:#FFFFFF; --line:#CBD5E1; --text:#1E293B; --muted:#475569; --green:#15803D; --red:#B91C1C; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { font-family:"Noto Sans KR","Malgun Gothic",-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.62; max-width:100%; overflow-x:hidden; }
+  .skip-link { position:absolute; left:-9999px; top:0; background:#F59E0B; color:#111827; padding:8px 14px; font-weight:800; z-index:999; }
+  .skip-link:focus { left:8px; top:8px; }
+  header { background:linear-gradient(135deg,#162A45 0%,#1E4E5F 100%); color:#fff; padding:18px 20px 14px; }
+  .wrap { max-width:1080px; margin:0 auto; }
+  .badges { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:8px; }
+  .badge { font-size:11px; font-weight:700; padding:2px 9px; border-radius:999px; background:rgba(255,255,255,0.16); border:1px solid rgba(255,255,255,0.28); }
+  .portal-back { display:inline-block; text-decoration:none; font-size:11px; font-weight:700; color:#fff; background:rgba(255,255,255,0.22); border:1px solid rgba(255,255,255,0.45); padding:2px 10px; border-radius:999px; }
+  h1 { font-size:22px; line-height:1.28; margin-bottom:4px; }
+  .subtitle { font-size:13px; color:#E2E8F0; }
+  .prog-row { margin-top:10px; display:flex; align-items:center; gap:10px; font-size:11.5px; background:rgba(0,0,0,0.22); padding:6px 10px; border-radius:8px; flex-wrap:wrap; }
+  .prog-bar { flex:1; min-width:120px; height:8px; background:rgba(255,255,255,0.24); border-radius:999px; overflow:hidden; }
+  .prog-fill { height:100%; width:15%; background:#F59E0B; transition:width .25s ease; }
+  nav.tracks { background:#fff; border-bottom:1px solid var(--line); padding:9px 20px; position:sticky; top:0; z-index:20; }
+  .track-row { display:flex; flex-wrap:wrap; gap:7px; align-items:center; }
+  .track-btn, .ld-btn, .preset-btn, .reset-btn, .v01-quiz-jump, .nav-pill { cursor:pointer; border:1px solid var(--line); background:#fff; color:var(--navy); border-radius:8px; font-weight:700; font-size:12px; padding:6px 12px; text-decoration:none; display:inline-flex; align-items:center; gap:4px; }
+  .track-btn.active { background:var(--navy); color:#fff; border-color:var(--navy); }
+  .ld-btn.active, .preset-btn.active { background:var(--teal); color:#fff; border-color:var(--teal); }
+  .v01-quiz-jump { border:1.5px solid var(--teal); background:#E6F4F4; color:#0B4D50; }
+  .v01-quiz-jump:hover, .v01-quiz-jump:focus-visible { background:var(--teal); color:#fff; }
+  .nav-links { display:flex; gap:6px; margin-left:auto; flex-wrap:wrap; }
+  .nav-pill { background:#F8FAFC; font-size:11.5px; padding:5px 10px; }
+  button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline:3px solid #D97706; outline-offset:2px; }
+  main { padding:18px 20px 44px; }
+  .panel { display:none; }
+  .panel.active { display:block; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin-bottom:14px; }
+  .card h2 { font-size:16.5px; color:var(--navy); margin-bottom:8px; }
+  .card h3 { font-size:14px; color:var(--navy); margin:10px 0 6px; }
+  .card p { font-size:13.5px; margin-bottom:6px; }
+  .card ul, .card ol { padding-left:20px; font-size:13.5px; }
+  .card li { margin-bottom:4px; }
+  .callout { background:#F0F9F9; border-left:4px solid var(--teal); padding:10px 13px; border-radius:6px; font-size:13px; margin:9px 0; }
+  .callout.warn { background:#FFFBEB; border-left-color:var(--amber); }
+  .callout.err { background:#FEF2F2; border-left-color:var(--red); color:#7F1D1D; }
+  .ld-controls { display:flex; flex-wrap:wrap; gap:10px; margin:8px 0 12px; align-items:center; background:#F8FAFC; padding:10px; border-radius:8px; border:1px solid #E2E8F0; }
+  .ld-group { display:flex; gap:5px; flex-wrap:wrap; align-items:center; }
+  .ld-label { font-size:11.5px; font-weight:800; color:var(--muted); margin-right:2px; }
+  .ld-btn { padding:4px 9px; font-size:11.5px; border-radius:999px; }
+  .concept-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:10px; }
+  .concept-card { background:#FAFBFD; border:1px solid #CBD5E1; border-top:3.5px solid var(--teal); border-radius:9px; padding:12px 13px; font-size:12.8px; }
+  .concept-id { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:10.5px; font-weight:700; color:var(--teal); }
+  .concept-title { font-size:14px; font-weight:800; color:var(--navy); margin:2px 0 6px; }
+  .concept-depth { margin-top:7px; padding-top:7px; border-top:1px dashed #CBD5E1; color:#334155; font-size:12.3px; }
+  .formula-bar { background:#F4F7FA; border:1px solid #CBD5E1; border-left:4px solid var(--navy); padding:10px 14px; border-radius:7px; font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:12.5px; margin:10px 0; overflow-x:auto; white-space:pre-wrap; word-break:break-word; }
+  /* Lab controls */
+  .ctrl-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; margin:10px 0; }
+  .ctrl-box { background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:8px 10px; font-size:12.5px; }
+  .ctrl-box label { display:flex; justify-content:space-between; font-weight:700; color:var(--navy); margin-bottom:4px; gap:6px; }
+  .ctrl-box input[type="number"], .ctrl-box input[type="text"], .ctrl-box select { width:100%; padding:5px 7px; border:1px solid #94A3B8; border-radius:6px; font-size:12.5px; font-family:"DejaVu Sans Mono",Consolas,monospace; background:#fff; }
+  .ctrl-box input[type="range"] { width:100%; accent-color:var(--teal); }
+  .preset-row { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0; align-items:center; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:8px; margin:10px 0; }
+  .kpi { background:#F8FAFC; border:1px solid var(--line); border-radius:8px; padding:9px 11px; }
+  .k-lbl { font-size:11px; color:var(--muted); font-weight:700; }
+  .k-val { font-size:15px; font-weight:800; color:var(--navy); font-variant-numeric:tabular-nums; margin-top:2px; word-break:break-word; }
+  .k-val.pos { color:var(--green); } .k-val.neg { color:var(--red); } .k-val.warn { color:var(--amber); }
+  .k-sub { font-size:10.8px; color:#64748B; margin-top:1px; }
+  .err-banner { background:#FEF2F2; border:1.5px solid #B91C1C; color:#7F1D1D; padding:9px 12px; border-radius:8px; font-size:12.5px; font-weight:700; margin:8px 0; }
+  .err-banner[hidden] { display:none; }
+  .svg-box { margin-top:10px; background:#fff; border:1px solid #CBD5E1; border-radius:8px; padding:8px; overflow-x:auto; }
+  .svg-box svg { width:100%; max-width:760px; height:auto; display:block; margin:0 auto; }
+  .interp-box { margin-top:10px; background:#F0F9F9; border-left:4px solid var(--teal); padding:10px 13px; border-radius:6px; font-size:12.8px; }
+  .tbl-wrap { width:100%; overflow-x:auto; margin-top:8px; }
+  table { width:100%; border-collapse:collapse; font-size:12px; }
+  th, td { border-bottom:1px solid #E2E8F0; padding:6px 8px; text-align:right; font-variant-numeric:tabular-nums; }
+  th { background:var(--navy); color:#fff; font-weight:700; }
+  th:first-child, td:first-child { text-align:left; }
+  tr:nth-child(even) td { background:#F8FAFC; }
+  .mono { font-family:"DejaVu Sans Mono",Consolas,monospace; }
+  .tag-synth { display:inline-block; background:#FFFBEB; color:#92400E; border:1px solid #F59E0B; font-size:10.5px; font-weight:700; padding:1px 7px; border-radius:999px; }
+  /* V01-PARITY QUIZ */
+  .v01-quiz-head { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid #CBD5E1; }
+  .v01-quiz-head progress { width:190px; height:14px; accent-color:#0E6B6E; }
+  .v01-q-card { border:1px solid #CBD5E1; border-radius:10px; padding:13px 15px; margin:11px 0; background:#FAFBFD; }
+  .v01-q-card legend { font-weight:700; color:#162A45; padding:0 4px; font-size:0.93rem; }
+  .v01-q-opt { display:flex; align-items:flex-start; gap:8px; padding:7px 9px; margin:4px 0; border-radius:7px; cursor:pointer; font-size:0.88rem; border:1px solid transparent; }
+  .v01-q-opt:hover { background:#EDF3F8; }
+  .v01-q-opt:has(input:focus-visible) { outline:2px solid #0E6B6E; outline-offset:1px; background:#E0F2FE; }
+  .v01-q-opt input[type="radio"] { margin-top:3px; accent-color:#0E6B6E; width:16px; height:16px; flex-shrink:0; cursor:pointer; }
+  .v01-q-fb { margin-top:8px; padding:9px 12px; border-radius:8px; font-size:0.86rem; line-height:1.55; }
+  .v01-q-fb.ok { background:#E6F4F4; border-left:3.5px solid #0E6B6E; color:#0B4D50; }
+  .v01-q-fb.no { background:#FDECEC; border-left:3.5px solid #B91C1C; color:#7C1D1E; }
+  .v01-q-btn { font:inherit; font-size:12px; font-weight:700; cursor:pointer; padding:6px 12px; border-radius:8px; border:1.5px solid #162A45; background:#fff; color:#162A45; }
+  .v01-q-btn:hover, .v01-q-btn:focus-visible { background:#E6F4F4; border-color:#0E6B6E; color:#0E6B6E; }
+  .v01-q-btn.accent { border-color:#B56A1C; color:#B56A1C; background:#FFFBEB; }
+  /* Reference accordions */
+  details.ref-acc { border:1px solid #CBD5E1; border-radius:8px; margin-bottom:9px; background:#FAFBFD; }
+  details.ref-acc summary { padding:10px 13px; font-weight:700; font-size:13.5px; color:var(--navy); cursor:pointer; }
+  details.ref-acc .ref-body { padding:4px 14px 12px; font-size:12.8px; border-top:1px solid #E2E8F0; }
+  footer { text-align:center; font-size:11px; color:var(--muted); padding:14px 16px; border-top:1px solid var(--line); background:#fff; }
+  @media (max-width:600px) {
+    header { padding:14px 12px 12px; }
+    nav.tracks { padding:8px 10px; }
+    main { padding:12px 10px 36px; }
+    .card { padding:12px 12px; }
+    h1 { font-size:18px; }
+    .nav-links { margin-left:0; width:100%; }
+    .v01-quiz-head progress { width:100%; }
+    .ctrl-grid, .kpi-grid, .concept-grid { grid-template-columns:1fr; }
+    .track-btn, .v01-quiz-jump { font-size:11.5px; padding:5px 9px; }
+    pre, code { overflow-wrap:anywhere; word-break:break-word; }
+  }
+  
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
+<noscript><div style="background:#FEF2F2;color:#7F1D1D;padding:12px;font-weight:700;">이 학습 페이지는 오프라인 JavaScript 실행을 필요로 합니다.</div></noscript>
+<header>
+  <div class="wrap">
+    <div class="badges">
+      <a class="portal-back" href="../../academy/index.html">← C04 과정 홈</a>
+      <span class="badge">Financial Knowledge Academy · V04-CH08 (C04-L08 후보)</span>
+      <span class="badge">v0.2.3 · 교재 편집 기준</span>
+      <span class="badge">실습용 가상 데이터 · 오프라인 file://</span>
+    </div>
+    <h1>V04 제8장. Expected Shortfall</h1>
+    <p class="subtitle">이산분포 경계 확률질량 처리(ES=80 vs 100 vs 4), Rockafellar–Uryasev 볼록곡선, 일관성 4공리를 직접 실험합니다.</p>
+    <div class="prog-row">
+      <strong>학습 진행률</strong>
+      <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+      <span id="progText">트랙 1/3 · 퀴즈 0/4</span>
+    </div>
+  </div>
+</header>
+<nav class="tracks" aria-label="학습 트랙 탐색">
+  <div class="wrap track-row" role="tablist">
+    <button type="button" class="track-btn active" role="tab" data-track="core" aria-selected="true" aria-controls="track-core">1. 핵심 학습 (Core)</button>
+    <button type="button" class="track-btn" role="tab" data-track="lab" aria-selected="false" aria-controls="track-lab">2. Financial Lab</button>
+    <button type="button" class="track-btn" role="tab" data-track="ref" aria-selected="false" aria-controls="track-ref">3. 전문 참고 (Reference)</button>
+    <button type="button" id="btnJumpQuiz" class="v01-quiz-jump">이해도 퀴즈 (4문항)</button>
+    <div class="nav-links"><a class="nav-pill" href="../CH07/learning.html">← 이전 장</a><a class="nav-pill" href="../CH09/learning.html">다음 장 →</a></div>
+  </div>
+</nav>
+<main id="main-content" class="wrap">
+  <section id="track-core" class="panel active" role="tabpanel">
+    <div class="card">
+      <h2>핵심 질문 &amp; 학습 목표 <span class="tag-synth">권장 8~12분</span></h2>
+      <div class="callout"><strong>핵심 질문</strong>: 이산분포에서 E[L|L>VaR]과 E[L|L≥VaR]은 왜 모두 틀리며, ES는 어떻게 부분가법성을 회복하는가?</div>
+      <ul><li>경계 확률질량 부분 포함 공식 ES_α = q + E[(L−q)_+]/(1−α)를 정확히 계산한다.</li><li>Rockafellar–Uryasev 최적화 J(a)의 볼록성과 최소점이 VaR 경계임을 확인한다.</li><li>일관적 위험측도 4대 공리 및 정규 ES 계수 φ(z_α)/(1−α)를 적용한다.</li></ul>
+    </div>
+    <div class="card">
+      <h2>핵심 금융 개념 4선 (교재 편집 기준 L0~L3 × D1~D3 적응형)</h2>
+      <p style="font-size:12.5px;color:var(--muted);">학습 수준(L)과 설명 깊이(D)를 독립적으로 조합해 보세요. 수준을 바꿔도 4개 핵심 개념 식별자(ID)와 제목은 흔들리지 않습니다.</p>
+      <div class="ld-controls">
+        <div class="ld-group" role="group" aria-label="학습 수준 선택">
+          <span class="ld-label">수준(L)</span>
+          <button type="button" class="ld-btn" data-level="L0">L0 직관</button>
+          <button type="button" class="ld-btn active" data-level="L1">L1 개념</button>
+          <button type="button" class="ld-btn" data-level="L2">L2 실무·산식</button>
+          <button type="button" class="ld-btn" data-level="L3">L3 검증·심화</button>
+        </div>
+        <div class="ld-group" role="group" aria-label="설명 깊이 선택">
+          <span class="ld-label">깊이(D)</span>
+          <button type="button" class="ld-btn" data-depth="D1">D1 핵심</button>
+          <button type="button" class="ld-btn active" data-depth="D2">D2 원리+수치</button>
+          <button type="button" class="ld-btn" data-depth="D3">D3 경계+한계</button>
+        </div>
+      </div>
+      <div id="conceptGrid" class="concept-grid" aria-live="polite"></div>
+    </div>
+    <div class="card">
+      <h2>핵심 산식 및 부호·단위 규약</h2>
+      <div class="formula-bar">ES_α = q + E[(L − q)_+] / (1 − α)   |   ES_α = min_a [ a + E[(L − a)_+] / (1 − α) ]
+정규분포: ES_α = m + s · φ(z_α) / (1 − α)   (97.5% 계수 ≈ 2.337803)</div>
+    </div>
+    <div class="card" id="sec-quiz">
+      <h2>이해도 확인 퀴즈 (오개념 교정형)</h2>
+      <div class="v01-quiz-head">
+        <div>
+          <strong id="quiz-score" aria-live="polite">응답 0 / 4 · 정답 0 / 4</strong>
+          <div style="font-size:11.8px;color:#475569;">라디오 보기 클릭 또는 키보드(Tab + ↑/↓) 선택 시 정답 여부와 오개념 교정 해설이 즉시 표시됩니다.</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <progress id="quiz-progress" max="4" value="0" aria-label="퀴즈 응답 진행률"></progress>
+          <button type="button" class="v01-q-btn accent" id="quiz-retry">오답만 다시 풀기</button>
+          <button type="button" class="v01-q-btn" id="quiz-reset">전체 초기화</button>
+        </div>
+      </div>
+      <div id="quiz-container"></div>
+    </div>
+    <div class="card">
+      <h2>핵심 요약 및 다음 단계</h2>
+      <p>ES는 경계 확률질량을 정확히 다룰 때 일관적 위험측도입니다. 다음 장(CH09)에서는 전체 VaR/ES를 요인·상품별로 합산 일관하게 분해하는 Euler 배분을 학습합니다.</p>
+      <div class="preset-row" style="margin-top:8px;">
+        <button type="button" class="preset-btn" id="btnGoLab">Financial Lab 열기 →</button>
+        <button type="button" class="preset-btn" id="btnGoRef">전문 참고 열기 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="track-lab" class="panel" role="tabpanel">
+    <div class="card">
+      <h2>Financial Lab · 이산 ES 경계 확률질량 &amp; Rockafellar–Uryasev 볼록곡선 실험실 <span class="tag-synth">합성 데이터 · 교육용</span></h2>
+      <p style="font-size:12.8px;color:var(--muted);">이산 손실 확률 p, 손실 크기, 신뢰수준 α, 보조 임계값 a를 조작해 정확한 ES vs 2대 오구현(엄격/비엄격 조건부 평균)과 J(a) 최적점을 비교합니다.</p>
+      
+<div class="preset-row">
+  <strong style="font-size:12px;">시나리오:</strong>
+  <button type="button" class="preset-btn active" data-p="ta06">교육 참고자료 경계 (0:96%, 100:4%, α=95%)</button>
+  <button type="button" class="preset-btn" data-p="hi">고신뢰 (α=97.5%)</button>
+  <button type="button" class="preset-btn" data-p="big">대형 꼬리 (0:92%, 100:8%, α=95%)</button>
+  <button type="button" class="reset-btn" id="c8Reset">초기화</button>
+</div>
+<div class="ctrl-grid">
+  <div class="ctrl-box"><label for="eP">손실 L_hi 발생확률 p (%)</label><input type="number" id="eP" value="4" step="0.5" min="0" max="100"></div>
+  <div class="ctrl-box"><label for="eHi">큰 손실 크기 L_hi (원, 0 ~ 10¹⁵)</label><input type="number" id="eHi" value="100" step="20" min="0" max="1000000000000000"></div>
+  <div class="ctrl-box"><label for="eA">신뢰수준 α (%)</label><input type="number" id="eA" value="95" step="0.5" min="50" max="99.9"></div>
+  <div class="ctrl-box"><label for="eTh">RU 임계값 a 탐색 <span id="leTh">0</span></label><input type="range" id="eTh" min="-20" max="140" step="1" value="0"></div>
+</div>
+<div id="c8Err" class="err-banner" role="alert" hidden></div>
+<div id="c8Out">
+  <div class="kpi-grid">
+    <div class="kpi"><div class="k-lbl">VaR_α (경계 q)</div><div class="k-val" id="kEv">—</div><div class="k-sub">inf{l: F(l)≥α}</div></div>
+    <div class="kpi"><div class="k-lbl">정확한 ES (부분질량)</div><div class="k-val pos" id="kEok">—</div><div class="k-sub">q + E[(L−q)_+]/(1−α)</div></div>
+    <div class="kpi"><div class="k-lbl">오구현 E[L | L &gt; q]</div><div class="k-val neg" id="kEgt">—</div><div class="k-sub">엄격 초과 평균</div></div>
+    <div class="kpi"><div class="k-lbl">오구현 E[L | L ≥ q]</div><div class="k-val warn" id="kEge">—</div><div class="k-sub">비엄격 초과 평균</div></div>
+    <div class="kpi"><div class="k-lbl">현재 임계값 J(a)</div><div class="k-val" id="kJa">—</div><div class="k-sub" id="kJaSub"></div></div>
+  </div>
+  <div class="svg-box" id="c8Svg"></div>
+  <div class="interp-box" id="c8Interp"></div>
+</div>
+
+    </div>
+  </section>
+
+  <section id="track-ref" class="panel" role="tabpanel">
+    <div class="card">
+      <h2>전문 참고 · 산식 도출·규약·한계·출처</h2>
+      <details class="ref-acc" open><summary>1. 정규 ES 적분 도출</summary><div class="ref-body">dφ/dz = −zφ(z) 이므로 ∫_{z}^∞ zφ(z)dz = [−φ(z)]_z^∞ = φ(z). 꼬리 확률 (1−α)로 나누어 φ(z)/(1−α)를 얻습니다.</div></details>
+<details class="ref-acc" ><summary>2. 교육 참고자료 참조 수치</summary><div class="ref-body">97.5% Delta-Normal ES 920,351.87원, MC Full 916,024.18원, 합성 HS 1,073,680.21원, 합성 FHS 828,964.38원.</div></details>
+<details class="ref-acc" ><summary>3. 외부 참고</summary><div class="ref-body">R3 Acerbi & Tasche (2002), R4 Artzner et al. (1999), R5 Rockafellar & Uryasev (2002) (서지·초록 확인).</div></details>
+    </div>
+    <div class="card">
+      <h3>교재 편집 기준 적용 프로필 및 검증 경계</h3>
+      <div class="tbl-wrap"><table><tbody><tr><th>Knowledge Type</th><td>일관적 위험측도 · 이산 경계 질량 · 볼록 최적화</td></tr><tr><th>Learning Level</th><td>L0–L3 독립 전환</td></tr><tr><th>Explanation Depth</th><td>D1–D3 독립 전환</td></tr><tr><th>Status</th><td>전문 편집본 (v0.2) · 교육용 공개판 · 학습 효과 미검증</td></tr></tbody></table></div>
+    </div>
+  </section>
+</main>
+<footer>
+  Financial Knowledge Library · V04 포트폴리오 리스크 관리 CH08 (C04-L08 후보) v0.2.3 · 오프라인 단독 실행 · 교육용 공개판 · 객관적 학습 효과 미검증
+</footer>
+<script>
+(function(){
+  const CONCEPTS = [{"id": "ES-DEF", "title": "ES 정의와 경계 확률질량", "levels": {"L0": "VaR 경계를 넘는 최악의 구간(예: 하위 2.5%)에서 평균적으로 얼마나 잃을지 재는 지표입니다.", "L1": "ES_α = 1/(1−α) ∫_α¹ VaR_u du = q + E[(L−q)_+]/(1−α)입니다.", "L2": "이산분포에서 경계 q의 질량 중 필요한 비율만 포함해야 일관성이 유지됩니다.", "L3": "손실 0(96%), 100(4%), α=95%에서 정확한 ES는 80이며 E[L|L>0]=100, E[L|L≥0]=4는 모두 오구현입니다."}, "depths": {"D1": "연속분포에서만 E[L|L>VaR]과 동일합니다.", "D2": "상위 5% = 100(4%) + 0(1%) ⇒ (4+0)/0.05 = 80.", "D3": "코드에서는 가중 손실 정렬 후 (cum[j]−α) 잔여 질량을 정확히 합산합니다."}}, {"id": "ES-RU", "title": "Rockafellar–Uryasev 볼록 최적화", "levels": {"L0": "보조 기준선 a를 옮겨 보며 가장 낮아지는 바닥 값이 곧 ES이고, 그 위치가 VaR입니다.", "L1": "J(a) = a + E[(L−a)_+]/(1−α)는 볼록함수이며 VaR에서 최소값 ES를 달성합니다.", "L2": "시나리오 초과분 u_j≥0, u_j≥L_j(w)−a를 두면 선형계획법(LP)으로 바로 풀립니다.", "L3": "거래 규모가 시장 가격을 움직이는 충격 비용이 있으면 선형성이 깨집니다."}, "depths": {"D1": "좌·우 도함수 조건 F_L(a−) ≤ α ≤ F_L(a).", "D2": "a=0일 때 J(0)=0+4/0.05=80 (최소값).", "D3": "포트폴리오 최적화 엔진의 핵심 수식입니다."}}, {"id": "ES-COH", "title": "일관적 위험측도 4대 공리", "levels": {"L0": "좋은 위험 자가 지켜야 할 4가지 상식적 규칙(순서·현금·배율·분산)입니다.", "L1": "단조성, 현금 가산성, 양의 동차성, 부분가법성을 모두 만족하면 coherent라 합니다.", "L2": "ES는 (a+b)_+ ≤ a_+ + b_+와 최적화 표현 덕분에 4대 공리를 모두 만족합니다.", "L3": "VaR는 부분가법성을 위반하므로 일반 분포에서 분산투자 효과를 보장하지 못합니다."}, "depths": {"D1": "손실 부호 규약 L=−PnL에서 정의합니다.", "D2": "교육 참고자료 반례에서 ES(L₁)+ES(L₂)=160 ≥ ES(L₁+L₂).", "D3": "정규 선형 VaR만 예외적으로 삼각부등식 덕분에 부분가법적입니다."}}, {"id": "ES-NORM", "title": "정규 ES 계수와 검증 한계", "levels": {"L0": "정규분포에서는 표준편차에 VaR(1.96)보다 조금 더 큰 계수(2.34)를 곱해 구합니다.", "L1": "ES_α = m + s·φ(z_α)/(1−α)이며 s>0이면 항상 ES > VaR입니다.", "L2": "97.5%에서 z=1.959964, ES 계수는 2.337803(+19.3%)입니다.", "L3": "ES는 극단 데이터에 민감하고 단독 elicitability 문제가 있어 VaR와 공동 평가합니다."}, "depths": {"D1": "s=0이면 VaR=ES=m입니다.", "D2": "TA-06: Delta-Normal ES 920,352원, 합성 HS ES 1,073,680원.", "D3": "일반 ES와 FRTB 규제 ES는 유동성 기간·스트레스 보정이 다르므로 혼용 금지입니다."}}];
+  const QUIZ = [{"q": "손실 0(96%), 100(4%) 분포에서 95% 신뢰수준의 정확한 ES는?", "opts": ["4.00", "80.00", "95.00", "100.00"], "ans": 1, "fb": ["4.00은 E[L|L≥0] 비엄격 초과 평균 오구현입니다.", "정확합니다. 상위 꼬리 5% = 100(4%) + 경계 0(1%) ⇒ (0.04×100)/0.05 = 80.00입니다.", "신뢰수준 95%와 혼동한 값입니다.", "100.00은 E[L|L>0] 엄격 초과 평균 오구현입니다."]}, {"q": "일관적 위험측도(Coherent Risk Measure) 4대 공리 중 VaR가 일반 분포에서 위반하고 ES가 만족하는 공리는?", "opts": ["단조성", "현금 가산성", "양의 동차성", "부분가법성"], "ans": 3, "fb": ["VaR도 단조성은 만족합니다.", "VaR도 현금 가산성은 만족합니다.", "VaR도 양의 동차성은 만족합니다.", "정확합니다. ES는 부분가법성을 만족하지만 VaR는 위반합니다."]}, {"q": "Rockafellar–Uryasev 함수 J(a) = a + E[(L−a)_+]/(1−α)의 최소값과 달성 위치는?", "opts": ["최소값=VaR, 위치=ES", "최소값=ES, 위치=VaR", "최소값=0, 위치=평균", "최소값=표준편차, 위치=0"], "ans": 1, "fb": ["순서가 반대입니다.", "정확합니다. 볼록함수의 최소값이 ES이며 그때의 임계값 a가 VaR입니다.", "잘못된 해석입니다.", "표준편차와 무관합니다."]}, {"q": "정규분포 97.5%에서 ES 계수 φ(z)/(1−α)의 근사값은?", "opts": ["1.644854", "1.959964", "2.337803", "2.665214"], "ans": 2, "fb": ["95% VaR 계수 z입니다.", "97.5% VaR 계수 z입니다.", "정확합니다. 97.5% ES 계수는 약 2.337803입니다.", "99% ES 계수입니다."]}];
+  let curLevel = 'L1', curDepth = 'D2', visitedTracks = new Set(['core']), answers = {};
+
+  const trackBtns = document.querySelectorAll('.track-btn');
+  const panels = {
+    core: document.getElementById('track-core'),
+    lab: document.getElementById('track-lab'),
+    ref: document.getElementById('track-ref')
+  };
+
+  function updateOverallProgress(){
+    const ansCnt = Object.keys(answers).length;
+    const pct = Math.min(100, Math.round((visitedTracks.size / 3) * 45 + (ansCnt / Math.max(1, QUIZ.length)) * 55));
+    document.getElementById('progFill').style.width = pct + '%';
+    document.getElementById('progText').textContent = `트랙 ${visitedTracks.size}/3 · 퀴즈 ${ansCnt}/${QUIZ.length} (${pct}%)`;
+  }
+
+  function activateTrack(t, updateHash){
+    if(!panels[t]) return;
+    visitedTracks.add(t);
+    trackBtns.forEach(b => {
+      const on = b.dataset.track === t;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    Object.entries(panels).forEach(([k, el]) => el.classList.toggle('active', k === t));
+    if(updateHash) history.replaceState(null, '', '#track-' + t);
+    updateOverallProgress();
+  }
+  trackBtns.forEach(b => b.addEventListener('click', () => activateTrack(b.dataset.track, true)));
+  document.getElementById('btnGoLab').addEventListener('click', () => { activateTrack('lab', true); window.scrollTo({top:0}); });
+  document.getElementById('btnGoRef').addEventListener('click', () => { activateTrack('ref', true); window.scrollTo({top:0}); });
+
+  function renderConcepts(){
+    const grid = document.getElementById('conceptGrid');
+    grid.innerHTML = CONCEPTS.map(c => `
+      <article class="concept-card" data-cid="${c.id}">
+        <div class="concept-id">${c.id} · ${curLevel} × ${curDepth}</div>
+        <div class="concept-title">${c.title}</div>
+        <div>${c.levels[curLevel]}</div>
+        <div class="concept-depth"><strong>[${curDepth}]</strong> ${c.depths[curDepth]}</div>
+      </article>
+    `).join('');
+  }
+  document.querySelectorAll('.ld-btn[data-level]').forEach(b => b.addEventListener('click', () => {
+    curLevel = b.dataset.level;
+    document.querySelectorAll('.ld-btn[data-level]').forEach(x => x.classList.toggle('active', x === b));
+    renderConcepts();
+  }));
+  document.querySelectorAll('.ld-btn[data-depth]').forEach(b => b.addEventListener('click', () => {
+    curDepth = b.dataset.depth;
+    document.querySelectorAll('.ld-btn[data-depth]').forEach(x => x.classList.toggle('active', x === b));
+    renderConcepts();
+  }));
+  renderConcepts();
+
+  function renderQuiz(){
+    const cont = document.getElementById('quiz-container');
+    cont.innerHTML = QUIZ.map((item, i) => `
+      <fieldset class="v01-q-card">
+        <legend>Q${i+1}. ${item.q}</legend>
+        ${item.opts.map((opt, j) => `
+          <label class="v01-q-opt">
+            <input type="radio" name="v01_q${i}" value="${j}" ${answers[i] === j ? 'checked' : ''}>
+            <span>${opt}</span>
+          </label>
+        `).join('')}
+        <div id="v01-qfb-${i}" class="v01-q-fb" aria-live="polite" hidden></div>
+      </fieldset>
+    `).join('');
+    cont.querySelectorAll('input[type="radio"]').forEach(r => r.addEventListener('change', e => {
+      const qi = Number(e.target.name.replace('v01_q', ''));
+      answers[qi] = Number(e.target.value);
+      updateQuiz();
+    }));
+    updateQuiz();
+  }
+  function updateQuiz(){
+    let ansCnt = 0, okCnt = 0;
+    QUIZ.forEach((item, i) => {
+      const box = document.getElementById('v01-qfb-' + i);
+      const ch = answers[i];
+      if(ch === undefined){ box.hidden = true; box.textContent = ''; return; }
+      ansCnt++;
+      const ok = ch === item.ans;
+      if(ok) okCnt++;
+      box.hidden = false;
+      box.className = 'v01-q-fb ' + (ok ? 'ok' : 'no');
+      box.textContent = (ok ? '✓ 정답입니다. ' : '✕ 다시 생각해 보세요. ') + (item.fb[ch] || '');
+    });
+    document.getElementById('quiz-progress').value = ansCnt;
+    document.getElementById('quiz-score').textContent = `응답 ${ansCnt} / ${QUIZ.length} · 정답 ${okCnt} / ${QUIZ.length}`;
+    updateOverallProgress();
+  }
+  document.getElementById('quiz-retry').addEventListener('click', () => {
+    QUIZ.forEach((q, i) => { if(answers[i] !== q.ans) delete answers[i]; });
+    renderQuiz();
+  });
+  document.getElementById('quiz-reset').addEventListener('click', () => {
+    answers = {};
+    renderQuiz();
+  });
+  renderQuiz();
+
+  function jumpToQuiz(){
+    activateTrack('core', false);
+    const sec = document.getElementById('sec-quiz');
+    if(sec) sec.scrollIntoView({behavior:'auto', block:'start'});
+  }
+  document.getElementById('btnJumpQuiz').addEventListener('click', jumpToQuiz);
+
+  function applyHash(){
+    const h = location.hash;
+    if(h === '#track-lab') activateTrack('lab', false);
+    else if(h === '#track-ref') activateTrack('ref', false);
+    else if(h === '#sec-quiz') jumpToQuiz();
+    else activateTrack('core', false);
+  }
+  window.addEventListener('hashchange', applyHash);
+  applyHash();
+})();
+</script>
+<script>
+// === CHAPTER-SPECIFIC FINANCIAL LAB ===
+
+(function(){
+  const $ = id => document.getElementById(id);
+  function gcdBig(a, b){ a = a < 0n ? -a : a; b = b < 0n ? -b : b; while(b !== 0n){ const t = a % b; a = b; b = t; } return a; }
+  function ratNorm(n, d){
+    if(d === 0n) return null;
+    if(d < 0n){ n = -n; d = -d; }
+    if(n === 0n) return {n:0n, d:1n};
+    const g = gcdBig(n, d);
+    return {n: n / g, d: d / g};
+  }
+  function parseDecRat(val){
+    if(val && typeof val === 'object' && typeof val.n === 'bigint' && typeof val.d === 'bigint') return ratNorm(val.n, val.d);
+    const s = String(val).trim();
+    if(!/^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(s)) return null;
+    const neg = s.startsWith('-');
+    const body = s.replace(/^[+-]/, '');
+    const parts = body.toLowerCase().split('e');
+    const mant = parts[0];
+    const exp = parts.length > 1 ? parseInt(parts[1], 10) : 0;
+    if(!Number.isFinite(exp) || Math.abs(exp) > 320) return null;
+    const dotIdx = mant.indexOf('.');
+    const fracLen = dotIdx >= 0 ? (mant.length - dotIdx - 1) : 0;
+    const digits = mant.replace('.', '');
+    let n = BigInt(digits);
+    if(neg) n = -n;
+    const shift = exp - fracLen;
+    if(shift >= 0) return ratNorm(n * (10n ** BigInt(shift)), 1n);
+    return ratNorm(n, 10n ** BigInt(-shift));
+  }
+  function ratAdd(a, b){ return ratNorm(a.n * b.d + b.n * a.d, a.d * b.d); }
+  function ratSub(a, b){ return ratNorm(a.n * b.d - b.n * a.d, a.d * b.d); }
+  function ratMul(a, b){ return ratNorm(a.n * b.n, a.d * b.d); }
+  function ratDiv(a, b){ return b.n === 0n ? null : ratNorm(a.n * b.d, a.d * b.n); }
+  function ratCmp(a, b){ const diff = a.n * b.d - b.n * a.d; return diff < 0n ? -1 : (diff > 0n ? 1 : 0); }
+  function ratToNum(r){
+    if(!r) return NaN;
+    if(r.n === 0n) return 0;
+    const neg = r.n < 0n;
+    const an = neg ? -r.n : r.n, ad = r.d;
+    const diff = an.toString().length - ad.toString().length;
+    const k = 20 - diff;
+    let q;
+    if(k >= 0){
+      q = (an * (10n ** BigInt(k)) + ad / 2n) / ad;
+    } else {
+      const denom = ad * (10n ** BigInt(-k));
+      q = (an + denom / 2n) / denom;
+    }
+    const v = Number(q.toString() + 'e' + (-k));
+    return neg ? -v : v;
+  }
+  function ruObjRat(grouped, totW, aRat, thRat){
+    const oneMinusA = ratSub({n:1n, d:1n}, aRat);
+    let excessW = {n:0n, d:1n};
+    for(const g of grouped){
+      if(ratCmp(g.l, thRat) > 0){
+        excessW = ratAdd(excessW, ratMul(g.w, ratSub(g.l, thRat)));
+      }
+    }
+    return ratAdd(thRat, ratDiv(ratDiv(excessW, totW), oneMinusA));
+  }
+  function discreteVarEs(losses, weights, alpha, th){
+    const n = losses.length;
+    const aRat = parseDecRat(alpha);
+    if(n===0 || !aRat || ratCmp(aRat,{n:0n,d:1n})<=0 || ratCmp(aRat,{n:1n,d:1n})>=0) return null;
+    const lRats = [], wRats = [];
+    let totW = {n:0n, d:1n};
+    for(let i=0;i<n;i++){
+      const lr = parseDecRat(losses[i]), wr = parseDecRat(weights[i]);
+      if(!lr || !wr || wr.n < 0n) return null;
+      lRats.push(lr); wRats.push(wr);
+      totW = ratAdd(totW, wr);
+    }
+    if(totW.n <= 0n) return null;
+    // Sort by loss ascending and aggregate identical (tied) losses for exact order-invariant CDF
+    const idx = Array.from({length:n}, (_,i)=>i).sort((i,j)=>ratCmp(lRats[i], lRats[j]));
+    const grouped = [];
+    for(const i of idx){
+      if(grouped.length>0 && ratCmp(grouped[grouped.length-1].l, lRats[i])===0){
+        grouped[grouped.length-1].w = ratAdd(grouped[grouped.length-1].w, wRats[i]);
+      } else {
+        grouped.push({l: lRats[i], w: wRats[i]});
+      }
+    }
+    // Exact generalized inverse: VaR = inf{x : F(x) >= alpha} using exact rational comparison
+    let cumW = {n:0n, d:1n}, qRat = grouped[grouped.length-1].l;
+    for(const g of grouped){
+      cumW = ratAdd(cumW, g.w);
+      if(cumW.n * totW.d * aRat.d >= aRat.n * cumW.d * totW.n){ qRat = g.l; break; }
+    }
+    const esOkRat = ruObjRat(grouped, totW, aRat, qRat);
+    let gtMassW = {n:0n, d:1n}, gtSumW = {n:0n, d:1n};
+    let geMassW = {n:0n, d:1n}, geSumW = {n:0n, d:1n};
+    for(const g of grouped){
+      const cmp = ratCmp(g.l, qRat);
+      if(cmp > 0){
+        gtMassW = ratAdd(gtMassW, g.w);
+        gtSumW = ratAdd(gtSumW, ratMul(g.w, g.l));
+      }
+      if(cmp >= 0){
+        geMassW = ratAdd(geMassW, g.w);
+        geSumW = ratAdd(geSumW, ratMul(g.w, g.l));
+      }
+    }
+    const esGtRat = gtMassW.n > 0n ? ratDiv(gtSumW, gtMassW) : null;
+    const esGeRat = geMassW.n > 0n ? ratDiv(geSumW, geMassW) : null;
+    const thRat = th !== undefined ? parseDecRat(th) : null;
+    const jCurRat = thRat ? ruObjRat(grouped, totW, aRat, thRat) : null;
+    const jDiffRat = jCurRat ? ratSub(jCurRat, esOkRat) : null;
+    return {
+      varVal: ratToNum(qRat), esOk: ratToNum(esOkRat),
+      esGt: esGtRat ? ratToNum(esGtRat) : NaN,
+      esGe: esGeRat ? ratToNum(esGeRat) : NaN,
+      jCur: jCurRat ? ratToNum(jCurRat) : NaN,
+      jDiff: jDiffRat ? ratToNum(jDiffRat) : NaN,
+      qRat, esOkRat, jCurRat, jDiffRat, grouped, totW, aRat,
+      gtPositive: gtMassW.n > 0n,
+      gtEqEs: !!(esGtRat && ratCmp(esGtRat, esOkRat) === 0),
+      geEqEs: !!(esGeRat && ratCmp(esGeRat, esOkRat) === 0),
+      gtMass: ratToNum(ratDiv(gtMassW, totW)),
+      geMass: ratToNum(ratDiv(geMassW, totW)),
+    };
+  }
+  function calc(){
+    const pStr=$('eP').value.trim(), hiStr=$('eHi').value.trim(), aStr=$('eA').value.trim(), thStr=$('eTh').value.trim();
+    if(pStr===''||hiStr===''||aStr===''||thStr===''){
+      $('c8Err').hidden=false; $('c8Err').textContent='입력 오류: 모든 입력값을 입력하세요. (이전 결과 무효화)'; $('c8Out').style.display='none'; $('c8Svg').innerHTML=''; return;
+    }
+    const pPctRat=parseDecRat(pStr), aPctRat=parseDecRat(aStr), hiRat=parseDecRat(hiStr), thRat=parseDecRat(thStr);
+    if(!pPctRat||!aPctRat||!hiRat||!thRat){
+      $('c8Err').hidden=false; $('c8Err').textContent='입력 오류: 정확한 유리수 판정이 가능한 유한 십진수 입력이어야 합니다. (이전 결과 무효화)'; $('c8Out').style.display='none'; $('c8Svg').innerHTML=''; return;
+    }
+    const hun={n:100n,d:1n}, zero={n:0n,d:1n}, maxHi={n:1000000000000000n,d:1n};
+    if(ratCmp(aPctRat,zero)<=0||ratCmp(aPctRat,hun)>=0||ratCmp(pPctRat,zero)<0||ratCmp(pPctRat,hun)>0||ratCmp(hiRat,zero)<0||ratCmp(hiRat,maxHi)>0){
+      $('c8Err').hidden=false; $('c8Err').textContent='입력 오류: 0<α<100, 0≤p≤100, 손실 크기는 [0, 10¹⁵] 범위여야 합니다. (이전 결과 무효화)'; $('c8Out').style.display='none'; $('c8Svg').innerHTML=''; return;
+    }
+    const pRat=ratDiv(pPctRat, hun), q0Rat=ratSub({n:1n,d:1n}, pRat), aRat=ratDiv(aPctRat, hun);
+    const res = discreteVarEs([{n:0n,d:1n}, hiRat], [q0Rat, pRat], aRat, thRat);
+    if(!res || !Number.isFinite(res.varVal) || !Number.isFinite(res.esOk) || !Number.isFinite(res.jCur) || !Number.isFinite(res.jDiff)){
+      $('c8Err').hidden=false; $('c8Err').textContent='계산 오류: 비유한 결과가 발생했습니다. (이전 결과 무효화)'; $('c8Out').style.display='none'; $('c8Svg').innerHTML=''; return;
+    }
+    const {varVal, esOk, esGt, esGe, jCur, jDiff, gtPositive, gtEqEs, geEqEs, grouped, totW} = res;
+    const hi = ratToNum(hiRat), th = ratToNum(thRat);
+
+    // Pre-validate SVG RU curve coordinates using exact rational ruObjRat
+    const W=680,H=190,ml=56,mr=26,mt=28,mb=32,pw=W-ml-mr,ph=H-mt-mb;
+    const aMinRat={n:-20n,d:1n};
+    const hiPlus20=ratAdd(hiRat,{n:20n,d:1n});
+    const aMaxRat=ratCmp(hiPlus20,{n:120n,d:1n})>0 ? hiPlus20 : {n:120n,d:1n};
+    const aSpanRat=ratSub(aMaxRat, aMinRat);
+    const aMin=ratToNum(aMinRat), aMax=ratToNum(aMaxRat);
+    const pts=[];
+    let jMin=Infinity, jMax=-Infinity;
+    for(let k=0;k<=70;k++){
+      const avRat=ratAdd(aMinRat, ratDiv(ratMul(aSpanRat, {n:BigInt(k),d:1n}), {n:70n,d:1n}));
+      const jvRat=ruObjRat(grouped, totW, aRat, avRat);
+      const av=ratToNum(avRat), jv=ratToNum(jvRat);
+      if(!Number.isFinite(av)||!Number.isFinite(jv)){
+        $('c8Err').hidden=false; $('c8Err').textContent='수치 범위 초과: RU 목적함수 곡선 좌표가 비유한(Infinity/NaN)입니다. (이전 결과 무효화)'; $('c8Out').style.display='none'; $('c8Svg').innerHTML=''; return;
+      }
+      jMin=Math.min(jMin,jv); jMax=Math.max(jMax,jv);
+      pts.push([av,jv]);
+    }
+    const yLo=Math.max(0, jMin*0.85), yHi=Math.max(yLo+10, Math.min(jMax, jMin+Math.max(120,hi*2.5)));
+    if(!Number.isFinite(aMax)||!Number.isFinite(yLo)||!Number.isFinite(yHi)||!(yHi>yLo)){
+      $('c8Err').hidden=false; $('c8Err').textContent='수치 범위 초과: SVG 축 범위가 비유한입니다. (이전 결과 무효화)'; $('c8Out').style.display='none'; $('c8Svg').innerHTML=''; return;
+    }
+    const sx=a=>ml+(a-aMin)/(aMax-aMin)*pw;
+    const sy=v=>mt+(1-(Math.min(v,yHi)-yLo)/(yHi-yLo))*ph;
+    const polyPts=pts.map(([a,v])=>[sx(a),sy(v)]);
+    const cx1=sx(varVal), cy1=sy(esOk), cx2=sx(Math.min(aMax,Math.max(aMin,th))), cy2=sy(jCur);
+    if(polyPts.some(([x,y])=>!Number.isFinite(x)||!Number.isFinite(y)) || ![cx1,cy1,cx2,cy2].every(Number.isFinite)){
+      $('c8Err').hidden=false; $('c8Err').textContent='수치 범위 초과: SVG 렌더링 좌표가 비유한입니다. (이전 결과 무효화)'; $('c8Out').style.display='none'; $('c8Svg').innerHTML=''; return;
+    }
+
+    $('c8Err').hidden=true; $('c8Out').style.display='block';
+    $('leTh').textContent=th.toFixed(0);
+    $('kEv').textContent=varVal.toFixed(2);
+    $('kEok').textContent=esOk.toFixed(2);
+    $('kEgt').textContent=(gtPositive && Number.isFinite(esGt))?esGt.toFixed(2):'미정의 (분모 0)';
+    $('kEge').textContent=Number.isFinite(esGe)?esGe.toFixed(2):'미정의 (분모 0)';
+    $('kJa').textContent=jCur.toFixed(2);
+    $('kJaSub').textContent=`최소값 대비 차이: +${Math.max(0, jDiff).toFixed(2)}`;
+
+    $('c8Svg').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Rockafellar-Uryasev 목적함수 곡선">
+      <text x="${ml}" y="17" font-size="11.5" font-weight="700" fill="#162A45">Rockafellar–Uryasev 볼록함수 J(a) · 최소점(VaR=${varVal}, ES=${esOk.toFixed(1)}) vs 현재 탐색 a=${th}</text>
+      <polyline points="${polyPts.map(([x,y])=>`${x.toFixed(1)},${y.toFixed(1)}`).join(' ')}" fill="none" stroke="#0E6B6E" stroke-width="2.5"/>
+      <circle cx="${cx1.toFixed(1)}" cy="${cy1.toFixed(1)}" r="5.5" fill="#162A45" stroke="#fff" stroke-width="1.4"/>
+      <circle cx="${cx2.toFixed(1)}" cy="${cy2.toFixed(1)}" r="5.5" fill="#B56A1C" stroke="#fff" stroke-width="1.4"/>
+      <line x1="${ml}" y1="${H-mb}" x2="${W-mr}" y2="${H-mb}" stroke="#162A45" stroke-width="1.2"/>
+      <text x="${ml+pw/2}" y="${H-9}" text-anchor="middle" font-size="10.2" fill="#475569">보조 임계값 a</text>
+    </svg>`;
+
+    const gtPart = !gtPositive
+      ? `경계 위 엄격 초과 질량이 0이므로 <code>E[L|L&gt;q]</code>는 <strong>미정의 (분모 0)</strong>입니다.`
+      : (gtEqEs
+        ? `이 경계에서는 꼬리 질량 <code>Pr(L&gt;q)</code>가 <code>1−α</code>와 정확히 일치하여 엄격 평균 <code>E[L|L&gt;q]</code>(<strong>${esGt.toFixed(2)}</strong>)가 ES와 같아지지만, 경계 초과 질량이 남는 일반 이산분포에서는 일치하지 않습니다.`
+        : `엄격 평균 <code>E[L|L&gt;q]</code>는 <strong>${esGt.toFixed(2)}</strong>(+${(esGt-esOk).toFixed(2)} 오차)로 ES를 과대계상합니다.`);
+    const gePart = geEqEs
+      ? `퇴화·상단 경계에서는 비엄격 평균 <code>E[L|L≥q]</code>(<strong>${esGe.toFixed(2)}</strong>)가 ES와 같아지지만 일반 이산분포에서는 일치하지 않습니다.`
+      : `비엄격 평균 <code>E[L|L≥q]</code>는 <strong>${esGe.toFixed(2)}</strong>(${(esGe-esOk).toFixed(2)} 오차)로 ES를 과소계상합니다.`;
+    $('c8Interp').innerHTML=`<strong>동적 해석</strong>: 정확한 ES는 <strong>${esOk.toFixed(2)}</strong>(VaR=${varVal.toFixed(2)})입니다. ${gtPart} ${gePart} 슬라이더 <code>a</code>를 <code>${varVal}</code>로 맞추면 J(a)가 최솟값 <strong>${esOk.toFixed(2)}</strong>에 도달합니다.`;
+  }
+  ['eP','eHi','eA','eTh'].forEach(id=>$(id).addEventListener('input',calc));
+  const P={ta06:[4,100,95,0], hi:[4,100,97.5,100], big:[8,100,95,100]};
+  document.querySelectorAll('.preset-btn[data-p]').forEach(b=>b.addEventListener('click',()=>{
+    const a=P[b.dataset.p]; $('eP').value=a[0]; $('eHi').value=a[1]; $('eA').value=a[2]; $('eTh').value=a[3];
+    document.querySelectorAll('.preset-btn[data-p]').forEach(x=>x.classList.toggle('active',x===b)); calc();
+  }));
+  $('c8Reset').addEventListener('click',()=>document.querySelector('.preset-btn[data-p="ta06"]').click());
+  calc();
+})();
+
+</script>
+</body>
+</html>

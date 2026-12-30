@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:;">
+<title>Financial Knowledge Academy · C01-L06/L07 금리 기간구조와 금리 커브 (V01-CH06 v0.1)</title>
+<style>
+:root {
+  --navy: #13294B; --navy-2: #1E3A5F; --teal: #0E7490; --teal-bg: #F0F9FF;
+  --amber: #B45309; --amber-bg: #FFFBEB; --crimson: #B91C1C; --crimson-bg: #FEF2F2;
+  --green: #15803D; --green-bg: #F0FDF4; --purple: #6D28D9; --purple-bg: #F5F3FF;
+  --ink: #0F172A; --slate: #334155; --muted: #64748B; --line: #CBD5E1; --bg: #F8FAFC; --card: #FFFFFF;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Noto Sans KR', 'Malgun Gothic', -apple-system, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.65; }
+header { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%); color: #fff; padding: 26px 24px 20px; border-bottom: 4px solid var(--teal); }
+.hdr-inner { max-width: 1120px; margin: 0 auto; }
+.badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; font-size: 12px; }
+.badge { background: rgba(255,255,255,0.14); padding: 3px 10px; border-radius: 999px; font-weight: 600; }
+h1 { margin: 0 0 6px; font-size: 26px; letter-spacing: -0.3px; }
+.subtitle { margin: 0 0 14px; color: #CBD5E1; font-size: 14px; }
+.prog-wrap { display: flex; align-items: center; gap: 12px; background: rgba(0,0,0,0.22); padding: 8px 14px; border-radius: 8px; font-size: 13px; }
+.prog-bar { flex: 1; height: 8px; background: rgba(255,255,255,0.2); border-radius: 4px; overflow: hidden; }
+.prog-fill { height: 100%; background: #38BDF8; width: 0%; transition: width .3s; }
+nav.track-nav { background: var(--card); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; }
+.track-nav-inner { max-width: 1120px; margin: 0 auto; display: flex; gap: 6px; padding: 10px 24px; flex-wrap: wrap; }
+.track-btn { border: 1px solid var(--line); background: var(--card); color: var(--slate); padding: 8px 16px; border-radius: 8px; font-weight: 700; font-size: 14px; cursor: pointer; }
+.track-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+main { max-width: 1120px; margin: 22px auto 60px; padding: 0 24px; }
+.track-pane { display: none; }
+.track-pane.active { display: block; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 20px 22px; margin-bottom: 18px; box-shadow: 0 1px 2px rgba(15,23,42,0.04); }
+.card h2 { margin: 0 0 10px; font-size: 19px; color: var(--navy); border-bottom: 2px solid #E2E8F0; padding-bottom: 6px; }
+.card h3 { margin: 14px 0 8px; font-size: 15.5px; color: var(--navy-2); }
+.ctrl-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+.pill { border: 1px solid var(--line); background: #fff; color: var(--slate); padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.pill.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+.concept-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; margin-bottom: 14px; }
+.c-tab { text-align: left; border: 1px solid var(--line); background: var(--bg); padding: 10px 12px; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 13.5px; color: var(--navy); }
+.c-tab.active { background: var(--teal-bg); border-color: var(--teal); color: var(--teal); }
+.concept-box { background: var(--bg); border-left: 4px solid var(--teal); padding: 14px 16px; border-radius: 6px; }
+.callout { padding: 12px 14px; border-radius: 8px; font-size: 13.5px; margin: 12px 0; border-left: 4px solid var(--teal); background: var(--teal-bg); }
+.callout.warn { border-left-color: var(--amber); background: var(--amber-bg); }
+.callout.err { border-left-color: var(--crimson); background: var(--crimson-bg); }
+.callout.ok { border-left-color: var(--green); background: var(--green-bg); }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 12px 0; }
+.kpi { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+.kpi .k-lbl { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+.kpi .k-val { font-size: 17px; font-weight: 800; color: var(--navy); font-family: 'DejaVu Sans Mono', Consolas, monospace; margin-top: 2px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 10px 0; }
+th { background: var(--navy); color: #fff; text-align: right; padding: 7px 10px; font-weight: 600; }
+th:first-child, td:first-child { text-align: left; }
+td { border-bottom: 1px solid #E2E8F0; padding: 7px 10px; text-align: right; font-variant-numeric: tabular-nums; }
+tr:nth-child(even) td { background: #F8FAFC; }
+.mono { font-family: 'DejaVu Sans Mono', Consolas, monospace; }
+.slider-group { margin: 8px 0; }
+.slider-group label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; color: var(--slate); }
+input[type=range] { width: 100%; accent-color: var(--teal); }
+.lab-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.lab-tab { border: 1px solid var(--line); background: #fff; padding: 8px 14px; border-radius: 8px; font-size: 13.5px; font-weight: 700; cursor: pointer; color: var(--navy); }
+.lab-tab.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+.lab-pane { display: none; }
+.lab-pane.active { display: block; }
+.quiz-item { border: 1px solid var(--line); border-radius: 8px; padding: 14px; margin-bottom: 12px; background: #fff; }
+.quiz-item.correct { border-color: var(--green); background: var(--green-bg); }
+.quiz-item.wrong { border-color: var(--crimson); background: var(--crimson-bg); }
+.q-opts { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.q-opt { text-align: left; border: 1px solid var(--line); background: var(--bg); padding: 8px 12px; border-radius: 6px; cursor: pointer; font-size: 13.5px; }
+.q-opt:hover { border-color: var(--teal); }
+.q-opt.selected { background: var(--navy); color: #fff; border-color: var(--navy); }
+.q-fb { margin-top: 8px; font-size: 13px; padding: 8px 10px; border-radius: 6px; background: rgba(255,255,255,0.85); display: none; }
+.btn { background: var(--navy); color: #fff; border: none; padding: 9px 16px; border-radius: 7px; font-weight: 700; font-size: 13.5px; cursor: pointer; }
+.btn.sec { background: var(--teal); }
+.btn.outline { background: #fff; color: var(--navy); border: 1px solid var(--navy); }
+svg.chart { width: 100%; height: auto; display: block; background: #fff; border: 1px solid #E2E8F0; border-radius: 8px; }
+footer { text-align: center; font-size: 12px; color: var(--muted); padding: 18px; border-top: 1px solid var(--line); background: #fff; }
+</style>
+</head>
+<body>
+<header>
+  <div class="hdr-inner">
+    <div class="badge-row">
+      <span class="badge">Financial Knowledge Academy · C01-L06 / C01-L07</span>
+      <span class="badge">V01-CH06 v0.2 · 교재 편집 기준</span>
+      <span class="badge">교재 편집 기준 L0–L3 × D1–D3 · 오프라인 독립 실행</span>
+    </div>
+    <h1>제6장. 금리 기간구조와 금리 커브</h1>
+    <p class="subtitle">Spot·Forward·Par·DF 등가 변환, 순차 부트스트래핑, 3대 보간·외삽, 음의 금리·커브 오류 진단까지 직접 실험하며 학습합니다.</p>
+    <div class="prog-wrap">
+      <span>학습 진행률</span>
+      <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+      <span id="progText" class="mono">0% (0/3 트랙 · 퀴즈 0/7)</span>
+    </div>
+  </div>
+</header>
+
+<nav class="track-nav" aria-label="학습 트랙 선택">
+  <div class="track-nav-inner">
+    <button class="track-btn active" data-track="core" id="btnTrackCore">1. 핵심 학습 (Core · 개념 + 퀴즈)</button>
+    <button class="track-btn" data-track="lab" id="btnTrackLab">2. Financial Lab (4종 커브·부트스트랩·보간·오류 실험실)</button>
+    <button class="track-btn" data-track="ref" id="btnTrackRef">3. 전문 참고 (Reference · 산식·규약·멀티 커브)</button>
+  </div>
+</nav>
+
+<main>
+  <!-- ==================== TRACK 1: CORE ==================== -->
+  <section id="track-core" class="track-pane active">
+    <div class="card">
+      <h2>핵심 질문 · 왜 같은 5년 만기 채권인데 5년 Spot(5%), 5년 Par(4.90%), 기준채 YTM(4.92%)이 모두 다를까?</h2>
+      <p>시장에서 관측되는 금리는 만기마다 다릅니다. <strong>금리 기간구조(Term Structure)</strong>는 동일 평가일·통화·신용·담보 조건에서 만기별 할인계수 <code>D(t)</code>의 체계를 정의하며, <strong>Spot · Forward · Par · DF</strong>는 서로 일대일로 변환되는 동치 표현입니다.</p>
+      <div class="callout">
+        <strong>교육 참고자료 공통 기준 커브 요약 (1~5년 Spot 3.0%→5.0%, 연 유효복리):</strong>
+        1년 DF <code>0.9708737864</code> → 5년 DF <code>0.7835261665</code> · 4→5년 선도금리 <code>7.024038%</code> · 5년 Par Yield <code>4.90262450%</code> · 기준채(1억, 4%, 5년) Spot 평가액 <strong><code>96,014,490.07원</code></strong> (단일 YTM 5% <code>95,670,523.33원</code> 대비 <code>+343,966.74원</code>).
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>교재 편집 기준 통합 개념 탐색기 (L0~L3 학습 수준 × D1~D3 설명 깊이)</h2>
+      <p style="font-size:13px;color:var(--muted);margin-top:0;">4개의 공통 금융 개념을 유지하면서 학습 수준(L0 입문→L3 전문)과 설명 깊이(D1 핵심→D3 심화)에 따라 설명이 실질적으로 확장됩니다.</p>
+      <div class="concept-tabs" id="conceptTabs">
+        <button class="c-tab active" data-cid="c1">개념 1. 기간구조와 Spot·Forward·Par·DF</button>
+        <button class="c-tab" data-cid="c2">개념 2. 순차 부트스트래핑과 Repricing/Recovery</button>
+        <button class="c-tab" data-cid="c3">개념 3. 보간(Spot·DF·Log-DF)과 외삽 위험</button>
+        <button class="c-tab" data-cid="c4">개념 4. 커브 형태, 음의 금리 및 할인·전망 커브 분리</button>
+      </div>
+      <div class="ctrl-row">
+        <strong style="font-size:13px;">학습 수준:</strong>
+        <button class="pill" data-lvl="L0">L0 입문 직관</button>
+        <button class="pill active" data-lvl="L1">L1 금융 원리</button>
+        <button class="pill" data-lvl="L2">L2 산식·실무</button>
+        <button class="pill" data-lvl="L3">L3 전문·예외</button>
+        <strong style="font-size:13px;margin-left:12px;">설명 깊이:</strong>
+        <button class="pill" data-dep="D1">D1 핵심</button>
+        <button class="pill active" data-dep="D2">D2 원리·사례</button>
+        <button class="pill" data-dep="D3">D3 심화·검증</button>
+      </div>
+      <div class="concept-box" id="conceptOutput"></div>
+    </div>
+
+    <div class="card">
+      <h2>핵심 시각화 · 교육 참고자료 커브 형태별 Spot / 1년 Forward / Par 및 기준채 가격 즉각 비교</h2>
+      <div class="ctrl-row">
+        <button class="pill active" data-core-shape="normal">정상 (3~5%)</button>
+        <button class="pill" data-core-shape="flat">평탄 (4%)</button>
+        <button class="pill" data-core-shape="inverted">역전 (5~3%)</button>
+        <button class="pill" data-core-shape="humped">굴곡 (양의 Spot → 음의 Fwd!)</button>
+        <button class="pill" data-core-shape="negative">음의 금리 (DF &gt; 1)</button>
+      </div>
+      <div class="grid-2">
+        <div><svg id="coreSvg" class="chart" viewBox="0 0 520 265"></svg></div>
+        <div>
+          <div class="kpi-grid">
+            <div class="kpi"><div class="k-lbl">기준채 Spot 평가액</div><div class="k-val" id="coreBenchPv">-</div></div>
+            <div class="kpi"><div class="k-lbl">5년 Par Yield</div><div class="k-val" id="corePar5">-</div></div>
+            <div class="kpi"><div class="k-lbl">4→5년 선도금리</div><div class="k-val" id="coreFwd5">-</div></div>
+            <div class="kpi"><div class="k-lbl">최대 할인계수 DF</div><div class="k-val" id="coreMaxDf">-</div></div>
+          </div>
+          <div class="callout" id="coreShapeNote" style="margin-top:8px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>이해도 확인 퀴즈 (7문항 · 오개념 교정 및 오답 다시 풀기)</h2>
+      <div id="quizContainer"></div>
+      <div class="ctrl-row" style="margin-top:12px;">
+        <button class="btn" id="btnGradeQuiz">채점 및 해설 확인</button>
+        <button class="btn outline" id="btnRetryWrong">오답만 다시 풀기</button>
+        <button class="btn outline" id="btnResetQuiz">전체 초기화</button>
+        <span id="quizSummary" style="font-weight:700;color:var(--navy);margin-left:8px;"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TRACK 2: FINANCIAL LAB ==================== -->
+  <section id="track-lab" class="track-pane">
+    <div class="card">
+      <h2>Financial Lab · 4대 금리 커브 인터랙티브 실험실</h2>
+      <div class="lab-tabs">
+        <button class="lab-tab active" data-lab="lab1" id="tabLab1">Lab 1. Spot·Fwd·Par·DF &amp; 커브 형태</button>
+        <button class="lab-tab" data-lab="lab2" id="tabLab2">Lab 2. Par Bond 순차 부트스트래핑</button>
+        <button class="lab-tab" data-lab="lab3" id="tabLab3">Lab 3. 3대 보간 &amp; 7년 외삽 발산</button>
+        <button class="lab-tab" data-lab="lab4" id="tabLab4">Lab 4. 커브 구축·재현 오류 진단</button>
+      </div>
+
+      <!-- LAB 1 -->
+      <div id="lab1" class="lab-pane active">
+        <h3>Lab 1. 만기별 Spot Rate 조작 → DF · 1년 Forward · Par Yield · 기준채 평가 동적 연결</h3>
+        <div class="ctrl-row">
+          <button class="pill" data-l1-preset="normal">교육 참고자료 정상 (3~5%)</button>
+          <button class="pill" data-l1-preset="flat">평탄 (4%)</button>
+          <button class="pill" data-l1-preset="inverted">역전 (5~3%)</button>
+          <button class="pill" data-l1-preset="humped">굴곡 (3/4.5/5.25/4.5/3.5%)</button>
+          <button class="pill" data-l1-preset="negative">음의 금리 (-0.5%~+0.3%)</button>
+          <button class="pill" data-l1-preset="posneg">양의 Spot→음의 Fwd (4%→1.5%)</button>
+        </div>
+        <div class="grid-2">
+          <div>
+            <div class="slider-group"><label><span>1년 Spot Rate (s₁)</span><span id="l1v1" class="mono">3.00%</span></label><input type="range" id="l1s1" min="-1.0" max="8.0" step="0.05" value="3.0"></div>
+            <div class="slider-group"><label><span>2년 Spot Rate (s₂)</span><span id="l1v2" class="mono">3.50%</span></label><input type="range" id="l1s2" min="-1.0" max="8.0" step="0.05" value="3.5"></div>
+            <div class="slider-group"><label><span>3년 Spot Rate (s₃)</span><span id="l1v3" class="mono">4.00%</span></label><input type="range" id="l1s3" min="-1.0" max="8.0" step="0.05" value="4.0"></div>
+            <div class="slider-group"><label><span>4년 Spot Rate (s₄)</span><span id="l1v4" class="mono">4.50%</span></label><input type="range" id="l1s4" min="-1.0" max="8.0" step="0.05" value="4.5"></div>
+            <div class="slider-group"><label><span>5년 Spot Rate (s₅)</span><span id="l1v5" class="mono">5.00%</span></label><input type="range" id="l1s5" min="-1.0" max="8.0" step="0.05" value="5.0"></div>
+            <div class="callout" id="l1Diag"></div>
+          </div>
+          <div>
+            <svg id="l1Svg" class="chart" viewBox="0 0 500 250"></svg>
+            <div class="kpi-grid">
+              <div class="kpi"><div class="k-lbl">기준채 Spot 평가액</div><div class="k-val" id="l1Pv">-</div></div>
+              <div class="kpi"><div class="k-lbl">역산 단일 YTM</div><div class="k-val" id="l1Ytm">-</div></div>
+            </div>
+          </div>
+        </div>
+        <table>
+          <thead><tr><th>만기</th><th>Spot Rate</th><th>할인계수 DF</th><th>1년 Fwd(유효)</th><th>1년 Fwd(연속)</th><th>Par Yield</th><th>기준채 PV(원)</th></tr></thead>
+          <tbody id="l1Table"></tbody>
+        </table>
+      </div>
+
+      <!-- LAB 2 -->
+      <div id="lab2" class="lab-pane">
+        <h3>Lab 2. 가상 Par Bond(액면·가격 100) 순차 부트스트래핑 &amp; 반올림 전파 실험</h3>
+        <div class="ctrl-row">
+          <button class="pill active" id="btnBootExact">정밀 Par 입력 (소수 8자리)</button>
+          <button class="pill" id="btnBootRound4">표시 반올림 Par 입력 (소수 4자리 %)</button>
+          <button class="pill" id="btnBootShock5">5년 Par +25bp 충격</button>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="k-lbl">최대 입력 재현 잔차</div><div class="k-val" id="l2MaxRes">-</div></div>
+          <div class="kpi"><div class="k-lbl">복원 기준채 PV</div><div class="k-val" id="l2BenchPv">-</div></div>
+          <div class="kpi"><div class="k-lbl">정밀 기준(96,014,490.07) 대비 차이</div><div class="k-val" id="l2Diff">-</div></div>
+          <div class="kpi"><div class="k-lbl">복원 5년 Spot Rate</div><div class="k-val" id="l2Spot5">-</div></div>
+        </div>
+        <table>
+          <thead><tr><th>단계</th><th>입력 Par (%)</th><th>기지 쿠폰 PV합</th><th>최종 CF (100+c)</th><th>복원 DF D(n)</th><th>복원 Spot (%)</th><th>재평가 P_reprice</th><th>잔차</th></tr></thead>
+          <tbody id="l2Table"></tbody>
+        </table>
+        <div class="callout warn" id="l2Note"></div>
+      </div>
+
+      <!-- LAB 3 -->
+      <div id="lab3" class="lab-pane">
+        <h3>Lab 3. 3대 보간 방식(Spot 선형·DF 선형·Log-DF 선형) 및 7년 외삽 규약 비교</h3>
+        <div class="ctrl-row">
+          <strong style="font-size:13px;">보간 조회 시점 t:</strong>
+          <input type="range" id="l3Tenor" min="1.1" max="4.9" step="0.1" value="1.5" style="max-width:220px;">
+          <span id="l3TenorVal" class="mono" style="font-weight:700;">1.5년</span>
+          <strong style="font-size:13px;margin-left:14px;">장기 외삽 시점:</strong>
+          <input type="range" id="l3ExtrapT" min="5.5" max="10.0" step="0.5" value="7.0" style="max-width:180px;">
+          <span id="l3ExtrapVal" class="mono" style="font-weight:700;">7.0년</span>
+        </div>
+        <div class="grid-2">
+          <div>
+            <h4 style="margin:6px 0;color:var(--navy);">보간 시점 t 및 반기채(200만원×10회) 평가 비교</h4>
+            <table>
+              <thead><tr><th>보간 방식</th><th>D(t)</th><th>Spot(t)</th><th>반기채 PV(원)</th><th>Log-DF 대비 차이</th></tr></thead>
+              <tbody id="l3InterpTbl"></tbody>
+            </table>
+            <svg id="l3Svg" class="chart" viewBox="0 0 500 220"></svg>
+          </div>
+          <div>
+            <h4 style="margin:6px 0;color:var(--crimson);">관측 만기(5년) 밖 외삽 규약 비교 (액면 1억 무이표채)</h4>
+            <table>
+              <thead><tr><th>외삽 규약</th><th>외삽 Spot(%)</th><th>외삽 DF</th><th>1억 무이표채 PV(원)</th></tr></thead>
+              <tbody id="l3ExtrapTbl"></tbody>
+            </table>
+            <div class="callout err" id="l3ExtrapNote"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAB 4 -->
+      <div id="lab4" class="lab-pane">
+        <h3>Lab 4. 금융 전산 커브 구축·적용 오류 5유형 진단 실험</h3>
+        <div class="ctrl-row">
+          <button class="pill active" data-err="E01">CURVE-E01: Par를 Spot으로 오인</button>
+          <button class="pill" data-err="E02">CURVE-E02: 입력 Par 4자리 반올림</button>
+          <button class="pill" data-err="E03">CURVE-E03: 보간 규약 불일치</button>
+          <button class="pill" data-err="E04">CURVE-E04: 5년 Spot 단일 일괄 적용</button>
+          <button class="pill" data-err="E05">CURVE-E05: 음의 금리 DF&gt;1 강제 거부</button>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="k-lbl">정상 기준값</div><div class="k-val" id="l4Base">-</div></div>
+          <div class="kpi"><div class="k-lbl">오류 적용 결과</div><div class="k-val" id="l4Wrong" style="color:var(--crimson);">-</div></div>
+          <div class="kpi"><div class="k-lbl">평가 오차 / 영향</div><div class="k-val" id="l4Diff" style="color:var(--amber);">-</div></div>
+          <div class="kpi"><div class="k-lbl">권장 통제 게이트</div><div class="k-val" id="l4Gate" style="font-size:13px;">-</div></div>
+        </div>
+        <div class="callout err" id="l4Detail"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TRACK 3: REFERENCE ==================== -->
+  <section id="track-ref" class="track-pane">
+    <div class="card">
+      <h2>전문 참고 · 핵심 산식 및 정의역 요약</h2>
+      <table>
+        <thead><tr><th>식</th><th>항목</th><th>수식 (Plain Text)</th><th>적용 조건 및 정의역</th></tr></thead>
+        <tbody>
+          <tr><td>(6.1)</td><td>Spot ↔ DF</td><td class="mono">D(t)=(1+s_t)^(-t), s_t=D(t)^(-1/t)-1</td><td>t &gt; 0, 1+s_t &gt; 0, D(t) &gt; 0 (연 유효복리)</td></tr>
+          <tr><td>(6.2)</td><td>선도금리 3규약</td><td class="mono">f_eff=(D(a)/D(b))^(1/h)-1, f_cont=ln(D(a)/D(b))/h</td><td>0 ≤ a &lt; b, h=b-a &gt; 0, D(a),D(b) &gt; 0</td></tr>
+          <tr><td>(6.3)</td><td>Par Yield</td><td class="mono">c_n=(1-D(n))/SUM_{i=1..n}(D(i))</td><td>정규 연 1회 쿠폰, 액면=가격=1, SUM D(i) &gt; 0</td></tr>
+          <tr><td>(6.4)</td><td>순차 부트스트랩</td><td class="mono">D(n)=(P_n - SUM_{i&lt;n} CF_i*D(i))/CF_n</td><td>단계별 미지 DF 1개, 최종 CF_n ≠ 0</td></tr>
+          <tr><td>(6.5)</td><td>선형 보간</td><td class="mono">X(t)=(1-w)*X(a)+w*X(b), w=(t-a)/(b-a)</td><td>a &lt; t &lt; b, X ∈ {s(t), D(t), ln D(t)}</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h2>단일 커브 vs 멀티 커브 경계 및 원천 추적</h2>
+      <ul>
+        <li><strong>할인 커브(Discount) vs 전망 커브(Projection)</strong>: V01 기초 고정금리채는 단일 할인 커브로 완결되나, 변동금리채(FRN) 및 스왑(IRS)은 미확정 쿠폰 추정용 전망 커브(3M CD/SOFR 등)와 OIS 담보 할인 커브를 분리한다(실무 보강 S03).</li>
+        <li><strong>원천 자료</strong>: 교육 참고자료 M06 (RECONSTRUCTED, <code>제작 시 참조한 검토 자료</code>), 교육 참고자료 M03/M04/M05/M07, 교육 참고자료 M06, 실무 보강 S01·S02·S03, 교육 참고자료 V01 기획.</li>
+        <li><strong>후속 연결</strong>: 제7장(CH07 · C01-L08/L09)에서는 제1장~제6장의 계약 데이터, 할인계수, 채권 평가, YTM 역산, 금리 커브를 하나의 금융기관 평가 배치 실무 파이프라인으로 통합한다.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Financial Knowledge Library · V01-CH06 (C01-L06 / C01-L07) v0.1 · 오프라인 독립 실행 교육 콘텐츠 (내부 검토용)
+</footer>
+
+<script>
+(function() {
+  const visitedTracks = new Set(['core']);
+  let quizPassed = 0;
+
+  function fmtWon(x) { return x.toLocaleString('ko-KR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '원'; }
+  function fmtPct(x, d=4) { return (x * 100).toFixed(d) + '%'; }
+
+  function updateProgress() {
+    const tPct = (visitedTracks.size / 3) * 50;
+    const qPct = (quizPassed / 7) * 50;
+    const tot = Math.round(tPct + qPct);
+    document.getElementById('progFill').style.width = tot + '%';
+    document.getElementById('progText').textContent = `${tot}% (${visitedTracks.size}/3 트랙 · 퀴즈 ${quizPassed}/7)`;
+  }
+
+  // Track Switching
+  document.querySelectorAll('.track-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const tr = btn.dataset.track;
+      document.querySelectorAll('.track-btn').forEach(b => b.classList.toggle('active', b === btn));
+      document.querySelectorAll('.track-pane').forEach(p => p.classList.toggle('active', p.id === 'track-' + tr));
+      visitedTracks.add(tr);
+      updateProgress();
+    });
+  });
+
+  // ==================== 교재 편집 기준 L0-L3 x D1-D3 CONCEPTS ====================
+  const CONCEPTS = {
+    c1: {
+      title: '기간구조와 Spot·Forward·Par·DF',
+      levels: {
+        L0: '1년 빌려주는 이자(3%)와 5년 묶어 두는 이자(5%)가 다른 것은 당연합니다. 금리 커브는 만기별 이자율을 한눈에 그린 지도이며, Spot·Forward·Par·DF는 같은 지도를 네 가지 다른 단위로 읽는 방식입니다.',
+        L1: '동일 평가일·통화·신용·담보 조건에서 만기별 금리를 연결한 것이 금리 기간구조입니다. Spot은 무이표채 금리, DF는 1원의 현재가치, Forward는 미래 구간의 내재 금리, Par Yield는 액면가(100)를 만드는 쿠폰율입니다.',
+        L2: '연 유효복리에서 D(t)=(1+s_t)^(-t), 1년 선도금리 f(t-1,t)=D(t-1)/D(t)-1, Par Yield c_n=(1-D(n))/SUM D(i)로 일대일 변환됩니다. 교육 참고자료 기준 커브(3~5%)에서 5년 DF=0.7835261665, 4→5년 Fwd=7.024038%, 5년 Par=4.90262450%입니다.',
+        L3: 'Forward Rate는 미래 실제 금리의 확정 예측치가 아니라 기대 금리와 기간 프리미엄(Term Premium)이 합쳐진 내재 손익분기 금리입니다. 또한 Par Yield(4.9026%)와 고정 4% 기준채의 역산 YTM(4.9185%)은 쿠폰 비중 차이 때문에 다릅니다.'
+      },
+      depths: {
+        D1: '핵심 요약: 우상향 정상 커브에서는 항상 Forward > Spot > Par 대소 관계가 성립합니다.',
+        D2: '원리 및 사례: 1년 만기에서는 중간 쿠폰이 없으므로 Spot=Forward=Par=3.00%로 일치하지만, 5년에서는 앞선 저금리(3~4.5%) 쿠폰의 가중평균 효과로 Par(4.9026%) < Spot(5.00%) < 4→5년 한계금리 Forward(7.0240%)가 됩니다.',
+        D3: '심화 검증: 5년 기준채 Spot 평가액(96,014,490.07원)은 단일 YTM 5% 평가액(95,670,523.33원)보다 343,966.74원 높습니다. 이는 1~4년 쿠폰에 5%보다 낮은 3.0~4.5%가 적용되기 때문입니다.'
+      }
+    },
+    c2: {
+      title: '순차 부트스트래핑과 Repricing/Recovery',
+      levels: {
+        L0: '시장에는 쿠폰이 붙은 채권 가격만 보이기 때문에, 1년짜리부터 차례로 껍질을 벗겨 각 만기의 순수 할인계수를 찾아내는 과정이 부트스트래핑입니다.',
+        L1: '짧은 만기에서 이미 구한 할인계수 D(1)..D(n-1)을 n년물 채권의 중간 쿠폰에 대입해 빼고 나면, 마지막 만기 D(n) 하나만 남으므로 순차적으로 모든 노드를 복원할 수 있습니다.',
+        L2: '공식 D(n)=(P_n - SUM_{i<n} CF_i*D(i))/CF_n을 적용합니다(미지 DF 1개, CF_n≠0 조건). 교육 참고자료 1~5년 Par Yield를 입력하면 5개 DF가 정확히 복원되고 모든 Par Bond 재평가 잔차가 0.0000이 됩니다.',
+        L3: '복수의 미지 노드가 동시에 얽히면 보간 규칙과 결합된 비선형 보정(Calibration)이 필요합니다. 특히 입력 Par를 소수 4자리(% 기준)로 반올림하면 Input Repricing은 100.00으로 통과해도 기준채가 +108.30원 달라지므로 Recovery를 분리 검증해야 합니다.'
+      },
+      depths: {
+        D1: '핵심 요약: 부트스트래핑은 단기→장기 순서로 미지 할인계수 1개씩 풀어내는 역산 절차입니다.',
+        D2: '원리 및 사례: 2년 Par(3.49138003%)에서 1년 쿠폰 PV(3.38968935)를 100에서 뺀 뒤 103.49138003으로 나누면 D(2)=0.9335107004(Spot 3.50%)가 복원됩니다.',
+        D3: '심화 검증: 금융 전산에서는 입력 호가 반올림 전파를 막기 위해 원천 유효 자릿수를 그대로 엔진에 공급하고, Input Repricing과 Curve Recovery(기준 노드·대표 채권 대사)를 2중 게이트로 운영합니다.'
+      }
+    },
+    c3: {
+      title: '보간(Spot·DF·Log-DF)과 외삽 위험',
+      levels: {
+        L0: '1년과 2년 금리만 알 때 1.5년 금리를 추정하는 것이 보간이고, 마지막 5년 바깥의 7년 금리를 어림잡는 것이 외삽입니다.',
+        L1: '노드 사이(a<t<b)에서 선형 보간 X(t)=(1-w)X(a)+wX(b)를 적용할 때 X를 Spot, DF, ln(DF) 중 무엇으로 잡느냐에 따라 중간 할인계수와 내재 선도금리가 달라집니다.',
+        L2: '반기채(200만원×10회) 평가 시 Log-DF 선형은 96,228,168.14원, DF 선형은 96,230,748.67원(+2,580.54원), Spot 선형은 96,236,618.77원(+8,450.63원)으로 갈립니다. Log-DF 선형은 구간 내 선도금리가 정확히 일정합니다.',
+        L3: '관측 만기(5년) 너머 7년 무이표채(1억) 외삽 시 평탄 Spot(5%→7,106.8만), 평탄 Forward(7.024%→6,840.5만), 선형 연장(6%→6,650.6만) 간 최대 456.2만 원(6.42%) 발산이 발생하므로 보간과 외삽 규약을 분리하고 외삽 경고 플래그를 기록합니다.'
+      },
+      depths: {
+        D1: '핵심 요약: Log-DF 선형 보간은 항상 D(t)>0을 보장하며, 구간 내 순간선도금리와 동일 연율화 규약의 구간 선도금리가 일정합니다(비연율화 기간수익률과 구분).',
+        D2: '원리 및 사례: Spot 선형 보간은 구간 내부에서는 연속적이나 기울기가 바뀌는 노드 경계에서 불연속(예: 굴곡 커브 t=2에서 -1.4354%p 점프)이 발생합니다. Log-DF는 t=1.5년 연율화 Fwd가 4.002427%로 일정합니다(비연율화 0.5년 수익률은 1.981580%).',
+        D3: '심화 검증: 최단 노드(1년) 이전은 단순 역방향 외삽과 D(0)=1 앵커/단기 시장 노드 보간을 구분해야 합니다. 음의 Forward·스파이크 자체가 무차익 위반을 자동 증명하지 않으므로 4계층(정의역·재현·경제적 제약·품질 경보)으로 검증합니다.'
+      }
+    },
+    c4: {
+      title: '커브 형태, 음의 금리 및 할인·전망 커브 분리',
+      levels: {
+        L0: '커브는 오르막(정상), 평지(평탄), 내리막(역전), 낙타 등(굴곡) 모양이 될 수 있고, 심지어 금리가 0% 아래로 내려갈 수도 있습니다.',
+        L1: '정상 커브는 장기 금리가 높고 역전 커브는 단기 금리가 높습니다. 굴곡 커브처럼 양의 Spot만 있어도 장기 금리가 급락하면 음의 선도금리가 생길 수 있습니다.',
+        L2: '교육 참고자료 기준채는 정상(9,601만) < 평탄(1억) < 굴곡(1억 190만) < 역전(1억 423만) < 음의 금리(1억 1,849만) 순으로 평가됩니다. 굴곡 커브 4→5년 Forward는 -0.4052%, 음의 커브 D(1)=1.0050>1입니다.',
+        L3: '전산 검증에서 D(t)>1이나 DF 증가를 일괄 오류 처리하면 안 되며, 반대로 D(t)>0만으로 무차익이 완전 보장되지도 않습니다. 또한 변동금리·스왑은 할인 커브(OIS)와 전망 커브(3M CD/SOFR)를 반드시 분리합니다(실무 보강 S03).'
+      },
+      depths: {
+        D1: '핵심 요약: D(t)>0은 필수 하드 경계지만, 음의 금리(DF>1) 허용 여부와 Forward 건전성은 정책 기반 소프트 경보로 관리합니다.',
+        D2: '원리 및 사례: 굴곡 커브(3/4.5/5.25/4.5/3.5%)에서는 모든 Spot이 양수인데도 D(4)=0.838561 < D(5)=0.841973이 되어 f(4,5)=-0.405218%의 음의 선도금리가 계산됩니다.',
+        D3: '심화 검증: 2008년 이후 담보·신용 스프레드 확대에 따라 고정금리채는 단일 할인 커브로 평가하되, 미확정 변동 쿠폰 상품은 테너별 전망 커브와 OIS 할인 커브를 분리하는 멀티 커브 체계를 적용합니다.'
+      }
+    }
+  };
+  let curCid = 'c1', curLvl = 'L1', curDep = 'D2';
+  function renderConcept() {
+    const c = CONCEPTS[curCid];
+    document.getElementById('conceptOutput').innerHTML =
+      `<div style="font-weight:800;color:var(--navy);margin-bottom:6px;">${c.title} · <span style="color:var(--teal);">${curLvl} × ${curDep}</span></div>` +
+      `<p style="margin:0 0 8px;">${c.levels[curLvl]}</p>` +
+      `<p style="margin:0;padding-top:8px;border-top:1px dashed var(--line);color:var(--slate);font-size:13.5px;"><strong>[${curDep}]</strong> ${c.depths[curDep]}</p>`;
+  }
+  document.querySelectorAll('.c-tab').forEach(b => b.addEventListener('click', () => {
+    curCid = b.dataset.cid;
+    document.querySelectorAll('.c-tab').forEach(x => x.classList.toggle('active', x === b));
+    renderConcept();
+  }));
+  document.querySelectorAll('[data-lvl]').forEach(b => b.addEventListener('click', () => {
+    curLvl = b.dataset.lvl;
+    document.querySelectorAll('[data-lvl]').forEach(x => x.classList.toggle('active', x === b));
+    renderConcept();
+  }));
+  document.querySelectorAll('[data-dep]').forEach(b => b.addEventListener('click', () => {
+    curDep = b.dataset.dep;
+    document.querySelectorAll('[data-dep]').forEach(x => x.classList.toggle('active', x === b));
+    renderConcept();
+  }));
+  renderConcept();
+
+  // ==================== FINANCIAL MATH ENGINE ====================
+  const FACE = 100000000, COUPON = 4000000;
+  function calcCurveMetrics(spots) {
+    let cumDf = 0, prevDf = 1, benchPv = 0;
+    const rows = spots.map((s, idx) => {
+      const t = idx + 1;
+      const df = Math.pow(1 + s, -t);
+      cumDf += df;
+      const fwdEff = prevDf / df - 1;
+      const fwdCont = Math.log(prevDf / df);
+      const par = (1 - df) / cumDf;
+      const cf = t < 5 ? COUPON : FACE + COUPON;
+      const pv = cf * df;
+      benchPv += pv;
+      prevDf = df;
+      return { t, s, df, fwdEff, fwdCont, par, cf, pv };
+    });
+    // Solve implied YTM via Newton-Raphson
+    let y = 0.04;
+    for (let k = 0; k < 40; k++) {
+      let f = -benchPv, fp = 0;
+      for (const r of rows) {
+        f += r.cf * Math.pow(1 + y, -r.t);
+        fp -= r.t * r.cf * Math.pow(1 + y, -r.t - 1);
+      }
+      if (Math.abs(f) < 1e-8) break;
+      y -= f / fp;
+    }
+    return { rows, benchPv, ytm: y };
+  }
+
+  function drawCurveSvg(svgEl, rows, w=520, h=265) {
+    const padL = 48, padR = 20, padT = 24, padB = 34;
+    const vals = rows.flatMap(r => [r.s*100, r.fwdEff*100, r.par*100]);
+    const minY = Math.floor(Math.min(...vals, 0) - 0.5);
+    const maxY = Math.ceil(Math.max(...vals, 6) + 0.5);
+    const px = t => padL + (t - 1) * (w - padL - padR) / 4;
+    const py = v => (h - padB) - (v - minY) * (h - padT - padB) / (maxY - minY);
+    let html = '';
+    for (let v = minY; v <= maxY; v += (maxY - minY > 8 ? 2 : 1)) {
+      const y = py(v);
+      html += `<line x1="${padL}" y1="${y}" x2="${w-padR}" y2="${y}" stroke="${v===0?'#94A3B8':'#E2E8F0'}" stroke-width="${v===0?1.3:1}"/>`;
+      html += `<text x="${padL-6}" y="${y+3.5}" text-anchor="end" font-size="10" fill="#64748B">${v}%</text>`;
+    }
+    rows.forEach(r => {
+      const x = px(r.t);
+      html += `<text x="${x}" y="${h-12}" text-anchor="middle" font-size="10.5" fill="#334155">${r.t}년</text>`;
+    });
+    const mkPts = fn => rows.map(r => `${px(r.t).toFixed(1)},${py(fn(r)).toFixed(1)}`).join(' ');
+    html += `<polyline points="${mkPts(r=>r.fwdEff*100)}" fill="none" stroke="#B91C1C" stroke-width="2" stroke-dasharray="5,3"/>`;
+    html += `<polyline points="${mkPts(r=>r.s*100)}" fill="none" stroke="#13294B" stroke-width="2.5"/>`;
+    html += `<polyline points="${mkPts(r=>r.par*100)}" fill="none" stroke="#0E7490" stroke-width="2" stroke-dasharray="2,2"/>`;
+    rows.forEach(r => {
+      html += `<circle cx="${px(r.t)}" cy="${py(r.fwdEff*100)}" r="3.5" fill="#B91C1C"/>`;
+      html += `<circle cx="${px(r.t)}" cy="${py(r.s*100)}" r="3.8" fill="#13294B"/>`;
+      html += `<rect x="${px(r.t)-3}" y="${py(r.par*100)-3}" width="6" height="6" fill="#0E7490"/>`;
+    });
+    html += `<rect x="${padL+6}" y="4" width="320" height="18" fill="rgba(255,255,255,0.9)" rx="3"/>`;
+    html += `<text x="${padL+12}" y="16" font-size="10.5" fill="#13294B" font-weight="700">━ Spot</text>`;
+    html += `<text x="${padL+82}" y="16" font-size="10.5" fill="#B91C1C" font-weight="700">┅ 1년 Forward</text>`;
+    html += `<text x="${padL+185}" y="16" font-size="10.5" fill="#0E7490" font-weight="700">┄ Par Yield</text>`;
+    svgEl.innerHTML = html;
+  }
+
+  // CORE Shape Visualizer
+  const PRESETS = {
+    normal: { spots: [0.03, 0.035, 0.04, 0.045, 0.05], note: '우상향 정상 커브: 2년 이상에서 항상 Forward > Spot > Par가 성립합니다. 기준채는 96,014,490.07원(할인채)입니다.' },
+    flat: { spots: [0.04, 0.04, 0.04, 0.04, 0.04], note: '평탄 4% 커브: 모든 만기에서 Spot = Forward = Par = YTM = 4.00%이며, 표면금리 4% 기준채는 정확히 액면가 100,000,000.00원입니다.' },
+    inverted: { spots: [0.05, 0.045, 0.04, 0.035, 0.03], note: '역전 커브: 단기 금리가 장기보다 높아 Forward < Spot < Par 순서로 뒤집히며, 장기 원금 할인율이 낮아져 기준채는 104,225,511.54원(할증채)입니다.' },
+    humped: { spots: [0.03, 0.045, 0.0525, 0.045, 0.035], note: '굴곡 커브: 모든 Spot이 양수(+3.0%~+5.25%)인데도 4→5년 급락으로 D(5)>D(4)가 되며 내재 4→5년 선도금리가 -0.4052%(음수)로 떨어집니다!' },
+    negative: { spots: [-0.005, -0.003, -0.001, 0.001, 0.003], note: '음의 금리 커브: D(1)=1.005025 > 1, D(2)=1.006027 > D(1)이 정상적으로 발생하며 기준채는 118,494,215.20원입니다. DF>1을 일괄 오류로 차단하면 안 됩니다.' },
+    posneg: { spots: [0.04, 0.015, 0.015, 0.015, 0.015], note: '양의 Spot(4%→1.5%) 급락 사례: 1년 4.0%, 2년 1.5% 모두 양수지만 1→2년 선도금리는 -0.9399%로 음수이며 D(2)=0.9707 > D(1)=0.9615입니다.' }
+  };
+  function renderCoreShape(key) {
+    const p = PRESETS[key];
+    const m = calcCurveMetrics(p.spots);
+    drawCurveSvg(document.getElementById('coreSvg'), m.rows, 520, 265);
+    document.getElementById('coreBenchPv').textContent = fmtWon(m.benchPv);
+    document.getElementById('corePar5').textContent = fmtPct(m.rows[4].par, 4);
+    document.getElementById('coreFwd5').textContent = fmtPct(m.rows[4].fwdEff, 4);
+    document.getElementById('coreMaxDf').textContent = Math.max(...m.rows.map(r => r.df)).toFixed(6);
+    document.getElementById('coreShapeNote').textContent = p.note;
+  }
+  document.querySelectorAll('[data-core-shape]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-core-shape]').forEach(x => x.classList.toggle('active', x === b));
+    renderCoreShape(b.dataset.coreShape);
+  }));
+  renderCoreShape('normal');
+
+  // ==================== LAB TABS ====================
+  document.querySelectorAll('.lab-tab').forEach(b => b.addEventListener('click', () => {
+    const id = b.dataset.lab;
+    document.querySelectorAll('.lab-tab').forEach(x => x.classList.toggle('active', x === b));
+    document.querySelectorAll('.lab-pane').forEach(p => p.classList.toggle('active', p.id === id));
+  }));
+
+  // ==================== LAB 1 ====================
+  const l1Inputs = [1,2,3,4,5].map(i => document.getElementById('l1s' + i));
+  function updateLab1() {
+    const spots = l1Inputs.map((el, i) => {
+      const v = parseFloat(el.value);
+      document.getElementById('l1v' + (i + 1)).textContent = v.toFixed(2) + '%';
+      return v / 100;
+    });
+    const m = calcCurveMetrics(spots);
+    drawCurveSvg(document.getElementById('l1Svg'), m.rows, 500, 250);
+    document.getElementById('l1Pv').textContent = fmtWon(m.benchPv);
+    document.getElementById('l1Ytm').textContent = fmtPct(m.ytm, 6);
+    const negFwds = m.rows.filter(r => r.fwdEff < 0);
+    const gt1Dfs = m.rows.filter(r => r.df > 1);
+    let diag = '상태: 모든 구간 양의 선도금리 및 D(t) ≤ 1 정상 범위입니다.';
+    if (gt1Dfs.length > 0) diag = `음의 금리 감지: ${gt1Dfs.map(r=>r.t+'년 DF='+r.df.toFixed(4)).join(', ')} (>1). 금융적으로 유효하므로 하드 오류 차단 금지.`;
+    else if (negFwds.length > 0) diag = `양의 Spot 내 음의 선도금리 감지: ${negFwds.map(r=>(r.t-1)+'→'+r.t+'년 Fwd='+fmtPct(r.fwdEff,4)).join(', ')}. Forward Sanity 소프트 경보 대상.`;
+    document.getElementById('l1Diag').textContent = diag;
+    document.getElementById('l1Table').innerHTML = m.rows.map(r =>
+      `<tr><td>${r.t}년</td><td>${fmtPct(r.s,2)}</td><td class="mono">${r.df.toFixed(10)}</td>` +
+      `<td style="color:${r.fwdEff<0?'#B91C1C':'inherit'};font-weight:${r.fwdEff<0?700:400};">${fmtPct(r.fwdEff,6)}</td>` +
+      `<td>${fmtPct(r.fwdCont,6)}</td><td>${fmtPct(r.par,8)}</td><td class="mono">${fmtWon(r.pv)}</td></tr>`
+    ).join('');
+  }
+  l1Inputs.forEach(el => el.addEventListener('input', updateLab1));
+  document.querySelectorAll('[data-l1-preset]').forEach(b => b.addEventListener('click', () => {
+    const sp = PRESETS[b.dataset.l1Preset].spots;
+    sp.forEach((v, i) => { l1Inputs[i].value = (v * 100).toFixed(2); });
+    updateLab1();
+  }));
+  updateLab1();
+
+  // ==================== LAB 2: BOOTSTRAPPING ====================
+  const EXACT_PARS = (() => {
+    const s = [0.03, 0.035, 0.04, 0.045, 0.05];
+    let cum = 0;
+    return s.map((r, i) => { const d = Math.pow(1 + r, -(i + 1)); cum += d; return (1 - d) / cum; });
+  })();
+  const ROUND4_PARS = [0.03, 0.034914, 0.039738, 0.044450, 0.049026];
+  const SHOCK5_PARS = EXACT_PARS.map((v, i) => i === 4 ? v + 0.0025 : v);
+  const BASE_BENCH_PV = 96014490.06887294;
+
+  function runBootstrap(pars, label) {
+    const dfs = [];
+    let rowsHtml = '', maxRes = 0, benchPv = 0;
+    pars.forEach((c, idx) => {
+      const n = idx + 1, coupon = 100 * c;
+      let pvPrev = 0;
+      for (let i = 0; i < idx; i++) pvPrev += coupon * dfs[i];
+      const cfLast = 100 + coupon;
+      const df = (100 - pvPrev) / cfLast;
+      dfs.push(df);
+      const spot = Math.pow(df, -1 / n) - 1;
+      let reprice = 0;
+      for (let i = 0; i < idx; i++) reprice += coupon * dfs[i];
+      reprice += cfLast * df;
+      const res = Math.abs(reprice - 100);
+      if (res > maxRes) maxRes = res;
+      benchPv += (n < 5 ? COUPON : FACE + COUPON) * df;
+      rowsHtml += `<tr><td>Step ${n} (${n}년)</td><td class="mono">${(c*100).toFixed(6)}%</td>` +
+        `<td class="mono">${pvPrev.toFixed(6)}</td><td class="mono">${cfLast.toFixed(6)}</td>` +
+        `<td class="mono" style="font-weight:700;">${df.toFixed(10)}</td><td>${fmtPct(spot,6)}</td>` +
+        `<td class="mono">${reprice.toFixed(8)}</td><td class="mono">${res.toExponential(1)}</td></tr>`;
+    });
+    document.getElementById('l2Table').innerHTML = rowsHtml;
+    document.getElementById('l2MaxRes').textContent = maxRes.toExponential(1);
+    document.getElementById('l2BenchPv').textContent = fmtWon(benchPv);
+    const diff = benchPv - BASE_BENCH_PV;
+    document.getElementById('l2Diff').textContent = (diff >= 0 ? '+' : '') + fmtWon(diff);
+    document.getElementById('l2Spot5').textContent = fmtPct(Math.pow(dfs[4], -0.2) - 1, 6);
+    document.getElementById('l2Note').textContent = label;
+  }
+  document.getElementById('btnBootExact').addEventListener('click', e => {
+    document.querySelectorAll('#lab2 .pill').forEach(x => x.classList.remove('active')); e.target.classList.add('active');
+    runBootstrap(EXACT_PARS, '정밀 Par 입력: 5개 입력 Par Bond 재평가 잔차 = 0.0, 기준 노드 D(1)..D(5) 및 기준채 96,014,490.07원 완벽 복원.');
+  });
+  document.getElementById('btnBootRound4').addEventListener('click', e => {
+    document.querySelectorAll('#lab2 .pill').forEach(x => x.classList.remove('active')); e.target.classList.add('active');
+    runBootstrap(ROUND4_PARS, '주의 (교육 참고자료 M06): 입력 Par를 소수 4자리(% 기준) 반올림해도 5개 입력 상품 재평가 가격은 여전히 100.00000000(잔차 0)으로 통과하지만, 미세 오차가 전파되어 기준채 평가액이 +108.30원 달라집니다! Input Repricing과 Curve Recovery를 분리 검증해야 합니다.');
+  });
+  document.getElementById('btnBootShock5').addEventListener('click', e => {
+    document.querySelectorAll('#lab2 .pill').forEach(x => x.classList.remove('active')); e.target.classList.add('active');
+    runBootstrap(SHOCK5_PARS, '5년 Par +25bp 충격: 1~4년 DF는 전혀 변하지 않고 5년 DF(및 5년 Spot)에만 영향이 집중됩니다. 시장 호가 충격 후 재부트스트랩은 Spot 노드 직접 충격과 다른 민감도를 만듭니다(교육 참고자료 M06 연결).');
+  });
+  runBootstrap(EXACT_PARS, '정밀 Par 입력: 5개 입력 Par Bond 재평가 잔차 = 0.0, 기준 노드 D(1)..D(5) 및 기준채 96,014,490.07원 완벽 복원.');
+
+  // ==================== LAB 3: INTERPOLATION & EXTRAPOLATION ====================
+  const BASE_SPOTS = { 1: 0.03, 2: 0.035, 3: 0.04, 4: 0.045, 5: 0.05 };
+  const BASE_DFS = {};
+  for (let k = 1; k <= 5; k++) BASE_DFS[k] = Math.pow(1 + BASE_SPOTS[k], -k);
+
+  function interpDf(t, method) {
+    if (BASE_DFS[t] !== undefined) return BASE_DFS[t];
+    if (t < 1) return Math.pow(1 + BASE_SPOTS[1], -t);
+    const a = Math.floor(t), b = Math.ceil(t), w = (t - a) / (b - a);
+    if (method === 'spot') {
+      const s = (1 - w) * BASE_SPOTS[a] + w * BASE_SPOTS[b];
+      return Math.pow(1 + s, -t);
+    } else if (method === 'df') {
+      return (1 - w) * BASE_DFS[a] + w * BASE_DFS[b];
+    } else {
+      return Math.exp((1 - w) * Math.log(BASE_DFS[a]) + w * Math.log(BASE_DFS[b]));
+    }
+  }
+  function semiAnnualPv(method) {
+    let pv = 0;
+    for (let k = 1; k <= 10; k++) {
+      const t = k * 0.5;
+      const cf = k < 10 ? 2000000 : 102000000;
+      pv += cf * interpDf(t, method);
+    }
+    return pv;
+  }
+  function updateLab3() {
+    const t = parseFloat(document.getElementById('l3Tenor').value);
+    const et = parseFloat(document.getElementById('l3ExtrapT').value);
+    document.getElementById('l3TenorVal').textContent = t.toFixed(1) + '년';
+    document.getElementById('l3ExtrapVal').textContent = et.toFixed(1) + '년';
+    const pvLog = semiAnnualPv('logdf');
+    const methods = [
+      { id: 'spot', name: 'Spot 선형 보간' },
+      { id: 'df', name: 'DF 선형 보간' },
+      { id: 'logdf', name: 'Log-DF 선형 보간 (기준)' }
+    ];
+    document.getElementById('l3InterpTbl').innerHTML = methods.map(m => {
+      const df = interpDf(t, m.id);
+      const sp = Math.pow(df, -1 / t) - 1;
+      const pv = semiAnnualPv(m.id);
+      const d = pv - pvLog;
+      return `<tr><td>${m.name}</td><td class="mono">${df.toFixed(10)}</td><td>${fmtPct(sp,4)}</td>` +
+        `<td class="mono">${fmtWon(pv)}</td><td class="mono">${d===0?'기준':'+'+fmtWon(d)}</td></tr>`;
+    }).join('');
+
+    // Draw 0.5y forward steps SVG
+    const svg = document.getElementById('l3Svg');
+    const W = 500, H = 220, pL = 42, pR = 16, pT = 22, pB = 28;
+    const px = x => pL + (x - 0.5) * (W - pL - pR) / 4.5;
+    const py = y => (H - pB) - (y - 2.5) * (H - pT - pB) / 5.5;
+    let h = '';
+    for (let r = 3; r <= 8; r++) {
+      h += `<line x1="${pL}" y1="${py(r)}" x2="${W-pR}" y2="${py(r)}" stroke="#E2E8F0"/>`;
+      h += `<text x="${pL-5}" y="${py(r)+3}" text-anchor="end" font-size="9.5" fill="#64748B">${r}%</text>`;
+    }
+    [1,2,3,4,5].forEach(n => h += `<text x="${px(n)}" y="${H-10}" text-anchor="middle" font-size="9.5" fill="#334155">${n}년</text>`);
+    const drawSteps = (mid, col, dash) => {
+      let pts = [];
+      for (let k = 2; k <= 10; k++) {
+        const t2 = k * 0.5, t1 = t2 - 0.5;
+        const f = Math.pow(interpDf(t1, mid) / interpDf(t2, mid), 2) - 1;
+        pts.push(`${px(t1).toFixed(1)},${py(f*100).toFixed(1)} ${px(t2).toFixed(1)},${py(f*100).toFixed(1)}`);
+      }
+      return `<polyline points="${pts.join(' ')}" fill="none" stroke="${col}" stroke-width="2" ${dash?`stroke-dasharray="${dash}"`:''}/>`;
+    };
+    h += drawSteps('logdf', '#13294B', '');
+    h += drawSteps('spot', '#B91C1C', '5,3');
+    h += drawSteps('df', '#0E7490', '2,2');
+    h += `<line x1="${px(t)}" y1="${pT}" x2="${px(t)}" y2="${H-pB}" stroke="#B45309" stroke-width="1.5" stroke-dasharray="3,2"/>`;
+    h += `<text x="${pL+8}" y="14" font-size="10" fill="#13294B" font-weight="700">━ Log-DF(평탄Fwd)  <tspan fill="#B91C1C">┅ Spot선형(톱니)</tspan>  <tspan fill="#0E7490">┄ DF선형</tspan></text>`;
+    svg.innerHTML = h;
+
+    // Extrapolation at et (>5)
+    const f45 = BASE_DFS[4] / BASE_DFS[5] - 1;
+    const dfFlatSpot = Math.pow(1.05, -et);
+    const dfFlatFwd = BASE_DFS[5] * Math.pow(1 + f45, -(et - 5));
+    const sFlatFwd = Math.pow(dfFlatFwd, -1 / et) - 1;
+    const sLin = 0.05 + 0.005 * (et - 5);
+    const dfLin = Math.pow(1 + sLin, -et);
+    const rowsE = [
+      ['평탄 Spot 유지 (5.00%)', 0.05, dfFlatSpot],
+      ['평탄 Forward 유지 (7.024%)', sFlatFwd, dfFlatFwd],
+      ['선형 Spot 연장 (+0.5%/년)', sLin, dfLin]
+    ];
+    document.getElementById('l3ExtrapTbl').innerHTML = rowsE.map(([nm, sp, df]) =>
+      `<tr><td>${nm}</td><td>${fmtPct(sp,4)}</td><td class="mono">${df.toFixed(8)}</td><td class="mono">${fmtWon(FACE * df)}</td></tr>`
+    ).join('');
+    const spread = FACE * (dfFlatSpot - dfLin);
+    document.getElementById('l3ExtrapNote').textContent =
+      `외삽 경보 (t = ${et.toFixed(1)}년 > 최장 관측 5년): 동일 커브에서도 외삽 규약만으로 1억 무이표채 평가액이 최대 ${fmtWon(spread)} (${(spread/(FACE*dfFlatSpot)*100).toFixed(2)}%) 발산합니다.`;
+  }
+  document.getElementById('l3Tenor').addEventListener('input', updateLab3);
+  document.getElementById('l3ExtrapT').addEventListener('input', updateLab3);
+  updateLab3();
+
+  // ==================== LAB 4: ERROR DIAGNOSTICS ====================
+  const ERRORS = {
+    E01: { base: '96,014,490.07원', wrong: '96,403,776.62원', diff: '+389,286.55원 과대평가', gate: '커브 유형 코드 검증',
+      detail: 'CURVE-E01: 시장 벤더에서 내려받은 Par Yield(3.00%~4.9026%)를 부트스트래핑 없이 곧바로 Spot 할인 테이블에 적재했습니다. 정상 커브에서 Par < Spot이므로 1억 기준채가 38.9만 원 과대평가됩니다.' },
+    E02: { base: '96,014,490.07원', wrong: '96,014,598.37원', diff: '+108.30원 오차 전파', gate: 'Recovery 별도 검산',
+      detail: 'CURVE-E02: 화면 표시용으로 소수 4자리(% 기준) 반올림된 Par Yield로 부트스트래핑했습니다. 입력 상품 5개의 재평가 잔차는 0.00원으로 통과하지만, 누적된 미세 DF 오차가 제3 채권에서 108.30원 차이를 만듭니다.' },
+    E03: { base: '96,228,168.14원', wrong: '96,236,618.77원', diff: '+8,450.63원 대사 불일치', gate: 'interp_method 메타 고정',
+      detail: 'CURVE-E03: 리스크 엔진(Log-DF 선형)과 평가 엔진(Spot 선형)이 동일한 1~5년 노드를 공유하면서도 서로 다른 보간 규약을 적용해 반기채 1억 당 8,450.63원의 대사 불일치가 발생했습니다.' },
+    E04: { base: '96,014,490.07원', wrong: '95,670,523.33원', diff: '-343,966.74원 과소평가', gate: '만기별 DF 매핑 검증',
+      detail: 'CURVE-E04: 채권의 최종 만기(5년)에 해당하는 5년 Spot(5.0%)을 1~4년 중간 쿠폰까지 일괄 적용했습니다. 중간 쿠폰에 더 높은 할인율이 쓰여 34.4만 원 과소평가됩니다.' },
+    E05: { base: '118,494,215.20원', wrong: '평가 배치 중단 (오탐)', gate: '하드/소프트 경계 분리',
+      detail: 'CURVE-E05: 음의 금리 커브(-0.5%~+0.3%)에서 D(1)=1.005025 > 1 및 D(2)=1.006027 > D(1)이 발생하자, 구형 검증 규칙(DF ≤ 1 강제)이 정상 시장 데이터를 오류로 거부했습니다. 하드 경계(D(t)>0)와 정책 기반 소프트 경보를 분리해야 합니다.' }
+  };
+  function renderErr(code) {
+    const e = ERRORS[code];
+    document.getElementById('l4Base').textContent = e.base;
+    document.getElementById('l4Wrong').textContent = e.wrong;
+    document.getElementById('l4Diff').textContent = e.diff;
+    document.getElementById('l4Gate').textContent = e.gate;
+    document.getElementById('l4Detail').textContent = e.detail;
+  }
+  document.querySelectorAll('[data-err]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-err]').forEach(x => x.classList.toggle('active', x === b));
+    renderErr(b.dataset.err);
+  }));
+  renderErr('E01');
+
+  // ==================== 7-Q QUIZ ====================
+  const QUIZ = [
+    { q: '1. 우상향 정상 금리 커브(2년 이상)에서 Spot Rate, 1년 Forward Rate, Par Yield의 대소 관계로 옳은 것은?',
+      opts: ['Par > Spot > Forward', 'Forward > Spot > Par', 'Spot > Forward > Par', '세 지표는 항상 동일하다'], ans: 1,
+      fb: '우상향 커브에서 한계 금리인 Forward가 평균인 Spot보다 높고, 앞선 저금리 쿠폰의 가중평균인 Par Yield가 Spot보다 낮아 Forward > Spot > Par가 성립합니다.' },
+    { q: '2. 교육 참고자료 기준 커브의 4→5년 선도금리가 7.024038%일 때 가장 정확한 금융적 해석은?',
+      opts: ['4년 뒤 실제 1년 금리가 반드시 7.024%가 된다는 확정 예측치이다', '현재 커브와 할인 규약에서 역산된 미래 구간 손익분기 내재 금리이며 기간 프리미엄 등이 포함된다', '5년 만기 채권의 표면금리이다', '4년 Spot과 5년 Spot의 단순 산술평균이다'], ans: 1,
+      fb: 'Forward Rate는 미래 실제 금리의 확정 예측이 아니라 현재 커브에 내재된 선도금리이며, 기대 금리와 기간 프리미엄·수급 요인이 함께 반영되어 있습니다.' },
+    { q: '3. 교육 참고자료 기준 커브에서 5년 Par Yield(4.9026%)와 4% 기준채의 Spot 평가액 역산 YTM(4.9185%)이 다른 이유는?',
+      opts: ['계산 반올림 오류 때문이다', '기준채의 표면금리(4%)가 Par Yield보다 낮아 앞선 저금리 구간 쿠폰 비중이 작고 5년 만기 원금 비중이 더 크기 때문이다', '5년 Par Yield는 단리이고 YTM은 복리이기 때문이다', 'Par Yield에는 원금 상환이 포함되지 않기 때문이다'], ans: 1,
+      fb: '표면금리가 낮을수록 만기(5년, 고금리 5%)에 집중되는 현금흐름 비중이 커져 단일 요약 YTM이 Par Yield보다 높게 산출됩니다.' },
+    { q: '4. 입력 Par Yield를 소수 4자리(% 기준)로 반올림해 부트스트래핑한 결과에 대한 설명으로 옳은 것은?',
+      opts: ['입력 Par Bond 재평가 잔차도 크게 깨진다', '입력 Par Bond 5개는 여전히 가격 100(잔차 0)으로 재현되지만, 기준채 평가액은 +108.30원 차이가 날 수 있다', 'DF(5)는 소수 반올림의 영향을 받지 않는다', 'Input Repricing만 통과하면 Curve Recovery 검증은 불필요하다'], ans: 1,
+      fb: 'Input Repricing은 반올림된 입력 자체의 일관성만 검증하므로 통과할 수 있으나, 미세 DF 오차가 전파되어 기준채에서 +108.30원 차이가 생깁니다.' },
+    { q: '5. 세 가지 보간 방식(Spot 선형·DF 선형·Log-DF 선형) 중 노드 구간 [a, b] 내부에서 내재 선도금리가 정확히 일정하게 유지되는 방식은?',
+      opts: ['Spot 선형 보간', 'DF 선형 보간', 'Log-DF 선형 보간', '세 방식 모두 선도금리가 일정하다'], ans: 2,
+      fb: 'Log-DF 선형 보간은 ln D(t)의 기울기가 구간 내 일정하므로 연속복리 및 이산 선도금리가 정확히 일정(Piecewise Constant)하고 항상 D(t)>0을 보장합니다.' },
+    { q: '6. 음의 금리 및 음의 선도금리에 대한 금융 전산 검증 원칙으로 옳은 것은?',
+      opts: ['D(t) > 1이거나 D(t)가 증가하면 무조건 하드 오류로 배치를 중단한다', '모든 Spot Rate가 양수이면 내재 Forward Rate는 절대 음수가 될 수 없다', 'D(t) > 0은 필수 하드 경계지만, D(t) > 1을 일괄 오류 처리하지 않으며 D(t) > 0만으로 모든 무차익 조건이 자동 보장되지도 않는다', '음의 금리는 수학적으로 정의역 밖이다'], ans: 2,
+      fb: '굴곡 커브처럼 양의 Spot에서도 음의 Forward가 발생할 수 있고, 음의 금리에서는 DF>1이 정상입니다. 또한 D(t)>0만으로 무차익이 완전 보장되지 않으므로 소프트 경보를 병행합니다.' },
+    { q: '7. 현대 금융 실무에서 변동금리채(FRN)나 이자율스왑(IRS) 평가 시 할인 커브와 전망 커브를 구분하는 이유는?',
+      opts: ['고정금리채에도 반드시 두 개의 커브가 필요하기 때문이다', '미확정 미래 변동 쿠폰 추정(테너별 전망 커브)과 현금흐름 현재가치 할인(OIS/담보 할인 커브)의 신용·담보 조건이 다르기 때문이다', '계산 속도를 높이기 위한 단순 근사이기 때문이다', '외삽을 피하기 위한 방법이기 때문이다'], ans: 1,
+      fb: '2008년 이후 담보·신용 스프레드(Basis)가 구조화되어 미확정 변동 쿠폰 추정은 전망 커브(3M CD/SOFR 등)로, 할인은 OIS/담보 할인 커브로 분리합니다.' }
+  ];
+  const userAns = new Array(QUIZ.length).fill(-1);
+  const quizBox = document.getElementById('quizContainer');
+  function buildQuiz(onlyWrong=false) {
+    quizBox.innerHTML = QUIZ.map((item, qi) => {
+      if (onlyWrong && userAns[qi] === item.ans) return '';
+      return `<div class="quiz-item" id="qi-${qi}">
+        <div style="font-weight:700;">${item.q}</div>
+        <div class="q-opts">${item.opts.map((o, oi) =>
+          `<button class="q-opt ${userAns[qi]===oi?'selected':''}" data-qi="${qi}" data-oi="${oi}">${oi+1}) ${o}</button>`
+        ).join('')}</div>
+        <div class="q-fb" id="qfb-${qi}"></div>
+      </div>`;
+    }).join('');
+    quizBox.querySelectorAll('.q-opt').forEach(btn => btn.addEventListener('click', () => {
+      const qi = +btn.dataset.qi, oi = +btn.dataset.oi;
+      userAns[qi] = oi;
+      document.querySelectorAll(`.q-opt[data-qi="${qi}"]`).forEach(x => x.classList.toggle('selected', +x.dataset.oi === oi));
+    }));
+  }
+  buildQuiz(false);
+  document.getElementById('btnGradeQuiz').addEventListener('click', () => {
+    let ok = 0;
+    QUIZ.forEach((item, qi) => {
+      const box = document.getElementById('qi-' + qi);
+      const fb = document.getElementById('qfb-' + qi);
+      if (userAns[qi] === item.ans) ok++;
+      if (!box) return;
+      box.classList.remove('correct', 'wrong');
+      box.classList.add(userAns[qi] === item.ans ? 'correct' : 'wrong');
+      fb.style.display = 'block';
+      fb.innerHTML = (userAns[qi] === item.ans ? '<strong style="color:#15803D;">정답!</strong> ' : '<strong style="color:#B91C1C;">오답.</strong> ') + item.fb;
+    });
+    quizPassed = ok;
+    document.getElementById('quizSummary').textContent = `채점 결과: ${ok} / ${QUIZ.length} 정답`;
+    updateProgress();
+  });
+  document.getElementById('btnRetryWrong').addEventListener('click', () => {
+    QUIZ.forEach((item, qi) => { if (userAns[qi] !== item.ans) userAns[qi] = -1; });
+    buildQuiz(true);
+  });
+  document.getElementById('btnResetQuiz').addEventListener('click', () => {
+    userAns.fill(-1); quizPassed = 0;
+    document.getElementById('quizSummary').textContent = '';
+    buildQuiz(false); updateProgress();
+  });
+  updateProgress();
+  function applyHashRoute() {
+    const h = (location.hash || '').replace(/^#/, '');
+    if (!h) return;
+    const p = new URLSearchParams(h);
+    const tr = p.get('track');
+    if (tr) {
+      const tb = document.querySelector(`.track-btn[data-track="${tr}"]`);
+      if (tb) tb.click();
+    }
+    const tab = p.get('tab');
+    if (tab) {
+      const lb = document.querySelector(`.lab-tab[data-lab="${tab}"]`);
+      if (lb) lb.click();
+    }
+  }
+  window.addEventListener('hashchange', applyHashRoute);
+  applyHashRoute();
+})();
+</script>
+</body>
+</html>

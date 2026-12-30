@@ -1,0 +1,845 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>CH10 통합 옵션 위험관리, 동적 헤지 및 손익 귀속 (Integrated Option Risk, Dynamic Hedging, and P&amp;L Attribution) — 금융 전문 교재</title>
+  <style>
+/* Editorial Design System v0.2 — Financial Professional Textbook (Financial Knowledge Library) */
+@page {
+  size: A4;
+  margin: 21mm 19mm 21mm 19mm;
+  @top-left {
+    content: "V01 금융상품 평가의 기초";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8pt;
+    color: #5A6B7B;
+    border-bottom: 0.5pt solid #CBD6E2;
+    padding-bottom: 4pt;
+    margin-bottom: 8pt;
+    vertical-align: bottom;
+  }
+  @top-right {
+    content: "제1장 · 금융의 시간가치 (Time Value of Money)";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8pt;
+    color: #5A6B7B;
+    border-bottom: 0.5pt solid #CBD6E2;
+    padding-bottom: 4pt;
+    margin-bottom: 8pt;
+    vertical-align: bottom;
+  }
+  @bottom-left {
+    content: "V01 CH01 주 제작 기준선 v0.2 (내부 검토용)";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 7.8pt;
+    color: #708090;
+    border-top: 0.5pt solid #DCE4EC;
+    padding-top: 5pt;
+    vertical-align: top;
+  }
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8.6pt;
+    font-weight: 700;
+    color: #162A45;
+    border-top: 0.5pt solid #DCE4EC;
+    padding-top: 5pt;
+    vertical-align: top;
+  }
+}
+
+@page :first {
+  margin: 17mm 19mm 19mm 19mm;
+  @top-left { content: none; border: none; }
+  @top-right { content: none; border: none; }
+  @bottom-left {
+    content: "Financial Knowledge Library · 교재 시리즈 금융상품 평가 및 리스크 지식 체계";
+    font-size: 7.8pt; color: #708090; border-top: 0.5pt solid #DCE4EC; padding-top: 5pt;
+  }
+  @bottom-right {
+    content: "1 / " counter(pages);
+    font-size: 8.6pt; font-weight: 700; color: #162A45; border-top: 0.5pt solid #DCE4EC; padding-top: 5pt;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  color: #182532;
+  background: #FFFFFF;
+  font-family: "Noto Serif KR", "Batang", serif;
+  font-size: 10.3pt;
+  line-height: 1.72;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ==================== CHAPTER OPENER ==================== */
+.chapter-opener {
+  page-break-after: always;
+}
+
+.series-bar {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 8.2pt;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  color: #0E6B6E;
+  text-transform: uppercase;
+  border-bottom: 1.5pt solid #162A45;
+  padding-bottom: 4pt;
+  margin-bottom: 10pt;
+  display: flex;
+  justify-content: space-between;
+}
+
+.opener-hero {
+  background: linear-gradient(135deg, #162A45 0%, #23436B 100%);
+  color: #FFFFFF;
+  padding: 17pt 21pt 15pt 21pt;
+  border-radius: 6pt;
+  margin-bottom: 11pt;
+}
+
+.opener-num {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 10.5pt;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #9ED8D6;
+  margin-bottom: 4pt;
+}
+
+.opener-title {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 24pt;
+  font-weight: 800;
+  line-height: 1.18;
+  margin: 0 0 4pt 0;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+
+.opener-en {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 11.5pt;
+  font-weight: 400;
+  color: #D2E1EE;
+  margin: 0 0 10pt 0;
+}
+
+.opener-meta {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.2pt;
+  color: #C7D8E8;
+  border-top: 0.6pt solid rgba(255,255,255,0.25);
+  padding-top: 7pt;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5pt;
+}
+
+.key-question {
+  background: #F4F7FA;
+  border-left: 3.5pt solid #0E6B6E;
+  padding: 9pt 13pt;
+  margin-bottom: 9.5pt;
+  border-radius: 0 4pt 4pt 0;
+}
+
+.key-question .kq-label {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  letter-spacing: 0.06em;
+  margin-bottom: 2.5pt;
+}
+
+.key-question p {
+  margin: 0;
+  font-size: 9.8pt;
+  font-weight: 600;
+  color: #162A45;
+  line-height: 1.54;
+  text-align: left;
+}
+
+.reader-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9pt;
+  margin-bottom: 9.5pt;
+}
+
+.reader-card {
+  border: 0.7pt solid #D4DEE8;
+  border-radius: 4pt;
+  padding: 7.5pt 10pt;
+  background: #FAFBFD;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.3pt;
+  line-height: 1.48;
+}
+
+.reader-card h4 {
+  margin: 0 0 3pt 0;
+  font-size: 8.7pt;
+  color: #162A45;
+  font-weight: 700;
+}
+
+.objectives-box {
+  border: 0.8pt solid #C8D6E3;
+  border-top: 2.5pt solid #162A45;
+  border-radius: 0 0 4pt 4pt;
+  padding: 8.5pt 12pt 8pt 12pt;
+  margin-bottom: 9.5pt;
+}
+
+.objectives-box h3 {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.6pt;
+  font-weight: 700;
+  color: #162A45;
+  margin: 0 0 5.5pt 0;
+}
+
+.objectives-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5pt 12pt;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.1pt;
+  line-height: 1.42;
+}
+
+.objectives-grid li {
+  padding-left: 15pt;
+  position: relative;
+}
+
+.objectives-grid li .obj-n {
+  position: absolute;
+  left: 0;
+  top: 0.5pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 7.8pt;
+}
+
+.toc-strip {
+  background: #F8FAFC;
+  border: 0.6pt solid #DCE4EC;
+  border-radius: 4pt;
+  padding: 7.5pt 10pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 7.9pt;
+  color: #3A5A78;
+  break-inside: avoid;
+}
+
+.toc-strip strong {
+  color: #162A45;
+  display: block;
+  margin-bottom: 3.5pt;
+  font-size: 8.3pt;
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2pt 9pt;
+}
+
+/* ==================== HEADINGS & BODY ==================== */
+h2 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 14.5pt;
+  font-weight: 800;
+  color: #162A45;
+  margin: 18pt 0 8.5pt 0;
+  padding-bottom: 4pt;
+  border-bottom: 1.5pt solid #162A45;
+  break-after: avoid;
+  page-break-after: avoid;
+  letter-spacing: -0.015em;
+}
+
+h2 .sec-num {
+  color: #0E6B6E;
+  margin-right: 5pt;
+}
+
+h3 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 11.3pt;
+  font-weight: 700;
+  color: #1E3A5F;
+  margin: 12pt 0 5pt 0;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+h4 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 10.2pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  margin: 9pt 0 4pt 0;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+p {
+  margin: 0 0 7pt 0;
+  orphans: 3;
+  widows: 3;
+  text-align: justify;
+}
+
+ul, ol {
+  margin: 3.5pt 0 8pt 0;
+  padding-left: 16pt;
+}
+
+li {
+  margin-bottom: 3.5pt;
+  orphans: 2;
+  widows: 2;
+}
+
+code {
+  font-family: "DejaVu Sans Mono", Consolas, monospace;
+  font-size: 8.8pt;
+  background: #F0F4F8;
+  color: #162A45;
+  padding: 0.8pt 3.2pt;
+  border-radius: 2.5pt;
+}
+
+/* ==================== EQUATIONS ==================== */
+.eq-group {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.eq-block {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #F6F9FC;
+  border: 0.7pt solid #D4E0EA;
+  border-left: 3pt solid #162A45;
+  border-radius: 0 4pt 4pt 0;
+  padding: 8.5pt 14pt;
+  margin: 8pt 0 9pt 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.eq-content {
+  flex: 1;
+  text-align: center;
+  font-size: 11.6pt;
+  color: #112233;
+}
+
+.eq-content math {
+  font-size: 12pt;
+}
+
+.eq-num {
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 8.8pt;
+  color: #5A6B7B;
+  margin-left: 12pt;
+  white-space: nowrap;
+}
+
+.eq-notes {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.8pt;
+  color: #36495B;
+  margin: -4pt 0 9pt 0;
+  padding: 5.5pt 10pt;
+  background: #FAFBFD;
+  border-left: 2.2pt solid #CBD6E2;
+  line-height: 1.56;
+  break-inside: avoid;
+}
+
+/* ==================== CALLOUTS & EXAMPLES ==================== */
+.callout {
+  border-radius: 4pt;
+  padding: 9pt 12pt;
+  margin: 9.5pt 0;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.1pt;
+  line-height: 1.62;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.callout p { text-align: left; margin-bottom: 4.5pt; }
+.callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+.callout ul { margin: 4pt 0; padding-left: 15pt; }
+
+.callout-title {
+  font-weight: 700;
+  font-size: 9.4pt;
+  margin-bottom: 4pt;
+  display: block;
+}
+
+.callout.core {
+  background: #EDF6F6;
+  border: 0.7pt solid #B5D9D9;
+  border-left: 3.2pt solid #0E6B6E;
+}
+.callout.core .callout-title { color: #0B5558; }
+
+.callout.warn {
+  background: #FDF5EC;
+  border: 0.7pt solid #E7C7A3;
+  border-left: 3.2pt solid #B56A1C;
+}
+.callout.warn .callout-title { color: #8F4F0F; }
+
+.callout.pro {
+  background: #F3F5F9;
+  border: 0.7pt solid #C5D2E0;
+  border-left: 3.2pt solid #162A45;
+}
+.callout.pro .callout-title { color: #162A45; }
+
+.example-box {
+  border: 0.8pt solid #B8D4D5;
+  border-radius: 5pt;
+  margin: 10pt 0;
+  overflow: hidden;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.1pt;
+  line-height: 1.62;
+}
+
+.example-header {
+  background: #0E6B6E;
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 9.5pt;
+  padding: 6pt 12pt;
+}
+
+.example-body {
+  padding: 9pt 12pt;
+  background: #F9FCFC;
+}
+
+.example-body p {
+  text-align: left;
+  margin-bottom: 5pt;
+}
+.example-body p:last-child { margin-bottom: 0; }
+
+/* ==================== TABLES (Natural Flow, Larger Text) ==================== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8.5pt 0 10pt 0;
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 8.8pt;
+  line-height: 1.48;
+  font-variant-numeric: tabular-nums;
+}
+
+thead {
+  display: table-header-group;
+}
+
+tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+table.compact-table {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+th {
+  background: #162A45;
+  color: #FFFFFF;
+  font-weight: 600;
+  padding: 5.5pt 7pt;
+  text-align: left;
+  border: 0.5pt solid #162A45;
+}
+
+th code {
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+}
+
+th.num, td.num {
+  text-align: right;
+  font-family: "DejaVu Sans Mono", "Noto Sans KR", monospace;
+  font-size: 8.4pt;
+}
+
+td {
+  padding: 5pt 7pt;
+  border-bottom: 0.5pt solid #D4DEE8;
+  vertical-align: top;
+}
+
+tbody tr:nth-child(even) {
+  background: #F7F9FB;
+}
+
+tr.total-row td {
+  background: #EBF2F7;
+  font-weight: 700;
+  border-top: 1pt solid #162A45;
+  border-bottom: 1.2pt solid #162A45;
+}
+
+tr.highlight-row td {
+  background: #EDF6F6;
+  font-weight: 600;
+}
+
+.table-note {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.2pt;
+  color: #506273;
+  margin: -6pt 0 9.5pt 0;
+  line-height: 1.48;
+  text-align: left;
+}
+
+/* ==================== FIGURES ==================== */
+figure {
+  margin: 10pt 0 11pt 0;
+  padding: 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  text-align: center;
+}
+
+figure svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+figcaption {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.4pt;
+  color: #46596C;
+  margin-top: 5pt;
+  text-align: left;
+  line-height: 1.48;
+}
+
+figcaption strong {
+  color: #162A45;
+}
+
+/* ==================== EXERCISES & SUMMARY ==================== */
+.exercise-item {
+  border-left: 2.3pt solid #3A5A78;
+  padding: 3.5pt 0 3.5pt 10pt;
+  margin-bottom: 7pt;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  font-size: 9.7pt;
+  line-height: 1.62;
+}
+
+.ex-badge {
+  display: inline-block;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 7.8pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  background: #E9F4F4;
+  border: 0.5pt solid #B5D9D9;
+  border-radius: 3pt;
+  padding: 0.5pt 5pt;
+  margin-right: 5pt;
+}
+
+.solution-item {
+  background: #F8FAFC;
+  border: 0.6pt solid #DCE4EC;
+  border-radius: 4pt;
+  padding: 6.5pt 10pt;
+  margin-bottom: 6pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.9pt;
+  line-height: 1.56;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.solution-item strong { color: #162A45; }
+
+.summary-box {
+  background: #162A45;
+  color: #FFFFFF;
+  border-radius: 5pt;
+  padding: 13pt 15pt;
+  margin: 11pt 0;
+  break-inside: avoid;
+}
+
+.summary-box h3 {
+  color: #9ED8D6;
+  margin: 0 0 7pt 0;
+  font-size: 10.8pt;
+}
+
+.summary-box ul {
+  margin: 0;
+  padding-left: 15pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9pt;
+  line-height: 1.62;
+  color: #EEF4F9;
+}
+
+.summary-box li strong { color: #FFFFFF; }
+.summary-box code { background: rgba(255, 255, 255, 0.16); color: #FFFFFF; }
+
+
+@page {
+  @top-left { content: "V03 파생상품 평가와 위험관리"; }
+  @top-right { content: "제10장 · 통합 옵션 위험관리, 동적 헤지 및 손익 귀속"; }
+  @bottom-left { content: "V03 CH10 제작본 v0.2.3 (내부 검토용)"; }
+}
+@page :first {
+  @bottom-left { content: "Financial Knowledge Library · V03 파생상품 평가와 위험관리"; }
+}
+
+  </style>
+</head>
+<body>
+<!-- AUTO-GENERATED FROM chapter.md BY md_to_book.py — DO NOT EDIT MANUALLY -->
+<section class="chapter-opener">
+  <div class="series-bar">
+    <span>금융상품 평가와 리스크 관리 실무 시리즈 · VOLUME V03</span>
+    <span>V03 파생상품 평가와 위험관리</span>
+  </div>
+  <div class="opener-hero">
+    <div class="opener-num">CHAPTER 10</div>
+    <h1 class="opener-title">통합 옵션 위험관리, 동적 헤지 및 손익 귀속</h1>
+    <p class="opener-en">Integrated Option Risk, Dynamic Hedging, and P&amp;L Attribution</p>
+    <div class="opener-meta">
+      <span>도서: V03 파생상품 평가와 위험관리 — 선도·스왑에서 옵션 평가·변동성·Greeks까지</span>
+      <span>연계 Academy: C03-L10 (V03 연계 후보) · 판본 v0.2.3 · 기준일 2026-12-28</span>
+    </div>
+  </div>
+  <div class="key-question">
+    <div class="kq-label">핵심 질문 · OPENING QUESTION</div>
+    <p>“동일 만기·동일 변동성 BSM 옵션에서 왜 임의의 Gamma–Vega 목표 벡터를 독립적으로 헤지할 수 없으며, 다중 만기 헤지 이후에도 어떤 잔여 위험과 손익 귀속 잔차가 남는가?”</p>
+  </div>
+  <div class="reader-box">
+    <div class="reader-card">
+      <h4>주요 대상 독자</h4>
+      증권회사 및 금융기관 IT 개발·운영 담당자, 파생상품 평가·운용·리스크 실무자, V03 전 장(CH01~CH09) 수료 학습자
+    </div>
+    <div class="reader-card">
+      <h4>선수 지식 및 범위</h4>
+      V03 CH01~CH09 및 V02 CH08(포트폴리오 집계·다중 헤지·손익 분해)을 전제한다.
+    </div>
+  </div>
+  <div class="objectives-box">
+    <h3>이 장의 학습 목표 (Learning Objectives)</h3>
+    <ol class="objectives-grid">
+      <li><span class="obj-n">01</span>다중 계약 옵션 포트폴리오의 PV·Gradient·Hessian 집계와 9대 주가·변동성 시나리오 완전 재평가를 수행한다.</li>
+      <li><span class="obj-n">02</span>동적 Delta 헤지 손익의 Gamma–실현분산 구조(½Γ[(ΔS)² − σ²S²Δt])와 거래비용·갭 위험을 설명한다.</li>
+      <li><span class="obj-n">03</span>BSM 비율 항등식(ν/Γ = S²σT)으로 동일 만기 헤지 불가 이유를 증명하고 2개 만기 다중 헤지를 계산한다.</li>
+      <li><span class="obj-n">04</span>헤지 행렬 조건수(스케일링 전 4,406 vs 후 44.11)와 정규화 최적화(QP)의 실무 적용을 이해한다.</li>
+      <li><span class="obj-n">05</span>가상(Hypothetical) vs 실제(Actual) P&amp;L, 순차 재평가 순서 의존성, Shapley 평균 대사 및 V04·V05 연결을 완결한다.</li>
+    </ol>
+  </div>
+  <div class="toc-strip">
+    <strong>이 장의 구성 (Contents)</strong>
+    <div class="toc-grid">
+      <span>10.1 기관 옵션 데스크의 일별 위험관리 흐름과 9대 시나리오 대사</span>
+      <span>10.2 동적 Delta 헤지의 Gamma–실현분산 구조와 다중 만기 헤지</span>
+      <span>10.3 손익 귀속(P&amp;L Attribution), 순서 의존성(Shapley) 및 V04~V05 연결</span>
+      <span>10.4 금융 전산 통합 위험관리 4대 실무 오류 진단표</span>
+      <span>10.5 연습문제와 상세 해설</span>
+    </div>
+  </div>
+</section>
+<h2><span class="sec-num">10.1</span>기관 옵션 데스크의 일별 위험관리 흐름과 9대 시나리오 대사</h2>
+<h3>실무 시나리오에서 출발하기: 평가·민감도·헤지·손익 대사를 하나로 잇는 하루</h3>
+<p>증권사 주식파생(ELS/옵션) 데스크의 하루는 다섯 단계의 닫힌 순환 고리로 움직인다. ① 장 마감 시장 데이터(현물·선도·할인커브·변동성 표면)를 정규화해 전 포지션을 <strong>평가(Valuation)</strong>하고, ② 동일 보고통화·동일 위험요인 좌표 위에서 1차·고차 <strong>민감도(Greeks)를 집계</strong>하며, ③ 위험 한도를 초과한 노출을 제거하는 <strong>다중 헤지 수량을 산출·집행</strong>한 뒤, ④ 극단 시장 충격에 대한 <strong>완전 재평가 스트레스 테스트</strong>를 수행하고, ⑤ 다음 날 아침 전일 실제 손익이 Greeks 설명 손익과 일치하는지 <strong>손익 귀속(P&amp;L Attribution) 대사</strong>를 마쳐야 하루 업무가 완결된다.</p>
+<p>포트폴리오 가치와 민감도는 보고통화 환율 <code>X_j</code>, 포지션 수량 <code>n_j</code>, 계약 승수 <code>m_j</code>를 반영해 <code>V_P = Σ n_j m_j X_j V_j</code>, <code>g_P = Σ n_j m_j X_j g_j</code>, <code>H_P = Σ n_j m_j X_j H_j</code>로 선형 집계한다. 이때 기초자산 식별자나 통화·변동성 좌표(Black vs Normal)가 서로 다른 Delta·Vega를 단순 합산해서는 안 된다.</p>
+<h3>교육 참고자료 기준 콜 (<code>9.227006</code>, <code>T, r, q</code> 고정) 9대 주가·변동성 공동 충격 대사표</h3>
+<table>
+  <thead><tr><th class="num"><code>ΔS</code></th><th class="num"><code>Δσ</code></th><th class="num">완전 재평가 P&amp;L</th><th class="num">1차 Taylor</th><th class="num">2차 Taylor</th><th class="num">2차 절대오차</th><th>실무 판정</th></tr></thead>
+  <tbody>
+    <tr><td class="num"><code>−10</code></td><td class="num"><code>0.00</code></td><td class="num"><code>−4.867148</code></td><td class="num"><code>−5.868511</code></td><td class="num"><code>−4.920983</code></td><td class="num"><code>0.053835</code></td><td>2차 근사 양호</td></tr>
+    <tr><td class="num"><code>+10</code></td><td class="num"><code>0.00</code></td><td class="num"><code>+6.734289</code></td><td class="num"><code>+5.868511</code></td><td class="num"><code>+6.816040</code></td><td class="num"><code>0.081751</code></td><td>2차 근사 양호</td></tr>
+    <tr><td class="num"><code>0</code></td><td class="num"><code>+0.05</code></td><td class="num"><code>+1.896756</code></td><td class="num"><code>+1.895058</code></td><td class="num"><code>+1.898019</code></td><td class="num"><code>0.001262</code></td><td>매우 정밀</td></tr>
+    <tr><td class="num"><code>0</code></td><td class="num"><code>−0.05</code></td><td class="num"><code>−1.890133</code></td><td class="num"><code>−1.895058</code></td><td class="num"><code>−1.892097</code></td><td class="num"><code>0.001964</code></td><td>매우 정밀</td></tr>
+    <tr><td class="num"><code>−10</code></td><td class="num"><code>+0.05</code></td><td class="num"><code>−3.151666</code></td><td class="num"><code>−3.973454</code></td><td class="num"><code>−2.975587</code></td><td class="num"><code>0.176078</code></td><td>3차 잔차 시작</td></tr>
+    <tr><td class="num"><code>+10</code></td><td class="num"><code>−0.05</code></td><td class="num"><code>+5.183895</code></td><td class="num"><code>+3.973454</code></td><td class="num"><code>+4.971320</code></td><td class="num"><code>0.212575</code></td><td>3차 잔차 시작</td></tr>
+    <tr><td class="num"><code>+1</code></td><td class="num"><code>+0.01</code></td><td class="num"><code>+0.974119</code></td><td class="num"><code>+0.965863</code></td><td class="num"><code>+0.974509</code></td><td class="num"><strong><code>0.000390</code></strong></td><td>국소 정밀 일치</td></tr>
+    <tr><td class="num"><strong><code>−30</code></strong></td><td class="num"><strong><code>+0.20</code></strong></td><td class="num"><strong><code>−5.499910</code></strong></td><td class="num"><code>−10.025303</code></td><td class="num"><strong><code>−0.881649</code></strong></td><td class="num"><strong><code>4.618262</code></strong></td><td><strong>대충격 2차 붕괴 → 완전 재평가 필수</strong></td></tr>
+    <tr><td class="num"><code>+30</code></td><td class="num"><code>−0.10</code></td><td class="num"><code>+23.081370</code></td><td class="num"><code>+13.815419</code></td><td class="num"><code>+22.639282</code></td><td class="num"><code>0.442088</code></td><td>비선형 꼬리 확대</td></tr>
+  </tbody>
+</table>
+<p>표의 여덟 번째 행(<code>ΔS = −30, Δσ = +20%p</code>)을 주목하라. 작은 충격(<code>+1, +0.01</code>)에서는 2차 Taylor 오차가 <code>0.000390</code>에 불과하지만, 위기 수준의 대충격에서는 2차 근사가 <code>−0.88</code>로 실제 손실 <code>−5.50</code>과 <strong><code>4.6183</code>이나 빗나간다</strong>. 따라서 일별 소규모 모니터링에는 2차 Greeks 근사가 빠르고 유용하지만, 위기 시나리오 스트레스 테스트와 꼬리 위험 측정에는 반드시 <strong>완전 재평가(Full Revaluation)</strong>를 수행해야 한다.</p>
+<h2><span class="sec-num">10.2</span>동적 Delta 헤지의 Gamma–실현분산 구조와 다중 만기 헤지</h2>
+<h3>동적 Delta 헤지는 어떻게 돈을 벌고 잃는가?</h3>
+<p>Long 옵션 1계약에 주식 <code>−Δ</code>주를 매도하고 잔여 현금을 무위험금리 <code>r</code>로 조달·운용하는 자기금융(Self-financing) 동적 헤지 포트폴리오의 짧은 구간 <code>Δt</code> 손익을 생각해 보자. 2차 Taylor 전개 <code>ΔV − Δ·ΔS ≈ Θ Δt + ½ Γ (ΔS)² + ν Δσ</code>에 제5장의 BSM PDE <code>Θ + (r−q)SΔ + ½σ_imp² S² Γ = rV</code>를 대입하고 캐리·배당을 정리하면 식 (10.1a)의 핵심 손익 방정식이 도출된다.</p>
+<p>이 방정식은 옵션 트레이딩의 가장 유명한 진리를 말해 준다. <strong>Long Gamma 포지션의 수익 원천은 실제 시장에서 실현된 주가 변동 제곱 <code>(ΔS)²</code>이 내가 옵션 가격(Theta)으로 지불한 내재변동성 기준 기대 변동 <code>σ_imp² S² Δt</code>을 얼마나 웃도는지</strong>에 달려 있다. 주가가 예상보다 크게 흔들리면 Gamma 이익이 Theta 비용을 넘어서 수익이 나고, 반대로 주가가 횡보하면 매일 Theta 비용만큼 손실이 쌓인다. 또한 현실에서는 헤지 주기를 너무 자주 잡으면 <strong>거래비용(<code>cost</code>)</strong>이 폭증하고, 너무 드물게 잡으면 <strong>이산 헤지 오차와 갭(Jump) 위험</strong>이 커지는 근본적 트레이드오프가 존재한다.</p>
+<h3>Gamma–Vega 다중 헤지의 성립 조건: Rank 부족 vs 특정 목표 벡터의 헤지 가능성</h3>
+<p>현물 주식은 <code>Gamma = 0, Vega = 0</code>이므로 현물만으로는 Delta 외의 비선형·변동성 위험을 줄일 수 없다. 따라서 Gamma와 Vega를 동시에 <code>0</code>으로 만들려면 추가 헤지 옵션 수량 <code>x</code>를 도입해 선형 시스템 <strong><code>A·x = −g</code></strong> (<code>g = [Γ₀, ν₀]ᵀ</code>)를 풀고, 마지막에 남은 Delta를 현물 주식 <code>x_S</code>로 정리한다(식 10.1b).</p>
+<p>표준 BSM에서 <strong>동일 기초자산 가격 <code>S</code>, 동일 변동성 <code>σ</code>, 동일 잔존만기 <code>T</code></strong>를 공유하는 옵션들은 <code>ν = S e<sup>−qT</sup> φ(d₁) √T</code>와 <code>Γ = e<sup>−qT</sup> φ(d₁) / (Sσ√T)</code>의 비율이 행사가 <code>K</code>와 무관하게 <strong><code>ν / Γ = S² σ T</code></strong>로 일정하다. 따라서 이러한 조건에서는 헤지 행렬 <code>A</code>의 두 행(Gamma 행과 Vega 행)이 서로 선형 종속(<code>Rank(A) = 1 &lt; 2</code>)이 된다.</p>
+<p>그러나 <strong>행렬의 Rank 부족을 “특정 목표 벡터의 헤지 불가능”과 동일시해서는 안 된다!</strong> 선형대수의 정확한 해 조건은 다음과 같이 구분해야 한다.</p>
+<ol><li><strong>정확해 존재 조건</strong>: 목표 벡터 <code>−g</code>가 행렬 <code>A</code>의 열공간에 속할 때(<code>−g ∈ col(A)</code>).</li><li><strong>유일성 조건</strong>: 정확해가 존재할 때, 그 해가 유일할 필요충분조건은 <code>ker(A) = {0}</code>이다.</li><li><strong>모든 임의의 목표 벡터 헤지 가능성 vs 특정 목표 벡터 헤지 가능성</strong>: Rank가 <code>1</code>인 동일 만기 옵션 행렬로는 <em>서로 다른 <code>ν/Γ</code> 비율을 가진 임의의 포트폴리오(예: 만기가 섞인 북)</em>를 헤지할 수 없다. 반대로 <strong>목표 포지션 자체가 헤지 옵션과 동일한 <code>S, σ, T</code>를 공유하는 단일 BSM 옵션</strong>이라면 <code>−g</code>가 <code>col(A)</code>에 정확히 속하므로, 동일 만기 옵션 1개와 현물만으로도 <code>Delta = Gamma = Vega = 0</code>을 동시에 달성할 수 있다!</li></ol>
+<div class="callout core"><span class="callout-title">핵심 반례 · 동일 만기 <code>K = 90, T = 1년</code> 콜 1개만으로 기준 콜(<code>K = 100, T = 1년</code>)의 Delta–Gamma–Vega 동시 중립화</span><ul><li><strong>기준 콜 (<code>K = 100, T = 1년</code>)</strong>: <code>Δ₀ = 0.586851</code>, <code>Γ₀ = 0.018951</code>, <code>ν₀ = 37.901158</code> (<code>ν₀/Γ₀ = 2,000</code>).</li><li><strong>동일 만기 헤지 콜 (<code>K = 90, T = 1년</code>, 동일 <code>σ = 20%</code>)</strong>: <code>Δ₁ = 0.765890</code>, <code>Γ₁ = 0.014460</code>, <code>ν₁ = 28.919628</code> (<code>ν₁/Γ₁ = 2,000</code>).</li><li><strong>원시 정밀도 수량 vs 표시 반올림 수량</strong>:</li></ul><p>  - <strong>원시 정밀도 해</strong>: <code>x₁ = −1.3105686445</code>계약, <code>x_S = +0.4169007458</code>주 → 원시 수량 기준 잔여 위험은 <code>Delta = 0</code>, <code>Gamma = 0</code>, <code>Vega ≈ −7.11×10⁻¹⁵</code>/소수 변동성 1단위 (부동소수점 수치적 중립화).</p><p>  - <strong>6자리 표시 수량(<code>−1.310569</code>계약, <code>+0.416901</code>주) 실제 적용 시 잔여 위험(근사 중립화)</strong>: <code>Delta = −1.80×10⁻⁸</code>주, <code>Gamma = −5.14×10⁻⁹</code>/주가², <strong><code>Vega = −1.03×10⁻⁵</code>/소수 변동성 1단위</strong> (<code>−1.03×10⁻⁷</code>/1 vol pt). 즉 <strong>일반 포트폴리오(임의의 <code>[Γ₀, ν₀]ᵀ</code>)를 독립적으로 헤지하려면 만기가 서로 다른 옵션으로 Full Rank(Rank 2)를 확보해야 하지만, 특정 목표 벡터가 <code>col(A)</code>에 속하면 Rank 1에서도 원시 정밀도 정확해가 존재하며 반올림 표시 수량 적용 시에는 미세 잔여 위험이 발생한다.</strong></p></div>
+<div class="eq-block"><div class="eq-content"><math display="block"><mrow><mi>Δ</mi><mo>Π</mo><mo>≈</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>Γ</mo><mrow><mo>[</mo><mrow><msup><mrow><mo stretchy="false">(</mo><mrow><mi>Δ</mi><mi>S</mi></mrow><mo stretchy="false">)</mo></mrow><mn>2</mn></msup><mo>−</mo><msubsup><mi>σ</mi><mtext>imp</mtext><mn>2</mn></msubsup><msup><mi>S</mi><mn>2</mn></msup><mi>Δ</mi><mi>t</mi></mrow><mo>]</mo></mrow><mo>+</mo><mo>ν</mo><mspace width="0.18em"/><mi>Δ</mi><mi>σ</mi><mo>−</mo><mtext>cost</mtext></mrow></math></div><div class="eq-num">(10.1a)</div></div>
+<div class="eq-block"><div class="eq-content"><math display="block"><mrow><mi>A</mi><mi>x</mi><mo>=</mo><mo>−</mo><mo>[</mo><msub><mo>Γ</mo><mn>0</mn></msub><mo>,</mo><msub><mo>ν</mo><mn>0</mn></msub><msup><mo>]</mo><mi>T</mi></msup><mo>,</mo><mspace width="1.8em"/><msub><mi>x</mi><mi>S</mi></msub><mo>=</mo><mo>−</mo><msub><mi>Δ</mi><mn>0</mn></msub><mo>−</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mn>2</mn></munderover><msub><mi>x</mi><mi>i</mi></msub><msub><mi>Δ</mi><mi>i</mi></msub><mo>,</mo><mspace width="1.8em"/><mfrac><mo>ν</mo><mo>Γ</mo></mfrac><mo>=</mo><msup><mi>S</mi><mn>2</mn></msup><mi>σ</mi><mi>T</mi></mrow></math></div><div class="eq-num">(10.1b)</div></div>
+<div class="example-box"><div class="example-header">예제 10.1 · 2개 만기 콜옵션(<code>K=90, T=0.5Y</code> &amp; <code>K=110, T=2.0Y</code>)을 활용한 Delta–Gamma–Vega 다중 헤지 완결 사례</div><div class="example-body"><p>- <strong>대상 포지션</strong>: 교육 참고자료 기준 콜 1계약 (<code>Δ₀ = 0.586851, Γ₀ = 0.018951, ν₀ = 37.901158</code>).</p><p>- <strong>헤지 수단 선택</strong>: 단기 <code>H₁(K=90, T=0.5Y)</code>는 <code>ν/Γ</code> 비율이 작고(<code>1,000</code>), 장기 <code>H₂(K=110, T=2.0Y)</code>는 <code>ν/Γ</code> 비율이 크므로(<code>4,000</code>) 행렬 <code>A</code>가 가역(Rank 2)이 된다.</p><p>- <strong>선형 시스템 풀이 결과 (원시 정밀도 vs 4자리 표시 반올림)</strong>:</p><p>  - <strong>원시 정밀도 해</strong>: <code>x₁ = −0.6918112662</code>계약, <code>x₂ = −0.4661950206</code>계약, 현물 주식 <code>x_S = +0.2028608725</code>주 → 원시 수량 기준 잔여 위험 <code>|Delta|, |Gamma|, |Vega| &lt; 10⁻¹³</code> (수치적 중립화).</p><p>  - <strong>4자리 표시 수량(<code>x₁ = −0.6918</code>, <code>x₂ = −0.4662</code>, <code>x_S = +0.2029</code>) 실제 적용 시 잔여 위험(근사 중립화)</strong>: <strong><code>Delta = +4.59×10⁻⁵</code>주</strong>, <code>Gamma = +1.38×10⁻⁷</code>/주가², <strong><code>Vega = −6.41×10⁻⁵</code>/소수 변동성 1단위</strong> (<code>−6.41×10⁻⁷</code>/1 vol pt). 실무 전산에서는 반드시 원시 정밀도 수량으로 위험을 대사하고, 거래소 최소 주문 단위(정수 계약 등)로 반올림한 <strong>실제 집행 수량 기준의 잔여 위험</strong>을 별도로 산출·관리해야 한다.</p><p>- <strong>수치 안정성(행렬 조건수 vs 실제 경제적 위험 구분)</strong>: 원단위(<code>Γ ≈ 0.019</code> vs <code>ν ≈ 37.9</code>) 그대로 풀면 조건수가 <strong><code>4,406.46</code></strong>에 달하지만, Vega 행을 <code>1 vol pt (×0.01)</code> 단위로 스케일링하면 조건수가 <strong><code>44.11</code></strong>로 개선된다. 주의할 점은 행 스케일링이 <strong>선형 시스템 풀이의 수치적 안정성(반올림 오차 민감도)</strong>을 개선할 뿐, 포트폴리오 자체의 실제 경제적 헤지 위험이나 헤지 수량 해를 바꾸는 것은 아니라는 사실이다.</p></div></div>
+<table class="compact-table">
+  <thead><tr><th class="num"><code>ΔS</code></th><th class="num"><code>Δσ</code></th><th class="num">무헤지 P&amp;L</th><th class="num">Delta-only 헤지</th><th class="num"><strong>Delta–Gamma–Vega 헤지</strong></th><th>헤지 효과 해석</th></tr></thead>
+  <tbody>
+    <tr><td class="num"><code>−10</code></td><td class="num"><code>+0.05</code></td><td class="num"><code>−3.151666</code></td><td class="num"><code>+2.716846</code></td><td class="num"><strong><code>−0.343316</code></strong></td><td>변동폭 89% 축소 (Vanna·3차 잔존)</td></tr>
+    <tr><td class="num"><code>+10</code></td><td class="num"><code>−0.05</code></td><td class="num"><code>+5.183895</code></td><td class="num"><code>−0.684617</code></td><td class="num"><strong><code>+0.034533</code></strong></td><td>변동폭 99% 축소</td></tr>
+    <tr><td class="num"><code>+1</code></td><td class="num"><code>+0.01</code></td><td class="num"><code>+0.974119</code></td><td class="num"><code>+0.387268</code></td><td class="num"><strong><code>+0.001428</code></strong></td><td>국소 충격 거의 완벽 중립화</td></tr>
+    <tr><td class="num"><code>+20</code></td><td class="num"><code>+0.10</code></td><td class="num"><code>+17.720324</code></td><td class="num"><code>+5.983301</code></td><td class="num"><strong><code>+0.347203</code></strong></td><td>대충격 손익 변동 98% 축소</td></tr>
+  </tbody>
+</table>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 256" width="760" height="256" font-family="Noto Sans KR, Malgun Gothic, sans-serif">
+<rect width="760" height="256" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="380" y="26" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0F2B46">그림 10.1 · 4대 공동 충격 손익 비교: 무헤지 vs Delta-only vs Delta–Gamma–Vega</text>
+<line x1="70" y1="168" x2="690" y2="168" stroke="#64748B" stroke-width="1.2"/>
+<rect x="116" y="168.0" width="22" height="16.4" rx="3" fill="#B91C1C"/>
+<text x="127" y="195.4" text-anchor="middle" font-size="8.2" font-weight="700" fill="#B91C1C">-3.15</text>
+<rect x="142" y="153.9" width="22" height="14.1" rx="3" fill="#B45309"/>
+<text x="153" y="148.9" text-anchor="middle" font-size="8.2" font-weight="700" fill="#B45309">+2.72</text>
+<rect x="168" y="168.0" width="22" height="3.0" rx="3" fill="#15803D"/>
+<text x="179" y="182.0" text-anchor="middle" font-size="8.2" font-weight="700" fill="#15803D">-0.34</text>
+<text x="152" y="220" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0F2B46">−10, +5%p</text>
+<rect x="268" y="141.1" width="22" height="26.9" rx="3" fill="#B91C1C"/>
+<text x="279" y="136.1" text-anchor="middle" font-size="8.2" font-weight="700" fill="#B91C1C">+5.18</text>
+<rect x="294" y="168.0" width="22" height="3.5" rx="3" fill="#B45309"/>
+<text x="305" y="182.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#B45309">-0.68</text>
+<rect x="320" y="167.8" width="22" height="3.0" rx="3" fill="#15803D"/>
+<text x="331" y="162.8" text-anchor="middle" font-size="8.2" font-weight="700" fill="#15803D">+0.03</text>
+<text x="304" y="220" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0F2B46">+10, −5%p</text>
+<rect x="420" y="163.0" width="22" height="5.0" rx="3" fill="#B91C1C"/>
+<text x="431" y="158.0" text-anchor="middle" font-size="8.2" font-weight="700" fill="#B91C1C">+0.97</text>
+<rect x="446" y="166.0" width="22" height="3.0" rx="3" fill="#B45309"/>
+<text x="457" y="161.0" text-anchor="middle" font-size="8.2" font-weight="700" fill="#B45309">+0.39</text>
+<rect x="472" y="168.0" width="22" height="3.0" rx="3" fill="#15803D"/>
+<text x="483" y="163.0" text-anchor="middle" font-size="8.2" font-weight="700" fill="#15803D">+0.00</text>
+<text x="456" y="220" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0F2B46">+1, +1%p</text>
+<rect x="572" y="75.9" width="22" height="92.1" rx="3" fill="#B91C1C"/>
+<text x="583" y="70.9" text-anchor="middle" font-size="8.2" font-weight="700" fill="#B91C1C">+17.72</text>
+<rect x="598" y="136.9" width="22" height="31.1" rx="3" fill="#B45309"/>
+<text x="609" y="131.9" text-anchor="middle" font-size="8.2" font-weight="700" fill="#B45309">+5.98</text>
+<rect x="624" y="166.2" width="22" height="3.0" rx="3" fill="#15803D"/>
+<text x="635" y="161.2" text-anchor="middle" font-size="8.2" font-weight="700" fill="#15803D">+0.35</text>
+<text x="608" y="220" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0F2B46">+20, +10%p</text>
+<rect x="92" y="42" width="360" height="22" rx="5" fill="#F1F5F9"/>
+<text x="104" y="57" font-size="9" font-weight="700" fill="#B91C1C">■ 무헤지</text><text x="180" y="57" font-size="9" font-weight="700" fill="#B45309">■ Delta-only</text><text x="276" y="57" font-size="9" font-weight="700" fill="#15803D">■ Delta–Gamma–Vega</text>
+<text x="380" y="242" text-anchor="middle" font-size="9.5" fill="#475569">2개 만기 옵션+주식 다중 헤지로 손익 변동이 크게 축소되나 고차·만기별 잔여 위험은 남는다.</text>
+</svg>
+<figcaption><strong>그림 10.1</strong> 4대 주가·변동성 공동 충격에서 무헤지 vs Delta-only vs Delta–Gamma–Vega 헤지 손익 비교. 2개 만기 옵션+주식 다중 헤지로 손익 변동이 극적으로 축소되나 고차 잔여 위험은 남는다.</figcaption>
+</figure>
+<div class="callout core"><span class="callout-title">핵심 한계 · Delta–Gamma–Vega <code>0</code> ≠ 전체 위험 <code>0</code></span><p>위 다중 헤지는 모든 만기(<code>0.5Y, 1.0Y, 2.0Y</code>)의 변동성이 똑같이 움직이는 <strong>평행(Flat-vol) 충격</strong>을 전제한다. 실제로 단기 변동성만 급등하고 장기 변동성이 덜 움직이면 <strong>만기별 버킷 Vega(Term-Structure) 손익</strong>이 크게 발생하며, 평행 충격에서도 <strong>Vanna·Volga·3차 이상 고차 잔여 위험</strong>(<code>−10, +0.05</code>에서 <code>−0.3433</code>)은 사라지지 않는다.</p></div>
+<h2><span class="sec-num">10.3</span>손익 귀속(P&amp;L Attribution), 순서 의존성(Shapley) 및 V04~V05 연결</h2>
+<p>금융기관의 일별 손익 대사(P&amp;L Explain)에서는 전일 종가 포지션을 고정한 채 시장 데이터만 당일 종가로 바꾼 <strong>가상 손익(Hypothetical P&amp;L, <code>Π_hyp</code>)</strong>과, 당일 신규 거래·헤지·수수료까지 포함한 <strong>실제 손익(Actual P&amp;L)</strong>을 엄격히 구분한다. 그리고 가상 손익에서 Greeks 2차 설명 손익을 뺀 <strong>미설명 잔차(Unexplained Residual, <code>Π_res</code>)</strong>가 허용 한도를 넘으면 즉시 평가 모형·시장 데이터·표면 보정 오류를 조사한다(식 10.2).</p>
+<p>한편 실무의 헤지 수량 결정 문제는 제약 조건에 따라 네 가지 수준으로 구분된다. ① <strong>비제약 선형계 정확해</strong>(<code>Ax = −g₀</code>), ② 위험요인별 중요도 가중치 <code>W</code>를 둔 <strong>가중 최소제곱해(WLS)</strong>(<code>min (g₀ + Ax)ᵀW(g₀ + Ax)</code>), ③ 헤지 수량 폭증을 억제하는 거래비용 페널티 <code>Λ</code>를 추가한 <strong>비제약 정규화(Ridge) 폐형식 해 <code>x_* = −(AᵀWA + Λ)⁻¹ AᵀW g₀</code></strong>(식 10.2 우변), ④ 공매도 금지나 수량 상·하한(<code>l ≤ x ≤ u</code>) 같은 <strong>부등식 수량 제약이 포함된 이차계획법(Constrained QP)</strong>이다. 특히 식 (10.2)의 닫힌 역행렬 공식 <code>x_*</code>는 <strong>비제약 정규화 해</strong>이며 수량 부등식 제약(<code>l ≤ x ≤ u</code>)은 포함하지 않으므로, 수량 한도가 있을 때는 반드시 수치적 QP 솔버를 호출해야 한다.</p>
+<div class="eq-block"><div class="eq-content"><math display="block"><mrow><msub><mo>Π</mo><mtext>res</mtext></msub><mo>=</mo><msub><mo>Π</mo><mtext>hyp</mtext></msub><mo>−</mo><mrow><mo>(</mo><mrow><msup><mi>g</mi><mi>T</mi></msup><mi>h</mi><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>h</mi><mi>T</mi></msup><mi>H</mi><mi>h</mi></mrow><mo>)</mo></mrow><mo>,</mo><mspace width="1.8em"/><msub><mi>x</mi><mo>*</mo></msub><mo>=</mo><mo>−</mo><msup><mrow><mo stretchy="false">(</mo><mrow><msup><mi>A</mi><mi>T</mi></msup><mi>W</mi><mi>A</mi><mo>+</mo><mo>Λ</mo></mrow><mo stretchy="false">)</mo></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup><msup><mi>A</mi><mi>T</mi></msup><mi>W</mi><msub><mi>g</mi><mn>0</mn></msub></mrow></math></div><div class="eq-num">(10.2)</div></div>
+<div class="example-box"><div class="example-header">예제 10.2 · 순차 완전 재평가의 순서 의존성 vs Shapley 평균 대사 (<code>ΔS = −10, Δσ = +5%p</code>)</div><div class="example-body"><p>총손익 <code>−3.151666</code>을 주가 요인과 변동성 요인으로 완전 재평가 분해할 때, <strong>어느 요인을 먼저 움직이느냐에 따라 귀속 금액이 달라진다!</strong></p></div></div>
+<table class="compact-table">
+  <thead><tr><th>분해 방식</th><th class="num">주가 요인 (<code>S</code>) 귀속</th><th class="num">변동성 요인 (<code>σ</code>) 귀속</th><th class="num">합계 (정확 일치)</th><th>해석</th></tr></thead>
+  <tbody>
+    <tr><td>① 순서 1 (<code>S → σ</code>)</td><td class="num"><code>−4.867148</code></td><td class="num"><code>+1.715482</code></td><td class="num"><code>−3.151666</code></td><td>교차항이 뒤쪽 <code>σ</code>에 귀속</td></tr>
+    <tr><td>② 순서 2 (<code>σ → S</code>)</td><td class="num"><code>−5.048422</code></td><td class="num"><code>+1.896756</code></td><td class="num"><code>−3.151666</code></td><td>교차항이 뒤쪽 <code>S</code>에 귀속</td></tr>
+    <tr><td><strong>③ Shapley 평균</strong></td><td class="num"><strong><code>−4.957785</code></strong></td><td class="num"><strong><code>+1.806119</code></strong></td><td class="num"><strong><code>−3.151666</code></strong></td><td><strong>순서 불변 · 교차항 공평 배분!</strong></td></tr>
+  </tbody>
+</table>
+<div class="callout pro"><span class="callout-title">전문 참고 · V03에서 V04(포트폴리오 리스크) 및 V05(금융 규제)로의 연결</span><p>본 권(<code>V03</code>)에서 구축한 파생상품 평가·변동성 표면·1차/고차 Greeks·다중 헤지·손익 귀속 체계는 후속 시리즈로 직접 이어진다.</p><ul><li><strong>V04 (포트폴리오 리스크 관리)</strong>: 위험중립 평가 측도 <code>Q</code>에서 벗어나 <strong>실제 세계 확률 측도 <code>P</code></strong> 기반의 다자산 공분산, 역사적·몬테카를로 VaR/ES 및 스트레스 테스트로 확장한다.</li><li><strong>V05 (금융 규제와 위험액 산출)</strong>: 바젤 FRTB의 민감도 기반 방법(SBM: Delta/Vega/Curvature), 내부모형법의 손익귀속 테스트(PLAT: Hypothetical vs Risk-Theoretical P&amp;L 대사)와 직접 연결된다. 단, 평가 측도 <code>Q</code>, 내부 리스크 측정 측도 <code>P</code>, 규제 자본 산정 규칙은 목적이 다르므로 결코 동일시하거나 자동 혼용하지 않는다.</li></ul></div>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 256" width="760" height="256" font-family="Noto Sans KR, Malgun Gothic, sans-serif">
+<rect width="760" height="256" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="380" y="28" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0F2B46">그림 10.2 · 옵션 데스크 일별 통합 위험관리·다중 헤지·손익 귀속 파이프라인</text>
+<rect x="24" y="70" width="165" height="114" rx="8" fill="#EFF6FF" stroke="#0F2B46" stroke-width="1.6"/>
+<rect x="24" y="70" width="165" height="8" rx="4" fill="#0F2B46"/>
+<text x="106.5" y="104" text-anchor="middle" font-size="11.2" font-weight="800" fill="#0F2B46">1. 계약·시장</text>
+<text x="106.5" y="130" text-anchor="middle" font-size="9.4" fill="#475569">Underlying·FX</text>
+<text x="106.5" y="148" text-anchor="middle" font-size="9.4" fill="#475569">커브·표면 정규화</text>
+<line x1="191" y1="127" x2="201" y2="127" stroke="#0F2B46" stroke-width="2.2"/>
+<polygon points="205,127 198,122 198,132" fill="#0F2B46"/>
+<rect x="205" y="70" width="165" height="114" rx="8" fill="#F0FDFA" stroke="#0D7377" stroke-width="1.6"/>
+<rect x="205" y="70" width="165" height="8" rx="4" fill="#0D7377"/>
+<text x="287.5" y="104" text-anchor="middle" font-size="11.2" font-weight="800" fill="#0F2B46">2. 평가·Greeks</text>
+<text x="287.5" y="130" text-anchor="middle" font-size="9.4" fill="#475569">BSM/Tree/MC</text>
+<text x="287.5" y="148" text-anchor="middle" font-size="9.4" fill="#475569">1차·고차 Hessian</text>
+<line x1="372" y1="127" x2="382" y2="127" stroke="#0F2B46" stroke-width="2.2"/>
+<polygon points="386,127 379,122 379,132" fill="#0F2B46"/>
+<rect x="386" y="70" width="165" height="114" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="1.6"/>
+<rect x="386" y="70" width="165" height="8" rx="4" fill="#B45309"/>
+<text x="468.5" y="104" text-anchor="middle" font-size="11.2" font-weight="800" fill="#0F2B46">3. 다중 헤지</text>
+<text x="468.5" y="130" text-anchor="middle" font-size="9.4" fill="#475569">Rank·조건수 점검</text>
+<text x="468.5" y="148" text-anchor="middle" font-size="9.4" fill="#475569">Solve / QP 최적화</text>
+<line x1="553" y1="127" x2="563" y2="127" stroke="#0F2B46" stroke-width="2.2"/>
+<polygon points="567,127 560,122 560,132" fill="#0F2B46"/>
+<rect x="567" y="70" width="165" height="114" rx="8" fill="#F0FDF4" stroke="#15803D" stroke-width="1.6"/>
+<rect x="567" y="70" width="165" height="8" rx="4" fill="#15803D"/>
+<text x="649.5" y="104" text-anchor="middle" font-size="11.2" font-weight="800" fill="#0F2B46">4. 손익 귀속</text>
+<text x="649.5" y="130" text-anchor="middle" font-size="9.4" fill="#475569">Full Reval vs Taylor</text>
+<text x="649.5" y="148" text-anchor="middle" font-size="9.4" fill="#475569">Shapley·잔차 통제</text>
+<text x="380" y="226" text-anchor="middle" font-size="9.5" fill="#475569">평가 측도(Q)와 리스크 측정 측도(P · V04 VaR/ES), 규제(V05 FRTB)를 엄격히 분리한다.</text>
+</svg>
+<figcaption><strong>그림 10.2</strong> 옵션 데스크 일별 통합 위험관리·다중 헤지·손익 귀속(P&amp;L Explain) 파이프라인. 계약·시장 데이터 정규화부터 평가·헤지·손익 대사까지 하나의 순환 체계로 작동한다.</figcaption>
+</figure>
+<h2><span class="sec-num">10.4</span>금융 전산 통합 위험관리 4대 실무 오류 진단표</h2>
+<table class="compact-table">
+  <thead><tr><th>오류 유형</th><th>잘못된 구현 패턴</th><th>실제 수치·시스템 장애 영향</th><th>전산 통제 기준</th></tr></thead>
+  <tbody>
+    <tr><td><strong>① 동일 만기 2옵션 다중 헤지</strong></td><td><code>T=1Y</code>인 두 행사가 옵션으로 <code>Ax = −[Γ, ν]ᵀ</code> 풀이</td><td><code>ν/Γ = S²σT</code> 비례로 행렬 특이(<code>det ≈ 0</code>) · 수량 폭증</td><td>헤지 수단 선정 시 만기 분산 및 조건수 사전 검증</td></tr>
+    <tr><td><strong>② 원단위 미스케일링 선형 풀이</strong></td><td><code>Γ(0.019)</code>와 <code>ν(37.9)</code> 그대로 역행렬 계산</td><td>조건수 <code>4,406.46</code>으로 수치 오차 증폭</td><td><code>1 vol pt(×0.01)</code> 등 경제적 단위로 행 스케일링(<code>44.11</code>)</td></tr>
+    <tr><td><strong>③ Actual vs Hypothetical 혼동</strong></td><td>신규 거래·수수료가 섞인 Actual P&amp;L을 Greeks와 직접 대사</td><td>정산·거래 손익이 미설명 잔차로 오탐됨</td><td>포지션 고정 Hypothetical P&amp;L로만 Greeks 대사 수행</td></tr>
+    <tr><td><strong>④ 잔차 <code>0</code> = 모형 정확성 오인</strong></td><td>순차 재평가 합계 일치만 보고 시장 데이터·모형 승인</td><td>모형·표면 오류는 잔차 <code>0</code>과 무관하게 잠복 가능</td><td>독립 가격 대사(IPV) 및 외부 호가 검증 병행</td></tr>
+  </tbody>
+</table>
+<h2><span class="sec-num">10.5</span>연습문제와 상세 해설</h2>
+<h3>연습문제</h3>
+<div class="exercise-item"><span class="ex-badge">동일 만기 헤지 조건과 반례</span>표준 BSM에서 동일 <code>S, σ, T = 1년</code>인 두 옵션 행렬이 Rank 1이 되는 이유를 설명하고, 그럼에도 동일 만기 <code>K = 90, T = 1년</code> 콜 1개(<code>−1.310569</code>계약)와 현물(<code>+0.416901</code>주)로 기준 콜(<code>K = 100, T = 1년</code>)의 Delta–Gamma–Vega를 동시에 <code>0</code>으로 만들 수 있는 선형대수적 이유를 설명하라.</div>
+<div class="exercise-item"><span class="ex-badge">행렬 조건수 스케일링</span>예제 10.1에서 Vega 행을 <code>0.01</code> (<code>1 vol pt</code>)로 스케일링하자 행렬 조건수가 <code>4,406.46</code>에서 <code>44.11</code>로 줄어든 이유를 수치 스케일 관점에서 설명하라.</div>
+<div class="exercise-item"><span class="ex-badge">잔여 위험 진단</span>예제 10.1에서 초기 <code>Delta = Gamma = Vega = 0</code>을 맞췄는데도 <code>(ΔS = −10, Δσ = +0.05)</code> 충격에서 <code>−0.3433</code> 손실이 남은 이유 두 가지를 제시하라.</div>
+<div class="exercise-item"><span class="ex-badge">동적 Delta 헤지 손익</span>Long Gamma 포지션을 Delta 헤지했는데 하루 동안 주가가 예상보다 거의 움직이지 않았다면(<code>|ΔS| ≈ 0</code>) 손익은 이익인가, 손실인가? 식 (10.1a)로 설명하라.</div>
+<div class="exercise-item"><span class="ex-badge">순서 의존성과 측도 구분</span>(a) 예제 10.2에서 <code>S → σ</code> 순서와 <code>σ → S</code> 순서의 주가 귀속 손익이 다른 이유와 Shapley 방식의 장점을 설명하고, (b) 옵션 평가 측도 <code>Q</code>를 포트폴리오 VaR/ES에 그대로 쓰면 안 되는 이유를 서술하라.</div>
+<h3>상세 해설</h3>
+<div class="solution-item"><strong>1.</strong> <strong>해설 (1)</strong>: 동일 <code>S, σ, T</code> 조건의 표준 BSM에서는 모든 행사가에 대해 <code>ν / Γ = S² σ T</code>로 비율이 일정해 헤지 행렬의 두 행이 선형 종속(<code>Rank = 1</code>)이므로, <em>임의의</em> <code>[Γ₀, ν₀]ᵀ</code> 목표 벡터를 독립적으로 헤지할 수 없다. 그러나 목표 포지션이 동일한 <code>S, σ, T</code>의 기준 콜이라면 목표 벡터 <code>−g</code>가 <code>col(A)</code>에 정확히 속하므로 <code>x₁ = −Γ₀/Γ₁ = −ν₀/ν₁ = −1.310569</code>계약과 현물 <code>+0.416901</code>주로 <code>Delta = Gamma = Vega = 0</code>을 동시에 달성할 수 있다.</div>
+<div class="solution-item"><strong>2.</strong> <strong>해설 (2)</strong>: 원단위 <code>Gamma(≈0.019)</code>와 <code>Vega(≈37.9)</code> 사이에 약 <code>2,000배</code>의 수치 크기 격차가 존재해 행렬이 불량 조건(Ill-conditioned)이 되었기 때문이다. Vega 행을 실제 시장 충격 단위인 <code>1 vol pt(×0.01)</code>로 정렬하면 두 행의 크기가 비슷해져 조건수가 <code>44.11</code>로 안정화된다.</div>
+<div class="solution-item"><strong>3.</strong> <strong>해설 (3)</strong>: ① 초기 <code>Delta, Gamma, Vega</code>만 <code>0</code>일 뿐 <strong>Vanna, Volga 및 3차 이상 고차 항</strong>의 잔여 위험이 남아 있고, ② 실제 시장에서는 만기(<code>0.5Y, 1Y, 2Y</code>)별 변동성이 서로 다르게 움직이는 <strong>기간구조(Term-structure) 위험</strong>도 존재하기 때문이다.</div>
+<div class="solution-item"><strong>4.</strong> <strong>해설 (4)</strong>: <strong>손실(Theta 비용)</strong>. 식 (10.1a)에서 실현 변동 <code>(ΔS)² ≈ 0</code>이 내재 기대 변동 <code>σ_imp² S² Δt</code>보다 작으므로 <code>−½ Γ σ_imp² S² Δt</code>만큼 시간가치 감소 손실이 발생한다.</div>
+<div class="solution-item"><strong>5.</strong> <strong>해설 (5)</strong>: (a) 주가와 변동성의 교차 효과(Vanna 등)가 순차 재평가에서 뒤에 적용되는 요인에 전액 귀속되기 때문이다. Shapley 방식은 가능한 순서의 결과를 평균해 순서 불변성과 합계 일관성을 동시에 확보한다. (b) VaR/ES는 실제 세계 손실 분포(<code>P</code>)를 측정해야 하며, 위험 프리미엄이 제거된 평가 측도 <code>Q</code>와는 다르기 때문이다.</div>
+<div class="summary-box"><h3>제10장 핵심 요약 — V03 파생상품 평가와 위험관리 완결</h3><ul><li><strong>전체 여정</strong>: <code>CH01 선도·선물·스왑 → CH02 옵션 구조 → CH03 무차익·복제 → CH04 이항 트리 → CH05 BSM → CH06 변동성·IV → CH07 변동성 표면 → CH08 1차 Greeks → CH09 고차 Greeks → CH10 통합 헤지·손익 귀속</code>.</li><li><strong>핵심 교훈</strong>: 국소 Greeks 헤지는 출발점일 뿐이며, <strong>다중 만기 헤지·대충격 완전 재평가·Shapley 손익 귀속 대사·측도(<code>Q</code> vs <code>P</code>) 분리</strong>가 함께 작동해야 견고한 파생상품 위험관리 체계가 완성된다.</li></ul></div>
+</body>
+</html>

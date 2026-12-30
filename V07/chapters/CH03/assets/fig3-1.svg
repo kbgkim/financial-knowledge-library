@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 255" width="760" height="255" role="img" aria-label="위험 데이터 품질 게이트">
+  <title>위험 데이터 품질 게이트</title>
+  <desc>위험 데이터 품질 게이트</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111D2E"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4E89"/>
+    </marker>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13px; font-weight:700; fill:#111D2E; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:8.8px; font-weight:700; fill:#111D2E; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; font-weight:600; fill:#111D2E; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.1px; font-weight:700; fill:#FFFFFF !important; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="760" height="255" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="22" y="25" class="t-title">그림 3.1 · 위험요인 데이터 품질 게이트 및 결측·실패 격리 흐름 (S02)</text><text x="22" y="40" class="t-sub">누락 데이터를 0으로 채우거나 역산 실패 시나리오를 조용히 버리지 않음</text><line x1="20" y1="48" x2="740" y2="48" stroke="#DCE4EC" stroke-width="1"/><rect x="24" y="68" width="132" height="92" rx="6" fill="#F8FAFC" stroke="#1D4E89" stroke-width="1.4"/><rect x="24" y="68" width="132" height="27" rx="5" fill="#1D4E89"/><text x="90.0" y="86" text-anchor="middle" class="t-inv">원천 스냅샷</text><text x="90" y="128" text-anchor="middle" class="t-ax">timestamp·source·통화</text><line x1="156" y1="114" x2="170" y2="114" stroke="#111D2E" stroke-width="1.2" marker-end="url(#arr)"/><rect x="170" y="68" width="132" height="92" rx="6" fill="#F8FAFC" stroke="#B45309" stroke-width="1.4"/><rect x="170" y="68" width="132" height="27" rx="5" fill="#B45309"/><text x="236.0" y="86" text-anchor="middle" class="t-inv">품질 검사</text><text x="236" y="128" text-anchor="middle" class="t-ax">결측/정체/이상치/중복</text><line x1="302" y1="114" x2="316" y2="114" stroke="#111D2E" stroke-width="1.2" marker-end="url(#arr)"/><rect x="316" y="68" width="132" height="92" rx="6" fill="#F8FAFC" stroke="#0D7377" stroke-width="1.4"/><rect x="316" y="68" width="132" height="27" rx="5" fill="#0D7377"/><text x="382.0" y="86" text-anchor="middle" class="t-inv">좌표 변환</text><text x="382" y="128" text-anchor="middle" class="t-ax">주가%·금리bp·FX방향</text><line x1="448" y1="114" x2="462" y2="114" stroke="#111D2E" stroke-width="1.2" marker-end="url(#arr)"/><rect x="462" y="68" width="132" height="92" rx="6" fill="#F8FAFC" stroke="#3730A3" stroke-width="1.4"/><rect x="462" y="68" width="132" height="27" rx="5" fill="#3730A3"/><text x="528.0" y="86" text-anchor="middle" class="t-inv">공동 시나리오</text><text x="528" y="128" text-anchor="middle" class="t-ax">실패 격리·재시도 기록</text><line x1="594" y1="114" x2="608" y2="114" stroke="#111D2E" stroke-width="1.2" marker-end="url(#arr)"/><rect x="608" y="68" width="132" height="92" rx="6" fill="#F8FAFC" stroke="#111D2E" stroke-width="1.4"/><rect x="608" y="68" width="132" height="27" rx="5" fill="#111D2E"/><text x="674.0" y="86" text-anchor="middle" class="t-inv">위험 산출</text><text x="674" y="128" text-anchor="middle" class="t-ax">표본 감소·편향 병기</text><rect x="24" y="178" width="712" height="42" rx="6" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.1"/><text x="380.0" y="203.0" text-anchor="middle" class="t-lbl">사례: 요청 1,000 시나리오 중 20개 누락 → 980개 기준 결과 별도 표시 (큰 충격 집중 누락 시 승인 불가)</text><text x="22" y="245" class="t-ax">출처: practical-supplement S02 · BCBS 239는 통제 참고 원칙(국내 증권사 직접 적용 단정 근거 아님)</text>
+</svg>

@@ -1,0 +1,76 @@
+/* V05 Integrated Volume Overrides (layered on top of shared book.css) */
+@page {
+  size: A4;
+  margin: 20mm 18mm 20mm 18mm;
+  @top-left { content: "V05 금융 규제와 위험액 산출"; font-family: "Noto Sans KR", sans-serif; font-size: 7.8pt; color: #5A6B7B; border-bottom: 0.5pt solid #CBD6E2; padding-bottom: 3pt; }
+  @top-right { content: "통합 5차 표적 보완판 v0.2.5 (교재 편집 기준)"; font-family: "Noto Sans KR", sans-serif; font-size: 7.8pt; color: #5A6B7B; border-bottom: 0.5pt solid #CBD6E2; padding-bottom: 3pt; }
+  @bottom-left { content: "Financial Knowledge Library · 교육용 공개판 · 교육용 합성 사례"; font-family: "Noto Sans KR", sans-serif; font-size: 7.5pt; color: #708090; border-top: 0.5pt solid #DCE4EC; padding-top: 4pt; }
+  @bottom-right { content: counter(page) " / " counter(pages); font-family: "Noto Sans KR", sans-serif; font-size: 8.4pt; font-weight: 700; color: #162A45; border-top: 0.5pt solid #DCE4EC; padding-top: 4pt; }
+}
+@page :first {
+  size: A4;
+  margin: 0;
+  @top-left { content: none; border: none; }
+  @top-right { content: none; border: none; }
+  @bottom-left { content: none; border: none; }
+  @bottom-right { content: none; border: none; }
+}
+html, body { margin: 0; padding: 0; }
+.vol-cover {
+  page-break-after: always;
+  width: 100%;
+  height: 100vh;
+  min-height: 100vh;
+  overflow: hidden;
+  box-sizing: border-box;
+  background: linear-gradient(155deg, #162A45 0%, #1B3B5A 52%, #0E6B6E 100%);
+  color: #FFFFFF;
+  padding: 52mm 24mm 26mm 24mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.cover-kicker { font-family: "Noto Sans KR", sans-serif; font-size: 10pt; font-weight: 700; letter-spacing: 0.16em; color: #9ED8D6; margin-bottom: 14pt; }
+.cover-title { font-family: "Noto Sans KR", sans-serif; font-size: 36pt; font-weight: 900; line-height: 1.15; margin: 0 0 12pt 0; color: #FFFFFF; }
+.cover-sub { font-family: "Noto Sans KR", sans-serif; font-size: 13.5pt; line-height: 1.5; color: #E2F1F1; margin: 0 0 8pt 0; }
+.cover-en { font-family: "Noto Sans KR", sans-serif; font-size: 10.2pt; color: #B8D4E3; font-style: italic; margin: 0 0 30pt 0; }
+.cover-meta { font-family: "Noto Sans KR", sans-serif; font-size: 9.8pt; color: #F1F5F9; display: grid; grid-template-columns: 1fr 1fr; gap: 6pt 16pt; border-top: 1pt solid rgba(255,255,255,0.3); padding-top: 14pt; }
+.cover-note { font-family: "Noto Sans KR", sans-serif; font-size: 8.6pt; color: #FDE68A; border: 1pt solid rgba(253,230,138,0.45); background: rgba(0,0,0,0.2); padding: 8pt 12pt; border-radius: 4pt; }
+.front-page, .toc-page-sec { page-break-after: always; }
+.sec-h2 { font-family: "Noto Sans KR", sans-serif; font-size: 17pt; color: #162A45; border-bottom: 2pt solid #162A45; padding-bottom: 6pt; margin: 0 0 14pt 0; }
+.toc-table { width: 100%; border-collapse: collapse; font-family: "Noto Sans KR", sans-serif; font-size: 8.7pt; }
+.toc-table th { background: #162A45; color: #FFFFFF; padding: 5pt 7pt; text-align: left; }
+.toc-table td { border-bottom: 0.6pt solid #CBD6E2; padding: 4.8pt 7pt; }
+.toc-table td.toc-page { text-align: right; font-family: "DejaVu Sans Mono", Consolas, monospace; font-weight: 700; color: #162A45; }
+.toc-table a { color: #162A45; text-decoration: none; font-weight: 600; }
+.chapter-opener {
+  page-break-before: always;
+  page-break-after: auto !important;
+  break-after: auto !important;
+  background: linear-gradient(135deg, #162A45 0%, #1F4568 100%);
+  color: #FFFFFF;
+  padding: 18pt 20pt;
+  border-radius: 6pt;
+  margin: 0 0 12pt 0;
+}
+.app-opener {
+  page-break-before: always;
+  background: linear-gradient(135deg, #162A45 0%, #0E6B6E 100%);
+  color: #FFFFFF;
+  padding: 16pt 20pt;
+  border-radius: 6pt;
+  margin: 0 0 12pt 0;
+}
+.op-kicker { font-family: "Noto Sans KR", sans-serif; font-size: 9.5pt; font-weight: 700; letter-spacing: 0.14em; color: #9ED8D6; margin-bottom: 8pt; }
+.op-title { font-family: "Noto Sans KR", sans-serif; font-size: 22pt; font-weight: 800; margin: 0 0 6pt 0; color: #FFFFFF; line-height: 1.22; }
+.op-en { font-family: "Noto Sans KR", sans-serif; font-size: 10.5pt; color: #CBD5E1; margin: 0 0 14pt 0; font-style: italic; }
+.op-desc { font-family: "Noto Serif KR", serif; font-size: 10.2pt; color: #F1F5F9; line-height: 1.65; border-top: 0.7pt solid rgba(255,255,255,0.3); padding-top: 12pt; margin: 0; }
+.chapter-body { page-break-after: auto; }
+.app-body { font-size: 8.9pt; }
+.long-index-table { width: 100%; border-collapse: collapse; font-size: 7.8pt; }
+.long-index-table th { background: #162A45; color: #fff; padding: 4pt 6pt; }
+.long-index-table td { border-bottom: 0.4pt solid #DCE4EC; padding: 3.2pt 6pt; vertical-align: top; }
+.eq-box math { font-size: 10.2pt; }
+mtable mtd { padding: 1.5pt 5pt; text-align: center; }
+th code, .summary-box code { color: #E2F1F1 !important; background: rgba(255,255,255,0.16) !important; }
+.svg-wrap svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }

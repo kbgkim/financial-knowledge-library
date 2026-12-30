@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" width="760" height="310" role="img" aria-labelledby="t d">
+  <title id="t">시간축과 현금흐름</title>
+  <desc id="d">기준일 t=0과 5년 후 사이의 누적(AF)과 할인(DF) 역관계 도식</desc>
+  <defs>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#162A45"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0E6B6E"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#B56A1C"/>
+    </marker>
+    <pattern id="hatch-amber" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#F4DFC8"/>
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B56A1C" stroke-width="1.4"/>
+    </pattern>
+    <pattern id="hatch-slate" width="6" height="6" patternTransform="rotate(-45 0 0)" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#E3EBF2"/>
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#3A5A78" stroke-width="1.2"/>
+    </pattern>
+  </defs>
+  <style>
+    text { font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #162A45; }
+    .mono { font-family: 'DejaVu Sans Mono', Consolas, monospace; }
+    .title { font-size: 14.5px; font-weight: 700; fill: #162A45; }
+    .sub { font-size: 11.2px; fill: #5A6B7B; }
+    .axis { font-size: 10.8px; fill: #5A6B7B; }
+    .label { font-size: 11.4px; font-weight: 600; }
+    .small { font-size: 10.4px; fill: #5A6B7B; }
+    .inv { fill: #FFFFFF !important; }
+    .c-teal { fill: #0E6B6E !important; }
+    .c-amber { fill: #B56A1C !important; }
+    .c-crimson { fill: #9E2A2B !important; }
+    .c-slate { fill: #3A5A78 !important; }
+    .c-navy { fill: #162A45 !important; }
+    .halo { paint-order: stroke; stroke: #FAFBFD; stroke-width: 4.5px; stroke-linejoin: round; }
+  </style>
+  <rect x="0.5" y="0.5" width="759" height="309" rx="6" fill="#FAFBFD" stroke="#DCE4EC"/>
+  <text x="24" y="28" class="title">그림 1.1 시간축과 현금흐름: 누적(Compounding)과 할인(Discounting)</text>
+  <text x="24" y="45" class="sub">가상 기준 사례: 기준 금액 1,000,000원, 연복리 r = 5% (0.05), 기간 t = 5년 (원 단위 half-up 표시)</text>
+  <line x1="75" y1="158" x2="690" y2="158" stroke="#162A45" stroke-width="2" marker-end="url(#arr-navy)"/>
+  <text x="695" y="162" class="small" font-weight="700">시간(년)</text>
+  <line x1="95.0" y1="151" x2="95.0" y2="165" stroke="#162A45" stroke-width="1.6"/>
+  <text x="95.0" y="180" text-anchor="middle" class="label" font-size="11">t = 0</text>
+  <text x="95.0" y="194" text-anchor="middle" class="small">(평가 기준일)</text>
+  <line x1="209.0" y1="151" x2="209.0" y2="165" stroke="#162A45" stroke-width="1.6"/>
+  <text x="209.0" y="180" text-anchor="middle" class="label" font-size="11">t = 1</text>
+  <text x="209.0" y="194" text-anchor="middle" class="small">1년 말</text>
+  <line x1="323.0" y1="151" x2="323.0" y2="165" stroke="#162A45" stroke-width="1.6"/>
+  <text x="323.0" y="180" text-anchor="middle" class="label" font-size="11">t = 2</text>
+  <text x="323.0" y="194" text-anchor="middle" class="small">2년 말</text>
+  <line x1="437.0" y1="151" x2="437.0" y2="165" stroke="#162A45" stroke-width="1.6"/>
+  <text x="437.0" y="180" text-anchor="middle" class="label" font-size="11">t = 3</text>
+  <text x="437.0" y="194" text-anchor="middle" class="small">3년 말</text>
+  <line x1="551.0" y1="151" x2="551.0" y2="165" stroke="#162A45" stroke-width="1.6"/>
+  <text x="551.0" y="180" text-anchor="middle" class="label" font-size="11">t = 4</text>
+  <text x="551.0" y="194" text-anchor="middle" class="small">4년 말</text>
+  <line x1="665.0" y1="151" x2="665.0" y2="165" stroke="#162A45" stroke-width="1.6"/>
+  <text x="665.0" y="180" text-anchor="middle" class="label" font-size="11">t = 5</text>
+  <text x="665.0" y="194" text-anchor="middle" class="small">(만기 5년)</text>
+  <path d="M 95 142 C 215 62, 545 62, 665 142" fill="none" stroke="#0E6B6E" stroke-width="2.4" marker-end="url(#arr-teal)"/>
+  <rect x="235.0" y="60" width="290" height="44" rx="5" fill="#FFFFFF" stroke="#0E6B6E" stroke-width="1.2"/>
+  <text x="380.0" y="78" text-anchor="middle" class="label" fill="#0E6B6E">누적 (Compounding): FV = PV × (1 + r)⁵</text>
+  <text x="380.0" y="95" text-anchor="middle" class="small mono">증가계수 AF = (1.05)⁵ = 1.2762815625</text>
+  <rect x="27" y="102" width="136" height="34" rx="4" fill="#E9F4F4" stroke="#0E6B6E"/>
+  <text x="95" y="116" text-anchor="middle" class="small" fill="#0E6B6E">현재 원금 (PV)</text>
+  <text x="95" y="131" text-anchor="middle" class="label mono">1,000,000원</text>
+  <rect x="591" y="102" width="148" height="34" rx="4" fill="#E9F4F4" stroke="#0E6B6E"/>
+  <text x="665" y="116" text-anchor="middle" class="small" fill="#0E6B6E">5년 후 미래가치 (FV)</text>
+  <text x="665" y="131" text-anchor="middle" class="label mono" fill="#0E6B6E">1,276,282원</text>
+  <path d="M 665 204 C 545 276, 215 276, 95 204" fill="none" stroke="#B56A1C" stroke-width="2.4" stroke-dasharray="6 3" marker-end="url(#arr-amber)"/>
+  <rect x="235.0" y="232" width="290" height="44" rx="5" fill="#FFFFFF" stroke="#B56A1C" stroke-width="1.2"/>
+  <text x="380.0" y="250" text-anchor="middle" class="label" fill="#B56A1C">할인 (Discounting): PV = FV ÷ (1 + r)⁵</text>
+  <text x="380.0" y="267" text-anchor="middle" class="small mono">할인계수 DF = 1 / AF = 0.78352617 (AF × DF = 1)</text>
+  <rect x="27" y="208" width="136" height="34" rx="4" fill="#FDF3E7" stroke="#B56A1C"/>
+  <text x="95" y="222" text-anchor="middle" class="small" fill="#B56A1C">오늘의 현재가치 (PV)</text>
+  <text x="95" y="237" text-anchor="middle" class="label mono" fill="#B56A1C">783,526원</text>
+  <rect x="591" y="208" width="148" height="34" rx="4" fill="#FDF3E7" stroke="#B56A1C"/>
+  <text x="665" y="222" text-anchor="middle" class="small" fill="#B56A1C">5년 후 수취액 (FV)</text>
+  <text x="665" y="237" text-anchor="middle" class="label mono">1,000,000원</text>
+</svg>

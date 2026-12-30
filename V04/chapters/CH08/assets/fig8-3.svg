@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 250" width="680" height="250" role="img" aria-label="그림 8.3 VaR ES 계수 비교">
+  <title>그림 8.3 VaR ES 계수 비교</title>
+  <desc>그림 8.3 VaR ES 계수 비교</desc>
+  <defs>
+    <pattern id="hatchTeal" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#0E6B6E" stroke-width="1.4" stroke-opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchAmber" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B56A1C" stroke-width="1.4" stroke-opacity="0.5"/>
+    </pattern>
+    <pattern id="hatchRed" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#A62626" stroke-width="1.5" stroke-opacity="0.45"/>
+    </pattern>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13.5px; font-weight:700; fill:#162A45; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:10px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:9.3px; font-weight:700; fill:#162A45; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:10px; font-weight:600; fill:#162A45; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.8px; font-weight:700; fill:#FFFFFF !important; }
+      .halo { paint-order:stroke fill; stroke:#FFFFFF; stroke-width:3px; stroke-linejoin:round; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="680" height="250" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="60" y="22" class="t-title">그림 8.3 · 신뢰수준(α)별 정규 VaR 계수(z) vs ES 계수(φ(z)/(1−α))</text>
+<text x="60" y="37" class="t-sub">α = 97.5%에서 z = 1.960, ES 계수 = 2.338 (+19.3%) · α = 99%에서 z = 2.326, ES 계수 = 2.665 (+14.6%)</text>
+<line x1="60" y1="204.0" x2="550" y2="204.0" stroke="#DCE4EC"/>
+<text x="52" y="207.0" text-anchor="end" class="t-ax">1.0σ</text>
+<line x1="60" y1="174.0" x2="550" y2="174.0" stroke="#DCE4EC"/>
+<text x="52" y="177.0" text-anchor="end" class="t-ax">1.5σ</text>
+<line x1="60" y1="144.0" x2="550" y2="144.0" stroke="#DCE4EC"/>
+<text x="52" y="147.0" text-anchor="end" class="t-ax">2.0σ</text>
+<line x1="60" y1="114.0" x2="550" y2="114.0" stroke="#DCE4EC"/>
+<text x="52" y="117.0" text-anchor="end" class="t-ax">2.5σ</text>
+<line x1="60" y1="84.0" x2="550" y2="84.0" stroke="#DCE4EC"/>
+<text x="52" y="87.0" text-anchor="end" class="t-ax">3.0σ</text>
+<line x1="60" y1="54.0" x2="550" y2="54.0" stroke="#DCE4EC"/>
+<text x="52" y="57.0" text-anchor="end" class="t-ax">3.5σ</text>
+<text x="60.0" y="220" text-anchor="middle" class="t-ax">90.0%</text>
+<text x="188.9" y="220" text-anchor="middle" class="t-ax">92.5%</text>
+<text x="317.9" y="220" text-anchor="middle" class="t-ax">95.0%</text>
+<text x="446.8" y="220" text-anchor="middle" class="t-ax">97.5%</text>
+<text x="524.2" y="220" text-anchor="middle" class="t-ax">99.0%</text>
+<polyline points="60.0,187.1 70.5,186.4 81.1,185.7 91.6,185.0 102.2,184.2 112.7,183.5 123.3,182.7 133.8,181.9 144.4,181.1 154.9,180.3 165.5,179.5 176.0,178.7 186.5,177.8 197.1,177.0 207.6,176.1 218.2,175.2 228.7,174.2 239.3,173.3 249.8,172.3 260.4,171.3 270.9,170.3 281.4,169.2 292.0,168.1 302.5,167.0 313.1,165.8 323.6,164.7 334.2,163.4 344.7,162.1 355.3,160.8 365.8,159.5 376.4,158.0 386.9,156.5 397.4,155.0 408.0,153.3 418.5,151.6 429.1,149.8 439.6,147.8 450.2,145.7 460.7,143.5 471.3,141.1 481.8,138.5 492.3,135.6 502.9,132.4 513.4,128.7 524.0,124.5 534.5,119.5" fill="none" stroke="#0E6B6E" stroke-width="2.5" stroke-dasharray="6,3"/>
+<polyline points="60.0,158.7 70.5,158.1 81.1,157.5 91.6,156.9 102.2,156.3 112.7,155.7 123.3,155.0 133.8,154.4 144.4,153.7 154.9,153.0 165.5,152.3 176.0,151.6 186.5,150.9 197.1,150.2 207.6,149.4 218.2,148.7 228.7,147.9 239.3,147.1 249.8,146.2 260.4,145.4 270.9,144.5 281.4,143.6 292.0,142.7 302.5,141.7 313.1,140.7 323.6,139.7 334.2,138.6 344.7,137.5 355.3,136.4 365.8,135.2 376.4,133.9 386.9,132.6 397.4,131.2 408.0,129.8 418.5,128.3 429.1,126.7 439.6,125.0 450.2,123.1 460.7,121.2 471.3,119.0 481.8,116.7 492.3,114.1 502.9,111.3 513.4,108.0 524.0,104.2 534.5,99.6" fill="none" stroke="#162A45" stroke-width="2.6"/>
+<circle cx="446.8" cy="146.4" r="4.2" fill="#0E6B6E" stroke="#fff" stroke-width="1.2"/>
+<circle cx="446.8" cy="123.7" r="4.2" fill="#162A45" stroke="#fff" stroke-width="1.2"/>
+<text x="440.8" y="115.7" text-anchor="end" class="t-val halo">ES 2.338σ</text>
+<text x="452.8" y="160.4" class="t-val halo" fill="#0E6B6E">VaR 1.960σ</text>
+<rect x="560" y="66" width="110" height="58" rx="5" fill="#FAFBFD" stroke="#CBD5E1"/>
+<line x1="568" y1="84" x2="586" y2="84" stroke="#162A45" stroke-width="2.4"/><text x="591" y="87" class="t-ax">ES 계수</text>
+<line x1="568" y1="106" x2="586" y2="106" stroke="#0E6B6E" stroke-width="2.4" stroke-dasharray="6,3"/><text x="591" y="109" class="t-ax">VaR 계수 z</text>
+<line x1="60" y1="48" x2="60" y2="204" stroke="#162A45" stroke-width="1.2"/>
+<line x1="60" y1="204" x2="550" y2="204" stroke="#162A45" stroke-width="1.2"/>
+<text x="305.0" y="238" text-anchor="middle" class="t-lbl">신뢰수준 α</text>
+</svg>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 275" width="760" height="275" role="img" aria-label="규제자본과 경제적 자본 비교">
+  <title>규제자본과 경제적 자본 비교</title>
+  <desc>규제자본과 경제적 자본 비교</desc>
+  <defs>
+    <pattern id="hatchTeal" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#0F766E" stroke-width="1.4" stroke-opacity="0.42"/>
+    </pattern>
+    <pattern id="hatchAmber" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B45309" stroke-width="1.4" stroke-opacity="0.48"/>
+    </pattern>
+    <pattern id="hatchRed" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B91C1C" stroke-width="1.5" stroke-opacity="0.42"/>
+    </pattern>
+    <pattern id="hatchNavy" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#13294B" stroke-width="1.3" stroke-opacity="0.34"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#13294B"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+    </marker>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13.2px; font-weight:700; fill:#13294B; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.6px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.1px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:8.9px; font-weight:700; fill:#13294B; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.6px; font-weight:600; fill:#13294B; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.3px; font-weight:700; fill:#FFFFFF !important; }
+      .halo { paint-order:stroke fill; stroke:#FFFFFF; stroke-width:3px; stroke-linejoin:round; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="760" height="275" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="22" y="25" class="t-title">그림 2.1 · 국내 NCR · 은행 Basel III · 내부 경제적 자본(EC)의 비교와 혼용 금지</text><text x="22" y="41" class="t-sub">세 제도는 관할·적용 법인·가용재원·요구자본·단위가 모두 달라 서로 빼거나 합산할 수 없음</text><line x1="20" y1="49" x2="740" y2="49" stroke="#DCE4EC" stroke-width="1"/><rect x="24" y="64" width="226" height="134" rx="6" fill="#E6F4F4" stroke="#0F766E" stroke-width="1.4"/><rect x="24" y="64" width="226" height="28" rx="5" fill="#0F766E"/><text x="137.0" y="82" text-anchor="middle" class="t-inv">국내 NCR (증권사)</text><text x="36" y="114" class="t-ax">• 가용: 영업용순자본(NC)</text><text x="36" y="135" class="t-ax">• 요구: 총위험액(R) · C_req</text><text x="36" y="156" class="t-ax">• 지표: 100×(NC−R)/C_req</text><text x="36" y="177" class="t-ax">• 사례: NC 420 / R 180 / 200%</text><rect x="266" y="64" width="226" height="134" rx="6" fill="#EEF2FF" stroke="#3730A3" stroke-width="1.4"/><rect x="266" y="64" width="226" height="28" rx="5" fill="#3730A3"/><text x="379.0" y="82" text-anchor="middle" class="t-inv">Basel III (은행)</text><text x="278" y="114" class="t-ax">• 가용: CET1 · AT1 · Tier2</text><text x="278" y="135" class="t-ax">• 분모: RWA (K×12.5 환산)</text><text x="278" y="156" class="t-ax">• 최소: 4.5% / 6% / 8% (+완충)</text><text x="278" y="177" class="t-ax">• 사례: TC 125 / RWA 950 / 13.16%</text><rect x="508" y="64" width="226" height="134" rx="6" fill="#FFFBEB" stroke="#B45309" stroke-width="1.4"/><rect x="508" y="64" width="226" height="28" rx="5" fill="#B45309"/><text x="621.0" y="82" text-anchor="middle" class="t-inv">내부 경제적 자본 (EC)</text><text x="520" y="114" class="t-ax">• 가용: 내부 손실흡수 재원</text><text x="520" y="135" class="t-ax">• 요구: VaR/ES − EL (모형)</text><text x="520" y="156" class="t-ax">• 지표: 내부 지급능력 목표</text><text x="520" y="177" class="t-ax">• 사례: 3위험 분산 EC 62.77억</text><rect x="24" y="212" width="712" height="32" rx="5" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.2"/><text x="380" y="232" text-anchor="middle" class="t-lbl" fill="#B91C1C">✕ 혼용 금지:  NCR NC(420억) − 내부 EC(62.77억) = 의미 없는 수치  (법인·범위·정의 불일치)</text><text x="22" y="265" class="t-ax">출처: 교육 참고자료 M02 · BIS Basel Framework (RBC/CAP) · BCBS(2009) · 국내 최신 NCR 적용판은 S04 별도 확인 (NOT_VERIFIED)</text>
+</svg>

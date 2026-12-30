@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>CH06 변동성 측정, 예측 및 내재변동성 역산 (Volatility Measurement, Forecasting, and Implied Volatility) — 금융 전문 교재</title>
+  <style>
+/* Editorial Design System v0.2 — Financial Professional Textbook (Financial Knowledge Library) */
+@page {
+  size: A4;
+  margin: 21mm 19mm 21mm 19mm;
+  @top-left {
+    content: "V01 금융상품 평가의 기초";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8pt;
+    color: #5A6B7B;
+    border-bottom: 0.5pt solid #CBD6E2;
+    padding-bottom: 4pt;
+    margin-bottom: 8pt;
+    vertical-align: bottom;
+  }
+  @top-right {
+    content: "제1장 · 금융의 시간가치 (Time Value of Money)";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8pt;
+    color: #5A6B7B;
+    border-bottom: 0.5pt solid #CBD6E2;
+    padding-bottom: 4pt;
+    margin-bottom: 8pt;
+    vertical-align: bottom;
+  }
+  @bottom-left {
+    content: "V01 CH01 주 제작 기준선 v0.2 (내부 검토용)";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 7.8pt;
+    color: #708090;
+    border-top: 0.5pt solid #DCE4EC;
+    padding-top: 5pt;
+    vertical-align: top;
+  }
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8.6pt;
+    font-weight: 700;
+    color: #162A45;
+    border-top: 0.5pt solid #DCE4EC;
+    padding-top: 5pt;
+    vertical-align: top;
+  }
+}
+
+@page :first {
+  margin: 17mm 19mm 19mm 19mm;
+  @top-left { content: none; border: none; }
+  @top-right { content: none; border: none; }
+  @bottom-left {
+    content: "Financial Knowledge Library · 교재 시리즈 금융상품 평가 및 리스크 지식 체계";
+    font-size: 7.8pt; color: #708090; border-top: 0.5pt solid #DCE4EC; padding-top: 5pt;
+  }
+  @bottom-right {
+    content: "1 / " counter(pages);
+    font-size: 8.6pt; font-weight: 700; color: #162A45; border-top: 0.5pt solid #DCE4EC; padding-top: 5pt;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  color: #182532;
+  background: #FFFFFF;
+  font-family: "Noto Serif KR", "Batang", serif;
+  font-size: 10.3pt;
+  line-height: 1.72;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ==================== CHAPTER OPENER ==================== */
+.chapter-opener {
+  page-break-after: always;
+}
+
+.series-bar {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 8.2pt;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  color: #0E6B6E;
+  text-transform: uppercase;
+  border-bottom: 1.5pt solid #162A45;
+  padding-bottom: 4pt;
+  margin-bottom: 10pt;
+  display: flex;
+  justify-content: space-between;
+}
+
+.opener-hero {
+  background: linear-gradient(135deg, #162A45 0%, #23436B 100%);
+  color: #FFFFFF;
+  padding: 17pt 21pt 15pt 21pt;
+  border-radius: 6pt;
+  margin-bottom: 11pt;
+}
+
+.opener-num {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 10.5pt;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #9ED8D6;
+  margin-bottom: 4pt;
+}
+
+.opener-title {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 24pt;
+  font-weight: 800;
+  line-height: 1.18;
+  margin: 0 0 4pt 0;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+
+.opener-en {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 11.5pt;
+  font-weight: 400;
+  color: #D2E1EE;
+  margin: 0 0 10pt 0;
+}
+
+.opener-meta {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.2pt;
+  color: #C7D8E8;
+  border-top: 0.6pt solid rgba(255,255,255,0.25);
+  padding-top: 7pt;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5pt;
+}
+
+.key-question {
+  background: #F4F7FA;
+  border-left: 3.5pt solid #0E6B6E;
+  padding: 9pt 13pt;
+  margin-bottom: 9.5pt;
+  border-radius: 0 4pt 4pt 0;
+}
+
+.key-question .kq-label {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  letter-spacing: 0.06em;
+  margin-bottom: 2.5pt;
+}
+
+.key-question p {
+  margin: 0;
+  font-size: 9.8pt;
+  font-weight: 600;
+  color: #162A45;
+  line-height: 1.54;
+  text-align: left;
+}
+
+.reader-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9pt;
+  margin-bottom: 9.5pt;
+}
+
+.reader-card {
+  border: 0.7pt solid #D4DEE8;
+  border-radius: 4pt;
+  padding: 7.5pt 10pt;
+  background: #FAFBFD;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.3pt;
+  line-height: 1.48;
+}
+
+.reader-card h4 {
+  margin: 0 0 3pt 0;
+  font-size: 8.7pt;
+  color: #162A45;
+  font-weight: 700;
+}
+
+.objectives-box {
+  border: 0.8pt solid #C8D6E3;
+  border-top: 2.5pt solid #162A45;
+  border-radius: 0 0 4pt 4pt;
+  padding: 8.5pt 12pt 8pt 12pt;
+  margin-bottom: 9.5pt;
+}
+
+.objectives-box h3 {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.6pt;
+  font-weight: 700;
+  color: #162A45;
+  margin: 0 0 5.5pt 0;
+}
+
+.objectives-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5pt 12pt;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.1pt;
+  line-height: 1.42;
+}
+
+.objectives-grid li {
+  padding-left: 15pt;
+  position: relative;
+}
+
+.objectives-grid li .obj-n {
+  position: absolute;
+  left: 0;
+  top: 0.5pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 7.8pt;
+}
+
+.toc-strip {
+  background: #F8FAFC;
+  border: 0.6pt solid #DCE4EC;
+  border-radius: 4pt;
+  padding: 7.5pt 10pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 7.9pt;
+  color: #3A5A78;
+  break-inside: avoid;
+}
+
+.toc-strip strong {
+  color: #162A45;
+  display: block;
+  margin-bottom: 3.5pt;
+  font-size: 8.3pt;
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2pt 9pt;
+}
+
+/* ==================== HEADINGS & BODY ==================== */
+h2 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 14.5pt;
+  font-weight: 800;
+  color: #162A45;
+  margin: 18pt 0 8.5pt 0;
+  padding-bottom: 4pt;
+  border-bottom: 1.5pt solid #162A45;
+  break-after: avoid;
+  page-break-after: avoid;
+  letter-spacing: -0.015em;
+}
+
+h2 .sec-num {
+  color: #0E6B6E;
+  margin-right: 5pt;
+}
+
+h3 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 11.3pt;
+  font-weight: 700;
+  color: #1E3A5F;
+  margin: 12pt 0 5pt 0;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+h4 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 10.2pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  margin: 9pt 0 4pt 0;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+p {
+  margin: 0 0 7pt 0;
+  orphans: 3;
+  widows: 3;
+  text-align: justify;
+}
+
+ul, ol {
+  margin: 3.5pt 0 8pt 0;
+  padding-left: 16pt;
+}
+
+li {
+  margin-bottom: 3.5pt;
+  orphans: 2;
+  widows: 2;
+}
+
+code {
+  font-family: "DejaVu Sans Mono", Consolas, monospace;
+  font-size: 8.8pt;
+  background: #F0F4F8;
+  color: #162A45;
+  padding: 0.8pt 3.2pt;
+  border-radius: 2.5pt;
+}
+
+/* ==================== EQUATIONS ==================== */
+.eq-group {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.eq-block {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #F6F9FC;
+  border: 0.7pt solid #D4E0EA;
+  border-left: 3pt solid #162A45;
+  border-radius: 0 4pt 4pt 0;
+  padding: 8.5pt 14pt;
+  margin: 8pt 0 9pt 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.eq-content {
+  flex: 1;
+  text-align: center;
+  font-size: 11.6pt;
+  color: #112233;
+}
+
+.eq-content math {
+  font-size: 12pt;
+}
+
+.eq-num {
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 8.8pt;
+  color: #5A6B7B;
+  margin-left: 12pt;
+  white-space: nowrap;
+}
+
+.eq-notes {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.8pt;
+  color: #36495B;
+  margin: -4pt 0 9pt 0;
+  padding: 5.5pt 10pt;
+  background: #FAFBFD;
+  border-left: 2.2pt solid #CBD6E2;
+  line-height: 1.56;
+  break-inside: avoid;
+}
+
+/* ==================== CALLOUTS & EXAMPLES ==================== */
+.callout {
+  border-radius: 4pt;
+  padding: 9pt 12pt;
+  margin: 9.5pt 0;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.1pt;
+  line-height: 1.62;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.callout p { text-align: left; margin-bottom: 4.5pt; }
+.callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+.callout ul { margin: 4pt 0; padding-left: 15pt; }
+
+.callout-title {
+  font-weight: 700;
+  font-size: 9.4pt;
+  margin-bottom: 4pt;
+  display: block;
+}
+
+.callout.core {
+  background: #EDF6F6;
+  border: 0.7pt solid #B5D9D9;
+  border-left: 3.2pt solid #0E6B6E;
+}
+.callout.core .callout-title { color: #0B5558; }
+
+.callout.warn {
+  background: #FDF5EC;
+  border: 0.7pt solid #E7C7A3;
+  border-left: 3.2pt solid #B56A1C;
+}
+.callout.warn .callout-title { color: #8F4F0F; }
+
+.callout.pro {
+  background: #F3F5F9;
+  border: 0.7pt solid #C5D2E0;
+  border-left: 3.2pt solid #162A45;
+}
+.callout.pro .callout-title { color: #162A45; }
+
+.example-box {
+  border: 0.8pt solid #B8D4D5;
+  border-radius: 5pt;
+  margin: 10pt 0;
+  overflow: hidden;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.1pt;
+  line-height: 1.62;
+}
+
+.example-header {
+  background: #0E6B6E;
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 9.5pt;
+  padding: 6pt 12pt;
+}
+
+.example-body {
+  padding: 9pt 12pt;
+  background: #F9FCFC;
+}
+
+.example-body p {
+  text-align: left;
+  margin-bottom: 5pt;
+}
+.example-body p:last-child { margin-bottom: 0; }
+
+/* ==================== TABLES (Natural Flow, Larger Text) ==================== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8.5pt 0 10pt 0;
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 8.8pt;
+  line-height: 1.48;
+  font-variant-numeric: tabular-nums;
+}
+
+thead {
+  display: table-header-group;
+}
+
+tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+table.compact-table {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+th {
+  background: #162A45;
+  color: #FFFFFF;
+  font-weight: 600;
+  padding: 5.5pt 7pt;
+  text-align: left;
+  border: 0.5pt solid #162A45;
+}
+
+th code {
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+}
+
+th.num, td.num {
+  text-align: right;
+  font-family: "DejaVu Sans Mono", "Noto Sans KR", monospace;
+  font-size: 8.4pt;
+}
+
+td {
+  padding: 5pt 7pt;
+  border-bottom: 0.5pt solid #D4DEE8;
+  vertical-align: top;
+}
+
+tbody tr:nth-child(even) {
+  background: #F7F9FB;
+}
+
+tr.total-row td {
+  background: #EBF2F7;
+  font-weight: 700;
+  border-top: 1pt solid #162A45;
+  border-bottom: 1.2pt solid #162A45;
+}
+
+tr.highlight-row td {
+  background: #EDF6F6;
+  font-weight: 600;
+}
+
+.table-note {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.2pt;
+  color: #506273;
+  margin: -6pt 0 9.5pt 0;
+  line-height: 1.48;
+  text-align: left;
+}
+
+/* ==================== FIGURES ==================== */
+figure {
+  margin: 10pt 0 11pt 0;
+  padding: 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  text-align: center;
+}
+
+figure svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+figcaption {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.4pt;
+  color: #46596C;
+  margin-top: 5pt;
+  text-align: left;
+  line-height: 1.48;
+}
+
+figcaption strong {
+  color: #162A45;
+}
+
+/* ==================== EXERCISES & SUMMARY ==================== */
+.exercise-item {
+  border-left: 2.3pt solid #3A5A78;
+  padding: 3.5pt 0 3.5pt 10pt;
+  margin-bottom: 7pt;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  font-size: 9.7pt;
+  line-height: 1.62;
+}
+
+.ex-badge {
+  display: inline-block;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 7.8pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  background: #E9F4F4;
+  border: 0.5pt solid #B5D9D9;
+  border-radius: 3pt;
+  padding: 0.5pt 5pt;
+  margin-right: 5pt;
+}
+
+.solution-item {
+  background: #F8FAFC;
+  border: 0.6pt solid #DCE4EC;
+  border-radius: 4pt;
+  padding: 6.5pt 10pt;
+  margin-bottom: 6pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.9pt;
+  line-height: 1.56;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.solution-item strong { color: #162A45; }
+
+.summary-box {
+  background: #162A45;
+  color: #FFFFFF;
+  border-radius: 5pt;
+  padding: 13pt 15pt;
+  margin: 11pt 0;
+  break-inside: avoid;
+}
+
+.summary-box h3 {
+  color: #9ED8D6;
+  margin: 0 0 7pt 0;
+  font-size: 10.8pt;
+}
+
+.summary-box ul {
+  margin: 0;
+  padding-left: 15pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9pt;
+  line-height: 1.62;
+  color: #EEF4F9;
+}
+
+.summary-box li strong { color: #FFFFFF; }
+.summary-box code { background: rgba(255, 255, 255, 0.16); color: #FFFFFF; }
+
+
+@page {
+  @top-left { content: "V03 파생상품 평가와 위험관리"; }
+  @top-right { content: "제6장 · 변동성 측정, 예측 및 내재변동성 역산"; }
+  @bottom-left { content: "V03 CH06 제작본 v0.2.1 (내부 검토용)"; }
+}
+@page :first {
+  @bottom-left { content: "Financial Knowledge Library · V03 파생상품 평가와 위험관리"; }
+}
+
+  </style>
+</head>
+<body>
+<!-- AUTO-GENERATED FROM chapter.md BY md_to_book.py — DO NOT EDIT MANUALLY -->
+<section class="chapter-opener">
+  <div class="series-bar">
+    <span>금융상품 평가와 리스크 관리 실무 시리즈 · VOLUME V03</span>
+    <span>V03 파생상품 평가와 위험관리</span>
+  </div>
+  <div class="opener-hero">
+    <div class="opener-num">CHAPTER 06</div>
+    <h1 class="opener-title">변동성 측정, 예측 및 내재변동성 역산</h1>
+    <p class="opener-en">Volatility Measurement, Forecasting, and Implied Volatility</p>
+    <div class="opener-meta">
+      <span>도서: V03 파생상품 평가와 위험관리 — 선도·스왑에서 옵션 평가·변동성·Greeks까지</span>
+      <span>연계 Academy: C03-L06 (V03 연계 후보) · 판본 v0.2.1 · 기준일 2026-12-28</span>
+    </div>
+  </div>
+  <div class="key-question">
+    <div class="kq-label">핵심 질문 · OPENING QUESTION</div>
+    <p>“역사적 변동성, EWMA·GARCH 조건부 변동성, 그리고 시장가격에서 역산한 내재변동성(IV)은 왜 서로 다른 숫자가 나오며, 전산 시스템은 수렴 실패 없이 IV를 어떻게 역산하는가?”</p>
+  </div>
+  <div class="reader-box">
+    <div class="reader-card">
+      <h4>주요 대상 독자</h4>
+      증권회사 및 금융기관 IT 개발·운영 담당자, 파생상품 평가·리스크 실무자, V03 CH05를 마친 학습자
+    </div>
+    <div class="reader-card">
+      <h4>선수 지식 및 범위</h4>
+      V03 CH05(BSM 모형)와 기초 통계(분산·표준편차·자기상관·수치해석 근찾기)를 전제한다.
+    </div>
+  </div>
+  <div class="objectives-box">
+    <h3>이 장의 학습 목표 (Learning Objectives)</h3>
+    <ol class="objectives-grid">
+      <li><span class="obj-n">01</span>역사적(Historical), 조건부(Conditional), 내재(Implied) 변동성의 개념·경제적 의미·사용 목적을 구분한다.</li>
+      <li><span class="obj-n">02</span>표본 분산(n−1), 영평균 실현분산(n), √A 연율화 규칙의 성립 조건(i.i.d.)과 자기상관 한계를 도출한다.</li>
+      <li><span class="obj-n">03</span>EWMA(λ=0.94) 순차 갱신과 GARCH(1,1) 평균회귀 장기분산을 단계별 수치 표로 계산·비교한다.</li>
+      <li><span class="obj-n">04</span>BSM Vega &gt; 0 엄격 단조성에 기반한 내재변동성(IV)의 존재성·유일성 조건을 증명한다.</li>
+      <li><span class="obj-n">05</span>Newton–Raphson 반복 수렴 과정과 깊은 OTM Vega 붕괴·경계 이탈 등 수렴 실패 사례 및 Brent 보호 전략을 적용한다.</li>
+      <li><span class="obj-n">06</span>시계열 전처리(결측일·배당·액면분할) 및 IV 역산 엔진의 금융 IT 오류 진단 기준을 숙지한다.</li>
+    </ol>
+  </div>
+  <div class="toc-strip">
+    <strong>이 장의 구성 (Contents)</strong>
+    <div class="toc-grid">
+      <span>6.1 세 가지 변동성의 분리: 역사적 · 조건부 · 내재 변동성</span>
+      <span>6.2 표본 분산, 연율화 규칙, 그리고 EWMA · GARCH(1,1)</span>
+      <span>6.3 옵션 가격의 단조성, 내재변동성(IV) 존재·유일성과 수치 역산</span>
+      <span>6.4 금융 전산 변동성 측정·IV 역산 5대 실무 오류 진단표</span>
+      <span>6.5 연습문제와 상세 해설</span>
+    </div>
+  </div>
+</section>
+<h2><span class="sec-num">6.1</span>세 가지 변동성의 분리: 역사적 · 조건부 · 내재 변동성</h2>
+<h3>실무 시나리오에서 출발하기: 왜 같은 종목의 변동성이 리포트마다 다른가?</h3>
+<p>증권사 리스크관리팀의 신입 담당자가 동일 주가지수(<code>S = 100</code>)의 연간 변동성 수치를 조회했다가 당황했다. 과거 시계열 분석 화면에는 <strong><code>23.35%</code></strong>가, 일별 리스크 모니터링 화면(EWMA)에는 <strong><code>17.39%</code></strong>가, 옵션 트레이딩 데스크의 호가 화면에는 <strong><code>22.04%</code></strong>가 떠 있었기 때문이다. 셋 중 어느 숫자가 틀린 것일까?</p>
+<p>정답은 <strong>셋 다 틀리지 않았다</strong>이다. 제5장 BSM 공식의 입력 중 현물·행사가·만기·금리는 시장에서 직접 관측되지만, <strong>변동성 <code>σ</code></strong>만은 관측 방식과 목적에 따라 전혀 다른 세 개념을 같은 단어로 부르기 때문이다.</p>
+<ol><li><strong>역사적 변동성(Historical / Realized Volatility)</strong>: 과거 일정 기간의 실제 수익률 시계열이 얼마나 흔들렸는지 사후적으로 측정한 통계량이다.</li><li><strong>조건부 변동성(Conditional Volatility)</strong>: 오늘까지의 시장 충격 정보를 반영해 <strong>내일(또는 향후 구간)의 변동 폭을 예측</strong>하는 시계열 모형(EWMA, GARCH)의 출력값이다.</li><li><strong>내재변동성(Implied Volatility, IV)</strong>: 현재 시장에서 거래되는 옵션 가격을 BSM(또는 Black-76/Bachelier) 공식에 역으로 대입해 얻은 <strong>시장 가격의 변환 좌표</strong>이다.</li></ol>
+<div class="callout core"><span class="callout-title">핵심 정리 · 세 변동성이 일치하지 않는 경제적 이유와 분산 합산 원칙</span><ul><li><strong>일치할 필요가 없다</strong>: 역사적 변동성은 과거의 실현 경로(측도 <code>P</code>)이고, 내재변동성(IV)은 미래에 대한 시장의 기대 변동성뿐 아니라 <strong>변동성 리스크 프리미엄(Variance Risk Premium)</strong>, 수급, 그리고 BSM 가정과 현실의 괴리가 모두 압축된 <strong>위험중립 호가 좌표(측도 <code>Q</code>)</strong>이다. 통상 주식시장에서는 하락 방어 풋 수요 때문에 IV가 평균 실현변동성보다 높게 형성되는 경향이 있다.</li><li><strong>분산 합산 원칙</strong>: 변동성은 분산의 제곱근(표준편차)이므로 서로 다른 기간의 변동성을 단순 산술 합산해서는 안 된다. 항상 <strong>분산(<code>σ²</code>) 단위</strong>로 합산한 뒤 마지막에 제곱근을 취해야 한다.</li></ul></div>
+<h2><span class="sec-num">6.2</span>표본 분산, 연율화 규칙, 그리고 EWMA · GARCH(1,1)</h2>
+<h3>로그수익률, 표본 분산, 그리고 <code>√A</code> 연율화의 성립 조건</h3>
+<p>일별 수정종가(배당·액면분할 조정 완료) 시계열에서 일별 로그수익률은 <code>x_t = ln(S_t / S_{t−1})</code>로 정의한다. 자유도 <code>n − 1</code> 표본 분산 <code>s²</code>과 평균을 <code>0</code>으로 두는 영평균 실현분산 <code>Σx_i² / n</code>은 단기 일별 데이터에서 평균 수익률이 매우 작기 때문에 실무에서 목적에 따라 병행 사용된다.</p>
+<p>일별 변동성을 연율 변동성으로 바꿀 때 관행적으로 연간 거래일수 <code>A</code>(통상 <code>252</code>)의 제곱근을 곱하는 <strong><code>σ_ann = s · √A</code></strong> 규칙을 쓴다(식 6.1a). 그런데 이 <code>√A</code> 규칙은 <strong>수익률 간 자기상관이 <code>0</code>(i.i.d.)일 때만 정확히 성립</strong>한다. 일반적으로 <code>h</code>기간 누적 수익률의 분산은 <code>Var(Σx_i) = hγ₀ + 2Σ(h−k)γ_k</code>이므로, 양의 자기상관(추세 지속)이 있으면 <code>√A</code> 연율화가 실제 장기 위험을 과소추정하고, 음의 자기상관(평균회귀·호가 바운스)이 있으면 과대추정한다.</p>
+<h3>변동성 군집(Clustering)을 포착하는 EWMA와 GARCH(1,1)</h3>
+<p>단순 이동평균(Historical Window)은 어제 발생한 거대한 폭락 충격과 60일 전의 평온한 날에 똑같은 가중치 <code>1/n</code>을 주며, 60일이 지나 충격이 창(Window) 밖으로 빠지는 순간 변동성이 이유 없이 뚝 떨어지는 <strong>유령 효과(Ghost Effect)</strong>를 낳는다. 이를 극복하기 위해 최근 충격에 지수적으로 큰 가중치를 주는 <strong>EWMA(지수 가중 이동평균)</strong>와, 장기 평균 수준으로 서서히 되돌아가는 <strong>GARCH(1,1)</strong> 모형이 도입되었다(식 6.1b).</p>
+<div class="eq-block"><div class="eq-content"><math display="block"><mrow><msup><mi>s</mi><mn>2</mn></msup><mo>=</mo><mfrac><mn>1</mn><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msup><mrow><mo stretchy="false">(</mo><mrow><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mtext>bar</mtext><mi>x</mi></mrow><mo stretchy="false">)</mo></mrow><mn>2</mn></msup><mo>,</mo><mspace width="1.8em"/><msub><mi>σ</mi><mtext>ann</mtext></msub><mo>=</mo><mi>s</mi><msqrt><mi>A</mi></msqrt></mrow></math></div><div class="eq-num">(6.1a)</div></div>
+<div class="eq-group"><div class="eq-block"><div class="eq-content"><math display="block"><mrow><msubsup><mi>h</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow><mtext>EWMA</mtext></msubsup><mo>=</mo><mi>λ</mi><msub><mi>h</mi><mi>t</mi></msub><mo>+</mo><mrow><mo stretchy="false">(</mo><mrow><mn>1</mn><mo>−</mo><mi>λ</mi></mrow><mo stretchy="false">)</mo></mrow><msubsup><mi>x</mi><mi>t</mi><mn>2</mn></msubsup><mo>,</mo><mspace width="1.8em"/><msubsup><mi>h</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow><mtext>GARCH</mtext></msubsup><mo>=</mo><mo>ω</mo><mo>+</mo><mi>α</mi><msubsup><mo>ε</mo><mi>t</mi><mn>2</mn></msubsup><mo>+</mo><mi>β</mi><msub><mi>h</mi><mi>t</mi></msub></mrow></math></div><div class="eq-num">(6.1b)</div></div><div class="eq-notes"><strong>EWMA vs GARCH(1,1)의 핵심 파라미터 해석</strong>:<br>- <strong>EWMA (<code>λ = 0.94</code>, RiskMetrics 표준)</strong>: 감쇠계수 <code>λ</code>가 클수록 과거 기억이 오래 남는다. 충격의 영향이 절반으로 줄어드는 <strong>반감기(Half-life)</strong>는 <code>ln(0.5) / ln(0.94) ≈</code> <strong><code>11.20거래일</code></strong>이다. 상수항 <code>ω = 0</code>이고 가중치 합 <code>λ + (1−λ) = 1</code>이므로 장기 평균회귀 성질이 없어 장기 예측 시 현재 변동성이 영원히 유지된다고 가정하는 한계가 있다.<br>- <strong>GARCH(1,1)</strong>: <code>ω &gt; 0, α, β ≥ 0</code>이고 <strong>공분산 정상성 조건 <code>α + β &lt; 1</code></strong>을 만족하면, 예측 기간이 길어질수록 조건부 분산은 유한한 <strong>장기 무조건부 분산 <code>h̄ = ω / (1 − α − β)</code></strong>로 평균회귀한다. <code>α + β</code>가 <code>1</code>에 가까울수록 충격 지속성(Persistence)이 크다.</div></div>
+<div class="example-box"><div class="example-header">예제 6.1 · 5일 수익률 표본 · EWMA(<code>λ=0.94</code>) · GARCH(1,1) 단계별 계산 비교 (<code>A = 252</code>)</div><div class="example-body"><p>- <strong>입력 로그수익률</strong>: <code>x = (+0.010, −0.020, +0.015, −0.005, +0.012)</code> (표본 평균 <code>x̄ = +0.0024</code>), 초기 일분산 <code>h₁ = 0.0001</code> (<code>연 15.8745%</code>).</p><p>- <strong>① 단순 표본 연율 변동성 (<code>n − 1 = 4</code>)</strong>: <code>s² = 0.00021630</code> → <code>σ_sample = √(252 × 0.00021630) =</code> <strong><code>23.346863%</code></strong>. (참고: 영평균 실현 변동성 <code>√(Σx²/5 × 252)</code> = <strong><code>21.226776%</code></strong>.)</p><p>- <strong>② EWMA 순차 갱신 (<code>λ = 0.94, 1 − λ = 0.06</code>)</strong>:</p></div></div>
+<table class="compact-table">
+  <thead><tr><th class="num">관측일 <code>t</code></th><th class="num">로그수익률 <code>x_t</code></th><th class="num"><code>x_t²</code></th><th class="num">갱신 전 <code>h_t</code></th><th class="num">갱신 후 <code>h_{t+1} = 0.94h_t + 0.06x_t²</code></th><th class="num">연율 <code>σ</code> (<code>√(252·h_{t+1})</code>)</th></tr></thead>
+  <tbody>
+    <tr><td class="num"><code>1</code></td><td class="num"><code>+0.010</code></td><td class="num"><code>0.000100</code></td><td class="num"><code>0.0001000000</code></td><td class="num"><code>0.0001000000</code></td><td class="num"><code>15.874508%</code></td></tr>
+    <tr><td class="num"><code>2</code></td><td class="num"><code>−0.020</code></td><td class="num"><code>0.000400</code></td><td class="num"><code>0.0001000000</code></td><td class="num"><code>0.0001180000</code></td><td class="num"><code>17.244129%</code></td></tr>
+    <tr><td class="num"><code>3</code></td><td class="num"><code>+0.015</code></td><td class="num"><code>0.000225</code></td><td class="num"><code>0.0001180000</code></td><td class="num"><code>0.0001244200</code></td><td class="num"><code>17.707016%</code></td></tr>
+    <tr><td class="num"><code>4</code></td><td class="num"><code>−0.005</code></td><td class="num"><code>0.000025</code></td><td class="num"><code>0.0001244200</code></td><td class="num"><code>0.0001184548</code></td><td class="num"><code>17.277329%</code></td></tr>
+    <tr><td class="num"><strong><code>5</code></strong></td><td class="num"><strong><code>+0.012</code></strong></td><td class="num"><code>0.000144</code></td><td class="num"><code>0.0001184548</code></td><td class="num"><strong><code>0.0001199875</code></strong></td><td class="num"><strong><code>17.388747%</code></strong></td></tr>
+  </tbody>
+</table>
+<blockquote>- <strong>③ GARCH(1,1) 1단계 갱신 (<code>ω = 0.000002, α = 0.08, β = 0.90</code>)</strong>: 지속성 <code>α + β = 0.98 &lt; 1</code>, 장기 일분산 <code>h̄ = 0.000002 / 0.02 = 0.0001</code> (<code>연 15.8745%</code>). 직전 분산 <code>0.0001199875</code>와 <code>ε = 0.012</code>를 적용하면 <code>h_next = 0.000002 + 0.08(0.000144) + 0.90(0.0001199875) =</code> <strong><code>0.0001215088</code></strong> (<code>연 17.4986%</code>)이며, 추가 충격이 없다면 시간이 지날수록 장기 수준 <code>15.8745%</code>로 서서히 회귀한다.</blockquote>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 256" width="760" height="256" font-family="Noto Sans KR, Malgun Gothic, sans-serif">
+<rect width="760" height="256" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="380" y="26" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0F2B46">그림 6.1 · EWMA(λ=0.94) 순차 연율 변동성 vs 표본(23.35%) · 실현(21.23%)</text><line x1="80" y1="91.8" x2="670" y2="91.8" stroke="#B91C1C" stroke-width="1.6" stroke-dasharray="5 3"/><line x1="80" y1="117.2" x2="670" y2="117.2" stroke="#B45309" stroke-width="1.6" stroke-dasharray="4 3"/><polyline points="110.0,181.5 240.0,165.1 370.0,159.5 500.0,164.7 630.0,163.3" fill="none" stroke="#0D7377" stroke-width="2.8"/><circle cx="110.0" cy="181.5" r="4.5" fill="#0D7377"/><text x="110.0" y="172.5" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0D7377">15.87%</text><text x="110.0" y="220" text-anchor="middle" font-size="9.5" fill="#0F2B46">관측 1</text><circle cx="240.0" cy="165.1" r="4.5" fill="#0D7377"/><text x="240.0" y="156.1" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0D7377">17.24%</text><text x="240.0" y="220" text-anchor="middle" font-size="9.5" fill="#0F2B46">관측 2</text><circle cx="370.0" cy="159.5" r="4.5" fill="#0D7377"/><text x="370.0" y="150.5" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0D7377">17.71%</text><text x="370.0" y="220" text-anchor="middle" font-size="9.5" fill="#0F2B46">관측 3</text><circle cx="500.0" cy="164.7" r="4.5" fill="#0D7377"/><text x="500.0" y="155.7" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0D7377">17.28%</text><text x="500.0" y="220" text-anchor="middle" font-size="9.5" fill="#0F2B46">관측 4</text><circle cx="630.0" cy="163.3" r="4.5" fill="#0D7377"/><text x="630.0" y="154.3" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0D7377">17.39%</text><text x="630.0" y="220" text-anchor="middle" font-size="9.5" fill="#0F2B46">관측 5</text><text x="666" y="85.8" text-anchor="end" font-size="9.2" font-weight="700" fill="#B91C1C">표본 23.35%</text><text x="666" y="111.2" text-anchor="end" font-size="9.2" font-weight="700" fill="#B45309">영평균 실현 21.23%</text><text x="380" y="242" text-anchor="middle" font-size="9.5" fill="#475569">EWMA는 초기분산과 최근 충격에 지수 가중치를 부여하므로 관측 순서에 의존한다.</text>
+</svg>
+<figcaption><strong>그림 6.1</strong> EWMA(λ=0.94) 순차 연율 변동성 추이 vs 표본 변동성(23.35%) 및 영평균 실현 변동성(21.23%). 2일 차 큰 충격(−2%) 직후 변동성이 즉각 뛰어오른 뒤 완만히 감쇠한다.</figcaption>
+</figure>
+<h2><span class="sec-num">6.3</span>옵션 가격의 단조성, 내재변동성(IV) 존재·유일성과 수치 역산</h2>
+<h3>왜 내재변동성은 유일하게 존재하는가?</h3>
+<p>비퇴화(Non-degenerate) 표준 유럽형 BSM 조건(<code>S &gt; 0, K &gt; 0, τ &gt; 0</code>, 유한 <code>r, q</code>)에서 변동성 <code>σ &gt; 0</code>에 대한 1차 편미분 <strong>Vega</strong>는 <code>∂C/∂σ = ∂P/∂σ = S e<sup>−qτ</sup> φ(d₁) √τ</code>이며, 정규밀도 <code>φ(d₁) &gt; 0</code>이므로 <strong>모든 양의 변동성에서 엄격히 양수(<code>Vega &gt; 0</code>)</strong>이다. 즉 유럽형 옵션 가격은 변동성 <code>σ</code>의 <strong>연속이고 엄격히 단조증가하는 함수</strong>이다.</p>
+<ul><li><code>σ → 0⁺</code> 극한: 콜 가격은 무차익 하한 <code>max(0, A − B)</code>로 수렴한다. 따라서 시장가격이 <strong>하한과 정확히 일치(<code>C_mkt = max(0, A − B)</code>)</strong>하면 양의 내부해는 없지만 <strong><code>σ = 0</code> 경계해</strong>가 대응한다.</li><li><code>σ → +∞</code> 극한: 콜 가격은 무차익 상한 <code>A = S e<sup>−qτ</sup></code>에 점근 접근하지만 유한한 <code>σ</code>에서는 결코 <code>A</code>에 도달하지 못한다. 따라서 시장가격이 <strong>상한과 정확히 일치(<code>C_mkt = A</code>)하거나 상한을 초과</strong>하면 <strong>유한한 변동성 해는 존재하지 않는다</strong>.</li></ul>
+<p>따라서 중간값 정리와 엄격 단조성에 의해, 비퇴화 BSM 조건에서 시장가격 <code>C_mkt</code>가 <strong>무차익 열린 구간 <code>(max(0, A − B), A)</code> 내부</strong>에 놓여 있다면 <code>C_BSM(σ_imp) = C_mkt</code>를 만족하는 <strong>유일한 양의 내재변동성 <code>σ_imp ∈ (0, ∞)</code></strong>가 존재한다. 반면 하한 미만(<code>C_mkt &lt; max(0, A − B)</code>)이거나 상한 이상(<code>C_mkt ≥ A</code>)이면 유한한 양의 해가 존재하지 않는다.</p>
+<h3>Newton–Raphson 2차 수렴 과정과 수렴 실패 사례</h3>
+<p>BSM 공식은 <code>σ</code>에 대해 닫힌 역함수가 없으므로 <code>f(σ) = V_model(σ) − V_mkt = 0</code>의 근을 수치해법으로 찾는다(식 6.2). 미분값 <code>f&#x27;(σ) = Vega(σ)</code>를 해석적으로 정확히 알고 있으므로 <strong>Newton–Raphson 법</strong>을 쓰면 해 근처에서 오차가 매 단계 제곱으로 줄어드는 <strong>2차 수렴(Quadratic Convergence)</strong>을 보인다.</p>
+<div class="eq-block"><div class="eq-content"><math display="block"><mrow><mi>f</mi><mrow><mo stretchy="false">(</mo><mi>σ</mi><mo stretchy="false">)</mo></mrow><mo>=</mo><msub><mi>V</mi><mtext>model</mtext></msub><mrow><mo stretchy="false">(</mo><mi>σ</mi><mo stretchy="false">)</mo></mrow><mo>−</mo><msub><mi>V</mi><mtext>mkt</mtext></msub><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="1.8em"/><msub><mi>σ</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>σ</mi><mi>n</mi></msub><mo>−</mo><mfrac><mrow><msub><mi>V</mi><mtext>model</mtext></msub><mrow><mo stretchy="false">(</mo><msub><mi>σ</mi><mi>n</mi></msub><mo stretchy="false">)</mo></mrow><mo>−</mo><msub><mi>V</mi><mtext>mkt</mtext></msub></mrow><mrow><msub><mo>∂</mo><mi>σ</mi></msub><mi>V</mi><mrow><mo stretchy="false">(</mo><msub><mi>σ</mi><mi>n</mi></msub><mo stretchy="false">)</mo></mrow></mrow></mfrac></mrow></math></div><div class="eq-num">(6.2)</div></div>
+<div class="example-box"><div class="example-header">예제 6.2 · 교육 참고자료 기준 콜 시장가격 <code>10.00</code>의 Newton–Raphson 반복 수렴 표</div><div class="example-body"><p>- <strong>입력</strong>: <code>S = K = 100, τ = 1년, r = 5%, q = 2%</code>, 시장가격 <code>C_mkt = 10.00</code>, 초기 추정치 <code>σ₀ = 20.00%</code>.</p></div></div>
+<table class="compact-table">
+  <thead><tr><th class="num">반복 <code>k</code></th><th class="num">현재 <code>σ_k</code></th><th class="num">모형 가격 <code>C(σ_k)</code></th><th class="num">가격 잔차 <code>C(σ_k) − 10</code></th><th class="num"><code>Vega(σ_k)</code></th><th class="num">다음 <code>σ_{k+1}</code></th></tr></thead>
+  <tbody>
+    <tr><td class="num"><code>0</code></td><td class="num"><code>20.000000%</code></td><td class="num"><code>9.2270055082</code></td><td class="num"><code>−7.730 × 10⁻¹</code></td><td class="num"><code>37.901158</code></td><td class="num"><code>22.039501%</code></td></tr>
+    <tr><td class="num"><code>1</code></td><td class="num"><code>22.039501%</code></td><td class="num"><code>10.0003973328</code></td><td class="num"><code>+3.973 × 10⁻⁴</code></td><td class="num"><code>37.935816</code></td><td class="num"><code>22.038454%</code></td></tr>
+    <tr><td class="num"><code>2</code></td><td class="num"><code>22.038454%</code></td><td class="num"><code>10.0000000001</code></td><td class="num"><code>+6.028 × 10⁻¹¹</code></td><td class="num"><code>37.935805</code></td><td class="num"><code>22.038454%</code></td></tr>
+    <tr><td class="num"><strong><code>3</code></strong></td><td class="num"><strong><code>22.038454%</code></strong></td><td class="num"><strong><code>10.0000000000</code></strong></td><td class="num"><strong><code>+1.421 × 10⁻¹⁴</code></strong></td><td class="num"><code>37.935805</code></td><td class="num"><strong>수렴 완료!</strong></td></tr>
+  </tbody>
+</table>
+<ul><li><strong>검산 결과</strong>: 단 3회 반복 만에 잔차가 <code>1.4 × 10⁻¹⁴</code>에 도달하며 정확한 해 <strong><code>σ_imp = 22.0384536326%</code></strong>를 얻는다.</li></ul>
+<h3>언제 순수 Newton–Raphson은 실패하는가?</h3>
+<p>ATM 근처에서는 Newton 법이 3~4회 만에 수렴하지만, 실무 옵션 호가 전체(특히 극단 행사가와 만기 임박 옵션)에 순수 Newton 법만 돌리면 다음 세 가지 수렴 실패가 반드시 발생한다.</p>
+<ol><li><strong>깊은 OTM / ITM의 Vega 붕괴</strong>: 예컨대 교육 참고자료 기준(<code>S = 100, T = 1, r = 5%, q = 2%, σ = 20%</code>)에서 <code>K = 160</code> 깊은 OTM 콜은 가격이 <code>0.1189</code>, 원단위 <code>Vega = 4.3111</code>로 줄어들고, <strong><code>K = 220</code>에서는 원단위 <code>Vega ≈ 0.04284102</code> / 소수 변동성 1단위</strong>(<code>1 vol pt</code>당 <code>0.000428</code>)까지 급락한다. 더 극단적인 행사가나 초단기 만기에서 분모 <code>Vega</code>가 <code>0</code>에 가까워지면 Newton 보폭 <code>−err / Vega</code>가 거대하게 튀어 <strong><code>σ &lt; 0</code>으로 추락하거나 무한대로 발산</strong>한다.</li><li><strong>변곡점 통과 진동</strong>: 가격 곡선 <code>C(σ)</code>는 S자 형태(변곡점 <code>σ_inf = √(2|ln(F/K)|/τ)</code>)를 띠므로 초기 추정치가 변곡점 반대편에 놓이면 수렴하지 못하고 진동할 수 있다.</li><li><strong>무차익 경계 이탈 호가</strong>: 거래가 뜸한 깊은 ITM 옵션의 오래된 체결가(Stale Quote)가 하한 <code>max(0, A−B)</code>보다 낮게 들어오면 해 자체가 존재하지 않는다.</li></ol>
+<p>따라서 금융기관의 실무 IV 역산 엔진은 반드시 <strong>① 무차익 경계 사전 검증 → ② 해가 갇힌 안전 구간 <code>[σ_low, σ_high]</code> 확보 → ③ 구간 내부에서는 Newton 가속, 구간 이탈 시도 시 이분법/Brent 법으로 자동 폴백하는 하이브리드 솔버(Bracketed Newton / Brent)</strong>를 표준으로 채택한다.</p>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 256" width="760" height="256" font-family="Noto Sans KR, Malgun Gothic, sans-serif">
+<rect width="760" height="256" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="380" y="26" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0F2B46">그림 6.2 · BSM 콜 가격–변동성 단조 증가 곡선 및 IV 역산 (C_mkt = 10 → IV = 22.0385%)</text><line x1="84" y1="204" x2="670" y2="204" stroke="#64748B" stroke-width="1.2"/><polyline points="109.8,179.8 187.1,165.1 264.4,146.9 341.8,128.3 368.1,122.0 444.9,103.5 535.1,81.7 625.3,60.1" fill="none" stroke="#0D7377" stroke-width="2.8"/><line x1="84" y1="122.0" x2="368.1" y2="122.0" stroke="#B91C1C" stroke-dasharray="4 3"/><line x1="368.1" y1="122.0" x2="368.1" y2="204" stroke="#B91C1C" stroke-dasharray="4 3"/><circle cx="368.1" cy="122.0" r="5" fill="#B91C1C"/><text x="378.1" y="126.0" font-size="10" font-weight="700" fill="#B91C1C">C=10.00 → IV=22.0385%</text><text x="380" y="236" text-anchor="middle" font-size="9.5" fill="#475569">Vega &gt; 0 단조성 덕분에 무차익 열린 구간 내부의 시장가격에는 유일한 양의 IV가 존재한다.</text>
+</svg>
+<figcaption><strong>그림 6.2</strong> BSM 콜 가격–변동성 단조 증가 곡선과 시장가격 10.00의 내재변동성 역산(IV = 22.0385%). 엄격 단조성(Vega &gt; 0)이 유일해를 보장한다.</figcaption>
+</figure>
+<h2><span class="sec-num">6.4</span>금융 전산 변동성 측정·IV 역산 5대 실무 오류 진단표</h2>
+<table class="compact-table">
+  <thead><tr><th>오류 유형</th><th>잘못된 구현 패턴</th><th>실제 수치·시스템 장애 영향</th><th>전산 통제 기준</th></tr></thead>
+  <tbody>
+    <tr><td><strong>① 결측일 <code>0%</code> 패딩</strong></td><td>휴장일·결측일에 수익률 <code>0.0</code> 삽입</td><td>EWMA·표본 분산이 인위적으로 과소추정됨</td><td>거래일 캘린더 정렬 및 결측 구간 명시 처리</td></tr>
+    <tr><td><strong>② 배당·분할 미조정 종가</strong></td><td>수정주가 대신 원주가로 <code>ln(S_t/S_{t−1})</code> 계산</td><td>2:1 액면분할 당일 <code>−69%</code> 가짜 폭락으로 변동성 폭증</td><td>반드시 배당·액면분할 반영 Total Return 수정주가 사용</td></tr>
+    <tr><td><strong>③ 순수 Newton 단독 구현</strong></td><td>구간 보호 없이 <code>sigma -= err / vega</code> 반복</td><td>깊은 OTM에서 <code>sigma &lt; 0</code> 또는 <code>NaN</code> 배치 중단</td><td>Bracketed Newton + Brent 하이브리드 + 경계 사전 필터</td></tr>
+    <tr><td><strong>④ Black IV vs Normal IV 혼용</strong></td><td>로그정규 IV(<code>20%</code>)와 Bachelier IV(<code>60bp</code>) 동일 컬럼 비교</td><td>금리·주식 옵션 리스크 보고서 단위 붕괴</td><td><code>vol_convention (LOGNORMAL / NORMAL)</code> 메타데이터 필수</td></tr>
+    <tr><td><strong>⑤ <code>√252</code> 맹신</strong></td><td>강한 자기상관이 있는 비유동 자산에 <code>√252</code> 일괄 적용</td><td>장기 리스크의 체계적 과소 또는 과대 추정</td><td>자기상관(ACF) 점검 및 다기간 직접 추정 병행</td></tr>
+  </tbody>
+</table>
+<h2><span class="sec-num">6.5</span>연습문제와 상세 해설</h2>
+<h3>연습문제</h3>
+<div class="exercise-item"><span class="ex-badge">분산 합산과 연율화</span>일별 표준편차가 <code>1.26%</code>일 때 <code>252</code>거래일 연율 변동성을 <code>1.26% × 252</code>가 아니라 <code>1.26% × √252</code>로 계산하는 수학적 이유와, 이 규칙이 깨지는 시장 조건을 설명하라.</div>
+<div class="exercise-item"><span class="ex-badge">EWMA vs 표본 변동성</span>예제 6.1의 5일 수익률 순서를 거꾸로 뒤집으면 단순 표본 변동성(<code>23.3469%</code>)과 EWMA 변동성(<code>17.3887%</code>) 중 어느 쪽이 달라지며 그 이유는 무엇인가?</div>
+<div class="exercise-item"><span class="ex-badge">GARCH 장기분산과 정상성</span><code>ω = 0.000002, α = 0.08, β = 0.90</code>인 GARCH(1,1) 모형의 장기 일분산 <code>h̄</code>와 장기 연율 변동성(<code>A = 252</code>)을 구하고, 만약 <code>α + β = 1.02</code>라면 어떤 문제가 발생하는지 설명하라.</div>
+<div class="exercise-item"><span class="ex-badge">IV 존재성 판정</span>교육 참고자료 기준 콜옵션(<code>A = 98.0199, B = 95.1229</code>)의 시장가격이 각각 (a) <code>2.50</code>, (b) <code>10.00</code>, (c) <code>99.00</code>으로 관측되었다. 각 경우 양의 내재변동성 해가 유일하게 존재하는지 판정하라.</div>
+<div class="exercise-item"><span class="ex-badge">수치 역산 안정성</span>깊은 OTM 옵션의 IV 역산에서 순수 Newton–Raphson 법이 실패하는 핵심 원인과, 이를 방지하기 위한 실무 솔버 설계 원칙을 설명하라.</div>
+<h3>상세 해설</h3>
+<div class="solution-item"><strong>1.</strong> <strong>해설 (1)</strong>: 수익률이 독립동일분포(i.i.d.)일 때 <code>A</code>일 누적 수익률의 <strong>분산</strong>이 <code>A·σ_daily²</code>로 기간 수에 비례하므로, 분산의 제곱근인 표준편차는 <code>√A</code>에 비례한다(<code>1.26% × √252 ≈ 20.00%</code>). 수익률에 자기상관이 존재하면 공분산 항 <code>2Σ(h−k)γ_k</code>가 <code>0</code>이 아니므로 <code>√A</code> 규칙이 깨진다.</div>
+<div class="solution-item"><strong>2.</strong> <strong>해설 (2)</strong>: <strong>EWMA만 달라진다.</strong> 단순 표본 분산은 순서에 무관한 대칭 합계이지만, EWMA는 최근 관측일수록 큰 지수 가중치 <code>(1−λ)λ<sup>k</sup></code>를 부여하므로 큰 충격(<code>−2%</code>)이 앞쪽에 있느냐 뒤쪽에 있느냐에 따라 현재 조건부 변동성이 달라진다.</div>
+<div class="solution-item"><strong>3.</strong> <strong>해설 (3)</strong>: <code>h̄ = 0.000002 / (1 − 0.08 − 0.90) = 0.0001</code>, 장기 연율 변동성은 <code>√(252 × 0.0001) =</code> <strong><code>15.8745%</code></strong>이다. 만약 <code>α + β = 1.02 ≥ 1</code>이면 공분산 정상성 조건이 깨져 유한한 장기 분산이 존재하지 않고 예측 분산이 시간에 따라 폭발한다.</div>
+<div class="solution-item"><strong>4.</strong> <strong>해설 (4)</strong>: 무차익 열린 구간은 <code>(2.8969, 98.0199)</code>이다. (a) <code>2.50</code>은 하한 미만이므로 <strong>해 없음</strong>(데이터 오류·호가 지연), (b) <code>10.00</code>은 구간 내부이므로 <strong>유일해 존재</strong>(<code>22.0385%</code>), (c) <code>99.00</code>은 상한 초과이므로 <strong>해 없음</strong>.</div>
+<div class="solution-item"><strong>5.</strong> <strong>해설 (5)</strong>: 깊은 OTM에서는 <code>Vega ≈ 0</code>으로 수렴해 Newton 보폭 <code>−err/Vega</code>가 과도하게 증폭되어 음수 변동성이나 발산으로 이어진다. 실무에서는 무차익 경계 사전 검사 후 구간 보호(Bracketed Newton + Brent) 하이브리드 솔버를 사용한다.</div>
+<div class="summary-box"><h3>제6장 핵심 요약 및 다음 학습 연결</h3><ul><li><strong>핵심 결과</strong>: 5일 표본 <code>23.3469%</code>, EWMA(<code>λ=0.94</code>) <code>17.3887%</code>, GARCH 장기 <code>15.8745%</code>, 교육 참고자료 기준 콜 <code>10.00</code>의 <code>IV = 22.0385%</code> (Newton 3회 수렴).</li><li><strong>실무 규율</strong>: 역사적·조건부·내재 변동성을 목적별로 분리하고, IV 역산 시 무차익 경계 검증과 구간 보호 솔버를 강제한다.</li><li><strong>다음 학습 연결</strong>: 현실 시장에서는 같은 기초자산이라도 행사가와 만기마다 IV가 다르다. <strong>CH07(변동성 표면, 정적 무차익 및 모형 보정)</strong>에서 Smile/Skew, Butterfly·Calendar 무차익, SVI·SABR 보정과 Sticky 동학을 다룬다.</li></ul></div>
+</body>
+</html>

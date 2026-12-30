@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none';">
+<title>Financial Knowledge Academy · V04-CH02 분산·공분산·상관관계 (v0.2)</title>
+<style>
+  :root { --navy:#162A45; --teal:#0E6B6E; --amber:#B56A1C; --bg:#F6F8FB; --card:#FFFFFF; --line:#CBD5E1; --text:#1E293B; --muted:#475569; --green:#15803D; --red:#B91C1C; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { font-family:"Noto Sans KR","Malgun Gothic",-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.62; max-width:100%; overflow-x:hidden; }
+  .skip-link { position:absolute; left:-9999px; top:0; background:#F59E0B; color:#111827; padding:8px 14px; font-weight:800; z-index:999; }
+  .skip-link:focus { left:8px; top:8px; }
+  header { background:linear-gradient(135deg,#162A45 0%,#1E4E5F 100%); color:#fff; padding:18px 20px 14px; }
+  .wrap { max-width:1080px; margin:0 auto; }
+  .badges { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:8px; }
+  .badge { font-size:11px; font-weight:700; padding:2px 9px; border-radius:999px; background:rgba(255,255,255,0.16); border:1px solid rgba(255,255,255,0.28); }
+  .portal-back { display:inline-block; text-decoration:none; font-size:11px; font-weight:700; color:#fff; background:rgba(255,255,255,0.22); border:1px solid rgba(255,255,255,0.45); padding:2px 10px; border-radius:999px; }
+  h1 { font-size:22px; line-height:1.28; margin-bottom:4px; }
+  .subtitle { font-size:13px; color:#E2E8F0; }
+  .prog-row { margin-top:10px; display:flex; align-items:center; gap:10px; font-size:11.5px; background:rgba(0,0,0,0.22); padding:6px 10px; border-radius:8px; flex-wrap:wrap; }
+  .prog-bar { flex:1; min-width:120px; height:8px; background:rgba(255,255,255,0.24); border-radius:999px; overflow:hidden; }
+  .prog-fill { height:100%; width:15%; background:#F59E0B; transition:width .25s ease; }
+  nav.tracks { background:#fff; border-bottom:1px solid var(--line); padding:9px 20px; position:sticky; top:0; z-index:20; }
+  .track-row { display:flex; flex-wrap:wrap; gap:7px; align-items:center; }
+  .track-btn, .ld-btn, .preset-btn, .reset-btn, .v01-quiz-jump, .nav-pill { cursor:pointer; border:1px solid var(--line); background:#fff; color:var(--navy); border-radius:8px; font-weight:700; font-size:12px; padding:6px 12px; text-decoration:none; display:inline-flex; align-items:center; gap:4px; }
+  .track-btn.active { background:var(--navy); color:#fff; border-color:var(--navy); }
+  .ld-btn.active, .preset-btn.active { background:var(--teal); color:#fff; border-color:var(--teal); }
+  .v01-quiz-jump { border:1.5px solid var(--teal); background:#E6F4F4; color:#0B4D50; }
+  .v01-quiz-jump:hover, .v01-quiz-jump:focus-visible { background:var(--teal); color:#fff; }
+  .nav-links { display:flex; gap:6px; margin-left:auto; flex-wrap:wrap; }
+  .nav-pill { background:#F8FAFC; font-size:11.5px; padding:5px 10px; }
+  button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline:3px solid #D97706; outline-offset:2px; }
+  main { padding:18px 20px 44px; }
+  .panel { display:none; }
+  .panel.active { display:block; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin-bottom:14px; }
+  .card h2 { font-size:16.5px; color:var(--navy); margin-bottom:8px; }
+  .card h3 { font-size:14px; color:var(--navy); margin:10px 0 6px; }
+  .card p { font-size:13.5px; margin-bottom:6px; }
+  .card ul, .card ol { padding-left:20px; font-size:13.5px; }
+  .card li { margin-bottom:4px; }
+  .callout { background:#F0F9F9; border-left:4px solid var(--teal); padding:10px 13px; border-radius:6px; font-size:13px; margin:9px 0; }
+  .callout.warn { background:#FFFBEB; border-left-color:var(--amber); }
+  .callout.err { background:#FEF2F2; border-left-color:var(--red); color:#7F1D1D; }
+  .ld-controls { display:flex; flex-wrap:wrap; gap:10px; margin:8px 0 12px; align-items:center; background:#F8FAFC; padding:10px; border-radius:8px; border:1px solid #E2E8F0; }
+  .ld-group { display:flex; gap:5px; flex-wrap:wrap; align-items:center; }
+  .ld-label { font-size:11.5px; font-weight:800; color:var(--muted); margin-right:2px; }
+  .ld-btn { padding:4px 9px; font-size:11.5px; border-radius:999px; }
+  .concept-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:10px; }
+  .concept-card { background:#FAFBFD; border:1px solid #CBD5E1; border-top:3.5px solid var(--teal); border-radius:9px; padding:12px 13px; font-size:12.8px; }
+  .concept-id { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:10.5px; font-weight:700; color:var(--teal); }
+  .concept-title { font-size:14px; font-weight:800; color:var(--navy); margin:2px 0 6px; }
+  .concept-depth { margin-top:7px; padding-top:7px; border-top:1px dashed #CBD5E1; color:#334155; font-size:12.3px; }
+  .formula-bar { background:#F4F7FA; border:1px solid #CBD5E1; border-left:4px solid var(--navy); padding:10px 14px; border-radius:7px; font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:12.5px; margin:10px 0; overflow-x:auto; white-space:pre-wrap; word-break:break-word; }
+  /* Lab controls */
+  .ctrl-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; margin:10px 0; }
+  .ctrl-box { background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:8px 10px; font-size:12.5px; }
+  .ctrl-box label { display:flex; justify-content:space-between; font-weight:700; color:var(--navy); margin-bottom:4px; gap:6px; }
+  .ctrl-box input[type="number"], .ctrl-box input[type="text"], .ctrl-box select { width:100%; padding:5px 7px; border:1px solid #94A3B8; border-radius:6px; font-size:12.5px; font-family:"DejaVu Sans Mono",Consolas,monospace; background:#fff; }
+  .ctrl-box input[type="range"] { width:100%; accent-color:var(--teal); }
+  .preset-row { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0; align-items:center; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:8px; margin:10px 0; }
+  .kpi { background:#F8FAFC; border:1px solid var(--line); border-radius:8px; padding:9px 11px; }
+  .k-lbl { font-size:11px; color:var(--muted); font-weight:700; }
+  .k-val { font-size:15px; font-weight:800; color:var(--navy); font-variant-numeric:tabular-nums; margin-top:2px; word-break:break-word; }
+  .k-val.pos { color:var(--green); } .k-val.neg { color:var(--red); } .k-val.warn { color:var(--amber); }
+  .k-sub { font-size:10.8px; color:#64748B; margin-top:1px; }
+  .err-banner { background:#FEF2F2; border:1.5px solid #B91C1C; color:#7F1D1D; padding:9px 12px; border-radius:8px; font-size:12.5px; font-weight:700; margin:8px 0; }
+  .err-banner[hidden] { display:none; }
+  .svg-box { margin-top:10px; background:#fff; border:1px solid #CBD5E1; border-radius:8px; padding:8px; overflow-x:auto; }
+  .svg-box svg { width:100%; max-width:760px; height:auto; display:block; margin:0 auto; }
+  .interp-box { margin-top:10px; background:#F0F9F9; border-left:4px solid var(--teal); padding:10px 13px; border-radius:6px; font-size:12.8px; }
+  .tbl-wrap { width:100%; overflow-x:auto; margin-top:8px; }
+  table { width:100%; border-collapse:collapse; font-size:12px; }
+  th, td { border-bottom:1px solid #E2E8F0; padding:6px 8px; text-align:right; font-variant-numeric:tabular-nums; }
+  th { background:var(--navy); color:#fff; font-weight:700; }
+  th:first-child, td:first-child { text-align:left; }
+  tr:nth-child(even) td { background:#F8FAFC; }
+  .mono { font-family:"DejaVu Sans Mono",Consolas,monospace; }
+  .tag-synth { display:inline-block; background:#FFFBEB; color:#92400E; border:1px solid #F59E0B; font-size:10.5px; font-weight:700; padding:1px 7px; border-radius:999px; }
+  /* V01-PARITY QUIZ */
+  .v01-quiz-head { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid #CBD5E1; }
+  .v01-quiz-head progress { width:190px; height:14px; accent-color:#0E6B6E; }
+  .v01-q-card { border:1px solid #CBD5E1; border-radius:10px; padding:13px 15px; margin:11px 0; background:#FAFBFD; }
+  .v01-q-card legend { font-weight:700; color:#162A45; padding:0 4px; font-size:0.93rem; }
+  .v01-q-opt { display:flex; align-items:flex-start; gap:8px; padding:7px 9px; margin:4px 0; border-radius:7px; cursor:pointer; font-size:0.88rem; border:1px solid transparent; }
+  .v01-q-opt:hover { background:#EDF3F8; }
+  .v01-q-opt:has(input:focus-visible) { outline:2px solid #0E6B6E; outline-offset:1px; background:#E0F2FE; }
+  .v01-q-opt input[type="radio"] { margin-top:3px; accent-color:#0E6B6E; width:16px; height:16px; flex-shrink:0; cursor:pointer; }
+  .v01-q-fb { margin-top:8px; padding:9px 12px; border-radius:8px; font-size:0.86rem; line-height:1.55; }
+  .v01-q-fb.ok { background:#E6F4F4; border-left:3.5px solid #0E6B6E; color:#0B4D50; }
+  .v01-q-fb.no { background:#FDECEC; border-left:3.5px solid #B91C1C; color:#7C1D1E; }
+  .v01-q-btn { font:inherit; font-size:12px; font-weight:700; cursor:pointer; padding:6px 12px; border-radius:8px; border:1.5px solid #162A45; background:#fff; color:#162A45; }
+  .v01-q-btn:hover, .v01-q-btn:focus-visible { background:#E6F4F4; border-color:#0E6B6E; color:#0E6B6E; }
+  .v01-q-btn.accent { border-color:#B56A1C; color:#B56A1C; background:#FFFBEB; }
+  /* Reference accordions */
+  details.ref-acc { border:1px solid #CBD5E1; border-radius:8px; margin-bottom:9px; background:#FAFBFD; }
+  details.ref-acc summary { padding:10px 13px; font-weight:700; font-size:13.5px; color:var(--navy); cursor:pointer; }
+  details.ref-acc .ref-body { padding:4px 14px 12px; font-size:12.8px; border-top:1px solid #E2E8F0; }
+  footer { text-align:center; font-size:11px; color:var(--muted); padding:14px 16px; border-top:1px solid var(--line); background:#fff; }
+  @media (max-width:600px) {
+    header { padding:14px 12px 12px; }
+    nav.tracks { padding:8px 10px; }
+    main { padding:12px 10px 36px; }
+    .card { padding:12px 12px; }
+    h1 { font-size:18px; }
+    .nav-links { margin-left:0; width:100%; }
+    .v01-quiz-head progress { width:100%; }
+    .ctrl-grid, .kpi-grid, .concept-grid { grid-template-columns:1fr; }
+    .track-btn, .v01-quiz-jump { font-size:11.5px; padding:5px 9px; }
+    pre, code { overflow-wrap:anywhere; word-break:break-word; }
+  }
+  
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
+<noscript><div style="background:#FEF2F2;color:#7F1D1D;padding:12px;font-weight:700;">이 학습 페이지는 오프라인 JavaScript 실행을 필요로 합니다.</div></noscript>
+<header>
+  <div class="wrap">
+    <div class="badges">
+      <a class="portal-back" href="../../academy/index.html">← C04 과정 홈</a>
+      <span class="badge">Financial Knowledge Academy · V04-CH02 (C04-L02 후보)</span>
+      <span class="badge">v0.2 · 교재 편집 기준</span>
+      <span class="badge">실습용 가상 데이터 · 오프라인 file://</span>
+    </div>
+    <h1>V04 제2장. 분산·공분산·상관관계</h1>
+    <p class="subtitle">3요인 상관행렬의 PSD/비-PSD 판정, Cholesky 분해 실패, 고유값 clipping, EWMA 반감기, Shrinkage를 실험합니다.</p>
+    <div class="prog-row">
+      <strong>학습 진행률</strong>
+      <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+      <span id="progText">트랙 1/3 · 퀴즈 0/4</span>
+    </div>
+  </div>
+</header>
+<nav class="tracks" aria-label="학습 트랙 탐색">
+  <div class="wrap track-row" role="tablist">
+    <button type="button" class="track-btn active" role="tab" data-track="core" aria-selected="true" aria-controls="track-core">1. 핵심 학습 (Core)</button>
+    <button type="button" class="track-btn" role="tab" data-track="lab" aria-selected="false" aria-controls="track-lab">2. Financial Lab</button>
+    <button type="button" class="track-btn" role="tab" data-track="ref" aria-selected="false" aria-controls="track-ref">3. 전문 참고 (Reference)</button>
+    <button type="button" id="btnJumpQuiz" class="v01-quiz-jump">이해도 퀴즈 (4문항)</button>
+    <div class="nav-links"><a class="nav-pill" href="../CH01/learning.html">← 이전 장</a><a class="nav-pill" href="../CH03/learning.html">다음 장 →</a></div>
+  </div>
+</nav>
+<main id="main-content" class="wrap">
+  <section id="track-core" class="panel active" role="tabpanel">
+    <div class="card">
+      <h2>핵심 질문 &amp; 학습 목표 <span class="tag-synth">권장 8~12분</span></h2>
+      <div class="callout"><strong>핵심 질문</strong>: 상관행렬의 어떤 조건이 깨지면 Cholesky 분해가 실패하며, EWMA와 Shrinkage는 변동성 급변과 잡음을 어떻게 통제하는가?</div>
+      <ul><li>대칭성·PSD(모든 고유값 ≥ 0)·PD(모든 고유값 > 0)와 Cholesky 분해 성공/실패 조건을 구분한다.</li><li>무상관과 독립의 차이, 쌍별 삭제의 위험성, 표준편차 0일 때 상관 미정의 처리를 이해한다.</li><li>EWMA 감쇠 계수(λ)에 따른 반감기와 대각 Shrinkage(δ)의 조건수 개선 효과를 계산한다.</li></ul>
+    </div>
+    <div class="card">
+      <h2>핵심 금융 개념 4선 (교재 편집 기준 L0~L3 × D1~D3 적응형)</h2>
+      <p style="font-size:12.5px;color:var(--muted);">학습 수준(L)과 설명 깊이(D)를 독립적으로 조합해 보세요. 수준을 바꿔도 4개 핵심 개념 식별자(ID)와 제목은 흔들리지 않습니다.</p>
+      <div class="ld-controls">
+        <div class="ld-group" role="group" aria-label="학습 수준 선택">
+          <span class="ld-label">수준(L)</span>
+          <button type="button" class="ld-btn" data-level="L0">L0 직관</button>
+          <button type="button" class="ld-btn active" data-level="L1">L1 개념</button>
+          <button type="button" class="ld-btn" data-level="L2">L2 실무·산식</button>
+          <button type="button" class="ld-btn" data-level="L3">L3 검증·심화</button>
+        </div>
+        <div class="ld-group" role="group" aria-label="설명 깊이 선택">
+          <span class="ld-label">깊이(D)</span>
+          <button type="button" class="ld-btn" data-depth="D1">D1 핵심</button>
+          <button type="button" class="ld-btn active" data-depth="D2">D2 원리+수치</button>
+          <button type="button" class="ld-btn" data-depth="D3">D3 경계+한계</button>
+        </div>
+      </div>
+      <div id="conceptGrid" class="concept-grid" aria-live="polite"></div>
+    </div>
+    <div class="card">
+      <h2>핵심 산식 및 부호·단위 규약</h2>
+      <div class="formula-bar">R_ij = Σ_ij / (σ_i σ_j)   |   Σ_+ = Q diag(max(λ_i, 0)) Qᵀ
+Σ_{t+1} = λ Σ_t + (1−λ) x_t x_tᵀ   |   h_{1/2} = ln(0.5) / ln(λ)   |   Σ̂_δ = (1−δ) Σ̂ + δ F</div>
+    </div>
+    <div class="card" id="sec-quiz">
+      <h2>이해도 확인 퀴즈 (오개념 교정형)</h2>
+      <div class="v01-quiz-head">
+        <div>
+          <strong id="quiz-score" aria-live="polite">응답 0 / 4 · 정답 0 / 4</strong>
+          <div style="font-size:11.8px;color:#475569;">라디오 보기 클릭 또는 키보드(Tab + ↑/↓) 선택 시 정답 여부와 오개념 교정 해설이 즉시 표시됩니다.</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <progress id="quiz-progress" max="4" value="0" aria-label="퀴즈 응답 진행률"></progress>
+          <button type="button" class="v01-q-btn accent" id="quiz-retry">오답만 다시 풀기</button>
+          <button type="button" class="v01-q-btn" id="quiz-reset">전체 초기화</button>
+        </div>
+      </div>
+      <div id="quiz-container"></div>
+    </div>
+    <div class="card">
+      <h2>핵심 요약 및 다음 단계</h2>
+      <p>Cholesky 실패를 임의 jitter로 덮지 말고 최소 고유값·조건수·수정량을 추적하십시오. 다음 장(CH03)에서는 상품 민감도를 공통 위험요인 좌표로 매핑합니다.</p>
+      <div class="preset-row" style="margin-top:8px;">
+        <button type="button" class="preset-btn" id="btnGoLab">Financial Lab 열기 →</button>
+        <button type="button" class="preset-btn" id="btnGoRef">전문 참고 열기 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="track-lab" class="panel" role="tabpanel">
+    <div class="card">
+      <h2>Financial Lab · 3요인 PSD · Cholesky · EWMA 반감기 · Shrinkage 실험실 <span class="tag-synth">합성 데이터 · 교육용</span></h2>
+      <p style="font-size:12.8px;color:var(--muted);">상관계수(ρ₁₂, ρ₁₃, ρ₂₃)를 움직여 PSD/비-PSD 경계와 Cholesky 분해 실패를 직접 유발하고, EWMA λ와 Shrinkage δ의 효과를 확인합니다.</p>
+      
+<div class="preset-row">
+  <strong style="font-size:12px;">시나리오:</strong>
+  <button type="button" class="preset-btn active" data-p="base">교육 참고자료 기준 (−0.25, 0.15, −0.55)</button>
+  <button type="button" class="preset-btn" data-p="nonpsd">비-PSD 충돌 (−0.80, −0.80, −0.80)</button>
+  <button type="button" class="preset-btn" data-p="singular">특이행렬 경계 (1.00, 0.00, 0.00)</button>
+  <button type="button" class="preset-btn" data-p="crisis">위기 고상관 (−0.70, 0.60, −0.80)</button>
+  <button type="button" class="reset-btn" id="c2Reset">초기화</button>
+</div>
+<div class="ctrl-grid">
+  <div class="ctrl-box"><label for="r12">ρ₁₂ (YTM–주식) <span id="lr12">−0.25</span></label><input type="range" id="r12" min="-0.99" max="1" step="0.01" value="-0.25"></div>
+  <div class="ctrl-box"><label for="r13">ρ₁₃ (YTM–Vol) <span id="lr13">+0.15</span></label><input type="range" id="r13" min="-0.99" max="1" step="0.01" value="0.15"></div>
+  <div class="ctrl-box"><label for="r23">ρ₂₃ (주식–Vol) <span id="lr23">−0.55</span></label><input type="range" id="r23" min="-0.99" max="1" step="0.01" value="-0.55"></div>
+  <div class="ctrl-box"><label for="lam">EWMA λ <span id="llam">0.94</span></label><input type="number" id="lam" min="0.5" max="0.999" step="0.01" value="0.94"></div>
+  <div class="ctrl-box"><label for="del">Shrinkage δ (대각 목표) <span id="ldel">0.20</span></label><input type="number" id="del" min="0" max="1" step="0.05" value="0.20"></div>
+</div>
+<div id="c2Err" class="err-banner" role="alert" hidden></div>
+<div id="c2Out">
+  <div class="kpi-grid">
+    <div class="kpi"><div class="k-lbl">PSD / PD 상태</div><div class="k-val" id="kPsd">—</div><div class="k-sub" id="kChol"></div></div>
+    <div class="kpi"><div class="k-lbl">상관행렬 최소 고유값 λ_min</div><div class="k-val" id="kMinEig">—</div><div class="k-sub">σ 정규화 기준</div></div>
+    <div class="kpi"><div class="k-lbl">조건수 (λ_max / λ_min)</div><div class="k-val" id="kCond">—</div><div class="k-sub" id="kCondSh">Shrinkage 후</div></div>
+    <div class="kpi"><div class="k-lbl">EWMA 반감기 h₁/₂</div><div class="k-val" id="kHalf">—</div><div class="k-sub" id="kDecay">λ²⁰ 잔여 영향</div></div>
+  </div>
+  <div class="tbl-wrap" id="c2Tbl"></div>
+  <div class="svg-box" id="c2Svg"></div>
+  <div class="interp-box" id="c2Interp"></div>
+</div>
+
+    </div>
+  </section>
+
+  <section id="track-ref" class="panel" role="tabpanel">
+    <div class="card">
+      <h2>전문 참고 · 산식 도출·규약·한계·출처</h2>
+      <details class="ref-acc" open><summary>1. 고유분해 및 Cholesky 판정 알고리즘</summary><div class="ref-body">대칭행렬 R의 모든 고유값이 λ_i > 0이면 PD, λ_i ≥ 0이면 PSD입니다. 본 Lab은 3×3 Jacobi 회전 고유분해와 하삼각 Cholesky 피벗 검증을 브라우저에서 순수 JS로 직접 실행합니다.</div></details>
+<details class="ref-acc" ><summary>2. 결측치·시차·수정 로그 기준</summary><div class="ref-body">고유값 clipping 시 원 행렬 대비 Frobenius 수정량, 최소 고유값, 조건수, 재정규화 여부를 반드시 기록해야 합니다.</div></details>
+<details class="ref-acc" ><summary>3. 원천 및 참고 문헌</summary><div class="ref-body">교육 참고자료-deep M02. R1 RiskMetrics Technical Document (1996), R2 Ledoit & Wolf (2004, 서지·초록 확인).</div></details>
+    </div>
+    <div class="card">
+      <h3>교재 편집 기준 적용 프로필 및 검증 경계</h3>
+      <div class="tbl-wrap"><table><tbody><tr><th>Knowledge Type</th><td>통계 추정 · 선형대수(PSD/Cholesky) · 시간가변 변동성</td></tr><tr><th>Learning Level</th><td>L0–L3 독립 전환</td></tr><tr><th>Explanation Depth</th><td>D1–D3 독립 전환</td></tr><tr><th>Status</th><td>전문 편집본 (v0.2) · 교육용 공개판 · 학습 효과 미검증</td></tr></tbody></table></div>
+    </div>
+  </section>
+</main>
+<footer>
+  Financial Knowledge Library · V04 포트폴리오 리스크 관리 CH02 (C04-L02 후보) v0.2 · 오프라인 단독 실행 · 교육용 공개판 · 객관적 학습 효과 미검증
+</footer>
+<script>
+(function(){
+  const CONCEPTS = [{"id": "COV-DEF", "title": "공분산·상관과 자유도 보정", "levels": {"L0": "두 변수가 같은 방향으로 얼마나 같이 움직이는지 숫자로 나타낸 것이 공분산이고, 단위를 없앤 것이 상관입니다.", "L1": "상관계수 R_ij = Σ_ij/(σ_iσ_j)는 무차원이며 독립이면 무상관이지만 역은 성립하지 않습니다.", "L2": "표본 공분산 Σ̂ = X_cᵀX_c/(n−1)은 평균 추정의 자유도 1을 보정하며 σ_i=0이면 상관이 미정의됩니다.", "L3": "결측치 쌍별 삭제는 서로 다른 날짜 집합을 써서 전체 PSD가 깨지며 휴장일 0 채우기는 분산을 왜곡합니다."}, "depths": {"D1": "선형 상관은 꼬리 의존성을 보장하지 않습니다.", "D2": "교육 참고자료 기준 R_12=−0.25, σ=(6, 1.2)이므로 Σ_12=−1.80 (bp·log %)입니다.", "D3": "표준정규 X와 X²는 Cov(X, X²)=0이지만 완전 종속인 대표 반례입니다."}}, {"id": "COV-PSD", "title": "PSD와 Cholesky·특이행렬", "levels": {"L0": "어떤 자산 조합을 잡아도 분산(흔들림의 제곱)이 음수가 될 수 없다는 수학적 조건입니다.", "L1": "대칭행렬의 모든 고유값이 0 이상이면 PSD, 엄격히 양수이면 PD(Cholesky 가능)입니다.", "L2": "고유값 clipping Σ_+ = Q diag(max(λ,0)) Qᵀ은 대각과 상관을 미세 변경하므로 재정규화·로그 기록이 필요합니다.", "L3": "표본 수 n ≤ d이면 rank ≤ n−1로 반드시 특이행렬이 되어 역행렬과 Cholesky가 실패합니다."}, "depths": {"D1": "음의 고유값이 하나라도 있으면 비-PSD입니다.", "D2": "교육 참고자료 3요인 공분산 고유값은 36.11, 1.59, 0.38로 엄격 양의 정부호입니다.", "D3": "임의의 큰 jitter를 더해 분해만 통과시키면 포트폴리오 위험을 은폐·왜곡합니다."}}, {"id": "COV-EWMA", "title": "EWMA 시간가변 변동성", "levels": {"L0": "오래된 기억은 서서히 잊고 최근 시장 충격을 더 크게 반영하는 가중 평균 방식입니다.", "L1": "Σ_{t+1} = λΣ_t + (1−λ)x_tx_tᵀ로 최근 충격에 빠르게 반응합니다.", "L2": "초기값이 PSD이면 양의 가중합이므로 항상 PSD를 보존하며 반감기는 ln(0.5)/ln(λ)입니다.", "L3": "자산별 서로 다른 λ를 개별 적용한 뒤 상관을 재결합하면 PSD 보존이 깨질 수 있습니다."}, "depths": {"D1": "λ가 작을수록 최근 위기·안정 국면에 민감합니다.", "D2": "RiskMetrics 일별 예시 λ=0.94의 반감기는 약 11.20거래일입니다.", "D3": "교육 참고자료 합성 1,000일은 후반부 scale이 0.75로 낮아 EWMA 분산이 표본보다 작게 추정됩니다."}}, {"id": "COV-SHR", "title": "Shrinkage 안정화와 조건수", "levels": {"L0": "데이터가 적을 때 튀는 추정치를 안전한 목표 행렬 쪽으로 조금 당겨 안정화합니다.", "L1": "Σ̂_δ = (1−δ)Σ̂ + δF (0≤δ≤1)로 비대각 추정 잡음을 축소합니다.", "L2": "고정 대각 목표(δ=0.20)는 비대각 성분을 20% 줄여 조건수(λ_max/λ_min)를 낮춥니다.", "L3": "과도한 수축은 실제 분산투자·헤지 상관을 지나치게 지워 편향을 키울 수 있습니다."}, "depths": {"D1": "표본오차(분산)와 목표 편향(bias) 간 트레이드오프입니다.", "D2": "교육 참고자료 코드의 고정 20% 대각 shrinkage는 Ledoit–Wolf 최적 추정량이 아닙니다.", "D3": "고차원·소표본에서는 조건수 개선과 표본외 예측력을 함께 검증해야 합니다."}}];
+  const QUIZ = [{"q": "3×3 균일 상관행렬의 모든 비대각 원소가 ρ=−0.80이다. 이 행렬은 유효한가?", "opts": ["유효하다 (모든 |ρ| ≤ 1이므로)", "비유효하다 (1ᵀR1 = −1.8 < 0으로 음의 분산 발생)", "Cholesky만 성공하면 상관행렬로 사용 가능하다", "대각 원소를 0으로 바꾸면 해결된다"], "ans": 1, "fb": ["개별 |ρ|≤1은 필요조건일 뿐 충분조건이 아닙니다. 행렬 전체의 PSD가 필요합니다.", "정확합니다. 3×3 균일 상관행렬은 ρ ≥ −0.5일 때만 PSD입니다.", "비-PSD 행렬에서는 Cholesky 자체가 피벗 음수로 실패합니다.", "대각 분산을 0으로 만들면 분산이 사라지는 잘못된 행렬이 됩니다."]}, {"q": "RiskMetrics EWMA λ=0.94의 반감기(약)는?", "opts": ["6.58거래일", "11.20거래일", "22.76거래일", "50.00거래일"], "ans": 1, "fb": ["6.58일은 λ=0.90일 때의 반감기입니다.", "정확합니다. ln(0.5)/ln(0.94) ≈ 11.20거래일입니다.", "22.76일은 λ=0.97일 때의 반감기입니다.", "λ=0.94에서는 50일 뒤 초기값 비중이 0.94^50 ≈ 4.5%에 불과합니다."]}, {"q": "변수 수 d=100, 관측 표본 수 n=80일 때 중심화 표본 공분산 행렬의 특징은?", "opts": ["항상 엄격 양의 정부호(PD)이다.", "rank가 최대 79인 특이행렬이므로 역행렬이 존재하지 않는다.", "쌍별 삭제를 적용하면 PSD가 보장된다.", "표준편차가 0이어도 상관은 0으로 정의된다."], "ans": 1, "fb": ["n ≤ d일 때는 반드시 0 고유값이 생겨 PD가 될 수 없습니다.", "정확합니다. 최소 21개 고유값이 0이므로 Shrinkage나 요인모형이 필요합니다.", "쌍별 삭제는 서로 다른 표본을 사용해 PSD를 오히려 파괴합니다.", "표준편차 0이면 분모 0이므로 상관은 미정의입니다."]}, {"q": "교육 참고자료 연구 코드의 고정 20% 대각 Shrinkage(δ=0.20)에 대한 올바른 설명은?", "opts": ["Ledoit–Wolf(2004) 최적 수축 강도 추정량과 동일하다.", "비대각 공분산을 20% 축소하는 고정 예시로, 최적 추정량이라 부르지 않는다.", "표본 공분산보다 항상 표본외 예측력이 우수함이 증명되었다.", "EWMA와 결합할 수 없다."], "ans": 1, "fb": ["Ledoit–Wolf는 데이터로부터 최적 δ를 추정합니다. 고정 0.20과는 다릅니다.", "정확합니다. 연구·출판에서 고정 예시와 최적 추정량을 명확히 구분해야 합니다.", "목표가 잘못되면 실제 상관을 과도 축소해 예측력이 악화될 수 있습니다.", "수학적으로 양의 가중합이므로 PSD 행렬끼리 결합 가능합니다."]}];
+  let curLevel = 'L1', curDepth = 'D2', visitedTracks = new Set(['core']), answers = {};
+
+  const trackBtns = document.querySelectorAll('.track-btn');
+  const panels = {
+    core: document.getElementById('track-core'),
+    lab: document.getElementById('track-lab'),
+    ref: document.getElementById('track-ref')
+  };
+
+  function updateOverallProgress(){
+    const ansCnt = Object.keys(answers).length;
+    const pct = Math.min(100, Math.round((visitedTracks.size / 3) * 45 + (ansCnt / Math.max(1, QUIZ.length)) * 55));
+    document.getElementById('progFill').style.width = pct + '%';
+    document.getElementById('progText').textContent = `트랙 ${visitedTracks.size}/3 · 퀴즈 ${ansCnt}/${QUIZ.length} (${pct}%)`;
+  }
+
+  function activateTrack(t, updateHash){
+    if(!panels[t]) return;
+    visitedTracks.add(t);
+    trackBtns.forEach(b => {
+      const on = b.dataset.track === t;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    Object.entries(panels).forEach(([k, el]) => el.classList.toggle('active', k === t));
+    if(updateHash) history.replaceState(null, '', '#track-' + t);
+    updateOverallProgress();
+  }
+  trackBtns.forEach(b => b.addEventListener('click', () => activateTrack(b.dataset.track, true)));
+  document.getElementById('btnGoLab').addEventListener('click', () => { activateTrack('lab', true); window.scrollTo({top:0}); });
+  document.getElementById('btnGoRef').addEventListener('click', () => { activateTrack('ref', true); window.scrollTo({top:0}); });
+
+  function renderConcepts(){
+    const grid = document.getElementById('conceptGrid');
+    grid.innerHTML = CONCEPTS.map(c => `
+      <article class="concept-card" data-cid="${c.id}">
+        <div class="concept-id">${c.id} · ${curLevel} × ${curDepth}</div>
+        <div class="concept-title">${c.title}</div>
+        <div>${c.levels[curLevel]}</div>
+        <div class="concept-depth"><strong>[${curDepth}]</strong> ${c.depths[curDepth]}</div>
+      </article>
+    `).join('');
+  }
+  document.querySelectorAll('.ld-btn[data-level]').forEach(b => b.addEventListener('click', () => {
+    curLevel = b.dataset.level;
+    document.querySelectorAll('.ld-btn[data-level]').forEach(x => x.classList.toggle('active', x === b));
+    renderConcepts();
+  }));
+  document.querySelectorAll('.ld-btn[data-depth]').forEach(b => b.addEventListener('click', () => {
+    curDepth = b.dataset.depth;
+    document.querySelectorAll('.ld-btn[data-depth]').forEach(x => x.classList.toggle('active', x === b));
+    renderConcepts();
+  }));
+  renderConcepts();
+
+  function renderQuiz(){
+    const cont = document.getElementById('quiz-container');
+    cont.innerHTML = QUIZ.map((item, i) => `
+      <fieldset class="v01-q-card">
+        <legend>Q${i+1}. ${item.q}</legend>
+        ${item.opts.map((opt, j) => `
+          <label class="v01-q-opt">
+            <input type="radio" name="v01_q${i}" value="${j}" ${answers[i] === j ? 'checked' : ''}>
+            <span>${opt}</span>
+          </label>
+        `).join('')}
+        <div id="v01-qfb-${i}" class="v01-q-fb" aria-live="polite" hidden></div>
+      </fieldset>
+    `).join('');
+    cont.querySelectorAll('input[type="radio"]').forEach(r => r.addEventListener('change', e => {
+      const qi = Number(e.target.name.replace('v01_q', ''));
+      answers[qi] = Number(e.target.value);
+      updateQuiz();
+    }));
+    updateQuiz();
+  }
+  function updateQuiz(){
+    let ansCnt = 0, okCnt = 0;
+    QUIZ.forEach((item, i) => {
+      const box = document.getElementById('v01-qfb-' + i);
+      const ch = answers[i];
+      if(ch === undefined){ box.hidden = true; box.textContent = ''; return; }
+      ansCnt++;
+      const ok = ch === item.ans;
+      if(ok) okCnt++;
+      box.hidden = false;
+      box.className = 'v01-q-fb ' + (ok ? 'ok' : 'no');
+      box.textContent = (ok ? '✓ 정답입니다. ' : '✕ 다시 생각해 보세요. ') + (item.fb[ch] || '');
+    });
+    document.getElementById('quiz-progress').value = ansCnt;
+    document.getElementById('quiz-score').textContent = `응답 ${ansCnt} / ${QUIZ.length} · 정답 ${okCnt} / ${QUIZ.length}`;
+    updateOverallProgress();
+  }
+  document.getElementById('quiz-retry').addEventListener('click', () => {
+    QUIZ.forEach((q, i) => { if(answers[i] !== q.ans) delete answers[i]; });
+    renderQuiz();
+  });
+  document.getElementById('quiz-reset').addEventListener('click', () => {
+    answers = {};
+    renderQuiz();
+  });
+  renderQuiz();
+
+  function jumpToQuiz(){
+    activateTrack('core', false);
+    const sec = document.getElementById('sec-quiz');
+    if(sec) sec.scrollIntoView({behavior:'auto', block:'start'});
+  }
+  document.getElementById('btnJumpQuiz').addEventListener('click', jumpToQuiz);
+
+  function applyHash(){
+    const h = location.hash;
+    if(h === '#track-lab') activateTrack('lab', false);
+    else if(h === '#track-ref') activateTrack('ref', false);
+    else if(h === '#sec-quiz') jumpToQuiz();
+    else activateTrack('core', false);
+  }
+  window.addEventListener('hashchange', applyHash);
+  applyHash();
+})();
+</script>
+<script>
+// === CHAPTER-SPECIFIC FINANCIAL LAB ===
+
+(function(){
+  const $ = id => document.getElementById(id);
+  function eig3(M){
+    let A = M.map(r => r.slice());
+    for(let it=0; it<60; it++){
+      let p=0, q=1, mx=0;
+      for(let i=0;i<3;i++) for(let j=i+1;j<3;j++) if(Math.abs(A[i][j])>mx){mx=Math.abs(A[i][j]);p=i;q=j;}
+      if(mx<1e-12) break;
+      const th = Math.abs(A[p][p]-A[q][q])<1e-14 ? Math.PI/4 : 0.5*Math.atan2(2*A[p][q], A[q][q]-A[p][p]);
+      const c=Math.cos(th), s=Math.sin(th);
+      for(let i=0;i<3;i++){
+        if(i!==p && i!==q){
+          const aip=A[i][p], aiq=A[i][q];
+          A[i][p]=A[p][i]=c*aip-s*aiq;
+          A[i][q]=A[q][i]=s*aip+c*aiq;
+        }
+      }
+      const app=A[p][p], aqq=A[q][q], apq=A[p][q];
+      A[p][p]=c*c*app-2*s*c*apq+s*s*aqq;
+      A[q][q]=s*s*app+2*s*c*apq+c*c*aqq;
+      A[p][q]=A[q][p]=0;
+    }
+    return [A[0][0], A[1][1], A[2][2]].sort((a,b)=>b-a);
+  }
+  function chol3(M){
+    const L=[[0,0,0],[0,0,0],[0,0,0]];
+    for(let i=0;i<3;i++){
+      for(let j=0;j<=i;j++){
+        let s=0; for(let k=0;k<j;k++) s+=L[i][k]*L[j][k];
+        if(i===j){
+          const d=M[i][i]-s;
+          if(d<=1e-12) return {ok:false, pivot:i, val:d};
+          L[i][j]=Math.sqrt(d);
+        } else L[i][j]=(M[i][j]-s)/L[j][j];
+      }
+    }
+    return {ok:true, L};
+  }
+  function calc(){
+    const r12=Number($('r12').value), r13=Number($('r13').value), r23=Number($('r23').value);
+    const lam=Number($('lam').value), del=Number($('del').value);
+    if([r12,r13,r23].some(v=>!Number.isFinite(v)||Math.abs(v)>1)){
+      $('c2Err').hidden=false; $('c2Err').textContent='입력 오류: 모든 상관계수는 [−1, 1] 범위여야 합니다. (이전 결과 무효화)'; $('c2Out').style.display='none'; return;
+    }
+    if(!Number.isFinite(lam)||lam<=0||lam>=1||$('lam').value===''){
+      $('c2Err').hidden=false; $('c2Err').textContent='입력 오류: EWMA λ는 (0, 1) 범위여야 합니다. (이전 결과 무효화)'; $('c2Out').style.display='none'; return;
+    }
+    if(!Number.isFinite(del)||del<0||del>1||$('del').value===''){
+      $('c2Err').hidden=false; $('c2Err').textContent='입력 오류: Shrinkage δ는 [0, 1] 범위여야 합니다. (이전 결과 무효화)'; $('c2Out').style.display='none'; return;
+    }
+    $('c2Err').hidden=true; $('c2Out').style.display='block';
+    $('lr12').textContent=(r12>=0?'+':'')+r12.toFixed(2);
+    $('lr13').textContent=(r13>=0?'+':'')+r13.toFixed(2);
+    $('lr23').textContent=(r23>=0?'+':'')+r23.toFixed(2);
+    $('llam').textContent=lam.toFixed(3);
+    $('ldel').textContent=del.toFixed(2);
+
+    const R=[[1,r12,r13],[r12,1,r23],[r13,r23,1]];
+    const sd=[6,1.2,0.8];
+    const S=R.map((row,i)=>row.map((v,j)=>v*sd[i]*sd[j]));
+    const Rsh=R.map((row,i)=>row.map((v,j)=>i===j?1:(1-del)*v));
+    const eigs=eig3(R), eigsSh=eig3(Rsh), ch=chol3(R);
+    const minE=eigs[2], maxE=eigs[0];
+    const minSh=eigsSh[2], maxSh=eigsSh[0];
+
+    const rank = eigs.filter(v=>v>1e-8).length;
+    const state = minE>1e-8 ? 'PD (Cholesky 성공)' : (minE>=-1e-8 ? `유효 PSD 특이행렬 (rank=${rank})` : '비-PSD (수학적 위반!)');
+    $('kPsd').textContent=state;
+    $('kPsd').className='k-val '+(minE>1e-8?'pos':(minE>=-1e-8?'warn':'neg'));
+    $('kChol').textContent=ch.ok ? '피벗 전부 양수 (Cholesky 유일)' : (minE>=-1e-8 ? `Cholesky 피벗 #${ch.pivot+1}=0 · 고유분해 사용` : `피벗 #${ch.pivot+1} 음수 (${ch.val.toFixed(4)})`);
+    $('kMinEig').textContent=minE.toFixed(5);
+    $('kMinEig').className='k-val '+(minE>0?'':'neg');
+    $('kCond').textContent=minE>1e-8 ? (maxE/minE).toFixed(2) : (minE>=-1e-8 ? '∞ (특이 PSD)' : '정의 불가 (비-PSD)');
+    $('kCondSh').textContent=minSh>1e-8 ? `Shrinkage(δ=${del.toFixed(2)}) 후: ${(maxSh/minSh).toFixed(2)}` : (minSh>=-1e-8 ? 'Shrinkage 후에도 특이 PSD' : 'Shrinkage 후에도 비-PSD');
+    const hl=Math.log(0.5)/Math.log(lam);
+    $('kHalf').textContent=`${hl.toFixed(2)}거래일`;
+    $('kDecay').textContent=`20일 후 초기값 잔여: ${(Math.pow(lam,20)*100).toFixed(1)}%`;
+
+    $('c2Tbl').innerHTML=`<table><thead><tr><th>고유값 (상관행렬 R)</th><th>원 행렬</th><th>Shrinkage 후 (δ=${del.toFixed(2)})</th><th>표준편차 스케일 Σ 대각</th></tr></thead>
+      <tbody>${[0,1,2].map(i=>`<tr><td>λ_${i+1}</td><td class="mono">${eigs[i].toFixed(5)}</td><td class="mono">${eigsSh[i].toFixed(5)}</td><td class="mono">${S[i][i].toFixed(2)}</td></tr>`).join('')}</tbody></table>`;
+
+    const W=680, H=165, ml=52, mr=22, mt=24, mb=32, pw=W-ml-mr, ph=H-mt-mb;
+    const minBar=Math.min(-0.5, minE-0.1), maxBar=Math.max(2.5, maxE+0.2);
+    const sx = i => ml + i*(pw/3) + pw/6;
+    const sy = v => mt + (1 - (v-minBar)/(maxBar-minBar))*ph;
+    const y0 = sy(0);
+    let bars='';
+    eigs.forEach((v,i)=>{
+      const y=sy(v), top=Math.min(y,y0), bh=Math.max(2,Math.abs(y-y0)), col=v>0?'#0E6B6E':'#A62626';
+      bars+=`<rect x="${sx(i)-42}" y="${top.toFixed(1)}" width="36" height="${bh.toFixed(1)}" rx="2" fill="${col}"/>
+             <text x="${sx(i)-24}" y="${(v>=0?top-4:top+bh+11).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${col}">${v.toFixed(2)}</text>`;
+      const vs=eigsSh[i], ys=sy(vs), ts=Math.min(ys,y0), hs=Math.max(2,Math.abs(ys-y0));
+      bars+=`<rect x="${sx(i)+4}" y="${ts.toFixed(1)}" width="36" height="${hs.toFixed(1)}" rx="2" fill="#B56A1C"/>
+             <text x="${sx(i)+22}" y="${(vs>=0?ts-4:ts+hs+11).toFixed(1)}" text-anchor="middle" font-size="9.5" fill="#B56A1C">${vs.toFixed(2)}</text>`;
+      bars+=`<text x="${sx(i)}" y="${H-10}" text-anchor="middle" font-size="10.5" fill="#162A45">λ_${i+1}</text>`;
+    });
+    $('c2Svg').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="원 상관행렬과 Shrinkage 행렬 고유값 비교">
+      <text x="${ml}" y="15" font-size="11.5" font-weight="700" fill="#162A45">고유값 비교: 원 행렬(청록/적색) vs 대각 Shrinkage(황토색) · 0 기준선</text>
+      <line x1="${ml}" y1="${y0.toFixed(1)}" x2="${W-mr}" y2="${y0.toFixed(1)}" stroke="#162A45" stroke-width="1.3"/>
+      ${bars}</svg>`;
+
+    $('c2Interp').innerHTML=`<strong>동적 해석</strong>: ${minE>1e-8?`모든 고유값이 양수(최소 ${minE.toFixed(4)})이므로 <strong>Cholesky 분해가 정상 수행</strong>됩니다.`:(minE>=-1e-8?'<strong>특이행렬 경계</strong>입니다. Cholesky 대신 고유분해 기반 저차원 시뮬레이션을 써야 합니다.':`<strong>비-PSD 위반</strong>입니다! 임의 jitter 삽입 대신 상관행렬의 출처(쌍별 삭제·시차 불일치)를 먼저 점검하세요. (대각 Shrinkage δ=${del.toFixed(2)}로 λ_min=${minSh.toFixed(4)}로 이동)`) }`;
+  }
+  ['r12','r13','r23','lam','del'].forEach(id => $(id).addEventListener('input', calc));
+  const P={base:[-0.25,0.15,-0.55], nonpsd:[-0.80,-0.80,-0.80], singular:[1.0,0.0,0.0], crisis:[-0.70,0.60,-0.80]};
+  document.querySelectorAll('.preset-btn[data-p]').forEach(b=>b.addEventListener('click',()=>{
+    const a=P[b.dataset.p]; $('r12').value=a[0]; $('r13').value=a[1]; $('r23').value=a[2];
+    document.querySelectorAll('.preset-btn[data-p]').forEach(x=>x.classList.toggle('active',x===b)); calc();
+  }));
+  $('c2Reset').addEventListener('click',()=>{ $('lam').value=0.94; $('del').value=0.20; document.querySelector('.preset-btn[data-p="base"]').click(); });
+  calc();
+})();
+
+</script>
+</body>
+</html>

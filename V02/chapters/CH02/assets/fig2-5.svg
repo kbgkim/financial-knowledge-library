@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 264" width="760" height="264" font-family="Noto Sans KR, Malgun Gothic, sans-serif">
+<rect width="760" height="264" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="380" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#0F2B46">그림 2.5 · 특수 Barbell(1y+5y) 사례: 3년 부채 대비 잉여 PV(원)</text>
+<line x1="80" y1="204" x2="680" y2="204" stroke="#0F2B46" stroke-width="1.3"/>
+<rect x="98" y="86.6" width="48" height="117.4" rx="4" fill="#15803D"/>
+<text x="122" y="79.6" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803D">158,407</text>
+<text x="122" y="222" text-anchor="middle" font-size="10.5" fill="#0F2B46">-300bp</text>
+<rect x="184" y="191.9" width="48" height="12.1" rx="4" fill="#15803D"/>
+<text x="208" y="184.9" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803D">16,282</text>
+<text x="208" y="222" text-anchor="middle" font-size="10.5" fill="#0F2B46">-100bp</text>
+<rect x="270" y="201.0" width="48" height="3.0" rx="4" fill="#15803D"/>
+<text x="294" y="194.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803D">3,993</text>
+<text x="294" y="222" text-anchor="middle" font-size="10.5" fill="#0F2B46">-50bp</text>
+<rect x="356" y="204.0" width="48" height="3.0" rx="4" fill="#0F2B46"/>
+<text x="380" y="197.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0F2B46">0</text>
+<text x="380" y="222" text-anchor="middle" font-size="10.5" fill="#0F2B46">+0bp</text>
+<rect x="442" y="201.2" width="48" height="3.0" rx="4" fill="#15803D"/>
+<text x="466" y="194.2" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803D">3,844</text>
+<text x="466" y="222" text-anchor="middle" font-size="10.5" fill="#0F2B46">+50bp</text>
+<rect x="528" y="192.8" width="48" height="11.2" rx="4" fill="#15803D"/>
+<text x="552" y="185.8" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803D">15,088</text>
+<text x="552" y="222" text-anchor="middle" font-size="10.5" fill="#0F2B46">+100bp</text>
+<rect x="614" y="110.6" width="48" height="93.4" rx="4" fill="#15803D"/>
+<text x="638" y="103.6" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803D">126,030</text>
+<text x="638" y="222" text-anchor="middle" font-size="10.5" fill="#0F2B46">+300bp</text>
+<text x="380" y="248" text-anchor="middle" font-size="10.0" fill="#475569">이 특수 Barbell(1y+5y) 사례의 평탄 충격에서는 0 이상이나, 일반 국소 조건은 전역 보장이 아님 (비평행 충격은 별도 위험)</text>
+</svg>

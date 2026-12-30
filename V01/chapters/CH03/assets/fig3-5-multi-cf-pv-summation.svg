@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" width="760" height="290" role="img" aria-labelledby="t d">
+  <title id="t">복수 현금흐름 현재가치 합산</title>
+  <desc id="d">교육 참고자료 기준채 1~5년 명목 현금흐름과 5% 할인계수 적용 현재가치 합산</desc>
+  <defs>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#162A45"/></marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0E6B6E"/></marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#A65E14"/></marker>
+  </defs>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", sans-serif; fill: #1D2B3A; }
+    .mono { font-family: "DejaVu Sans Mono", "Cascadia Mono", Consolas, monospace; }
+    .title { font-size: 13.5px; font-weight: 700; fill: #162A45; }
+    .sub { font-size: 10.5px; fill: #556575; }
+    .label { font-size: 11px; font-weight: 600; }
+    .small { font-size: 10px; fill: #556575; }
+    .axis { font-size: 10.5px; fill: #556575; }
+    .inv { fill: #FFFFFF !important; }
+    .c-teal { fill: #0E6B6E !important; }
+    .c-amber { fill: #A65E14 !important; }
+    .c-crimson { fill: #9E2A2B !important; }
+    .c-slate { fill: #3A5A78 !important; }
+    .c-navy { fill: #162A45 !important; }
+    .halo { paint-order: stroke; stroke: #FAFBFD; stroke-width: 4.5px; stroke-linejoin: round; }
+  </style>
+  <rect x="0.5" y="0.5" width="759" height="289" rx="6" fill="#FAFBFD" stroke="#DCE4EC"/>
+  <text x="24" y="27" class="title">그림 3.5 복수 현금흐름의 현재가치 합산: P = Σ CFᵢ × DF(0, tᵢ) (교육 참고자료 기준채, 5%)</text>
+  <text x="24" y="44" class="sub">각 지급일의 명목 현금흐름(CFᵢ)에 해당 만기 DF를 곱해 현재가치(PVᵢ)를 구한 뒤 모두 합산해 공정가치를 얻는다</text>
+  <line x1="74" y1="226.0" x2="722" y2="226.0" stroke="#DCE4EC"/>
+  <text x="66" y="230.0" text-anchor="end" class="axis mono">0</text>
+  <line x1="74" y1="190.1" x2="722" y2="190.1" stroke="#DCE4EC"/>
+  <text x="66" y="194.1" text-anchor="end" class="axis mono">25</text>
+  <line x1="74" y1="154.2" x2="722" y2="154.2" stroke="#DCE4EC"/>
+  <text x="66" y="158.2" text-anchor="end" class="axis mono">50</text>
+  <line x1="74" y1="118.3" x2="722" y2="118.3" stroke="#DCE4EC"/>
+  <text x="66" y="122.3" text-anchor="end" class="axis mono">75</text>
+  <line x1="74" y1="82.4" x2="722" y2="82.4" stroke="#DCE4EC"/>
+  <text x="66" y="86.4" text-anchor="end" class="axis mono">100</text>
+  <text x="66" y="61" text-anchor="end" class="small">(백만원)</text>
+  <line x1="74" y1="226" x2="722" y2="226" stroke="#162A45"/><line x1="74" y1="68" x2="74" y2="226" stroke="#162A45"/>
+  <rect x="100.8" y="220.3" width="36" height="5.7" rx="2" fill="#9AB0C4"/>
+  <rect x="140.8" y="220.5" width="36" height="5.5" rx="2" fill="#0E6B6E"/>
+  <text x="118.8" y="216.3" text-anchor="middle" class="small mono" style="font-size:9px">4M</text>
+  <text x="158.8" y="216.5" text-anchor="middle" class="small mono c-teal" style="font-size:9px;font-weight:700">3.81M</text>
+  <text x="138.8" y="242" text-anchor="middle" class="axis">1년 (DF 0.9524)</text>
+  <rect x="230.4" y="220.3" width="36" height="5.7" rx="2" fill="#9AB0C4"/>
+  <rect x="270.4" y="220.8" width="36" height="5.2" rx="2" fill="#0E6B6E"/>
+  <text x="248.4" y="216.3" text-anchor="middle" class="small mono" style="font-size:9px">4M</text>
+  <text x="288.4" y="216.8" text-anchor="middle" class="small mono c-teal" style="font-size:9px;font-weight:700">3.63M</text>
+  <text x="268.4" y="242" text-anchor="middle" class="axis">2년 (DF 0.9070)</text>
+  <rect x="360.0" y="220.3" width="36" height="5.7" rx="2" fill="#9AB0C4"/>
+  <rect x="400.0" y="221.0" width="36" height="5.0" rx="2" fill="#0E6B6E"/>
+  <text x="378.0" y="216.3" text-anchor="middle" class="small mono" style="font-size:9px">4M</text>
+  <text x="418.0" y="217.0" text-anchor="middle" class="small mono c-teal" style="font-size:9px;font-weight:700">3.46M</text>
+  <text x="398.0" y="242" text-anchor="middle" class="axis">3년 (DF 0.8638)</text>
+  <rect x="489.6" y="220.3" width="36" height="5.7" rx="2" fill="#9AB0C4"/>
+  <rect x="529.6" y="221.3" width="36" height="4.7" rx="2" fill="#0E6B6E"/>
+  <text x="507.6" y="216.3" text-anchor="middle" class="small mono" style="font-size:9px">4M</text>
+  <text x="547.6" y="217.3" text-anchor="middle" class="small mono c-teal" style="font-size:9px;font-weight:700">3.29M</text>
+  <text x="527.6" y="242" text-anchor="middle" class="axis">4년 (DF 0.8227)</text>
+  <rect x="619.2" y="76.6" width="36" height="149.4" rx="2" fill="#9AB0C4"/>
+  <rect x="659.2" y="109.0" width="36" height="117.0" rx="2" fill="#162A45"/>
+  <text x="637.2" y="72.6" text-anchor="middle" class="small mono" style="font-size:9px">104M</text>
+  <text x="677.2" y="105.0" text-anchor="middle" class="small mono c-teal" style="font-size:9px;font-weight:700">81.49M</text>
+  <text x="657.2" y="242" text-anchor="middle" class="axis">5년 (DF 0.7835)</text>
+  <rect x="24" y="254" width="712" height="24" rx="4" fill="#E9F4F4" stroke="#0E6B6E"/>
+  <text x="380" y="270" text-anchor="middle" class="small mono c-teal" font-weight="700">명목 합계 1억 2,000만 원  →  단일 5% PV 95,670,523.33원 (잔차 0.01원)  |  Spot 3~5% 96,014,490.07원</text>
+</svg>

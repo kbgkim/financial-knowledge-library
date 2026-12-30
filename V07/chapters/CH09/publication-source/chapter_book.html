@@ -1,0 +1,880 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>CH09 금융 위험관리 시스템 통합 사례 (Integrated Risk Management System End-to-End Case) — 금융 전문 교재</title>
+  <style>
+/* Editorial Design System v0.2 — Financial Professional Textbook (Financial Knowledge Library) */
+@page {
+  size: A4;
+  margin: 21mm 19mm 21mm 19mm;
+  @top-left {
+    content: "V01 금융상품 평가의 기초";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8pt;
+    color: #5A6B7B;
+    border-bottom: 0.5pt solid #CBD6E2;
+    padding-bottom: 4pt;
+    margin-bottom: 8pt;
+    vertical-align: bottom;
+  }
+  @top-right {
+    content: "제1장 · 금융의 시간가치 (Time Value of Money)";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8pt;
+    color: #5A6B7B;
+    border-bottom: 0.5pt solid #CBD6E2;
+    padding-bottom: 4pt;
+    margin-bottom: 8pt;
+    vertical-align: bottom;
+  }
+  @bottom-left {
+    content: "V01 CH01 주 제작 기준선 v0.2 (내부 검토용)";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 7.8pt;
+    color: #708090;
+    border-top: 0.5pt solid #DCE4EC;
+    padding-top: 5pt;
+    vertical-align: top;
+  }
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8.6pt;
+    font-weight: 700;
+    color: #162A45;
+    border-top: 0.5pt solid #DCE4EC;
+    padding-top: 5pt;
+    vertical-align: top;
+  }
+}
+
+@page :first {
+  margin: 17mm 19mm 19mm 19mm;
+  @top-left { content: none; border: none; }
+  @top-right { content: none; border: none; }
+  @bottom-left {
+    content: "Financial Knowledge Library · 교재 시리즈 금융상품 평가 및 리스크 지식 체계";
+    font-size: 7.8pt; color: #708090; border-top: 0.5pt solid #DCE4EC; padding-top: 5pt;
+  }
+  @bottom-right {
+    content: "1 / " counter(pages);
+    font-size: 8.6pt; font-weight: 700; color: #162A45; border-top: 0.5pt solid #DCE4EC; padding-top: 5pt;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  color: #182532;
+  background: #FFFFFF;
+  font-family: "Noto Serif KR", "Batang", serif;
+  font-size: 10.3pt;
+  line-height: 1.72;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ==================== CHAPTER OPENER ==================== */
+.chapter-opener {
+  page-break-after: always;
+}
+
+.series-bar {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 8.2pt;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  color: #0E6B6E;
+  text-transform: uppercase;
+  border-bottom: 1.5pt solid #162A45;
+  padding-bottom: 4pt;
+  margin-bottom: 10pt;
+  display: flex;
+  justify-content: space-between;
+}
+
+.opener-hero {
+  background: linear-gradient(135deg, #162A45 0%, #23436B 100%);
+  color: #FFFFFF;
+  padding: 17pt 21pt 15pt 21pt;
+  border-radius: 6pt;
+  margin-bottom: 11pt;
+}
+
+.opener-num {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 10.5pt;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #9ED8D6;
+  margin-bottom: 4pt;
+}
+
+.opener-title {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 24pt;
+  font-weight: 800;
+  line-height: 1.18;
+  margin: 0 0 4pt 0;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+
+.opener-en {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 11.5pt;
+  font-weight: 400;
+  color: #D2E1EE;
+  margin: 0 0 10pt 0;
+}
+
+.opener-meta {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.2pt;
+  color: #C7D8E8;
+  border-top: 0.6pt solid rgba(255,255,255,0.25);
+  padding-top: 7pt;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5pt;
+}
+
+.key-question {
+  background: #F4F7FA;
+  border-left: 3.5pt solid #0E6B6E;
+  padding: 9pt 13pt;
+  margin-bottom: 9.5pt;
+  border-radius: 0 4pt 4pt 0;
+}
+
+.key-question .kq-label {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  letter-spacing: 0.06em;
+  margin-bottom: 2.5pt;
+}
+
+.key-question p {
+  margin: 0;
+  font-size: 9.8pt;
+  font-weight: 600;
+  color: #162A45;
+  line-height: 1.54;
+  text-align: left;
+}
+
+.reader-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9pt;
+  margin-bottom: 9.5pt;
+}
+
+.reader-card {
+  border: 0.7pt solid #D4DEE8;
+  border-radius: 4pt;
+  padding: 7.5pt 10pt;
+  background: #FAFBFD;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.3pt;
+  line-height: 1.48;
+}
+
+.reader-card h4 {
+  margin: 0 0 3pt 0;
+  font-size: 8.7pt;
+  color: #162A45;
+  font-weight: 700;
+}
+
+.objectives-box {
+  border: 0.8pt solid #C8D6E3;
+  border-top: 2.5pt solid #162A45;
+  border-radius: 0 0 4pt 4pt;
+  padding: 8.5pt 12pt 8pt 12pt;
+  margin-bottom: 9.5pt;
+}
+
+.objectives-box h3 {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.6pt;
+  font-weight: 700;
+  color: #162A45;
+  margin: 0 0 5.5pt 0;
+}
+
+.objectives-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5pt 12pt;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.1pt;
+  line-height: 1.42;
+}
+
+.objectives-grid li {
+  padding-left: 15pt;
+  position: relative;
+}
+
+.objectives-grid li .obj-n {
+  position: absolute;
+  left: 0;
+  top: 0.5pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 7.8pt;
+}
+
+.toc-strip {
+  background: #F8FAFC;
+  border: 0.6pt solid #DCE4EC;
+  border-radius: 4pt;
+  padding: 7.5pt 10pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 7.9pt;
+  color: #3A5A78;
+  break-inside: avoid;
+}
+
+.toc-strip strong {
+  color: #162A45;
+  display: block;
+  margin-bottom: 3.5pt;
+  font-size: 8.3pt;
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2pt 9pt;
+}
+
+/* ==================== HEADINGS & BODY ==================== */
+h2 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 14.5pt;
+  font-weight: 800;
+  color: #162A45;
+  margin: 18pt 0 8.5pt 0;
+  padding-bottom: 4pt;
+  border-bottom: 1.5pt solid #162A45;
+  break-after: avoid;
+  page-break-after: avoid;
+  letter-spacing: -0.015em;
+}
+
+h2 .sec-num {
+  color: #0E6B6E;
+  margin-right: 5pt;
+}
+
+h3 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 11.3pt;
+  font-weight: 700;
+  color: #1E3A5F;
+  margin: 12pt 0 5pt 0;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+h4 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 10.2pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  margin: 9pt 0 4pt 0;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+p {
+  margin: 0 0 7pt 0;
+  orphans: 3;
+  widows: 3;
+  text-align: justify;
+}
+
+ul, ol {
+  margin: 3.5pt 0 8pt 0;
+  padding-left: 16pt;
+}
+
+li {
+  margin-bottom: 3.5pt;
+  orphans: 2;
+  widows: 2;
+}
+
+code {
+  font-family: "DejaVu Sans Mono", Consolas, monospace;
+  font-size: 8.8pt;
+  background: #F0F4F8;
+  color: #162A45;
+  padding: 0.8pt 3.2pt;
+  border-radius: 2.5pt;
+}
+
+/* ==================== EQUATIONS ==================== */
+.eq-group {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.eq-block {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #F6F9FC;
+  border: 0.7pt solid #D4E0EA;
+  border-left: 3pt solid #162A45;
+  border-radius: 0 4pt 4pt 0;
+  padding: 8.5pt 14pt;
+  margin: 8pt 0 9pt 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.eq-content {
+  flex: 1;
+  text-align: center;
+  font-size: 11.6pt;
+  color: #112233;
+}
+
+.eq-content math {
+  font-size: 12pt;
+}
+
+.eq-num {
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 8.8pt;
+  color: #5A6B7B;
+  margin-left: 12pt;
+  white-space: nowrap;
+}
+
+.eq-notes {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.8pt;
+  color: #36495B;
+  margin: -4pt 0 9pt 0;
+  padding: 5.5pt 10pt;
+  background: #FAFBFD;
+  border-left: 2.2pt solid #CBD6E2;
+  line-height: 1.56;
+  break-inside: avoid;
+}
+
+/* ==================== CALLOUTS & EXAMPLES ==================== */
+.callout {
+  border-radius: 4pt;
+  padding: 9pt 12pt;
+  margin: 9.5pt 0;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.1pt;
+  line-height: 1.62;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.callout p { text-align: left; margin-bottom: 4.5pt; }
+.callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+.callout ul { margin: 4pt 0; padding-left: 15pt; }
+
+.callout-title {
+  font-weight: 700;
+  font-size: 9.4pt;
+  margin-bottom: 4pt;
+  display: block;
+}
+
+.callout.core {
+  background: #EDF6F6;
+  border: 0.7pt solid #B5D9D9;
+  border-left: 3.2pt solid #0E6B6E;
+}
+.callout.core .callout-title { color: #0B5558; }
+
+.callout.warn {
+  background: #FDF5EC;
+  border: 0.7pt solid #E7C7A3;
+  border-left: 3.2pt solid #B56A1C;
+}
+.callout.warn .callout-title { color: #8F4F0F; }
+
+.callout.pro {
+  background: #F3F5F9;
+  border: 0.7pt solid #C5D2E0;
+  border-left: 3.2pt solid #162A45;
+}
+.callout.pro .callout-title { color: #162A45; }
+
+.example-box {
+  border: 0.8pt solid #B8D4D5;
+  border-radius: 5pt;
+  margin: 10pt 0;
+  overflow: hidden;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.1pt;
+  line-height: 1.62;
+}
+
+.example-header {
+  background: #0E6B6E;
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 9.5pt;
+  padding: 6pt 12pt;
+}
+
+.example-body {
+  padding: 9pt 12pt;
+  background: #F9FCFC;
+}
+
+.example-body p {
+  text-align: left;
+  margin-bottom: 5pt;
+}
+.example-body p:last-child { margin-bottom: 0; }
+
+/* ==================== TABLES (Natural Flow, Larger Text) ==================== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8.5pt 0 10pt 0;
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 8.8pt;
+  line-height: 1.48;
+  font-variant-numeric: tabular-nums;
+}
+
+thead {
+  display: table-header-group;
+}
+
+tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+table.compact-table {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+th {
+  background: #162A45;
+  color: #FFFFFF;
+  font-weight: 600;
+  padding: 5.5pt 7pt;
+  text-align: left;
+  border: 0.5pt solid #162A45;
+}
+
+th code {
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+}
+
+th.num, td.num {
+  text-align: right;
+  font-family: "DejaVu Sans Mono", "Noto Sans KR", monospace;
+  font-size: 8.4pt;
+}
+
+td {
+  padding: 5pt 7pt;
+  border-bottom: 0.5pt solid #D4DEE8;
+  vertical-align: top;
+}
+
+tbody tr:nth-child(even) {
+  background: #F7F9FB;
+}
+
+tr.total-row td {
+  background: #EBF2F7;
+  font-weight: 700;
+  border-top: 1pt solid #162A45;
+  border-bottom: 1.2pt solid #162A45;
+}
+
+tr.highlight-row td {
+  background: #EDF6F6;
+  font-weight: 600;
+}
+
+.table-note {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.2pt;
+  color: #506273;
+  margin: -6pt 0 9.5pt 0;
+  line-height: 1.48;
+  text-align: left;
+}
+
+/* ==================== FIGURES ==================== */
+figure {
+  margin: 10pt 0 11pt 0;
+  padding: 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  text-align: center;
+}
+
+figure svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+figcaption {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.4pt;
+  color: #46596C;
+  margin-top: 5pt;
+  text-align: left;
+  line-height: 1.48;
+}
+
+figcaption strong {
+  color: #162A45;
+}
+
+/* ==================== EXERCISES & SUMMARY ==================== */
+.exercise-item {
+  border-left: 2.3pt solid #3A5A78;
+  padding: 3.5pt 0 3.5pt 10pt;
+  margin-bottom: 7pt;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  font-size: 9.7pt;
+  line-height: 1.62;
+}
+
+.ex-badge {
+  display: inline-block;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 7.8pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  background: #E9F4F4;
+  border: 0.5pt solid #B5D9D9;
+  border-radius: 3pt;
+  padding: 0.5pt 5pt;
+  margin-right: 5pt;
+}
+
+.solution-item {
+  background: #F8FAFC;
+  border: 0.6pt solid #DCE4EC;
+  border-radius: 4pt;
+  padding: 6.5pt 10pt;
+  margin-bottom: 6pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.9pt;
+  line-height: 1.56;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.solution-item strong { color: #162A45; }
+
+.summary-box {
+  background: #162A45;
+  color: #FFFFFF;
+  border-radius: 5pt;
+  padding: 13pt 15pt;
+  margin: 11pt 0;
+  break-inside: avoid;
+}
+
+.summary-box h3 {
+  color: #9ED8D6;
+  margin: 0 0 7pt 0;
+  font-size: 10.8pt;
+}
+
+.summary-box ul {
+  margin: 0;
+  padding-left: 15pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9pt;
+  line-height: 1.62;
+  color: #EEF4F9;
+}
+
+.summary-box li strong { color: #FFFFFF; }
+.summary-box code { background: rgba(255, 255, 255, 0.16); color: #FFFFFF; }
+
+
+@page {
+  @top-left { content: "V07 금융 전산 및 위험관리 실무"; }
+  @top-right { content: "제9장 · 금융 위험관리 시스템 통합 사례 (Integrated Risk Management System End-to-End Case)"; }
+  @bottom-left { content: "V07 CH09 v0.2.1 (교육용 공개판)"; }
+}
+@page :first {
+  @bottom-left { content: "Financial Knowledge Library · V07 금융 전산 및 위험관리 실무 · 교육용 공개판"; }
+}
+.eq-box math { font-size: 10.1pt; }
+mtable mtd { padding: 1.5pt 5pt; text-align: center; }
+th code, .summary-box code { color: #E2F1F1 !important; background: rgba(255,255,255,0.16) !important; }
+.svg-wrap svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+.eq-box { overflow-x: visible; }
+table { table-layout: auto; word-break: normal; }
+td { word-break: keep-all; }
+td.num { text-align: right; font-family: "DejaVu Sans Mono", Consolas, monospace; font-size: 8.1pt; font-variant-numeric: tabular-nums; white-space: nowrap; }
+pre code { font-size: 8.1pt; line-height: 1.48; }
+
+  </style>
+</head>
+<body>
+<!-- AUTO-GENERATED FROM chapter.md BY md_to_book.py — DO NOT EDIT MANUALLY -->
+<section class="chapter-opener">
+  <div class="series-bar">
+    <span>금융상품 평가와 리스크 관리 실무 시리즈 · V07</span>
+    <span>V07 금융 전산 및 위험관리 실무</span>
+  </div>
+  <div class="opener-hero">
+    <div class="opener-num">CHAPTER 09</div>
+    <h1 class="opener-title">금융 위험관리 시스템 통합 사례</h1>
+    <p class="opener-en">Integrated Risk Management System End-to-End Case</p>
+    <div class="opener-meta">
+      <span>도서: V07 금융 전산 및 위험관리 실무 (Financial Computing &amp; Risk Operations)</span>
+      <span>연계 Academy: C07-L09 · 판본 v0.2.1 · 기준일 2026-12-30</span>
+    </div>
+  </div>
+  <div class="key-question">
+    <div class="kq-label">핵심 질문 · OPENING QUESTION</div>
+    <p>거래 입력부터 일정 생성, 시장 스냅샷, 멀티자산 평가, 민감도, VaR/ES·CVA 위험 측정, 손익·자본 대사, 보고 및 감사 추적까지를 하나의 일별 배치로 연결하면 숫자와 상태 코드는 어떻게 흘러가는가?</p>
+  </div>
+  <div class="reader-box">
+    <div class="reader-card">
+      <h4>주요 대상 독자</h4>
+      금융 리스크 플랫폼 아키텍트, 금융 IT 개발 리드, 전사 리스크·규제·대사 운영 책임자
+    </div>
+    <div class="reader-card">
+      <h4>선수 지식 및 범위</h4>
+      V01~V06 전체 금융 지식 및 V07 CH01~CH08 전산·운영 규약
+    </div>
+  </div>
+  <div class="objectives-box">
+    <h3>이 장의 학습 목표 (Learning Objectives)</h3>
+    <ol class="objectives-grid">
+      <li><span class="obj-n">01</span>5개 합성 멀티자산 포지션(채권·스왑·옵션·FX선도·현물주식)의 2027-04-15 일별 배치를 거래 입력부터 보고·감사까지 End-to-End로 추적한다.</li>
+      <li><span class="obj-n">02</span>V01~V06 금융 지식(가격·DV01·Greeks·VaR/ES·CVA·NCR·EC/RAROC)이 10단계 파이프라인에서 어떻게 업무 단계에 배치되고 측정 입력과 범위에 따라 구별되는지 설명한다.</li>
+      <li><span class="obj-n">03</span>부분 실패 격리(HOLD), 감사 매니페스트 재현성, 멱등 재처리(Rerun) 및 실제 운영 배포 전 미확인 선행 과제 경계를 명확히 구분한다.</li>
+    </ol>
+  </div>
+  <div class="toc-strip">
+    <strong>이 장의 구성 (Contents)</strong>
+    <div class="toc-grid">
+      <span>9.1 통합 사례 개요: 가상 증권사 일별 위험관리 배치 (`2027-04-15`)</span>
+      <span>9.2 Stage 1~3: 거래 입력, 일정 생성 및 시장 스냅샷 고정</span>
+      <span>9.3 Stage 4~5: 멀티커브 평가, 민감도 및 Greeks 통합 산출</span>
+      <span>9.4 Stage 6~8: 위험 측정(VaR/ES·CCR/CVA) 및 손익·자본 대사</span>
+      <span>9.5 Stage 9~10: 승인 게이트, 감사 매니페스트 및 멱등 재처리</span>
+      <span>9.6 연습문제 및 해설</span>
+    </div>
+  </div>
+</section>
+<h2><span class="sec-num">9.1</span>통합 사례 개요: 가상 증권사 일별 위험관리 배치 (<code>2027-04-15</code>)</h2>
+<p>지금까지 제1장~제8장에서는 금융 전산과 위험관리의 핵심 구성 요소를 장별로 분해해 살펴보았다. 마지막 제9장에서는 <strong>V01~V06의 금융 이론과 V07의 전산 규약을 하나의 실질적인 일별 마감 배치(<code>batch_id = RISK-EOD-20270415-001</code>)로 통합</strong>한다.</p>
+<p>가상 증권사 멀티자산 트레이딩 데스크가 기준일 <strong><code>2027-04-15</code></strong> 마감 시점에 보유한 <strong>5개 합성 포지션</strong>(채권·금리스왑·주식옵션·외환선도·현물주식)이 10단계 파이프라인을 통과하며 어떤 데이터 계약과 감사 기록을 남기는지 추적한다. 기준일·배치 ID는 공통 업무 컨텍스트다. §9.3의 평가·민감도와 §9.4의 별도 예제는 각각의 포지션 범위, 시장 입력, 측정일 또는 기간을 따른다.</p>
+<figure>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 255" width="760" height="255" role="img" aria-label="End-to-End 10단계 아키텍처">
+  <title>End-to-End 10단계 아키텍처</title>
+  <desc>End-to-End 10단계 아키텍처</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111D2E"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4E89"/>
+    </marker>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13px; font-weight:700; fill:#111D2E; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:8.8px; font-weight:700; fill:#111D2E; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; font-weight:600; fill:#111D2E; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.1px; font-weight:700; fill:#FFFFFF !important; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="760" height="255" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="22" y="25" class="t-title">그림 9.1 · 금융 위험관리 시스템 End-to-End 10단계 일별 배치 아키텍처</text><text x="22" y="40" class="t-sub">기준일 2027-04-15 (RISK-EOD-20270415-001) · 스냅샷 잠금 → 평가 → 위험/자본 → 대사 및 승인 분리</text><line x1="20" y1="48" x2="740" y2="48" stroke="#DCE4EC" stroke-width="1"/><rect x="24" y="66" width="130" height="48" rx="6" fill="#EFF6FF" stroke="#1D4E89" stroke-width="1.2"/><text x="89.0" y="85.0" text-anchor="middle" class="t-lbl">1. 거래 입력</text><text x="89.0" y="101.0" text-anchor="middle" class="t-ax">5건 계약·데이터계약</text><line x1="154" y1="90" x2="170" y2="90" stroke="#111D2E" stroke-width="1.2" marker-end="url(#arr)"/><rect x="170" y="66" width="130" height="48" rx="6" fill="#EFF6FF" stroke="#1D4E89" stroke-width="1.2"/><text x="235.0" y="85.0" text-anchor="middle" class="t-lbl">2. 일정 생성</text><text x="235.0" y="101.0" text-anchor="middle" class="t-ax">달력·BDC·Stub</text><line x1="300" y1="90" x2="316" y2="90" stroke="#111D2E" stroke-width="1.2" marker-end="url(#arr)"/><rect x="316" y="66" width="130" height="48" rx="6" fill="#EFF6FF" stroke="#1D4E89" stroke-width="1.2"/><text x="381.0" y="85.0" text-anchor="middle" class="t-lbl">3. 시장 스냅샷</text><text x="381.0" y="101.0" text-anchor="middle" class="t-ax">품질게이트·해시</text><line x1="446" y1="90" x2="462" y2="90" stroke="#111D2E" stroke-width="1.2" marker-end="url(#arr)"/><rect x="462" y="66" width="130" height="48" rx="6" fill="#EFF6FF" stroke="#1D4E89" stroke-width="1.2"/><text x="527.0" y="85.0" text-anchor="middle" class="t-lbl">4. 멀티자산 평가</text><text x="527.0" y="101.0" text-anchor="middle" class="t-ax">97,292,924.53원</text><line x1="592" y1="90" x2="608" y2="90" stroke="#111D2E" stroke-width="1.2" marker-end="url(#arr)"/><rect x="608" y="66" width="130" height="48" rx="6" fill="#EFF6FF" stroke="#1D4E89" stroke-width="1.2"/><text x="673.0" y="85.0" text-anchor="middle" class="t-lbl">5. 민감도·Greeks</text><text x="673.0" y="101.0" text-anchor="middle" class="t-ax">DV01·Bump·CVR</text><line x1="674" y1="114" x2="674" y2="138" stroke="#1D4E89" stroke-width="1.3" marker-end="url(#arr)"/><rect x="608" y="138" width="130" height="48" rx="6" fill="#E6F4F4" stroke="#0D7377" stroke-width="1.2"/><text x="673.0" y="157.0" text-anchor="middle" class="t-lbl">6. 위험 측정</text><text x="673.0" y="173.0" text-anchor="middle" class="t-ax">별도 시장·CCR 사례</text><line x1="608" y1="162" x2="592" y2="162" stroke="#111D2E" stroke-width="1.2" marker-end="url(#arr)"/><rect x="462" y="138" width="130" height="48" rx="6" fill="#E6F4F4" stroke="#0D7377" stroke-width="1.2"/><text x="527.0" y="157.0" text-anchor="middle" class="t-lbl">7. 손익 설명</text><text x="527.0" y="173.0" text-anchor="middle" class="t-ax">Carry·FX·주식</text><line x1="462" y1="162" x2="446" y2="162" stroke="#111D2E" stroke-width="1.2" marker-end="url(#arr)"/><rect x="316" y="138" width="130" height="48" rx="6" fill="#E6F4F4" stroke="#0D7377" stroke-width="1.2"/><text x="381.0" y="157.0" text-anchor="middle" class="t-lbl">8. 원장·자본 대사</text><text x="381.0" y="173.0" text-anchor="middle" class="t-ax">범위별 잔차 검증</text><line x1="316" y1="162" x2="300" y2="162" stroke="#111D2E" stroke-width="1.2" marker-end="url(#arr)"/><rect x="170" y="138" width="130" height="48" rx="6" fill="#E6F4F4" stroke="#0D7377" stroke-width="1.2"/><text x="235.0" y="157.0" text-anchor="middle" class="t-lbl">9. 검토·승인</text><text x="235.0" y="173.0" text-anchor="middle" class="t-ax">매니페스트 검증</text><line x1="170" y1="162" x2="154" y2="162" stroke="#111D2E" stroke-width="1.2" marker-end="url(#arr)"/><rect x="24" y="138" width="130" height="48" rx="6" fill="#E6F4F4" stroke="#0D7377" stroke-width="1.2"/><text x="89.0" y="157.0" text-anchor="middle" class="t-lbl">10. 최종 보고</text><text x="89.0" y="173.0" text-anchor="middle" class="t-ax">검토 가능 또는 HOLD</text><rect x="24" y="202" width="712" height="26" rx="6" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.0"/><text x="380.0" y="219.0" text-anchor="middle" class="t-lbl">실패 포지션 무음 제외 금지: calc_status (COMPLETE / PARTIAL_FAIL) ≠ report_approval_status (READY_FOR_REVIEW / HOLD)</text><text x="22" y="245" class="t-ax">V01~V07 멀티자산 통합 합성 사례 (2027-04-15) · 실제 운영 시스템 배포 승인 아님</text>
+</svg>
+<figcaption><strong>그림 9.1</strong> 금융 위험관리 시스템 End-to-End 10단계 일별 배치 아키텍처</figcaption>
+</figure>
+<h2><span class="sec-num">9.2</span>Stage 1~3: 거래 입력, 일정 생성 및 시장 스냅샷 고정</h2>
+<h3>Stage 1. 거래 입력 및 논리 데이터 계약 (CH01)</h3>
+<p>프런트오피스 체결 원장과 백오피스 결제 원장에서 5개 포지션이 유입된다. 불변 거래 스냅샷에 적재하며 모든 레코드는 <code>trade_id</code>, <code>legal_entity_id</code>, <code>book_id</code>, <code>currency</code>, <code>notional/qty</code>, <code>multiplier</code>, <code>calendar_id</code>, <code>netting_set_id</code>를 포함한다.</p>
+<table class="compact-table">
+  <thead><tr><th>Trade ID</th><th>상품 유형</th><th>원천 포지션 명세</th><th>연계 권·장</th><th>핵심 규약 키</th></tr></thead>
+  <tbody>
+    <tr><td><code>TR-BOND-01</code></td><td>KRW 국고형 기준채</td><td>액면 <code>1억 원</code>, 표면 <code>4%</code>(연 1회), 만기 <code>2032-01-15</code></td><td>V01·V02·CH02</td><td><code>30E/360</code>, <code>YTM 5%</code>, 결제 <code>2027-04-15</code></td></tr>
+    <tr><td><code>TR-IRS-02</code></td><td>KRW 반기 2회 IRS</td><td>명목 <code>1억 원</code>, Receive Float / Pay <code>4.5%</code></td><td>V02·CH04</td><td><code>Projection</code> / <code>Discount</code> 커브 분리</td></tr>
+    <tr><td><code>TR-OPT-03</code></td><td>유럽형 주식 콜옵션</td><td><code>10,000계약</code> (<code>S=100, K=100, T=1, r=5%, q=2%, σ=20%</code>)</td><td>V03·CH07</td><td>승수 <code>1</code>, BSM Greeks + Curvature</td></tr>
+    <tr><td><code>TR-FXF-04</code></td><td>6M USD FX Forward</td><td><code>USD 100,000</code> 매수, 약정 <code>K = 1,290 KRW/USD</code></td><td>V03·CH06</td><td><code>KRW/USD</code> 방향, <code>r<sub>dom</sub>=4%</code>, <code>r<sub>for</sub>=5%</code></td></tr>
+    <tr><td><code>TR-EQ-05</code></td><td>국내 현물 주식</td><td>기초 <code>100주</code> + 매수 <code>20주</code> − 매도 <code>30주</code> = <code>90주</code></td><td>V06·CH08</td><td>종가 <code>54원</code>, 배당 <code>+100원</code>, 수수료 <code>−10원</code></td></tr>
+  </tbody>
+</table>
+<ul><li><strong>건수 완전성 게이트</strong>: 유입 <code>5건</code> = 정상 <code>5건</code> + 면제 <code>0건</code> + 실패 <code>0건</code> (<code>N_in = 5 ✓</code>). 만약 <code>TR-IRS-02</code>의 과거 Fixing이 누락되었다면 이 단계에서 <code>MISSING_FIXING</code>으로 격리되어 배치 상태가 <code>PARTIAL_FAIL / HOLD</code>로 전환된다.</li></ul>
+<h3>Stage 2. 일정 생성 및 현금흐름 확정 (CH02)</h3>
+<ul><li><code>TR-BOND-01</code>은 <code>2027-04-15</code> 결제 기준으로 직전 쿠폰일(<code>2027-01-15</code>)로부터 <code>0.25년</code> 경과, 잔존 지급 5회(<code>0.75, 1.75, 2.75, 3.75, 4.75년</code>) 일정이 생성된다.</li><li>교육용 IRS는 CH04의 미확정 반기 2개 구간(α=0.5)으로 두며 확정 Fixing은 없다. 실제 적용에는 지급·Fixing 일정과 확정 여부가 필요하다.</li><li>휴일 달력 <code>KRW-SEOUL (cal_ver=2027.1)</code>이 존재함을 검증하며, 월말 앵커(<code>2027-01-31</code> → <code>Modified Following: 2027-01-29</code>) 규칙을 적용한다.</li></ul>
+<h3>Stage 3. 시장 데이터 스냅샷 고정 및 품질 게이트 (CH03)</h3>
+<ul><li>마감 시각(<code>18:00 KST</code>) 기준으로 채권 YTM(<code>5.0%</code>), 멀티커브(<code>F=[4.0%, 5.0%]</code>, <code>DF=[0.98, 0.95]</code>), 옵션 변동성(<code>20.0%</code>), 환율(<code>1,300 KRW/USD</code>), 주식 종가(<code>54원</code>) 및 과거 시나리오 시계열을 <strong>불변 스냅샷(<code>snap_hash = 7f3a...9c1e</code>)</strong>으로 잠근다.</li><li>품질 게이트에서 <code>MISSING</code>/<code>STALE</code>/<code>OUTLIER</code>/<code>DUPLICATE</code> 건수를 점검한다. 과거 시나리오 <code>1,000개</code> 중 <code>20개</code>가 누락된 경우 <code>0</code>으로 채우지 않고 <code>980개</code> 유효 표본과 위기일 편향 여부를 별도 기록한다.</li></ul>
+<h2><span class="sec-num">9.3</span>Stage 4~5: 멀티커브 평가, 민감도 및 Greeks 통합 산출</h2>
+<h3>Stage 4. 포트폴리오 일괄 평가 (V01~V03, CH02·CH04·CH06)</h3>
+<p>각 포지션은 단일 계산 원천에서 원시 정밀도로 평가된 뒤 기준 통화(KRW)로 집계된다. Stage 4는 CVA 조정 전 합계다. 별도 CH05 예제 CVA를 여기에 차감하지 않는다.</p>
+<table class="compact-table">
+  <thead><tr><th>Trade ID</th><th>상품</th><th>평가 기준</th><th class="num">원시 계산값(KRW)</th><th class="num">표시값(KRW)</th><th>상태</th></tr></thead>
+  <tbody>
+    <tr><td><code>TR-BOND-01</code></td><td>기준채</td><td><code>Dirty PV</code> (<code>Clean 95,844,614.42 + AI 1,000,000.00</code>)</td><td class="num"><code>96,844,614.4196</code></td><td class="num"><strong><code>96,844,614.42</code></strong></td><td><code>OK</code></td></tr>
+    <tr><td><code>TR-IRS-02</code></td><td>반기 IRS</td><td><code>PV<sub>float</sub> (4,335,000) − PV<sub>fixed</sub> (4,342,500)</code></td><td class="num"><code>−7,500.0000</code></td><td class="num"><strong><code>−7,500.00</code></strong></td><td><code>OK</code></td></tr>
+    <tr><td><code>TR-OPT-03</code></td><td>콜옵션</td><td><code>10,000 × 9.2270055082</code></td><td class="num"><code>92,270.0551</code></td><td class="num"><strong><code>92,270.06</code></strong></td><td><code>OK</code></td></tr>
+    <tr><td><code>TR-FXF-04</code></td><td>FX 선도</td><td><code>100,000 × (1,300/1.025 − 1,290/1.02)</code></td><td class="num"><code>358,680.0574</code></td><td class="num"><strong><code>358,680.06</code></strong></td><td><code>OK</code></td></tr>
+    <tr><td><code>TR-EQ-05</code></td><td>현물주식</td><td><code>90주 × 54원</code></td><td class="num"><code>4,860.0000</code></td><td class="num"><strong><code>4,860.00</code></strong></td><td><code>OK</code></td></tr>
+    <tr><td><strong>포트폴리오 합계</strong></td><td><strong>5종 통합</strong></td><td><strong>원시 합계 후 최종 반올림</strong></td><td class="num"><strong><code>97,292,924.5321</code></strong></td><td class="num"><strong><code>97,292,924.53</code></strong></td><td><strong><code>OK</code></strong></td></tr>
+  </tbody>
+</table>
+<p><em>표시 반올림 주석 (CH07 6종 정밀도 적용)</em>: 위 표의 개별 행 표시값(소수 둘째 자리)을 단순 합산하면 <code>97,292,924.54원</code>이나, 원시 정밀도 합계의 반올림값은 <strong><code>97,292,924.53원</code></strong>이다. 이 <code>0.01원</code> 차이는 계산 오류가 아닌 정상적인 표시 반올림 잔차이며, 하류 손익·대사 엔진은 반드시 원시 합계(<code>97,292,924.5321원</code>)를 입력으로 사용한다.</p>
+<h3>Stage 5. 민감도·Greeks 및 곡률 산출 (V02·V03, CH04·CH07)</h3>
+<table class="compact-table">
+  <thead><tr><th>포지션</th><th>민감도 지표</th><th>산출값</th><th>좌표·부호 메타데이터</th></tr></thead>
+  <tbody>
+    <tr><td><code>TR-BOND-01</code></td><td>해석적 <code>DV01</code> (기준일)</td><td><strong><code>40,308.78원/bp</code></strong></td><td><code>YTM</code> 좌표, 손실 양수(<code>g_b = −40,308.78</code>), <code>D_mod = 4.162212</code></td></tr>
+    <tr><td><code>TR-IRS-02</code></td><td><code>Projection +1bp Bump</code></td><td><strong><code>+9,650.00원</code></strong></td><td>전망 커브 평행 <code>+1bp</code>(<code>DF</code> 고정, 미확정 2구간 기준)</td></tr>
+    <tr><td><code>TR-OPT-03</code></td><td>단위 <code>Delta</code> / <code>Vega</code></td><td><strong><code>0.586851</code></strong> / <strong><code>37.9012</code></strong></td><td>BSM 해석 미분, <code>r=5%</code>, <code>q=2%</code>, <code>σ=20%</code></td></tr>
+    <tr><td><code>TR-OPT-03</code></td><td>하향 충격 곡률(<code>CVR⁻</code>)</td><td><strong><code>−4.040774</code></strong></td><td><code>S=80</code> 하향 충격 비선형 추가 손익 <code>+4.040774</code> (<code>TA09-F01</code> 정정 반영)</td></tr>
+  </tbody>
+</table>
+<h2><span class="sec-num">9.4</span>Stage 6~8: 위험 측정(VaR/ES·CCR/CVA) 및 손익·자본 대사</h2>
+<h3>Stage 6. 시장위험(VaR/ES) 및 거래상대방 위험(CCR/CVA) (V04, CH03·CH05)</h3>
+<ol><li><strong>포트폴리오 시장위험 (V04 연계)</strong>:</li></ol>
+<ul><li>TA06 M11·V04 CH11 §11.2의 별도 채권(1월 15일 쿠폰 직후)·주식 200,000주·콜옵션 10,000계약 사례. 손실 양수, 1일 Delta-Normal, 신뢰수준 97.5%에서 <code>VaR</code> = <strong><code>771,603.37원</code></strong>, <code>ES</code> = <strong><code>920,351.87원</code></strong>. 금리·주식·변동성의 표준편차(6bp, 1.2 log%, 0.8 vol pt)와 상관계수(−0.25, +0.15, −0.55)를 사용한다. 손실 표준편차는 393,682.424778원이다. 5개 포지션 평가와 별도 측정이다.</li><li>이산 시나리오 검증 모듈(<code>L = [−2, 0, 1, 3, 10]</code>, <code>α = 0.70</code>): 정확 분위수 적분 <code>VaR_0.70 = 3.0000</code>, <code>ES_0.70 = 23/3 ≈ 7.666667</code> (엄격 초과 평균 <code>10.0000</code> 오류 차단).</li></ul>
+<ol><li><strong>거래상대방 신용위험 (CH05 연계)</strong>:</li></ol>
+<ul><li>CH05 별도 상계집합의 현재 노출 경감(거래 PV +12·−8백만원, 적격 네팅 가정): <code>Gross 12 → Net 4 → 적격 담보(3) 차감 후 RC = 1.0백만 원</code>.</li><li>§9.3의 IRS·FX 선도 두 건만 상계하고 담보 300만원을 가정하면 Gross 358,680.06원, Net 351,180.06원, RC 0원이다. 상계·담보의 실제 적격성은 계약과 법인 범위에 의존한다.</li><li>CH05 별도 미래 노출(EE 6·8백만원, DF 0.98·0.95) 기반 단방향 <code>CVA</code> (<code>LGD=0.6</code>, 한계 PD <code>[0.010, 0.015]</code>): <strong><code>103,680원</code></strong>(<code>0.10368백만 원</code>)을 해당 사례의 신용 조정액으로 사용한다.</li></ul>
+<h3>Stage 7~8. 손익 설명, 원장 대사 및 자본·NCR 브리지 (V05·V06, CH06·CH08)</h3>
+<p>채권은 1월 15일 쿠폰 직후에서 4월 15일까지의 Carry와 당일 +50bp 충격을 사용한다. 주식 원장은 해당 90주 포지션의 기초·기말 장부를 대사한다. FX 손익은 별도 USD 자산의 100,000→101,000 USD 및 1,300→1,320 KRW/USD 환산 경로다. V06 EC/RAROC는 시장·신용·운영위험 전사 연간 모형(위험조정 이익 8.625억 원)이다. CH08의 NCR은 2시점 법인 순자본 및 요구자본(KRW 억 원) 교육 입력이며 실제 적용 규정은 미확인이다. 각 결과의 잔차는 해당 사례 내부에서 대사한다.</p>
+<table class="compact-table">
+  <thead><tr><th>대사 영역</th><th>핵심 산출 브리지</th><th>대사 결과 (잔차)</th></tr></thead>
+  <tbody>
+    <tr><td><strong>채권 손익 설명 (<code>+50bp</code> 충격 사례)</strong></td><td>Carry <strong><code>+1,174,091.09원</code></strong> + 금리 손익 <strong><code>−1,988,837.93원</code></strong> = 총 <strong><code>−814,746.84원</code></strong></td><td>잔차 <code>0원 ✓</code></td></tr>
+    <tr><td><strong>외화 3단 손익 브리지 (CH06)</strong></td><td>로컬 <code>+1,300,000</code> + 환율 <code>+2,000,000</code> + 교차항 <code>+20,000</code> = 총 <strong><code>+3,320,000원</code></strong></td><td>잔차 <code>0원 ✓</code></td></tr>
+    <tr><td><strong>주식 원장 대사 (CH08)</strong></td><td>경제적 손익 <strong><code>+500원</code></strong> = 보유 <code>+400</code> + 매수 <code>+40</code> + 매도 <code>−30</code> + 배당 <code>+100</code> − 수수료 <code>10</code></td><td>잔차 <code>0원 ✓</code></td></tr>
+    <tr><td><strong>경제적 자본·성과 (V06)</strong></td><td>총 <code>EC = 62.77억 원</code>(Euler 배분합 <code>62.77억 원</code> 일치), <code>RAROC = 13.74%</code></td><td>배분 잔차 <code>0 ✓</code></td></tr>
+    <tr><td><strong>규제 자본 NCR 브리지 (CH08)</strong></td><td><code>200.00% → 172.00%</code> (<code>ΔNC −8.3333%p</code>, <code>ΔR −12.5000%p</code>, <code>ΔC_req −7.1667%p</code>)</td><td>총 <code>−28.0000%p ✓</code></td></tr>
+  </tbody>
+</table>
+<figure>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 255" width="760" height="255" role="img" aria-label="멀티자산 통합 수치 흐름">
+  <title>멀티자산 통합 수치 흐름</title>
+  <desc>멀티자산 통합 수치 흐름</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111D2E"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4E89"/>
+    </marker>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13px; font-weight:700; fill:#111D2E; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:8.8px; font-weight:700; fill:#111D2E; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; font-weight:600; fill:#111D2E; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.1px; font-weight:700; fill:#FFFFFF !important; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="760" height="255" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="22" y="25" class="t-title">그림 9.2 · 멀티자산 통합 사례 수치 흐름 및 대사 브리지 (2027-04-15)</text><text x="22" y="40" class="t-sub">5개 포지션 원시 합계 97,292,924.53원 (표시행 합계 대비 0.01원 정상 반올림 잔차)</text><line x1="20" y1="48" x2="740" y2="48" stroke="#DCE4EC" stroke-width="1"/><rect x="24" y="68" width="228" height="138" rx="6" fill="#EFF6FF" stroke="#1D4E89" stroke-width="1.4"/><rect x="24" y="68" width="228" height="27" rx="5" fill="#1D4E89"/><text x="138.0" y="86" text-anchor="middle" class="t-inv">① 평가 원장 (CVA 조정 전)</text><text x="36" y="114" class="t-ax">기준채 Dirty: 96,844,614.42</text><text x="36" y="132" class="t-ax">반기 IRS    :     −7,500.00</text><text x="36" y="150" class="t-ax">콜옵션 10k  :     92,270.06</text><text x="36" y="168" class="t-ax">FX 선도     :    358,680.06</text><text x="36" y="186" class="t-ax">주식 90주   :      4,860.00</text><rect x="268" y="68" width="224" height="138" rx="6" fill="#E6F4F4" stroke="#0D7377" stroke-width="1.4"/><rect x="268" y="68" width="224" height="27" rx="5" fill="#0D7377"/><text x="380.0" y="86" text-anchor="middle" class="t-inv">② 평가 민감도·손익 예</text><text x="280" y="114" class="t-ax">당일 채권 DV01: 40,308.78원/bp</text><text x="280" y="132" class="t-ax">스왑 +1bp: +9,650.00원</text><text x="280" y="150" class="t-ax">옵션 CVR−: −4.040774</text><text x="280" y="168" class="t-ax">채권 Carry·금리: −814,746.84원</text><text x="280" y="186" class="t-ax">90주 원장 손익: +500원</text><rect x="508" y="68" width="228" height="138" rx="6" fill="#FFFBEB" stroke="#B45309" stroke-width="1.4"/><rect x="508" y="68" width="228" height="27" rx="5" fill="#B45309"/><text x="622.0" y="86" text-anchor="middle" class="t-inv">③ 별도 금융 측정 사례</text><text x="520" y="114" class="t-ax">TA06 1일 97.5% VaR·ES (3종)</text><text x="520" y="132" class="t-ax">CH05 상계·CVA: 103,680원(CVA)</text><text x="520" y="150" class="t-ax">CH06 USD 환산: +3,320,000원</text><text x="520" y="168" class="t-ax">V06 전사 연간 EC·RAROC</text><text x="520" y="186" class="t-ax">CH08 법인 2시점 NCR</text><text x="22" y="245" class="t-ax">업무 단계는 공통 적용 · 금융 측정의 날짜·포지션·법인·입력 범위는 각 사례의 본문 참조</text>
+</svg>
+<figcaption><strong>그림 9.2</strong> 멀티자산 통합 사례 수치 흐름 및 대사 브리지</figcaption>
+</figure>
+<h2><span class="sec-num">9.5</span>Stage 9~10: 승인 게이트, 감사 매니페스트 및 멱등 재처리</h2>
+<p>모든 계산과 대사가 끝나면 최종 보고 게이트(Stage 9~10)가 실행된다.</p>
+<pre class="code-block"><code>E2E_Gate_Rule:
+  IF any_stage_status == &quot;FAIL&quot; OR invalid_manifest OR manifest_mismatch:
+      final_status = &quot;HOLD&quot;          # 경영진/감독 보고서 승인 차단
+  ELSE IF any_stage_status == &quot;WARN&quot;:
+      final_status = &quot;PASS_WITH_WARNINGS&quot;
+  ELSE:
+      final_status = &quot;READY_FOR_REVIEW&quot;</code></pre>
+<h3>감사 매니페스트와 재실행 원인 추적 절차</h3>
+<figure>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" width="760" height="230" role="img" aria-label="감사 추적 및 재실행 키">
+  <title>감사 추적 및 재실행 키</title>
+  <desc>감사 추적 및 재실행 키</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111D2E"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4E89"/>
+    </marker>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13px; font-weight:700; fill:#111D2E; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:8.8px; font-weight:700; fill:#111D2E; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; font-weight:600; fill:#111D2E; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.1px; font-weight:700; fill:#FFFFFF !important; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="760" height="230" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="22" y="25" class="t-title">그림 9.3 · 감사 추적(Audit Trail) 및 재실행(Reproducibility) 키 구조</text><text x="22" y="40" class="t-sub">과거 기준일 재실행 시 현재 시장/규칙 버전을 덮어쓰지 않고 스냅샷 해시를 고정</text><line x1="20" y1="48" x2="740" y2="48" stroke="#DCE4EC" stroke-width="1"/><rect x="22" y="72" width="110" height="96" rx="6" fill="#F8FAFC" stroke="#111D2E" stroke-width="1.4"/><rect x="22" y="72" width="110" height="27" rx="5" fill="#111D2E"/><text x="77.0" y="90" text-anchor="middle" class="t-inv">거래 스냅샷</text><text x="77" y="130" text-anchor="middle" class="t-ax">계약·수량·Fixing</text><rect x="143" y="72" width="110" height="96" rx="6" fill="#F8FAFC" stroke="#111D2E" stroke-width="1.4"/><rect x="143" y="72" width="110" height="27" rx="5" fill="#111D2E"/><text x="198.0" y="90" text-anchor="middle" class="t-inv">시장 스냅샷</text><text x="198" y="130" text-anchor="middle" class="t-ax">호가·시나리오</text><rect x="264" y="72" width="110" height="96" rx="6" fill="#F8FAFC" stroke="#111D2E" stroke-width="1.4"/><rect x="264" y="72" width="110" height="27" rx="5" fill="#111D2E"/><text x="319.0" y="90" text-anchor="middle" class="t-inv">모델 · 빌드</text><text x="319" y="130" text-anchor="middle" class="t-ax">사양·실행 코드</text><rect x="385" y="72" width="110" height="96" rx="6" fill="#F8FAFC" stroke="#111D2E" stroke-width="1.4"/><rect x="385" y="72" width="110" height="27" rx="5" fill="#111D2E"/><text x="440.0" y="90" text-anchor="middle" class="t-inv">규칙 · 스키마</text><text x="440" y="130" text-anchor="middle" class="t-ax">정책·입력 해석</text><rect x="506" y="72" width="110" height="96" rx="6" fill="#F8FAFC" stroke="#111D2E" stroke-width="1.4"/><rect x="506" y="72" width="110" height="27" rx="5" fill="#111D2E"/><text x="561.0" y="90" text-anchor="middle" class="t-inv">캘린더</text><text x="561" y="130" text-anchor="middle" class="t-ax">일정·휴일표</text><rect x="627" y="72" width="110" height="96" rx="6" fill="#F8FAFC" stroke="#111D2E" stroke-width="1.4"/><rect x="627" y="72" width="110" height="27" rx="5" fill="#111D2E"/><text x="682.0" y="90" text-anchor="middle" class="t-inv">실행 환경</text><text x="682" y="130" text-anchor="middle" class="t-ax">버전·시드·합산</text><text x="22" y="220" class="t-ax">범위·revision·매니페스트로 재시도 식별 · 정정 시 새 revision · 승인 및 발행 이력 별도</text>
+</svg>
+<figcaption><strong>그림 9.3</strong> 감사 추적 및 재실행 키 구조</figcaption>
+</figure>
+<p>매니페스트는 기준일과 법인·북·보고서 범위에 묶는다. 비교 전에 다음 필수 항목이 유효하고 등록된 불변 입력을 가리키는지 확인한다.</p>
+<table class="compact-table">
+  <thead><tr><th>항목</th><th>고정하는 내용</th></tr></thead>
+  <tbody>
+    <tr><td>거래·시장</td><td><code>trade_snap_hash</code>는 수량·계약·Fixing 등 거래 입력, <code>market_snap_hash</code>는 호가·커브·시나리오 및 품질 처리 결과를 각각 식별한다.</td></tr>
+    <tr><td>모델·빌드</td><td><code>model_version</code>은 수학적 사양, <code>code_ver</code>은 그 모델을 구현한 실행 빌드다. 둘 다 기록한다.</td></tr>
+    <tr><td>규칙·스키마·캘린더</td><td><code>rule_ver</code>(시행일·계산/대사 정책), <code>schema_ver</code>(입력 해석), <code>calendar_version</code>(일정·휴일 데이터).</td></tr>
+    <tr><td>실행 환경</td><td>런타임, 수치 라이브러리, 난수 시드(사용 시), 결정적 정렬 및 병렬 합산 정책을 환경 ID로 고정한다.</td></tr>
+  </tbody>
+</table>
+<p>필수 항목 누락·형식 오류는 <code>INVALID_AUDIT_KEY / HOLD</code>, 유효 키 사이의 차이는 <code>SNAPSHOT_MISMATCH / HOLD</code>로 기록한다. 매니페스트 일치 후에 통화별 금액 허용차와 상태·건수의 일치 여부를 비교한다. 동일 수치 규약·환경에서 결정적으로 재현하며 검토 가능 상태는 <code>READY_FOR_REVIEW</code>다.</p>
+<p>같은 범위·revision·매니페스트를 재시도하면 실행 키를 재사용하고, 시도 ID와 시간은 별도 로그에 남긴다. 거래 수량 정정은 거래 해시를 바꾸고 새 <code>revision_no</code>를 부여한다. 정정 전 이력은 불변 보존한다. 결재 후 발행은 범위·보고서·revision의 고유 키로 원자적으로 등록하여 재시도나 동시 실행의 중복 발행을 차단한다.</p>
+<h3>실제 운영 배포 전 미확인 선행 과제 경계</h3>
+<p>본 통합 사례는 교육·설계 검증용 <strong>합성 벤치마크</strong>이며, 실제 금융기관 운영 시스템에 배포하기 전에는 다음 영역을 반드시 별도 확인·승인해야 한다.</p>
+<table class="compact-table">
+  <thead><tr><th>선행 확인 영역</th><th>현재 상태</th><th>실제 운영 배포 전 필수 조치</th></tr></thead>
+  <tbody>
+    <tr><td><strong>현행 국내 NCR 규제표·법인별 적용 범위</strong></td><td><code>NOT_VERIFIED</code></td><td>최신 감독규정 원문 및 준법·재무팀 적용 정책 확정</td></tr>
+    <tr><td><strong>실제 전사 원장·회계 정책 대사</strong></td><td><code>NOT_VERIFIED</code></td><td>사내 원장 스키마, K-IFRS 분류, 실현/미실현 정책 연계</td></tr>
+    <tr><td><strong>실제 거래소 휴일 달력·권리락·OIS/CSA</strong></td><td><code>NOT_VERIFIED</code></td><td>벤더 공휴일 피드 및 실제 ISDA/CSA 계약서 대조</td></tr>
+    <tr><td><strong>외부 감사 기준 및 운영 성능·보안 인증</strong></td><td><code>NOT_VERIFIED</code></td><td>대용량 스트레스 테스트, 접근 통제, 외부 감사 요건 확인</td></tr>
+  </tbody>
+</table>
+<h2><span class="sec-num">9.6</span>연습문제 및 해설</h2>
+<ol><li><strong>[표시 반올림 잔차]</strong> 9.3절 포트폴리오 평가표에서 5개 포지션의 개별 표시값 합(<code>97,292,924.54원</code>)과 원시 합계의 반올림값(<code>97,292,924.53원</code>)이 <code>0.01원</code> 차이 난다. 이를 계산 오류로 보고 <code>HOLD</code> 처리해야 하는가, 아니면 어떻게 관리해야 하는가?</li><li><strong>[실패 전파 게이트]</strong> Stage 3(시장 스냅샷)에서 <code>KRW/USD</code> 환율이 누락(<code>MISSING</code>)되었는데 Stage 10(최종 보고)이 나머지 4개 포지션만 합산해 <code>READY</code>로 출력했다. 어느 통제 게이트가 누락되었는가?</li><li><strong>[감사 키 불일치]</strong> <code>2027-04-15</code> 배치를 재실행했더니 <code>Run 1</code>은 <code>rule_ver = R2027.1</code>, <code>Run 2</code>는 <code>rule_ver = R2027.2</code>로 기록되어 NCR 비율이 <code>0.4%p</code> 달라졌다. 올바른 시스템 판정 상태와 조사 순서는?</li><li><strong>[다중 개념 분리]</strong> 전사 데이터 마트에서 ① <code>YTM</code> vs <code>Spot</code>, ② <code>DV01</code> vs <code>g_b</code>, ③ <code>VaR</code> vs <code>ES</code>, ④ <code>경제적 자본(EC)</code> vs <code>규제 가용자본(NC)</code>을 동일 컬럼이나 동일 개념으로 합치면 안 되는 이유를 각각 한 문장으로 설명하라.</li><li><strong>[멱등 재처리]</strong> Stage 8(손익·자본 대사)에서 주식 배당 누락으로 <code>FAIL</code>이 발생해 원천 데이터를 보정한 뒤 배치를 재실행하려 한다. Stage 1부터 전체를 덮어쓰는 방식과 <code>revision_no = 2</code>로 영향 단계만 멱등 재실행하는 방식의 차이를 설명하라.</li><li><strong>[운영 경계 판정]</strong> 본 권(V07)의 9개 장 합성 벤치마크와 독립 검산이 모두 <code>PASS</code>했다. 이를 근거로 &quot;당사 운영 리스크 시스템의 국내 NCR 규제 적합성 인증이 완료되었다&quot;고 보고할 수 있는가?</li></ol>
+<h3>해설</h3>
+<ol><li>계산 오류가 아닌 <strong>정상적인 표시 반올림 잔차</strong>다. 원시 합계(<code>97,292,924.5321원</code>)를 단일 계산 원천으로 유지하고 보고서에 <code>0.01원</code> 표시 반올림 주석을 명시하면 정상 마감할 수 있다.</li><li>Stage 3의 <code>MISSING</code> 격리, Stage 4의 실패 포지션(<code>TR-FXF-04</code>) 무음 제외 금지, Stage 9~10의 <code>N_failed &gt; 0 → approval_status = HOLD</code> 연동 게이트가 모두 누락되었다.</li><li><strong><code>SNAPSHOT_MISMATCH</code></strong> 상태로 비교를 중단해야 한다. 먼저 <code>rule_ver</code> 변경 내역(규제 가중치·면제 규칙 차이)을 확인하고, 동일 버전(<code>R2027.1</code>)으로 고정해 재현성을 검증한 뒤 버전 변경 영향 브리지를 별도 작성한다.</li><li>① <code>YTM</code>과 <code>Spot</code>은 할인 좌표가 다르며, ② <code>DV01</code>(손실 양수)과 <code>g_b</code>(PV 변화)는 부호가 반대이고, ③ <code>VaR</code>(분위수)와 <code>ES</code>(꼬리 평균)는 위험 측정 범위가 다르며, ④ <code>EC</code>(내부 위험 수요)와 <code>NC</code>(규제 적격 공급)는 산출 목적과 법적 정의가 다르다.</li><li>덮어쓰기는 최초 실패·대사 불일치 이력을 소실시켜 감사 추적을 훼손한다. <code>revision_no = 2</code>로 불변 이력을 보존하면서 영향 단계(Stage 4, 7, 8, 9, 10)를 멱등 재실행해야 변경 전후 차이를 투명하게 증명할 수 있다.</li><li><strong>보고할 수 없다.</strong> V07의 모든 사례는 교육·설계 검증용 합성 벤치마크이며, 현행 국내 NCR 법규 원문, 실제 전사 원장·회계 정책, 운영 보안·성능은 별도의 현업 검증과 공식 승인이 필요하다(<code>NOT_VERIFIED</code>).</li></ol>
+<div class="summary-box"><h3>제9장 핵심 요약 및 V01~V07 시리즈 완결</h3><ul><li>본 통합 사례로 <strong>V01(평가 기초) → V02(금리 위험) → V03(파생·Greeks) → V04(포트폴리오 위험) → V05(금융 규제) → V06(자본·위험·손익) → V07(금융 전산·위험관리 실무)</strong> 전 7권의 지식이 하나의 일별 위험관리 배치 파이프라인으로 연결되었다.</li><li>금융 전산의 완성도는 개별 수식이 아니라 <strong>논리 데이터 계약, 규약 일관성, 수치 안정성, 실패 격리(<code>HOLD</code>), 잔차 0 대사, 감사 매니페스트 재현성</strong>이 끝까지 닫힐 때 확보된다.</li></ul></div>
+<div class="callout pro"><span class="callout-title">원천 및 검증 상태</span><ul><li>주 원천: <code>제작 시 참조한 검토 자료</code> (<code>M01~M08</code>), <code>교재 시리즈-practical-supplement-v1.0.zip</code> (<code>S01~S06</code>) · <code>v07_data.py</code> (<code>ch09_data</code>)</li><li>적용 프로파일: 교재 <strong>VP1</strong> · Academy <code>C07-L09</code> Financial Lab <strong>VP2</strong> · <code>G01</code>, <code>G02</code>, <code>G09~G11</code>, <strong><code>학습 효과 미검증</code></strong>, <strong><code>정식 접근성 감사 미실시</code></strong>.</li></ul></div>
+</body>
+</html>

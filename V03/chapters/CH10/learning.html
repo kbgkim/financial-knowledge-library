@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>C03-L10 · 통합 옵션 위험관리, 동적 헤지 및 손익 귀속 (V03 v0.2.3)</title>
+<style>
+:root{--navy:#0F2B46;--teal:#0D7377;--bg:#F8FAFC;--card:#FFF;--border:#CBD5E1;--text:#1E293B;--muted:#475569;--pos:#15803D;--neg:#B91C1C;}
+*{box-sizing:border-box} body{margin:0;font-family:'Noto Sans KR','Malgun Gothic',sans-serif;background:var(--bg);color:var(--text);line-height:1.65;}
+header{background:linear-gradient(135deg,#0F2B46,#1B3A5C);color:#fff;padding:18px 20px 14px;}
+.hdr-in{max-width:1040px;margin:0 auto;}
+.portal-back{display:inline-block;color:#E2E8F0;text-decoration:none;font-size:12.5px;font-weight:700;margin-bottom:6px;}
+.portal-back:hover{text-decoration:underline;color:#fff;}
+.badge{display:inline-block;font-size:11.5px;background:rgba(255,255,255,.15);padding:3px 9px;border-radius:999px;font-weight:700;margin-right:6px;}
+h1{margin:6px 0 4px;font-size:21px;} .sub{margin:0;color:#CBD5E1;font-size:13px;}
+.nav-bar{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20;}
+.nav-in{max-width:1040px;margin:0 auto;display:flex;gap:8px;padding:8px 16px;flex-wrap:wrap;align-items:center;}
+.track-btn{border:1px solid var(--border);background:#fff;padding:7px 14px;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer;color:var(--navy);}
+.track-btn.active{background:var(--navy);color:#fff;border-color:var(--navy);}
+.nav-links{margin-left:auto;display:flex;gap:10px;font-size:12.5px;}
+.nav-links a{color:var(--teal);text-decoration:none;font-weight:700;}
+main{max-width:1040px;margin:16px auto 40px;padding:0 16px;}
+.panel{display:none;} .panel.active{display:block;}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin-bottom:16px;box-shadow:0 2px 8px rgba(15,43,70,.04);}
+.card h2{margin:0 0 10px;font-size:17px;color:var(--navy);border-bottom:2px solid #E2E8F0;padding-bottom:6px;}
+.ld-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;}
+.ld-btn{border:1px solid var(--border);background:#F8FAFC;padding:5px 10px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;}
+.ld-btn.active{background:var(--teal);color:#fff;border-color:var(--teal);}
+.callout{background:#EFF6FF;border-left:4px solid var(--teal);padding:12px 14px;border-radius:0 8px 8px 0;font-size:13.5px;margin:10px 0;}
+.warn{background:#FEF2F2;border-left-color:var(--neg);}
+.lab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin:12px 0;}
+.fld label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:3px;}
+.fld input,.fld select{width:100%;padding:7px 9px;border:1px solid var(--border);border-radius:7px;font-size:13px;font-family:Consolas,monospace;}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0;}
+.kpi{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:10px 12px;}
+.k-lbl{font-size:11.5px;color:var(--muted);font-weight:700;} .k-val{font-size:16px;font-weight:700;color:var(--navy);font-family:Consolas,monospace;margin-top:3px;}
+.k-val.pos{color:var(--pos);} .k-val.neg{color:var(--neg);}
+.err-msg{color:var(--neg);font-size:12.5px;font-weight:700;min-height:18px;margin:4px 0;}
+.reset-btn{border:1px solid var(--border);background:#fff;color:var(--navy);padding:5px 11px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer;}
+.reset-btn:hover{background:#F1F5F9;}
+.q-item{border:1px solid #E2E8F0;border-radius:9px;padding:12px 14px;margin-bottom:10px;background:#F8FAFC;}
+.q-opt{display:block;width:100%;text-align:left;margin:5px 0;padding:8px 11px;border:1px solid var(--border);border-radius:7px;background:#fff;cursor:pointer;font-size:13px;}
+.q-opt.correct{background:#DCFCE7;border-color:#15803D;font-weight:700;}
+.q-opt.wrong{background:#FEE2E2;border-color:#B91C1C;}
+.q-fb{display:none;margin-top:6px;padding:8px 10px;border-radius:6px;font-size:12.5px;background:#EFF6FF;color:#0F2B46;}
+.q-fb.show{display:block;}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px;}
+th,td{border:1px solid #E2E8F0;padding:6px 8px;text-align:right;} th{background:#0F2B46;color:#fff;text-align:center;} td:first-child{text-align:left;font-weight:700;}
+.svg-box{background:#fff;border:1px solid #E2E8F0;border-radius:8px;padding:8px;margin-top:10px;overflow-x:auto;}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:16px;}
+@media(max-width:480px){h1{font-size:18px;} .nav-links{margin-left:0;width:100%;}}
+/* === V01-PARITY QUIZ RESTORATION (교재 편집 기준 Academy Baseline) === */
+.v01-quiz-head { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid #CBD5E1; }
+.v01-quiz-head progress { width:200px; height:14px; accent-color:#0D7377; }
+.v01-q-card { border:1px solid #CBD5E1; border-radius:10px; padding:13px 15px; margin:11px 0; background:#FAFBFD; }
+.v01-q-card legend { font-weight:700; color:#0F2B46; padding:0 4px; font-size:0.95rem; }
+.v01-q-opt { display:flex; align-items:flex-start; gap:8px; padding:7px 9px; margin:4px 0; border-radius:7px; cursor:pointer; font-size:0.9rem; border:1px solid transparent; }
+.v01-q-opt:hover { background:#EDF3F8; }
+.v01-q-opt:has(input:focus-visible) { outline:2px solid #0D7377; outline-offset:1px; background:#E0F2FE; }
+.v01-q-opt input[type="radio"] { margin-top:4px; accent-color:#0D7377; width:16px; height:16px; flex-shrink:0; cursor:pointer; }
+.v01-q-fb { margin-top:8px; padding:9px 12px; border-radius:8px; font-size:0.89rem; line-height:1.55; }
+.v01-q-fb.ok { background:#E6F4F4; border-left:3.5px solid #0D7377; color:#0B4D50; }
+.v01-q-fb.no { background:#FDECEC; border-left:3.5px solid #B91C1C; color:#7C1D1E; }
+.v01-q-btn { font:inherit; font-size:12.5px; font-weight:700; cursor:pointer; padding:6px 12px; border-radius:8px; border:1.5px solid #0F2B46; background:#fff; color:#0F2B46; }
+.v01-q-btn:hover, .v01-q-btn:focus-visible { background:#E6F4F4; border-color:#0D7377; color:#0D7377; outline:2px solid #0D7377; outline-offset:1px; }
+.v01-q-btn.accent { border-color:#B45309; color:#B45309; background:#FFFBEB; }
+.v01-quiz-jump { cursor:pointer; border:1.5px solid #0D7377; background:#E6F4F4; color:#0B4D50; border-radius:8px; font-weight:700; font-size:12.5px; padding:7px 12px; }
+.v01-quiz-jump:hover, .v01-quiz-jump:focus-visible { background:#0D7377; color:#fff; }
+@media (max-width:600px) { .v01-quiz-head progress { width:100%; } }
+
+@media (max-width:600px) { body,html,main,.wrap,.card,.panel { max-width:100%; overflow-x:hidden; } table { display:block; width:100%; overflow-x:auto; } }
+</style></head><body>
+<header><div class="hdr-in">
+  <a class="portal-back" href="../../academy/index.html">← C03 과정 홈</a><br>
+  <span class="badge">C03-L10</span><span class="badge">V03-CH10 v0.2.3</span>
+  <h1>제10장. 통합 옵션 위험관리, 동적 헤지 및 손익 귀속</h1>
+  <p class="sub">다중 만기 헤지 vs 동일 만기 반례 · 시나리오 손익 · Shapley 손익 귀속</p>
+</div></header>
+<nav class="nav-bar"><div class="nav-in">
+  <button class="track-btn active" data-track="core">핵심 학습</button>
+  <button class="track-btn" data-track="lab">Financial Lab</button>
+  <button class="track-btn" data-track="ref">전문 참고</button>
+  <div class="nav-links"><a href="../CH09/learning.html">← 이전 장</a></div>
+</div></nav>
+<main>
+  <section id="track-core" class="panel active">
+    <div class="card">
+      <h2>수준별 핵심 요약 (L0–L3)</h2>
+      <div class="ld-row">
+        <button class="ld-btn active" data-l="L0">L0 입문</button>
+        <button class="ld-btn" data-l="L1">L1 기초</button>
+        <button class="ld-btn" data-l="L2">L2 실무</button>
+        <button class="ld-btn" data-l="L3">L3 심화</button>
+      </div>
+      <div class="callout" id="ldOut"></div>
+    </div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <h2 style="margin:0;border:none;padding:0;">핵심 개념 확인 퀴즈 (4문항)</h2>
+        <button class="reset-btn" id="quizReset">퀴즈 초기화</button>
+      </div>
+      <div id="quizWrap" style="margin-top:10px;"></div>
+    </div>
+  </section>
+  <section id="track-lab" class="panel">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <h2 style="margin:0;border:none;padding:0;">Financial Lab · 다중 헤지 수량 산출 · 동일 만기 반례 · Shapley 손익 귀속</h2>
+        <button class="reset-btn" id="labReset">기준값 복원</button>
+      </div>
+      
+        <div class="lab-grid">
+          <div class="fld"><label for="c10Mode">헤지 전략 모드</label><select id="c10Mode"><option value="two_mat">2만기 Full Rank (K90 0.5Y & K110 2.0Y)</option><option value="same_mat">동일 만기 반례 (K90 1.0Y · Rank 1, −g∈col(A))</option></select></div>
+          <div class="fld"><label for="c10dS">주가 충격 ΔS</label><input type="number" id="c10dS" value="-10" step="1" min="-40" max="40"></div>
+          <div class="fld"><label for="c10dV">변동성 충격 Δσ (%p)</label><input type="number" id="c10dV" value="5" step="1" min="-15" max="30"></div>
+        </div>
+        <div class="err-msg" id="labErr"></div>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="k-lbl">표시 헤지 수량 (x₁, x₂, x_S)</div><div class="k-val" id="k1">—</div></div>
+          <div class="kpi"><div class="k-lbl">원시 수량 잔여 (Δ주 / Γ / ν소수)</div><div class="k-val" id="k2">—</div></div>
+          <div class="kpi"><div class="k-lbl">표시 수량 적용 잔여 (Δ주 / ν소수)</div><div class="k-val" id="k2d">—</div></div>
+          <div class="kpi"><div class="k-lbl">무헤지 vs 헤지 시나리오 P&L</div><div class="k-val" id="k3">—</div></div>
+          <div class="kpi"><div class="k-lbl">Shapley 귀속 (S / σ)</div><div class="k-val" id="k4">—</div></div>
+        </div>
+        <p class="callout" id="c10Note">해 존재·유일성 진단 대기 중</p>
+        
+    </div>
+  </section>
+  <section id="track-ref" class="panel">
+    <div class="card">
+      <h2>핵심 산식 및 검증 규약 색인</h2>
+      <table><thead><tr><th>번호</th><th>명칭</th><th>산식 / 조건</th></tr></thead><tbody><tr><td>(10.1a)</td><td>동적 Delta 헤지</td><td style="font-family:Consolas,monospace;text-align:left;">dPi ≈ 0.5*Gamma*((dS)^2 - sigma^2*S^2*dt) + Vega*dSig - cost</td></tr><tr><td>(10.1b)</td><td>다중 헤지 조건</td><td style="font-family:Consolas,monospace;text-align:left;">Ax = -[Gamma_0, Vega_0]^T, -g in col(A), ker(A)={0}</td></tr><tr><td>(10.2)</td><td>잔차 & 정규화</td><td style="font-family:Consolas,monospace;text-align:left;">Pi_res = Pi_hyp - (g^T h + 0.5 h^T H h), x_* = -(A^T W A + Lambda)^-1 A^T W g_0</td></tr></tbody></table>
+      <div class="callout" style="margin-top:12px;"><strong>원천 및 검증 한계:</strong> 교육 참고자료-deep (제작 시 참조한 검토 자료). 학습 효과 미검증, 학습자 평가 미실시, 정식 접근성 감사 미실시 (교육용 공개판).</div>
+    </div>
+  </section>
+</main>
+<footer>V03-CH10 통합 옵션 위험관리, 동적 헤지 및 손익 귀속 v0.2.3 (교재 편집 기준 · 오프라인 file:// 독립 실행)</footer>
+<script>
+(() => {
+  
+const N = x => {
+  const z = Math.abs(x);
+  if (z > 37) return x < 0 ? 0 : 1;
+  const e = Math.exp(-0.5 * z * z);
+  let c;
+  if (z < 7.07106781186547) {
+    const b = 0.03526249659989109 * z + 0.7003830644436881;
+    const n = ((((((b * z + 6.37396220353165) * z + 33.912866078383) * z + 112.0792914978709) * z + 221.2135961699311) * z + 220.2068679123761) * e);
+    const d = (((((((0.08838834764831844 * z + 1.755667163182642) * z + 16.06417757920695) * z + 86.78073220294608) * z + 296.5642487796737) * z + 637.3336333788311) * z + 793.8265125199484) * z + 440.4137358247522);
+    c = n / d;
+  } else {
+    c = e / (z + 1 / (z + 2 / (z + 3 / (z + 4 / (z + 0.65))))) / 2.506628274631001;
+  }
+  return x < 0 ? c : 1 - c;
+};
+const phi = x => Math.exp(-0.5 * x * x) / Math.sqrt(2 * Math.PI);
+const parseStrict = (id, min, max, label) => {
+  const raw = document.getElementById(id).value.trim();
+  if (raw === '') return { ok: false, msg: `입력 오류: ${label}은(는) 빈 값일 수 없습니다(자동 0 변환 금지).` };
+  const v = Number(raw);
+  if (!Number.isFinite(v)) return { ok: false, msg: `입력 오류: ${label}에 유한한 숫자를 입력하세요.` };
+  if (v < min || v > max) return { ok: false, msg: `입력 오류: ${label} 허용 범위(${min} ~ ${max})를 벗어났습니다.` };
+  return { ok: true, val: v };
+};
+const setInvalid = (ids, errId, msg) => {
+  document.getElementById(errId).textContent = msg;
+  ids.forEach(id => { const el = document.getElementById(id); if (el) { el.textContent = '— (입력 오류)'; el.className = 'k-val'; } });
+};
+const bsmAll = (S, K, T, r, q, v) => {
+  if (T <= 0) {
+    const c = Math.max(S - K, 0), p = Math.max(K - S, 0);
+    return { C: c, P: p, d1: NaN, d2: NaN, A: S, B: K, dc: S > K ? 1 : 0, dp: S < K ? -1 : 0, g: 0, vega: 0, tc: 0, tp: 0, rc: 0, rp: 0, vanna: 0, volga: 0 };
+  }
+  const A = S * Math.exp(-q * T), B = K * Math.exp(-r * T);
+  if (v <= 0) {
+    const c = Math.max(A - B, 0), p = Math.max(B - A, 0);
+    return { C: c, P: p, d1: A > B ? Infinity : -Infinity, d2: A > B ? Infinity : -Infinity, A, B, dc: A > B ? Math.exp(-q*T) : 0, dp: A < B ? -Math.exp(-q*T) : 0, g: 0, vega: 0, tc: 0, tp: 0, rc: A > B ? T*B : 0, rp: A < B ? -T*B : 0, vanna: 0, volga: 0 };
+  }
+  const sq = Math.sqrt(T);
+  const d1 = (Math.log(S / K) + (r - q + 0.5 * v * v) * T) / (v * sq);
+  const d2 = d1 - v * sq;
+  const eq = Math.exp(-q * T);
+  const C = A * N(d1) - B * N(d2);
+  const P = B * N(-d2) - A * N(-d1);
+  const dc = eq * N(d1), dp = eq * (N(d1) - 1);
+  const g = eq * phi(d1) / (S * v * sq);
+  const vega = A * phi(d1) * sq;
+  const tc = -A * phi(d1) * v / (2 * sq) - r * B * N(d2) + q * A * N(d1);
+  const tp = -A * phi(d1) * v / (2 * sq) + r * B * N(-d2) - q * A * N(-d1);
+  const rc = T * B * N(d2), rp = T * B * (N(d2) - 1);
+  const vanna = -eq * phi(d1) * d2 / v;
+  const volga = vega * d1 * d2 / v;
+  return { C, P, d1, d2, A, B, dc, dp, g, vega, tc, tp, rc, rp, vanna, volga };
+};
+
+  const openTrack = t => {
+    document.querySelectorAll('.track-btn').forEach(x => x.classList.toggle('active', x.dataset.track === t));
+    document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'track-' + t));
+  };
+  document.querySelectorAll('.track-btn').forEach(b => b.addEventListener('click', () => openTrack(b.dataset.track)));
+  const LD = {"L0": "옵션 데스크는 평가 → Greeks 집계 → 다중 헤지 → 완전 재평가 스트레스 → 손익 귀속(P&L Explain)의 닫힌 순환으로 운영됩니다.", "L1": "동일 S, σ, T의 BSM 옵션은 ν/Γ = S²σT로 Rank 1이지만, 목표 벡터 −g가 col(A)에 속하면(예: K=90, T=1 콜 −1.3106계약) 정확해가 존재합니다.", "L2": "임의의 포트폴리오를 독립적으로 헤지하려면 2개 만기(0.5Y & 2.0Y)로 Full Rank를 확보해야 하며, 행 스케일링은 조건수(4,406→44.11)만 개선하고 실제 경제적 위험을 바꾸지 않습니다.", "L3": "순차 재평가(S→σ vs σ→S)의 순서 의존성을 Shapley 평균으로 해소하며, 평가 측도 Q와 리스크 측도 P(V04 VaR/ES)를 엄격히 분리합니다."};
+  const renderLD = k => { document.getElementById('ldOut').textContent = LD[k]; };
+  document.querySelectorAll('.ld-btn').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.ld-btn').forEach(x => x.classList.toggle('active', x === b));
+    renderLD(b.dataset.l);
+  }));
+  renderLD('L0');
+
+  const QS = [{"q": "1. 동일 S, σ, T=1년인 BSM 옵션들의 Gamma–Vega 헤지에 대한 정확한 설명은?", "opts": ["Rank 1이므로 어떤 목표 포지션도 절대로 동시 헤지할 수 없다.", "임의의 목표 벡터를 독립 헤지하려면 다중 만기(Full Rank)가 필요하지만, 목표 −g가 col(A)에 속하면(예: 기준 콜에 K=90 1Y 콜 −1.3106계약) 정확해가 존재한다.", "동일 만기 옵션은 항상 Rank 2이다."], "ans": 1, "fb": ["오답: Rank 부족과 특정 목표 벡터의 헤지 불가능을 동일시해서는 안 됩니다. 기준 콜은 동일 만기 K=90 콜 −1.310569계약과 현물 +0.416901주로 Δ=Γ=ν=0이 됩니다.", "정답: 정확해 존재 조건(−g∈col(A)), 유일성(ker(A)={0}), 임의 목표 vs 특정 목표 헤지 가능성을 구분해야 합니다.", "오답: 동일 S,σ,T에서는 ν/Γ=S²σT로 두 행이 비례해 Rank 1입니다."]}, {"q": "2. Vega 행 스케일링으로 조건수가 4,406.46→44.11로 줄어들 때 실제 경제적 헤지 위험은?", "opts": ["100배 줄어든다.", "수치 풀이 안정성만 개선되며 실제 경제적 헤지 위험과 해는 변하지 않는다.", "0이 된다."], "ans": 1, "fb": ["오답: 행 스케일링은 수치적 조건수를 개선할 뿐 경제적 위험을 줄이지 않습니다.", "정답: 반올림 오차 민감도(조건수) 개선과 실제 경제적 위험 감소를 구분해야 합니다.", "오답: 고차·기간구조 잔여 위험은 그대로 남습니다."]}, {"q": "3. 식 (10.2)의 x_* = −(AᵀWA + Λ)⁻¹ AᵀW g₀ 가 포함하는 최적화 유형은?", "opts": ["수량 부등식 제약(l≤x≤u)이 포함된 Constrained QP 해", "비제약 정규화(Ridge) 가중 최소제곱 폐형식 해", "항상 정확해 Ax=−g₀"], "ans": 1, "fb": ["오답: 닫힌 역행렬 공식에는 수량 부등식 제약이 포함되지 않으며, 제약 QP는 별도 수치 솔버가 필요합니다.", "정답: 거래비용 페널티 Λ가 포함된 비제약 정규화 폐형식 해입니다.", "오답: Λ>0이면 정규화 근사해입니다."]}, {"q": "4. 순차 재평가의 순서 의존성(S→σ vs σ→S)을 완화하는 대표 대안은?", "opts": ["Shapley 평균", "Actual P&L 사용", "Vega 무시"], "ans": 0, "fb": ["정답: 양방향 순서의 결과를 평균해 순서 불변성과 합계 일관성을 확보합니다.", "오답: Actual P&L은 신규 거래가 섞여 Greeks 대사에 부적합합니다.", "오답: 핵심 위험요인을 누락하면 잔차가 폭증합니다."]}];
+  const qWrap = document.getElementById('quizWrap');
+  const renderQuiz = () => {
+    qWrap.innerHTML = QS.map((item, qi) =>
+      `<div class="q-item"><div><strong>${item.q}</strong></div>` +
+      item.opts.map((opt, oi) => `<button class="q-opt" data-q="${qi}" data-o="${oi}">${opt}</button>`).join('') +
+      `<div class="q-fb" id="qfb-${qi}"></div></div>`
+    ).join('');
+    qWrap.querySelectorAll('.q-opt').forEach(btn => btn.addEventListener('click', () => {
+      const qi = +btn.dataset.q, oi = +btn.dataset.o, item = QS[qi];
+      qWrap.querySelectorAll(`.q-opt[data-q="${qi}"]`).forEach(s => s.classList.remove('correct','wrong'));
+      btn.classList.add(oi === item.ans ? 'correct' : 'wrong');
+      const fb = document.getElementById(`qfb-${qi}`);
+      fb.textContent = item.fb[oi]; fb.classList.add('show');
+    }));
+  };
+  document.getElementById('quizReset').addEventListener('click', renderQuiz);
+  renderQuiz();
+
+  
+        const kIds = ['k1','k2','k2d','k3','k4'];
+        const calc = () => {
+          const dS = parseStrict('c10dS', -40, 40, '주가 충격 ΔS'), dV = parseStrict('c10dV', -15, 30, '변동성 충격 Δσ');
+          for (const x of [dS, dV]) { if (!x.ok) { setInvalid(kIds, 'labErr', x.msg); return; } }
+          document.getElementById('labErr').textContent = '';
+          const mode = document.getElementById('c10Mode').value;
+          const b0 = bsmAll(100, 100, 1.0, 0.05, 0.02, 0.20);
+          const b0s = bsmAll(100 + dS.val, 100, 1.0, 0.05, 0.02, 0.20 + dV.val/100);
+          const unhedged = b0s.C - b0.C;
+          let x1 = 0, x2 = 0, xS = 0, hedPnl = 0, rD = 0, rG = 0, rV = 0, dD = 0, dVega = 0, note = '';
+          if (mode === 'two_mat') {
+            const h1 = bsmAll(100, 90, 0.5, 0.05, 0.02, 0.20), h2 = bsmAll(100, 110, 2.0, 0.05, 0.02, 0.20);
+            const det = h1.g * h2.vega - h2.g * h1.vega;
+            x1 = (-b0.g * h2.vega + h2.g * b0.vega) / det;
+            x2 = (h1.g * (-b0.vega) - (-b0.g) * h1.vega) / det;
+            xS = -b0.dc - x1 * h1.dc - x2 * h2.dc;
+            rD = b0.dc + x1*h1.dc + x2*h2.dc + xS; rG = b0.g + x1*h1.g + x2*h2.g; rV = b0.vega + x1*h1.vega + x2*h2.vega;
+            const x1r = Number(x1.toFixed(4)), x2r = Number(x2.toFixed(4)), xSr = Number(xS.toFixed(4));
+            dD = b0.dc + x1r*h1.dc + x2r*h2.dc + xSr; dVega = b0.vega + x1r*h1.vega + x2r*h2.vega;
+            const h1s = bsmAll(100+dS.val, 90, 0.5, 0.05, 0.02, 0.20+dV.val/100);
+            const h2s = bsmAll(100+dS.val, 110, 2.0, 0.05, 0.02, 0.20+dV.val/100);
+            hedPnl = unhedged + x1*(h1s.C - h1.C) + x2*(h2s.C - h2.C) + xS*dS.val;
+            note = 'Full Rank(2×2 가역): 원시 정밀도 수량은 수치적 중립(|Δ|,|Γ|,|ν|<1e-13), 4자리 표시 수량 실제 적용 시 Δ≈+4.59e-5주 · ν≈−6.41e-5/소수변동성 근사 중립.';
+          } else {
+            const h1 = bsmAll(100, 90, 1.0, 0.05, 0.02, 0.20);
+            x1 = -b0.g / h1.g; x2 = 0; xS = -b0.dc - x1 * h1.dc;
+            rD = b0.dc + x1*h1.dc + xS; rG = b0.g + x1*h1.g; rV = b0.vega + x1*h1.vega;
+            const x1r = Number(x1.toFixed(6)), xSr = Number(xS.toFixed(6));
+            dD = b0.dc + x1r*h1.dc + xSr; dVega = b0.vega + x1r*h1.vega;
+            const h1s = bsmAll(100+dS.val, 90, 1.0, 0.05, 0.02, 0.20+dV.val/100);
+            hedPnl = unhedged + x1*(h1s.C - h1.C) + xS*dS.val;
+            note = 'Rank 1 (ν/Γ=2,000 동일): 기준 콜은 −g∈col(A)이므로 원시 수량은 수치적 중립, 6자리 표시 수량(−1.310569, +0.416901) 적용 시 ν≈−1.03e-5/소수변동성 잔여 발생.';
+          }
+          const sFirst = bsmAll(100+dS.val, 100, 1.0, 0.05, 0.02, 0.20).C - b0.C;
+          const vFirst = bsmAll(100, 100, 1.0, 0.05, 0.02, 0.20+dV.val/100).C - b0.C;
+          const sAfterV = b0s.C - (b0.C + vFirst), vAfterS = b0s.C - (b0.C + sFirst);
+          const shapS = 0.5 * (sFirst + sAfterV), shapV = 0.5 * (vFirst + vAfterS);
+          document.getElementById('k1').textContent = mode==='two_mat' ? `${x1.toFixed(4)}, ${x2.toFixed(4)}, ${xS.toFixed(4)}` : `${x1.toFixed(6)}, 0, ${xS.toFixed(6)}`;
+          const z0 = x => Math.abs(x) < 1e-12 ? 0 : x;
+          document.getElementById('k2').textContent = `${z0(rD).toFixed(4)} / ${z0(rG).toFixed(4)} / ${z0(rV).toFixed(4)}`;
+          document.getElementById('k2d').textContent = `${dD>=0?'+':''}${dD.toExponential(2)} / ${dVega>=0?'+':''}${dVega.toExponential(2)}`;
+          document.getElementById('k3').textContent = `${unhedged.toFixed(4)} vs ${hedPnl.toFixed(4)}`;
+          document.getElementById('k4').textContent = `${shapS.toFixed(4)} / ${shapV.toFixed(4)}`;
+          document.getElementById('c10Note').textContent = note;
+        };
+        ['c10Mode','c10dS','c10dV'].forEach(id => document.getElementById(id).addEventListener('input', calc));
+        document.getElementById('labReset').addEventListener('click', () => {
+          document.getElementById('c10Mode').value='two_mat'; document.getElementById('c10dS').value=-10; document.getElementById('c10dV').value=5; calc();
+        });
+        calc();
+        
+
+  const syncHash = () => { if (location.hash === '#track-lab') openTrack('lab'); else if (location.hash === '#track-ref') openTrack('ref'); else openTrack('core'); };
+  window.addEventListener('hashchange', syncHash); syncHash();
+})();
+</script><script data-v01-quiz-restore="true">
+(() => {
+  const legacyBox = document.getElementById('quizContainer') || document.getElementById('quizBox') || document.getElementById('quizWrap');
+  if (!legacyBox) return;
+  const legacyCard = legacyBox.closest('.card') || legacyBox.parentElement;
+  if (!legacyCard) return;
+
+  // 1. Extract exact original questions, options, correct answers & per-option feedback without altering any financial text
+  const itemEls = Array.from(legacyBox.querySelectorAll('.quiz-item, .q-item'));
+  if (!itemEls.length) return;
+  const extracted = itemEls.map((el, qi) => {
+    const qTextEl = el.querySelector('strong') || el.querySelector('div');
+    const qText = qTextEl ? qTextEl.textContent.trim() : `문항 ${qi + 1}`;
+    const optBtns = Array.from(el.querySelectorAll('.q-opt'));
+    const opts = optBtns.map(b => b.textContent.trim());
+    const fbEl = el.querySelector('.q-fb');
+    let ans = 0;
+    const fbs = optBtns.map((b, oi) => {
+      b.click();
+      // Check if clicking marked button or item as correct; if V02-CH01 needs grade button, check after grade
+      const isOkBtn = b.classList.contains('correct') || el.classList.contains('correct');
+      let fbText = fbEl ? fbEl.textContent.trim() : '';
+      if (!isOkBtn && !b.classList.contains('wrong') && !el.classList.contains('wrong')) {
+        const gradeBtn = document.getElementById('btnGradeQuiz');
+        if (gradeBtn) {
+          gradeBtn.click();
+          fbText = fbEl ? fbEl.textContent.trim() : fbText;
+        }
+      }
+      if (b.classList.contains('correct') || el.classList.contains('correct') || /^(정답|정확합니다)/.test(fbText)) ans = oi;
+      return fbText;
+    });
+    return { q: qText, opts, ans, fb: fbs };
+  });
+
+  // Reset legacy quiz cleanly before hiding
+  const legacyReset = document.getElementById('btnResetQuiz') || document.getElementById('quizReset');
+  if (legacyReset) legacyReset.click();
+  legacyBox.style.display = 'none';
+  ['btnGradeQuiz', 'btnResetQuiz', 'quizReset', 'quizScore', 'quizSummary'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el && legacyCard.contains(el)) {
+      if (el.parentElement && el.parentElement.children.length <= 3 && !el.parentElement.classList.contains('card')) {
+        el.style.display = 'none';
+      } else {
+        el.style.display = 'none';
+      }
+    }
+  });
+
+  // 2. Mount V01-parity semantic quiz section inside legacyCard
+  legacyCard.id = 'sec-quiz';
+  const host = document.createElement('div');
+  host.id = 'v01-quiz-host';
+  host.innerHTML = `
+    <div class="v01-quiz-head">
+      <div>
+        <strong id="quiz-score" aria-live="polite">응답 0 / ${extracted.length} · 정답 0 / ${extracted.length}</strong>
+        <div style="font-size:12px;color:#475569;">라디오 보기 클릭 또는 키보드(Tab + ↑/↓) 선택 시 정답 여부와 오개념 교정 해설이 즉시 표시됩니다.</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <progress id="quiz-progress" max="${extracted.length}" value="0" aria-label="퀴즈 응답 진행률"></progress>
+        <button type="button" class="v01-q-btn accent" id="quiz-retry">오답만 다시 풀기</button>
+        <button type="button" class="v01-q-btn" id="quiz-reset">전체 초기화</button>
+      </div>
+    </div>
+    <div id="quiz-container"></div>
+  `;
+  legacyBox.insertAdjacentElement('afterend', host);
+
+  let answers = {};
+  const renderV01Quiz = () => {
+    const cont = document.getElementById('quiz-container');
+    cont.innerHTML = extracted.map((item, i) => `
+      <fieldset class="v01-q-card">
+        <legend>${item.q}</legend>
+        ${item.opts.map((opt, j) => `
+          <label class="v01-q-opt">
+            <input type="radio" name="v01_q${i}" value="${j}" ${answers[i] === j ? 'checked' : ''}>
+            <span>${opt}</span>
+          </label>
+        `).join('')}
+        <div id="v01-qfb-${i}" class="v01-q-fb" aria-live="polite" hidden></div>
+      </fieldset>
+    `).join('');
+    cont.querySelectorAll('input[type="radio"]').forEach(r => r.addEventListener('change', e => {
+      const qi = Number(e.target.name.replace('v01_q', ''));
+      answers[qi] = Number(e.target.value);
+      updateV01Quiz();
+    }));
+    updateV01Quiz();
+  };
+
+  const updateV01Quiz = () => {
+    let ansCount = 0, okCount = 0;
+    extracted.forEach((item, i) => {
+      const box = document.getElementById('v01-qfb-' + i);
+      const ch = answers[i];
+      if (ch === undefined) { box.hidden = true; box.textContent = ''; return; }
+      ansCount++;
+      const ok = ch === item.ans;
+      if (ok) okCount++;
+      box.hidden = false;
+      box.className = 'v01-q-fb ' + (ok ? 'ok' : 'no');
+      const rawFb = item.fb[ch] || '';
+      const prefix = ok ? '✓ 정답입니다. ' : '✕ 다시 생각해 보세요. ';
+      box.textContent = prefix + rawFb;
+    });
+    document.getElementById('quiz-progress').value = ansCount;
+    document.getElementById('quiz-score').textContent = `응답 ${ansCount} / ${extracted.length} · 정답 ${okCount} / ${extracted.length}`;
+  };
+
+  document.getElementById('quiz-retry').addEventListener('click', () => {
+    extracted.forEach((q, i) => { if (answers[i] !== q.ans) delete answers[i]; });
+    renderV01Quiz();
+  });
+  document.getElementById('quiz-reset').addEventListener('click', () => {
+    answers = {};
+    renderV01Quiz();
+  });
+  renderV01Quiz();
+
+  // 3. Add visible Quiz jump button in track navigation bar + #sec-quiz hash support
+  const navRow = document.querySelector('.track-row, .track-nav-inner, .nav-in');
+  const jumpToQuiz = () => {
+    const coreBtn = document.querySelector('.track-btn[data-track="core"]');
+    if (coreBtn) coreBtn.click();
+    const sec = document.getElementById('sec-quiz');
+    if (sec) sec.scrollIntoView({ behavior: 'auto', block: 'start' });
+  };
+  if (navRow && !document.getElementById('btnJumpQuiz')) {
+    const jb = document.createElement('button');
+    jb.type = 'button'; jb.id = 'btnJumpQuiz'; jb.className = 'v01-quiz-jump';
+    jb.textContent = `이해도 퀴즈 (${extracted.length}문항)`;
+    jb.addEventListener('click', jumpToQuiz);
+    const navLinks = navRow.querySelector('.nav-links');
+    if (navLinks) navRow.insertBefore(jb, navLinks); else navRow.appendChild(jb);
+  }
+  const checkQuizHash = () => { if (location.hash === '#sec-quiz') jumpToQuiz(); };
+  window.addEventListener('hashchange', checkQuizHash);
+  checkQuizHash();
+})();
+</script>
+</body></html>

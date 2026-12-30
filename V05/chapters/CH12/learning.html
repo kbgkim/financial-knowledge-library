@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none';">
+<title>Financial Knowledge Academy · V05-CH12 DRC와 RRAO (v0.2.5)</title>
+<style>
+  :root { --navy:#162A45; --teal:#0E6B6E; --amber:#B56A1C; --bg:#F6F8FB; --card:#FFFFFF; --line:#CBD5E1; --text:#1E293B; --muted:#475569; --green:#15803D; --red:#B91C1C; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { font-family:"Noto Sans KR","Malgun Gothic",-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.62; max-width:100%; overflow-x:hidden; }
+  .skip-link { position:absolute; left:-9999px; top:0; background:#F59E0B; color:#111827; padding:8px 14px; font-weight:800; z-index:999; }
+  .skip-link:focus { left:8px; top:8px; }
+  header { background:linear-gradient(135deg,#162A45 0%,#1E4E5F 100%); color:#fff; padding:18px 20px 14px; }
+  .wrap { max-width:1080px; margin:0 auto; }
+  .badges { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:8px; }
+  .badge { font-size:11px; font-weight:700; padding:2px 9px; border-radius:999px; background:rgba(255,255,255,0.16); border:1px solid rgba(255,255,255,0.28); }
+  .portal-back { display:inline-block; text-decoration:none; font-size:11px; font-weight:700; color:#fff; background:rgba(255,255,255,0.22); border:1px solid rgba(255,255,255,0.45); padding:2px 10px; border-radius:999px; }
+  h1 { font-size:22px; line-height:1.28; margin-bottom:4px; }
+  .subtitle { font-size:13px; color:#E2E8F0; }
+  .prog-row { margin-top:10px; display:flex; align-items:center; gap:10px; font-size:11.5px; background:rgba(0,0,0,0.22); padding:6px 10px; border-radius:8px; flex-wrap:wrap; }
+  .prog-bar { flex:1; min-width:120px; height:8px; background:rgba(255,255,255,0.24); border-radius:999px; overflow:hidden; }
+  .prog-fill { height:100%; width:15%; background:#F59E0B; transition:width .25s ease; }
+  nav.tracks { background:#fff; border-bottom:1px solid var(--line); padding:9px 20px; position:sticky; top:0; z-index:20; }
+  .track-row { display:flex; flex-wrap:wrap; gap:7px; align-items:center; }
+  .track-btn, .ld-btn, .preset-btn, .reset-btn, .v01-quiz-jump, .nav-pill { cursor:pointer; border:1px solid var(--line); background:#fff; color:var(--navy); border-radius:8px; font-weight:700; font-size:12px; padding:6px 12px; text-decoration:none; display:inline-flex; align-items:center; gap:4px; }
+  .track-btn.active { background:var(--navy); color:#fff; border-color:var(--navy); }
+  .ld-btn.active, .preset-btn.active { background:var(--teal); color:#fff; border-color:var(--teal); }
+  .v01-quiz-jump { border:1.5px solid var(--teal); background:#E6F4F4; color:#0B4D50; }
+  .v01-quiz-jump:hover, .v01-quiz-jump:focus-visible { background:var(--teal); color:#fff; }
+  .nav-links { display:flex; gap:6px; margin-left:auto; flex-wrap:wrap; }
+  .nav-pill { background:#F8FAFC; font-size:11.5px; padding:5px 10px; }
+  button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline:3px solid #D97706; outline-offset:2px; }
+  main { padding:18px 20px 44px; }
+  .panel { display:none; }
+  .panel.active { display:block; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin-bottom:14px; }
+  .card h2 { font-size:16.5px; color:var(--navy); margin-bottom:8px; }
+  .card h3 { font-size:14px; color:var(--navy); margin:10px 0 6px; }
+  .card p { font-size:13.5px; margin-bottom:6px; }
+  .card ul, .card ol { padding-left:20px; font-size:13.5px; }
+  .card li { margin-bottom:4px; }
+  .callout { background:#F0F9F9; border-left:4px solid var(--teal); padding:10px 13px; border-radius:6px; font-size:13px; margin:9px 0; }
+  .callout.warn { background:#FFFBEB; border-left-color:var(--amber); }
+  .callout.err { background:#FEF2F2; border-left-color:var(--red); color:#7F1D1D; }
+  .reg-meta { background:#F1F5F9; border:1px solid #CBD5E1; border-left:4px solid var(--navy); padding:8px 12px; border-radius:6px; font-size:12px; margin:8px 0; color:#334155; }
+  .ld-controls { display:flex; flex-wrap:wrap; gap:10px; margin:8px 0 12px; align-items:center; background:#F8FAFC; padding:10px; border-radius:8px; border:1px solid #E2E8F0; }
+  .ld-group { display:flex; gap:5px; flex-wrap:wrap; align-items:center; }
+  .ld-label { font-size:11.5px; font-weight:800; color:var(--muted); margin-right:2px; }
+  .ld-btn { padding:4px 9px; font-size:11.5px; border-radius:999px; }
+  .concept-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:10px; }
+  .concept-card { background:#FAFBFD; border:1px solid #CBD5E1; border-top:3.5px solid var(--teal); border-radius:9px; padding:12px 13px; font-size:12.8px; }
+  .concept-id { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:10.5px; font-weight:700; color:var(--teal); }
+  .concept-title { font-size:14px; font-weight:800; color:var(--navy); margin:2px 0 6px; }
+  .concept-depth { margin-top:7px; padding-top:7px; border-top:1px dashed #CBD5E1; color:#334155; font-size:12.3px; }
+  .formula-bar { background:#F4F7FA; border:1px solid #CBD5E1; border-left:4px solid var(--navy); padding:10px 14px; border-radius:7px; font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:12.5px; margin:10px 0; overflow-x:auto; white-space:pre-wrap; word-break:break-word; }
+  .ctrl-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:10px; margin:10px 0; }
+  .ctrl-box { background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:8px 10px; font-size:12.5px; }
+  .ctrl-box label { display:flex; justify-content:space-between; font-weight:700; color:var(--navy); margin-bottom:4px; gap:6px; align-items:center; }
+  .ctrl-box input[type="number"], .ctrl-box input[type="text"], .ctrl-box select { width:100%; padding:5px 7px; border:1px solid #94A3B8; border-radius:6px; font-size:12.5px; font-family:"DejaVu Sans Mono",Consolas,monospace; background:#fff; }
+  .ctrl-box input[type="checkbox"] { width:16px; height:16px; accent-color:var(--teal); }
+  .ctrl-box input[type="range"] { width:100%; accent-color:var(--teal); }
+  .preset-row { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0; align-items:center; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:8px; margin:10px 0; }
+  .kpi { background:#F8FAFC; border:1px solid var(--line); border-radius:8px; padding:9px 11px; }
+  .k-lbl { font-size:11px; color:var(--muted); font-weight:700; }
+  .k-val { font-size:15px; font-weight:800; color:var(--navy); font-variant-numeric:tabular-nums; margin-top:2px; word-break:break-word; }
+  .k-val.pos { color:var(--green); } .k-val.neg { color:var(--red); } .k-val.warn { color:var(--amber); }
+  .k-sub { font-size:10.8px; color:#64748B; margin-top:1px; }
+  .st-badge { display:inline-block; font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:10px; font-weight:700; padding:1px 6px; border-radius:4px; margin-left:4px; }
+  .st-ok { background:#DCFCE7; color:#166534; } .st-warn { background:#FEF3C7; color:#92400E; } .st-err { background:#FEE2E2; color:#991B1B; }
+  .err-banner { background:#FEF2F2; border:1.5px solid #B91C1C; color:#7F1D1D; padding:9px 12px; border-radius:8px; font-size:12.5px; font-weight:700; margin:8px 0; }
+  .err-banner[hidden] { display:none; }
+  .svg-box { margin-top:10px; background:#fff; border:1px solid #CBD5E1; border-radius:8px; padding:8px; overflow-x:auto; }
+  .svg-box svg { width:100%; max-width:760px; height:auto; display:block; margin:0 auto; }
+  .interp-box { margin-top:10px; background:#F0F9F9; border-left:4px solid var(--teal); padding:10px 13px; border-radius:6px; font-size:12.8px; }
+  .tbl-wrap { width:100%; overflow-x:auto; margin-top:8px; }
+  table { width:100%; border-collapse:collapse; font-size:12px; }
+  th, td { border-bottom:1px solid #E2E8F0; padding:6px 8px; text-align:right; font-variant-numeric:tabular-nums; }
+  th { background:var(--navy); color:#fff; font-weight:700; }
+  th:first-child, td:first-child { text-align:left; }
+  tr:nth-child(even) td { background:#F8FAFC; }
+  .mono { font-family:"DejaVu Sans Mono",Consolas,monospace; }
+  .tag-synth { display:inline-block; background:#FFFBEB; color:#92400E; border:1px solid #F59E0B; font-size:10.5px; font-weight:700; padding:1px 7px; border-radius:999px; }
+  .v01-quiz-head { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid #CBD5E1; }
+  .v01-quiz-head progress { width:190px; height:14px; accent-color:#0E6B6E; }
+  .v01-q-card { border:1px solid #CBD5E1; border-radius:10px; padding:13px 15px; margin:11px 0; background:#FAFBFD; }
+  .v01-q-card legend { font-weight:700; color:#162A45; padding:0 4px; font-size:0.93rem; }
+  .v01-q-opt { display:flex; align-items:flex-start; gap:8px; padding:7px 9px; margin:4px 0; border-radius:7px; cursor:pointer; font-size:0.88rem; border:1px solid transparent; }
+  .v01-q-opt:hover { background:#EDF3F8; }
+  .v01-q-opt:has(input:focus-visible) { outline:2px solid #0E6B6E; outline-offset:1px; background:#E0F2FE; }
+  .v01-q-opt input[type="radio"] { margin-top:3px; accent-color:#0E6B6E; width:16px; height:16px; flex-shrink:0; cursor:pointer; }
+  .v01-q-fb { margin-top:8px; padding:9px 12px; border-radius:8px; font-size:0.86rem; line-height:1.55; }
+  .v01-q-fb.ok { background:#E6F4F4; border-left:3.5px solid #0E6B6E; color:#0B4D50; }
+  .v01-q-fb.no { background:#FDECEC; border-left:3.5px solid #B91C1C; color:#7C1D1E; }
+  .v01-q-btn { font:inherit; font-size:12px; font-weight:700; cursor:pointer; padding:6px 12px; border-radius:8px; border:1.5px solid #162A45; background:#fff; color:#162A45; }
+  .v01-q-btn:hover, .v01-q-btn:focus-visible { background:#E6F4F4; border-color:#0E6B6E; color:#0E6B6E; }
+  .v01-q-btn.accent { border-color:#B56A1C; color:#B56A1C; background:#FFFBEB; }
+  details.ref-acc { border:1px solid #CBD5E1; border-radius:8px; margin-bottom:9px; background:#FAFBFD; }
+  details.ref-acc summary { padding:10px 13px; font-weight:700; font-size:13.5px; color:var(--navy); cursor:pointer; }
+  details.ref-acc .ref-body { padding:4px 14px 12px; font-size:12.8px; border-top:1px solid #E2E8F0; }
+  footer { text-align:center; font-size:11px; color:var(--muted); padding:14px 16px; border-top:1px solid var(--line); background:#fff; }
+  @media (max-width:600px) {
+    header { padding:14px 12px 12px; }
+    nav.tracks { padding:8px 10px; }
+    main { padding:12px 10px 36px; }
+    .card { padding:12px 12px; }
+    h1 { font-size:18px; }
+    .nav-links { margin-left:0; width:100%; }
+    .v01-quiz-head progress { width:100%; }
+    .ctrl-grid, .kpi-grid, .concept-grid { grid-template-columns:1fr; }
+    .track-btn, .v01-quiz-jump { font-size:11.5px; padding:5px 9px; }
+    pre, code { overflow-wrap:anywhere; word-break:break-word; }
+  }
+  
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
+<noscript><div style="background:#FEF2F2;color:#7F1D1D;padding:12px;font-weight:700;">이 학습 페이지는 오프라인 JavaScript 실행을 필요로 합니다.</div></noscript>
+<header>
+  <div class="wrap">
+    <div class="badges">
+      <a class="portal-back" href="../../academy/index.html">← C05 과정 홈</a>
+      <span class="badge">Financial Knowledge Academy · V05-CH12 (C05-L12 후보)</span>
+      <span class="badge">v0.2.5 · 교재 편집 기준</span>
+      <span class="badge">교육용 합성 사례 · 오프라인 file://</span>
+    </div>
+    <h1>V05 제12장. DRC와 RRAO</h1>
+    <p class="subtitle">비유동화 JTD · LGD · HBR 무가중 분모(0.70→3.57) · RRAO 예외 · SA 통합(271.58)</p>
+    <div class="prog-row">
+      <strong>학습 진행률</strong>
+      <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+      <span id="progText">트랙 1/3 · 퀴즈 0/3</span>
+    </div>
+  </div>
+</header>
+<nav class="tracks" aria-label="학습 트랙 탐색">
+  <div class="wrap track-row" role="tablist">
+    <button type="button" class="track-btn active" role="tab" data-track="core" aria-selected="true" aria-controls="track-core">1. 핵심 학습 (Core)</button>
+    <button type="button" class="track-btn" role="tab" data-track="lab" aria-selected="false" aria-controls="track-lab">2. Financial Lab</button>
+    <button type="button" class="track-btn" role="tab" data-track="ref" aria-selected="false" aria-controls="track-ref">3. 전문 참고 (Reference)</button>
+    <button type="button" id="btnJumpQuiz" class="v01-quiz-jump">이해도 퀴즈 (3문항)</button>
+    <div class="nav-links"><a class="nav-pill" href="../CH11/learning.html">← 이전 장</a><a class="nav-pill" href="../CH13/learning.html">다음 장 →</a></div>
+  </div>
+</nav>
+<main id="main-content" class="wrap">
+  <section id="track-core" class="panel active" role="tabpanel">
+    <div class="card">
+      <h2>핵심 질문 &amp; 학습 목표 <span class="tag-synth">권장 8~12분</span></h2>
+      <div class="callout"><strong>핵심 질문</strong>: HBR 계산 시 위험가중치 적용 전 JTD(70/100=0.70) 대신 가중 후 금액(4.2/5.1=0.8235)을 쓰면 DRC가 얼마나 과소 산정되는가?</div>
+      <div class="reg-meta"><strong>규제 메타</strong> · 원천: BIS MAR22.9~26(22.27 이후 개요), MAR23.1~8 · <strong>한계</strong>: 유동화 DRC 상세, 복수 등급 선택, 복합 RRAO 명목 정의 미검증(NOT_VERIFIED)</div>
+      <ul><li>JTD_long = max(LGD·N + PnL, 0)과 1년 미만 만기가중(3개월 하한)을 계산한다.</li><li>HBR 무가중 분모 원칙(0.70→DRC 3.57)과 L_b+S_b=0 예외(UNDEFINED)를 구분한다.</li><li>RRAO Exotic(1%) vs Other(0.1%) 및 상장·청산 예외 차이를 판정한다.</li></ul>
+    </div>
+    <div class="card">
+      <h2>핵심 금융 규제 개념 4선 (교재 편집 기준 L0~L3 × D1~D3 적응형)</h2>
+      <p style="font-size:12.5px;color:var(--muted);">학습 수준(L)과 설명 깊이(D)를 독립적으로 조합해 보세요. 수준을 바꿔도 4개 핵심 개념 식별자(ID)와 제목은 고정됩니다.</p>
+      <div class="ld-controls">
+        <div class="ld-group" role="group" aria-label="학습 수준 선택">
+          <span class="ld-label">수준(L)</span>
+          <button type="button" class="ld-btn" data-level="L0">L0 직관</button>
+          <button type="button" class="ld-btn active" data-level="L1">L1 개념</button>
+          <button type="button" class="ld-btn" data-level="L2">L2 실무·산식</button>
+          <button type="button" class="ld-btn" data-level="L3">L3 검증·심화</button>
+        </div>
+        <div class="ld-group" role="group" aria-label="설명 깊이 선택">
+          <span class="ld-label">깊이(D)</span>
+          <button type="button" class="ld-btn" data-depth="D1">D1 핵심</button>
+          <button type="button" class="ld-btn active" data-depth="D2">D2 원리+수치</button>
+          <button type="button" class="ld-btn" data-depth="D3">D3 경계+한계</button>
+        </div>
+      </div>
+      <div id="conceptGrid" class="concept-grid" aria-live="polite"></div>
+    </div>
+    <div class="card">
+      <h2>핵심 산식 및 부호·자격 규약</h2>
+      <div class="formula-bar">JTD_long = max(LGD·N + PnL, 0)     HBR = L_b / (L_b + S_b)   [RW 적용 전]
+DRC = max(0, RW_L·L_b − HBR·RW_S·S_b)     RRAO = 0.01·|N_exotic| + 0.001·|N_other|</div>
+    </div>
+    <div class="card" id="sec-quiz">
+      <h2>이해도 확인 퀴즈 (오개념 교정형)</h2>
+      <div class="v01-quiz-head">
+        <div>
+          <strong id="quiz-score" aria-live="polite">응답 0 / 3 · 정답 0 / 3</strong>
+          <div style="font-size:11.8px;color:#475569;">라디오 보기 클릭 또는 키보드(Tab + ↑/↓) 선택 시 정답 여부와 오개념 교정 해설이 즉시 표시됩니다.</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <progress id="quiz-progress" max="3" value="0" aria-label="퀴즈 응답 진행률"></progress>
+          <button type="button" class="v01-q-btn accent" id="quiz-retry">오답만 다시 풀기</button>
+          <button type="button" class="v01-q-btn" id="quiz-reset">전체 초기화</button>
+        </div>
+      </div>
+      <div id="quiz-container"></div>
+    </div>
+    <div class="card">
+      <h2>핵심 요약 및 다음 단계</h2>
+      <p>DRC는 부도 시 불연속 점프 손실을, RRAO는 표준 위험요인 미포착 잔여위험을 포착합니다. HBR은 반드시 RW 적용 전 JTD로 계산합니다.</p>
+      <div class="preset-row" style="margin-top:8px;">
+        <button type="button" class="preset-btn" id="btnGoLab">Financial Lab 열기 →</button>
+        <button type="button" class="preset-btn" id="btnGoRef">전문 참고 열기 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="track-lab" class="panel" role="tabpanel">
+    <div class="card">
+      <h2>비유동화 DRC(HBR 무가중 분모) &amp; RRAO 예외 판정기 <span class="tag-synth">합성 사례 · 운영 금지</span></h2>
+      <p style="font-size:12.8px;color:var(--muted);">순 Long/Short JTD와 RRAO 상장·청산 적격 여부를 조작해 HBR 분모 오류와 예외를 확인하세요.</p>
+      
+<div class="ctrl-grid">
+  <div class="ctrl-box"><label for="l12L">순 Long JTD (BBB 6%)</label><input id="l12L" type="text" value="70"></div>
+  <div class="ctrl-box"><label for="l12S">순 Short |JTD| (A 3%)</label><input id="l12S" type="text" value="30"></div>
+  <div class="ctrl-box"><label for="l12Ex">Exotic 명목 (1%)</label><input id="l12Ex" type="text" value="1000"></div>
+  <div class="ctrl-box"><label for="l12Ot">Other 명목 (0.1%)</label><input id="l12Ot" type="text" value="500"></div>
+  <div class="ctrl-box"><label for="l12Clr">상장·중앙청산 적격 <input id="l12Clr" type="checkbox"></label></div>
+</div>
+<div class="kpi-grid" id="l12Kpis"></div>
+<div class="interp-box" id="l12Interp"></div>
+    </div>
+  </section>
+
+  <section id="track-ref" class="panel" role="tabpanel">
+    <div class="card">
+      <h2>전문 참고 · 규제 근거·자격/산술 분리·한계·출처</h2>
+      <details class="ref-acc" open><summary>출처 및 한계</summary><div class="ref-body">BIS MAR22, MAR23. 유동화 DRC 상세는 별도 규칙 검증 대상(<code>NOT_VERIFIED</code>).</div></details>
+    </div>
+    <div class="card">
+      <h3>교재 편집 기준 적용 프로필 및 검증 경계</h3>
+      <div class="tbl-wrap"><table><tbody><tr><th>Knowledge Type</th><td>규제 개념 · 산식 · 자격/산술 분리 절차</td></tr><tr><th>Explanation Format</th><td>핵심 질문 → L×D 개념 → 산식 → 퀴즈 → Financial Lab</td></tr><tr><th>Language Profile</th><td>한국어 중심, 핵심 금융·규제 용어 한영 병기</td></tr><tr><th>Explanation Depth</th><td>D1(핵심) · D2(원리+수치) · D3(경계+한계)</td></tr><tr><th>Learning Level</th><td>L0–L3 × D1–D3 (독립 조합)</td></tr><tr><th>Presentation</th><td>오프라인 단일 HTML (Strict CSP) · DRC(HBR)·RRAO 예외 판정기</td></tr><tr><th>Primary Source</th><td>교육 참고자료 v1.1 detailed (M12) · 교재 편집 기준</td></tr><tr><th>Verification</th><td>자체 계산·브라우저 검증 / OBJECT_LEARNING_EFFECT = NOT_VERIFIED </td></tr></tbody></table></div>
+    </div>
+  </section>
+</main>
+<footer>
+  Financial Knowledge Library · V05 금융 규제와 위험액 산출 CH12 (C05-L12 후보) v0.2.5 · 교재 편집 기준 · 오프라인 단독 실행 · 교육용 공개판 · 객관적 학습 효과 미검증
+</footer>
+<script>
+(function(){
+  const CONCEPTS = [{"id": "DRC-JTD", "title": "JTD와 규제 LGD", "levels": {"L0": "갑자기 부도가 날 때 이미 가격에 반영된 손실은 빼고 계산합니다.", "L1": "선순위 75%, 주식/비선순위 100%, Covered Bond 25%.", "L2": "N=100, MV=95(PnL=−5), LGD=75% → JTD = max(75−5, 0) = 70.", "L3": "1년 미만 만기 가중: 6개월→35, 1개월→17.5(3개월 하한)."}, "depths": {"D1": "부도 손실=Long, 이득=Short.", "D2": "이미 인식된 손실 중복 방지.", "D3": "유동화 non-CTP에 LGD 중복 곱셈 금지."}}, {"id": "DRC-HBR", "title": "HBR 무가중 분모 원칙", "levels": {"L0": "다른 회사 간 헤지 비율은 등급 가중치를 곱하기 전 금액으로 구합니다.", "L1": "HBR = L_b / (L_b + S_b) (위험가중치 적용 전 JTD).", "L2": "순 Long 70(BBB 6%), Short −30(A 3%): HBR=0.7 → DRC = 4.2 − 0.7×0.9 = 3.57.", "L3": "L_b+S_b=0이면 수학적 UNDEFINED(운영 정책 DRC=0 분리 표기)."}, "depths": {"D1": "가중 분모(4.2/5.1)는 오류!", "D2": "오류 시 DRC=3.4588(−0.1112 과소).", "D3": "Bucket 간 헤지 금지."}}, {"id": "RRAO-CLS", "title": "RRAO 적용 및 예외", "levels": {"L0": "기상 같은 특수 기초자산은 1%, 복잡한 구조는 0.1%를 더합니다.", "L1": "Exotic(1%) vs Other residual(0.1%). 모든 장외 옵션이 대상은 아닙니다.", "L2": "Exotic 1,000 + Other 500 → RRAO = 10.0 + 0.5 = 10.5.", "L3": "상장·중앙청산 적격 면제는 Other에만 해당하며 Exotic은 제외되지 않습니다."}, "depths": {"D1": "Smile·큰 Gamma만으로 대상 아님.", "D2": "경제적 유사 헤지로 명목액 상계 금지.", "D3": "정확 일치 back-to-back 예외 확인."}}, {"id": "SA-INT", "title": "FRTB SA 통합 예시", "levels": {"L0": "SBM, DRC, RRAO 세 숫자를 더해 12.5를 곱합니다.", "L1": "257.506690 + 3.57 + 10.5 = 271.576690 → RWA 3,394.708624.", "L2": "독립된 교육용 입력을 결합한 산술 예시입니다.", "L3": "실제 단일 포트폴리오 규제 결과로 오독하지 않습니다."}, "depths": {"D1": "K_SA 비상계 합산.", "D2": "신용 RWA·NCR로 복사 금지.", "D3": "거래별 원천 추적 필요."}}];
+  const QUIZ = [{"q": "순 Long 70(BBB 6%), 순 Short −30(A 3%)일 때 HBR과 DRC는?", "opts": ["HBR 0.70, DRC 3.57", "HBR 0.8235, DRC 3.4588", "HBR 0.70, DRC 3.30"], "ans": 0, "fb": ["정확합니다.", "가중치 적용 후 분모를 쓴 오류입니다.", "가중치를 잘못 곱했습니다."]}, {"q": "상장·중앙청산 적격인 기상(Exotic) 파생상품은 RRAO가 면제되는가?", "opts": ["예, 면제된다", "아니오, Exotic 1%는 면제되지 않는다", "0.1%로 낮아진다"], "ans": 1, "fb": ["Other에만 해당합니다.", "정확합니다.", "해당 없습니다."]}, {"q": "L_b + S_b = 0일 때 HBR의 수학적 상태는?", "opts": ["UNDEFINED (운영 DRC=0 별도 분리)", "1.0", "∞"], "ans": 0, "fb": ["정확합니다.", "근거 없는 값입니다.", "무한대 치환 금지입니다."]}];
+  let curLevel = 'L1', curDepth = 'D2', visitedTracks = new Set(['core']), answers = {};
+
+  const trackBtns = document.querySelectorAll('.track-btn');
+  const panels = {
+    core: document.getElementById('track-core'),
+    lab: document.getElementById('track-lab'),
+    ref: document.getElementById('track-ref')
+  };
+
+  function updateOverallProgress(){
+    const ansCnt = Object.keys(answers).length;
+    const pct = Math.min(100, Math.round((visitedTracks.size / 3) * 45 + (ansCnt / Math.max(1, QUIZ.length)) * 55));
+    document.getElementById('progFill').style.width = pct + '%';
+    document.getElementById('progText').textContent = `트랙 ${visitedTracks.size}/3 · 퀴즈 ${ansCnt}/${QUIZ.length} (${pct}%)`;
+  }
+
+  function activateTrack(t, updateHash){
+    if(!panels[t]) return;
+    visitedTracks.add(t);
+    trackBtns.forEach(b => {
+      const on = b.dataset.track === t;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    Object.entries(panels).forEach(([k, el]) => el.classList.toggle('active', k === t));
+    if(updateHash) history.replaceState(null, '', '#track-' + t);
+    updateOverallProgress();
+  }
+  trackBtns.forEach(b => b.addEventListener('click', () => activateTrack(b.dataset.track, true)));
+  document.getElementById('btnGoLab').addEventListener('click', () => { activateTrack('lab', true); window.scrollTo({top:0}); });
+  document.getElementById('btnGoRef').addEventListener('click', () => { activateTrack('ref', true); window.scrollTo({top:0}); });
+
+  function renderConcepts(){
+    const grid = document.getElementById('conceptGrid');
+    grid.innerHTML = CONCEPTS.map(c => `
+      <article class="concept-card" data-cid="${c.id}">
+        <div class="concept-id">${c.id} · ${curLevel} × ${curDepth}</div>
+        <div class="concept-title">${c.title}</div>
+        <div>${c.levels[curLevel]}</div>
+        <div class="concept-depth"><strong>[${curDepth}]</strong> ${c.depths[curDepth]}</div>
+      </article>
+    `).join('');
+  }
+  document.querySelectorAll('.ld-btn[data-level]').forEach(b => b.addEventListener('click', () => {
+    curLevel = b.dataset.level;
+    document.querySelectorAll('.ld-btn[data-level]').forEach(x => x.classList.toggle('active', x === b));
+    renderConcepts();
+  }));
+  document.querySelectorAll('.ld-btn[data-depth]').forEach(b => b.addEventListener('click', () => {
+    curDepth = b.dataset.depth;
+    document.querySelectorAll('.ld-btn[data-depth]').forEach(x => x.classList.toggle('active', x === b));
+    renderConcepts();
+  }));
+  renderConcepts();
+
+  function renderQuiz(){
+    const cont = document.getElementById('quiz-container');
+    cont.innerHTML = QUIZ.map((item, i) => `
+      <fieldset class="v01-q-card">
+        <legend>Q${i+1}. ${item.q}</legend>
+        ${item.opts.map((opt, j) => `
+          <label class="v01-q-opt">
+            <input type="radio" name="v01_q${i}" value="${j}" ${answers[i] === j ? 'checked' : ''}>
+            <span>${opt}</span>
+          </label>
+        `).join('')}
+        <div id="v01-qfb-${i}" class="v01-q-fb" aria-live="polite" hidden></div>
+      </fieldset>
+    `).join('');
+    cont.querySelectorAll('input[type="radio"]').forEach(r => r.addEventListener('change', e => {
+      const qi = Number(e.target.name.replace('v01_q', ''));
+      answers[qi] = Number(e.target.value);
+      updateQuiz();
+    }));
+    updateQuiz();
+  }
+  function updateQuiz(){
+    let ansCnt = 0, okCnt = 0;
+    QUIZ.forEach((item, i) => {
+      const box = document.getElementById('v01-qfb-' + i);
+      const ch = answers[i];
+      if(ch === undefined){ box.hidden = true; box.textContent = ''; return; }
+      ansCnt++;
+      const ok = ch === item.ans;
+      if(ok) okCnt++;
+      box.hidden = false;
+      box.className = 'v01-q-fb ' + (ok ? 'ok' : 'no');
+      box.textContent = (ok ? '✓ 정답입니다. ' : '✕ 다시 생각해 보세요. ') + (item.fb[ch] || '');
+    });
+    document.getElementById('quiz-progress').value = ansCnt;
+    document.getElementById('quiz-score').textContent = `응답 ${ansCnt} / ${QUIZ.length} · 정답 ${okCnt} / ${QUIZ.length}`;
+    updateOverallProgress();
+  }
+  document.getElementById('quiz-retry').addEventListener('click', () => {
+    QUIZ.forEach((q, i) => { if(answers[i] !== q.ans) delete answers[i]; });
+    renderQuiz();
+  });
+  document.getElementById('quiz-reset').addEventListener('click', () => {
+    answers = {};
+    renderQuiz();
+  });
+  renderQuiz();
+
+  function jumpToQuiz(){
+    activateTrack('core', false);
+    const sec = document.getElementById('sec-quiz');
+    if(sec) sec.scrollIntoView({behavior:'auto', block:'start'});
+  }
+  document.getElementById('btnJumpQuiz').addEventListener('click', jumpToQuiz);
+
+  function applyHash(){
+    const h = location.hash;
+    if(h === '#track-lab') activateTrack('lab', false);
+    else if(h === '#track-ref') activateTrack('ref', false);
+    else if(h === '#sec-quiz') jumpToQuiz();
+    else activateTrack('core', false);
+  }
+  window.addEventListener('hashchange', applyHash);
+  applyHash();
+})();
+</script>
+<script>
+
+// === Exact Decimal-to-Rational (BigInt) Helpers (교재 편집 기준) ===
+const V05Rat = (function(){
+  function absB(a){ return a < 0n ? -a : a; }
+  function gcd(a, b){ a = absB(a); b = absB(b); while(b !== 0n){ const t = a % b; a = b; b = t; } return a === 0n ? 1n : a; }
+  function norm(n, d){
+    if(d === 0n) return null;
+    if(d < 0n){ n = -n; d = -d; }
+    if(n === 0n) return { n: 0n, d: 1n };
+    const g = gcd(n, d);
+    return { n: n / g, d: d / g };
+  }
+  function parse(str){
+    if(typeof str !== 'string') str = String(str ?? '');
+    const s = str.trim();
+    const m = /^([+-]?)(?:(\d+)(?:\.(\d*))?|\.(\d+))(?:[eE]([+-]?\d+))?$/.exec(s);
+    if(!m) return null;
+    const neg = m[1] === '-';
+    const intP = m[2] || '0';
+    const fracP = m[3] || m[4] || '';
+    const exp = m[5] ? parseInt(m[5], 10) : 0;
+    if(!Number.isFinite(exp) || Math.abs(exp) > 400) return null;
+    const digits = (intP + fracP).replace(/^0+/, '') || '0';
+    if(digits === '0') return { n: 0n, d: 1n };
+    const netExp = exp - fracP.length;
+    let num = BigInt(digits), den = 1n;
+    if(netExp >= 0) num *= (10n ** BigInt(netExp));
+    else den = 10n ** BigInt(-netExp);
+    if(neg) num = -num;
+    return norm(num, den);
+  }
+  function add(a, b){ return norm(a.n * b.d + b.n * a.d, a.d * b.d); }
+  function sub(a, b){ return norm(a.n * b.d - b.n * a.d, a.d * b.d); }
+  function mul(a, b){ return norm(a.n * b.n, a.d * b.d); }
+  function div(a, b){ return b.n === 0n ? null : norm(a.n * b.d, a.d * b.n); }
+  function cmp(a, b){ const l = a.n * b.d, r = b.n * a.d; return l < r ? -1 : (l > r ? 1 : 0); }
+  function abs(a){ return { n: absB(a.n), d: a.d }; }
+  function toFixed(r, dec){
+    if(!r) return '—';
+    const neg = r.n < 0n;
+    const an = absB(r.n);
+    const scale = 10n ** BigInt(dec);
+    const q = (an * scale) / r.d;
+    const rem = (an * scale) % r.d;
+    const rounded = (rem * 2n >= r.d) ? q + 1n : q; // half-up
+    const str = rounded.toString().padStart(dec + 1, '0');
+    const ip = dec === 0 ? str : str.slice(0, -dec);
+    const fp = dec === 0 ? '' : '.' + str.slice(-dec);
+    return (neg && rounded !== 0n ? '−' : '') + ip.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + fp;
+  }
+  function toTrunc(r, dec){
+    if(!r) return '—';
+    const neg = r.n < 0n;
+    const an = absB(r.n);
+    const scale = 10n ** BigInt(dec);
+    const q = (an * scale) / r.d;
+    const str = q.toString().padStart(dec + 1, '0');
+    const ip = dec === 0 ? str : str.slice(0, -dec);
+    const fp = dec === 0 ? '' : '.' + str.slice(-dec);
+    return (neg && q !== 0n ? '−' : '') + ip.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + fp;
+  }
+  function toSciParts(r, sig){
+    if(!r) return null;
+    if(r.n === 0n) return { neg: false, digits: '0', exp: 0 };
+    const neg = r.n < 0n;
+    const an = absB(r.n);
+    const sN = an.toString(), sD = r.d.toString();
+    let exp = sN.length - sD.length;
+    const ltPow = (a, b, e) => e >= 0 ? (a < b * (10n ** BigInt(e))) : (a * (10n ** BigInt(-e)) < b);
+    if(ltPow(an, r.d, exp)) exp -= 1;
+    const shift = sig - 1 - exp;
+    let num = an, den = r.d;
+    if(shift >= 0) num = an * (10n ** BigInt(shift));
+    else den = r.d * (10n ** BigInt(-shift));
+    let q = num / den;
+    const rem = num % den;
+    const twice = rem * 2n;
+    if(twice > den || (twice === den && (q & 1n) === 1n)) q += 1n;
+    let qs = q.toString();
+    if(qs.length > sig){ exp += 1; qs = qs.slice(0, sig); }
+    return { neg, digits: qs, exp };
+  }
+  function toSci(r, dec){
+    if(!r) return '—';
+    const d = dec === undefined ? 6 : dec;
+    if(r.n === 0n) return (0).toFixed(d);
+    const sig = d + 1;
+    const p = toSciParts(r, sig);
+    const body = sig > 1 ? p.digits[0] + '.' + p.digits.slice(1) : p.digits[0];
+    return (p.neg ? '−' : '') + body + 'e' + (p.exp >= 0 ? '+' : '') + p.exp;
+  }
+  const MAX_B64_OVF = ((1n << 54n) - 1n) << 970n;
+  const MAX_B64_OVF_SQ = MAX_B64_OVF * MAX_B64_OVF;
+  function bitLen(x){
+    if(x <= 0n) return 0;
+    const hex = x.toString(16);
+    const first = parseInt(hex[0], 16);
+    const topBits = first >= 8 ? 4 : (first >= 4 ? 3 : (first >= 2 ? 2 : 1));
+    return (hex.length - 1) * 4 + topBits;
+  }
+  function isqrt(n){
+    if(n < 0n) return null;
+    if(n < 2n) return n;
+    let x = 1n << BigInt((bitLen(n) + 1) >> 1);
+    while(true){
+      const y = (x + n / x) >> 1n;
+      if(y >= x) return x;
+      x = y;
+    }
+  }
+  function toNum(r){
+    if(!r) return NaN;
+    if(r.n === 0n) return 0;
+    const neg = r.n < 0n;
+    const an = absB(r.n), d = r.d;
+    // Exact IEEE 754 binary64 overflow boundary: |r| >= (2^54 - 1) * 2^970 -> +/-Infinity
+    if(an >= MAX_B64_OVF * d) return neg ? -Infinity : Infinity;
+    let k = bitLen(an) - bitLen(d);
+    const lt2k = e => e >= 0 ? (an < (d << BigInt(e))) : ((an << BigInt(-e)) < d);
+    if(lt2k(k)) k -= 1;
+    if(k < -1075) return neg ? -0 : 0;
+    const shift = k - 52 > -1074 ? k - 52 : -1074;
+    let num = an, den = d;
+    if(shift >= 0) den = d << BigInt(shift);
+    else num = an << BigInt(-shift);
+    let q = num / den;
+    const rem = num % den;
+    const twice = rem << 1n;
+    if(twice > den || (twice === den && (q & 1n) === 1n)) q += 1n;
+    const val = Number(q) * Math.pow(2, shift);
+    return neg ? -val : val;
+  }
+  function sqrtToNum(r){
+    if(!r || r.n < 0n) return NaN;
+    if(r.n === 0n) return 0;
+    const n = r.n, d = r.d;
+    // Exact IEEE 754 binary64 overflow boundary: sqrt(r) >= (2^54 - 1) * 2^970 -> Infinity
+    if(n >= MAX_B64_OVF_SQ * d) return Infinity;
+    let k = Math.floor((bitLen(n) - bitLen(d)) / 2);
+    const lt2_2k = e => e >= 0 ? (n < (d << BigInt(2 * e))) : ((n << BigInt(-2 * e)) < d);
+    while(lt2_2k(k)) k -= 1;
+    while(!lt2_2k(k + 1)) k += 1;
+    if(k < -1075) return 0;
+    const shift = k - 52 > -1074 ? k - 52 : -1074;
+    let ns = n, ds = d;
+    if(shift >= 0) ds = d << BigInt(2 * shift);
+    else ns = n << BigInt(-2 * shift);
+    let q = isqrt(ns / ds);
+    // Exact midpoint tie-breaking against q + 1/2: 4*ns <=> (2q + 1)^2 * ds
+    const lhs = ns << 2n;
+    const rhs = (2n * q + 1n) * (2n * q + 1n) * ds;
+    if(lhs > rhs || (lhs === rhs && (q & 1n) === 1n)) q += 1n;
+    return Number(q) * Math.pow(2, shift);
+  }
+  function sqrtToSci(r, dec){
+    if(!r || r.n < 0n) return '—';
+    const d = dec === undefined ? 6 : dec;
+    if(r.n === 0n) return (0).toFixed(d);
+    const p = toSciParts(r, 22);
+    const half = Math.floor(p.exp / 2);
+    const shift = p.exp - 2 * half;
+    const mant = Number(p.digits[0] + '.' + p.digits.slice(1) + 'e' + shift);
+    const s = Math.sqrt(mant);
+    return s.toFixed(d) + 'e' + (half >= 0 ? '+' : '') + half;
+  }
+  return { parse, add, sub, mul, div, cmp, abs, norm, toFixed, toTrunc, toSci, toNum, sqrtToNum, sqrtToSci };
+})();
+function parseStrictNum(str){
+  const s = String(str ?? '').trim();
+  if(!/^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(s)) return NaN;
+  const v = Number(s);
+  return Number.isFinite(v) ? v : NaN;
+}
+function parseStrictNonNegInt(str){
+  const s = String(str ?? '').trim();
+  if(!/^\d+$/.test(s)) return null;
+  const v = Number(s);
+  return Number.isSafeInteger(v) ? v : null;
+}
+function isValidIsoDate(str){
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(str ?? '').trim());
+  if(!m) return false;
+  const y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+  if(mo < 1 || mo > 12 || d < 1 || d > 31) return false;
+  const dt = new Date(Date.UTC(y, mo - 1, d));
+  return dt.getUTCFullYear() === y && (dt.getUTCMonth() + 1) === mo && dt.getUTCDate() === d;
+}
+function v05StatusBadge(code){
+  const cls = code === 'OK' ? 'st-ok' : (code.includes('EXCEPTION') || code === 'PRECISION_LIMIT' || code === 'UNCONFIRMED_ELIGIBILITY' ? 'st-warn' : 'st-err');
+  return `<span class="st-badge ${cls}">${code}</span>`;
+}
+
+// === CHAPTER-SPECIFIC FINANCIAL LAB ===
+
+(function(){
+  const el = id => document.getElementById(id);
+  function run(){
+    const rL=V05Rat.parse(el('l12L').value), rS=V05Rat.parse(el('l12S').value), rEx=V05Rat.parse(el('l12Ex').value), rOt=V05Rat.parse(el('l12Ot').value);
+    const clr = el('l12Clr').checked;
+    const zero = {n:0n,d:1n}, rwL = {n:6n,d:100n}, rwS = {n:3n,d:100n};
+    const MIN_NORM = 2.2250738585072014e-308;
+    const fmtR = (r, v) => {
+      if(!Number.isFinite(v)) return '무효화';
+      if(r.n !== 0n && Math.abs(v) < MIN_NORM) return V05Rat.toSci(r, 4);
+      return (v !== 0 && (Math.abs(v) >= 1e12 || Math.abs(v) < 1e-4) ? v.toExponential(4) : v.toFixed(4));
+    };
+
+    // 1. Independent DRC evaluation (L, S)
+    const drcInOk = !!(rL && rS && rL.n >= 0n && rS.n >= 0n);
+    let hbrSt='OK', drcSt='OK', rHbr=zero, rDrc=zero, rDrcErr=zero, hbr=NaN, drc=NaN, drcErr=NaN;
+    if(!drcInOk){
+      hbrSt='DOMAIN_VIOLATION'; drcSt='DOMAIN_VIOLATION';
+    } else {
+      const rDen = V05Rat.add(rL, rS);
+      if(rDen.n === 0n){
+        hbrSt='UNDEFINED'; drcSt='OK'; hbr=NaN; drc=0; drcErr=0;
+      } else {
+        rHbr = V05Rat.div(rL, rDen);
+        const rWL = V05Rat.mul(rL, rwL), rWS = V05Rat.mul(rS, rwS);
+        const rawDrc = V05Rat.sub(rWL, V05Rat.mul(rHbr, rWS));
+        rDrc = rawDrc.n > 0n ? rawDrc : zero;
+        const rDenW = V05Rat.add(rWL, rWS);
+        const rHbrW = rDenW.n > 0n ? V05Rat.div(rWL, rDenW) : zero;
+        const rawErr = V05Rat.sub(rWL, V05Rat.mul(rHbrW, rWS));
+        rDrcErr = rawErr.n > 0n ? rawErr : zero;
+        hbr = V05Rat.toNum(rHbr); drc = V05Rat.toNum(rDrc); drcErr = V05Rat.toNum(rDrcErr);
+        if(!Number.isFinite(hbr)) hbrSt='NUMERICAL_FAILURE';
+        else if(rHbr.n !== 0n && Math.abs(hbr) < MIN_NORM) hbrSt='PRECISION_LIMIT';
+        if(!Number.isFinite(drc)) drcSt='NUMERICAL_FAILURE';
+        else if(rDrc.n !== 0n && Math.abs(drc) < MIN_NORM) drcSt='PRECISION_LIMIT';
+      }
+    }
+
+    // 2. Independent RRAO evaluation (when clr=true, Other is exempt and does NOT participate in RRAO!)
+    const exOk = !!(rEx && rEx.n >= 0n);
+    const otOk = !!(rOt && rOt.n >= 0n);
+    const rraoInOk = clr ? exOk : (exOk && otOk);
+    let rraoSt='OK', rRrao=zero, rrao=NaN;
+    if(!rraoInOk){
+      rraoSt='DOMAIN_VIOLATION';
+    } else {
+      rRrao = V05Rat.add(V05Rat.mul(rEx, {n:1n,d:100n}), clr ? zero : V05Rat.mul(rOt, {n:1n,d:1000n}));
+      rrao = V05Rat.toNum(rRrao);
+      if(!Number.isFinite(rrao)) rraoSt='NUMERICAL_FAILURE';
+      else if(rRrao.n !== 0n && Math.abs(rrao) < MIN_NORM) rraoSt='PRECISION_LIMIT';
+    }
+
+    // 3. Combined DRC + RRAO (depends on both DRC and RRAO)
+    const drcValid = (drcSt === 'OK' || drcSt === 'PRECISION_LIMIT');
+    const rraoValid = (rraoSt === 'OK' || rraoSt === 'PRECISION_LIMIT');
+    let totSt='OK', rTot=zero, tot=NaN;
+    if(!drcValid || !rraoValid){
+      totSt = (drcSt === 'DOMAIN_VIOLATION' || rraoSt === 'DOMAIN_VIOLATION') ? 'DOMAIN_VIOLATION' : 'NUMERICAL_FAILURE';
+    } else {
+      rTot = V05Rat.add(rDrc, rRrao);
+      tot = V05Rat.toNum(rTot);
+      if(!Number.isFinite(tot)) totSt='NUMERICAL_FAILURE';
+      else if(rTot.n !== 0n && Math.abs(tot) < MIN_NORM) totSt='PRECISION_LIMIT';
+    }
+
+    const rDiff = drcValid ? V05Rat.sub(rDrc, rDrcErr) : zero;
+    const diffStr = drcValid ? fmtR(rDiff, V05Rat.toNum(rDiff)) : '—';
+    el('l12Kpis').innerHTML = `
+      <div class="kpi"><div class="k-lbl">HBR (무가중) ${v05StatusBadge(hbrSt)}</div><div class="k-val ${hbrSt==='DOMAIN_VIOLATION'||hbrSt==='NUMERICAL_FAILURE'?'neg':''}">${hbrSt==='UNDEFINED'?'미정의 (0/0)':((hbrSt==='OK'||hbrSt==='PRECISION_LIMIT')?fmtR(rHbr,hbr):'무효화')}</div></div>
+      <div class="kpi"><div class="k-lbl">DRC (정답) ${v05StatusBadge(drcSt)}</div><div class="k-val ${drcValid?'pos':'neg'}" style="font-size:14px;">${drcValid?fmtR(rDrc,drc):'무효화'}</div><div class="k-sub">${drcValid?(Number.isFinite(drcErr)?'가중분모 오류 시 '+fmtR(rDrcErr,drcErr):'비교 시나리오 초과'):'DRC 입력/유한성 오류'}</div></div>
+      <div class="kpi"><div class="k-lbl">RRAO (${clr?'Other 면제':'전체 부과'}) ${v05StatusBadge(rraoSt)}</div><div class="k-val ${rraoValid?'':'neg'}" style="font-size:14px;">${rraoValid?fmtR(rRrao,rrao):'무효화'}</div><div class="k-sub">${rraoSt==='PRECISION_LIMIT'?'subnormal/언더플로 정확 표기':(rraoSt==='NUMERICAL_FAILURE'?'유한 범위 초과':(clr && !otOk?'Other 면제(비활성 입력 무시)':'독립 산출'))}</div></div>
+      <div class="kpi"><div class="k-lbl">DRC + RRAO ${v05StatusBadge(totSt)}</div><div class="k-val ${(totSt==='OK'||totSt==='PRECISION_LIMIT')?'':'neg'}" style="font-size:14px;">${(totSt==='OK'||totSt==='PRECISION_LIMIT')?fmtR(rTot,tot):'무효화'}</div></div>`;
+    const msgs = [];
+    if(!drcInOk) msgs.push('DRC 입력 오류로 HBR·DRC·합계만 무효화했습니다.');
+    else if(hbrSt==='UNDEFINED') msgs.push('L+S=0으로 HBR은 수학적 UNDEFINED입니다(운영 정책 DRC=0 분리 표기).');
+    else if(drcValid) msgs.push(`정확 유리수 HBR=${fmtR(rHbr,hbr)} → DRC=${fmtR(rDrc,drc)} (가중 분모 오류 대비 +${diffStr} 차이).`);
+    else msgs.push('DRC 결과가 유한 범위를 초과해 무효화했습니다.');
+    if(!rraoInOk) msgs.push('RRAO 활성 입력 오류로 RRAO·합계만 무효화했으며 유효한 HBR·DRC는 유지합니다.');
+    else if(rraoSt==='NUMERICAL_FAILURE') msgs.push('RRAO 결과가 유한 범위를 초과해 RRAO·합계만 무효화했으며 독립 유효한 HBR·DRC는 유지합니다.');
+    else if(rraoSt==='PRECISION_LIMIT') msgs.push(`RRAO 비영 극소값(${V05Rat.toSci(rRrao,4)})은 binary64 subnormal/언더플로 영역이므로 0으로 생략하지 않고 PRECISION_LIMIT로 표기합니다.`);
+    if(clr && rraoValid) msgs.push('상장·중앙청산 적격이어도 Exotic(1%)은 면제되지 않습니다!' + (!otOk ? ' (면제된 Other 비활성 입력 오류는 계산에서 제외함.)' : ''));
+    el('l12Interp').textContent = msgs.join(' ');
+  }
+  ['l12L','l12S','l12Ex','l12Ot','l12Clr'].forEach(id => el(id).addEventListener('input', run));
+  run();
+})();
+</script>
+</body>
+</html>

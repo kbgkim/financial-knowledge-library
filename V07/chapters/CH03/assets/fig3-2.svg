@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 255" width="760" height="255" role="img" aria-label="경험적 VaR 대 ES 비교">
+  <title>경험적 VaR 대 ES 비교</title>
+  <desc>경험적 VaR 대 ES 비교</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111D2E"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4E89"/>
+    </marker>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13px; font-weight:700; fill:#111D2E; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:8.8px; font-weight:700; fill:#111D2E; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; font-weight:600; fill:#111D2E; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.1px; font-weight:700; fill:#FFFFFF !important; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="760" height="255" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="22" y="25" class="t-title">그림 3.2 · 합성 손실 분포 [-2, 0, 1, 3, 10]의 70% 경험적 VaR vs ES (동률 경계)</text><text x="22" y="40" class="t-sub">동일 확률 20%씩 5개 관측치 · 최악 30% 꼬리 = L=3(10%) + L=10(20%) → ES = 23/3 ≈ 7.6667</text><line x1="20" y1="48" x2="740" y2="48" stroke="#DCE4EC" stroke-width="1"/><rect x="86" y="197.7" width="44" height="8.3" fill="#1D4E89" rx="2"/><text x="108" y="192.7" text-anchor="middle" class="t-val">-2</text><text x="108" y="221.0" text-anchor="middle" class="t-ax">p=20%</text><rect x="162" y="181.1" width="44" height="24.9" fill="#1D4E89" rx="2"/><text x="184" y="176.1" text-anchor="middle" class="t-val">0</text><text x="184" y="221.0" text-anchor="middle" class="t-ax">p=20%</text><rect x="238" y="172.9" width="44" height="33.1" fill="#1D4E89" rx="2"/><text x="260" y="167.9" text-anchor="middle" class="t-val">1</text><text x="260" y="221.0" text-anchor="middle" class="t-ax">p=20%</text><rect x="314" y="156.3" width="44" height="49.7" fill="#B45309" rx="2"/><text x="336" y="151.3" text-anchor="middle" class="t-val">3</text><text x="336" y="221.0" text-anchor="middle" class="t-ax">p=20%</text><rect x="390" y="98.3" width="44" height="107.7" fill="#B91C1C" rx="2"/><text x="412" y="93.3" text-anchor="middle" class="t-val">10</text><text x="412" y="221.0" text-anchor="middle" class="t-ax">p=20%</text><rect x="480" y="74" width="252" height="130" rx="6" fill="#F8FAFC" stroke="#111D2E" stroke-width="1.2"/><text x="606" y="96" text-anchor="middle" class="t-lbl">70% 꼬리 지표</text><text x="494" y="118" class="t-val" style="font-size:8.4px;">VaR (70%)   :  3.0000</text><text x="494" y="136" class="t-val" style="font-size:8.4px;">정확 ES     :  7.6667 (23/3)</text><text x="494" y="154" class="t-val" style="font-size:8.4px;">  = (0.1×3 + 0.2×10) / 0.3</text><text x="494" y="172" class="t-val" style="font-size:8.4px;">엄격초과오류: 10.0000 (+2.33!)</text><text x="494" y="190" class="t-val" style="font-size:8.4px;">부호 규약   : L = −PnL</text><text x="22" y="245" class="t-ax">출처: v07_data.py (S02) · 엄격 초과(L &gt; VaR)만 평균하면 경계 확률질량 10%가 누락되어 과대 오차 발생</text>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 256" width="760" height="256" font-family="Noto Sans KR, Malgun Gothic, sans-serif">
+<rect width="760" height="256" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="380" y="26" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0F2B46">그림 10.1 · 4대 공동 충격 손익 비교: 무헤지 vs Delta-only vs Delta–Gamma–Vega</text>
+<line x1="70" y1="168" x2="690" y2="168" stroke="#64748B" stroke-width="1.2"/>
+<rect x="116" y="168.0" width="22" height="16.4" rx="3" fill="#B91C1C"/>
+<text x="127" y="195.4" text-anchor="middle" font-size="8.2" font-weight="700" fill="#B91C1C">-3.15</text>
+<rect x="142" y="153.9" width="22" height="14.1" rx="3" fill="#B45309"/>
+<text x="153" y="148.9" text-anchor="middle" font-size="8.2" font-weight="700" fill="#B45309">+2.72</text>
+<rect x="168" y="168.0" width="22" height="3.0" rx="3" fill="#15803D"/>
+<text x="179" y="182.0" text-anchor="middle" font-size="8.2" font-weight="700" fill="#15803D">-0.34</text>
+<text x="152" y="220" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0F2B46">−10, +5%p</text>
+<rect x="268" y="141.1" width="22" height="26.9" rx="3" fill="#B91C1C"/>
+<text x="279" y="136.1" text-anchor="middle" font-size="8.2" font-weight="700" fill="#B91C1C">+5.18</text>
+<rect x="294" y="168.0" width="22" height="3.5" rx="3" fill="#B45309"/>
+<text x="305" y="182.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#B45309">-0.68</text>
+<rect x="320" y="167.8" width="22" height="3.0" rx="3" fill="#15803D"/>
+<text x="331" y="162.8" text-anchor="middle" font-size="8.2" font-weight="700" fill="#15803D">+0.03</text>
+<text x="304" y="220" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0F2B46">+10, −5%p</text>
+<rect x="420" y="163.0" width="22" height="5.0" rx="3" fill="#B91C1C"/>
+<text x="431" y="158.0" text-anchor="middle" font-size="8.2" font-weight="700" fill="#B91C1C">+0.97</text>
+<rect x="446" y="166.0" width="22" height="3.0" rx="3" fill="#B45309"/>
+<text x="457" y="161.0" text-anchor="middle" font-size="8.2" font-weight="700" fill="#B45309">+0.39</text>
+<rect x="472" y="168.0" width="22" height="3.0" rx="3" fill="#15803D"/>
+<text x="483" y="163.0" text-anchor="middle" font-size="8.2" font-weight="700" fill="#15803D">+0.00</text>
+<text x="456" y="220" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0F2B46">+1, +1%p</text>
+<rect x="572" y="75.9" width="22" height="92.1" rx="3" fill="#B91C1C"/>
+<text x="583" y="70.9" text-anchor="middle" font-size="8.2" font-weight="700" fill="#B91C1C">+17.72</text>
+<rect x="598" y="136.9" width="22" height="31.1" rx="3" fill="#B45309"/>
+<text x="609" y="131.9" text-anchor="middle" font-size="8.2" font-weight="700" fill="#B45309">+5.98</text>
+<rect x="624" y="166.2" width="22" height="3.0" rx="3" fill="#15803D"/>
+<text x="635" y="161.2" text-anchor="middle" font-size="8.2" font-weight="700" fill="#15803D">+0.35</text>
+<text x="608" y="220" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0F2B46">+20, +10%p</text>
+<rect x="92" y="42" width="360" height="22" rx="5" fill="#F1F5F9"/>
+<text x="104" y="57" font-size="9" font-weight="700" fill="#B91C1C">■ 무헤지</text><text x="180" y="57" font-size="9" font-weight="700" fill="#B45309">■ Delta-only</text><text x="276" y="57" font-size="9" font-weight="700" fill="#15803D">■ Delta–Gamma–Vega</text>
+<text x="380" y="242" text-anchor="middle" font-size="9.5" fill="#475569">2개 만기 옵션+주식 다중 헤지로 손익 변동이 크게 축소되나 고차·만기별 잔여 위험은 남는다.</text>
+</svg>

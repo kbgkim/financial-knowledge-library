@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 255" width="760" height="255" role="img" aria-label="날짜 역할 및 일정 생성">
+  <title>날짜 역할 및 일정 생성</title>
+  <desc>날짜 역할 및 일정 생성</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111D2E"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4E89"/>
+    </marker>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13px; font-weight:700; fill:#111D2E; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:8.8px; font-weight:700; fill:#111D2E; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; font-weight:600; fill:#111D2E; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.1px; font-weight:700; fill:#FFFFFF !important; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="760" height="255" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="22" y="25" class="t-title">그림 2.1 · 금융상품 날짜 6대 역할과 일정 생성 파이프라인 (S01)</text><text x="22" y="40" class="t-sub">조정 전 앵커 보존 → Stub 생성 → 각 날짜별(발생/지급/Fixing) 영업일 조정 분리 적용</text><line x1="20" y1="48" x2="740" y2="48" stroke="#DCE4EC" stroke-width="1"/><rect x="24" y="68" width="108" height="72" rx="6" fill="#EFF6FF" stroke="#1D4E89" stroke-width="1.4"/><rect x="24" y="68" width="108" height="27" rx="5" fill="#1D4E89"/><text x="78.0" y="86" text-anchor="middle" class="t-inv">거래일</text><text x="78" y="118" text-anchor="middle" class="t-ax">계약 체결</text><rect x="145" y="68" width="108" height="72" rx="6" fill="#EFF6FF" stroke="#1D4E89" stroke-width="1.4"/><rect x="145" y="68" width="108" height="27" rx="5" fill="#1D4E89"/><text x="199.0" y="86" text-anchor="middle" class="t-inv">결제일</text><text x="199" y="118" text-anchor="middle" class="t-ax">대금/증권 이전</text><rect x="266" y="68" width="108" height="72" rx="6" fill="#EFF6FF" stroke="#1D4E89" stroke-width="1.4"/><rect x="266" y="68" width="108" height="27" rx="5" fill="#1D4E89"/><text x="320.0" y="86" text-anchor="middle" class="t-inv">평가일</text><text x="320" y="118" text-anchor="middle" class="t-ax">시장데이터 기준</text><rect x="387" y="68" width="108" height="72" rx="6" fill="#EFF6FF" stroke="#0D7377" stroke-width="1.4"/><rect x="387" y="68" width="108" height="27" rx="5" fill="#0D7377"/><text x="441.0" y="86" text-anchor="middle" class="t-inv">기산/종료일</text><text x="441" y="118" text-anchor="middle" class="t-ax">이자 발생 기간</text><rect x="508" y="68" width="108" height="72" rx="6" fill="#EFF6FF" stroke="#0D7377" stroke-width="1.4"/><rect x="508" y="68" width="108" height="27" rx="5" fill="#0D7377"/><text x="562.0" y="86" text-anchor="middle" class="t-inv">Fixing일</text><text x="562" y="118" text-anchor="middle" class="t-ax">변동금리 확정</text><rect x="629" y="68" width="108" height="72" rx="6" fill="#EFF6FF" stroke="#0D7377" stroke-width="1.4"/><rect x="629" y="68" width="108" height="27" rx="5" fill="#0D7377"/><text x="683.0" y="86" text-anchor="middle" class="t-inv">지급일</text><text x="683" y="118" text-anchor="middle" class="t-ax">현금 이동</text><rect x="24" y="160" width="224" height="52" rx="6" fill="#F8FAFC" stroke="#111D2E" stroke-width="1.3"/><text x="136.0" y="181.0" text-anchor="middle" class="t-lbl">1. 월말 앵커 보존</text><text x="136.0" y="197.0" text-anchor="middle" class="t-ax">1/31 → 2월말 → 3/31 (드리프트 방지)</text><line x1="248" y1="186" x2="268" y2="186" stroke="#111D2E" stroke-width="1.3" marker-end="url(#arr)"/><rect x="268" y="160" width="224" height="52" rx="6" fill="#FFFBEB" stroke="#B45309" stroke-width="1.3"/><text x="380.0" y="181.0" text-anchor="middle" class="t-lbl">2. 명시적 Stub 처리</text><text x="380.0" y="197.0" text-anchor="middle" class="t-ax">Short/Long 첫·끝 쿠폰 설정</text><line x1="492" y1="186" x2="512" y2="186" stroke="#111D2E" stroke-width="1.3" marker-end="url(#arr)"/><rect x="512" y="160" width="224" height="52" rx="6" fill="#E6F4F4" stroke="#0D7377" stroke-width="1.3"/><text x="624.0" y="181.0" text-anchor="middle" class="t-lbl">3. 영업일 조정 분리</text><text x="624.0" y="197.0" text-anchor="middle" class="t-ax">발생/지급/Fixing 개별 BDC</text><text x="22" y="245" class="t-ax">출처: practical-supplement S01 · 달력 부재 시 주말 달력으로 자동 대체 금지</text>
+</svg>

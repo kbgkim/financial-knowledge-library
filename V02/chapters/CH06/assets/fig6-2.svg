@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 264" width="760" height="264" font-family="Noto Sans KR, Malgun Gothic, sans-serif">
+<rect width="760" height="264" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="380" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#0F2B46">그림 6.2 · 만기별 Spot Node DV01 vs Par Quote DV01 (원/bp)</text>
+<text x="380" y="46" text-anchor="middle" font-size="10.5" fill="#475569">단기(1Y~4Y) Par 호가가 오르면 5Y Par 제약을 맞추기 위해 장기 DF가 조정되어 음의 Par DV01이 나타난다.</text>
+<line x1="80" y1="184" x2="680" y2="184" stroke="#0F2B46" stroke-width="1.2"/>
+<rect x="114" y="180.0" width="22" height="4.0" rx="3" fill="#0D7377"/>
+<rect x="144" y="184.0" width="22" height="4.0" rx="3" fill="#B91C1C"/>
+<text x="140" y="226" text-anchor="middle" font-size="11" font-weight="700" fill="#0F2B46">1Y</text>
+<text x="125" y="175.0" text-anchor="middle" font-size="8.6" font-weight="700" fill="#0D7377">377</text>
+<text x="155" y="199.0" text-anchor="middle" font-size="8.6" font-weight="700" fill="#B91C1C">-72</text>
+<rect x="234" y="180.0" width="22" height="4.0" rx="3" fill="#0D7377"/>
+<rect x="264" y="184.0" width="22" height="4.0" rx="3" fill="#B91C1C"/>
+<text x="260" y="226" text-anchor="middle" font-size="11" font-weight="700" fill="#0F2B46">2Y</text>
+<text x="245" y="175.0" text-anchor="middle" font-size="8.6" font-weight="700" fill="#0D7377">722</text>
+<text x="275" y="199.0" text-anchor="middle" font-size="8.6" font-weight="700" fill="#B91C1C">-146</text>
+<rect x="354" y="180.0" width="22" height="4.0" rx="3" fill="#0D7377"/>
+<rect x="384" y="184.0" width="22" height="4.0" rx="3" fill="#B91C1C"/>
+<text x="380" y="226" text-anchor="middle" font-size="11" font-weight="700" fill="#0F2B46">3Y</text>
+<text x="365" y="175.0" text-anchor="middle" font-size="8.6" font-weight="700" fill="#0D7377">1,026</text>
+<text x="395" y="199.0" text-anchor="middle" font-size="8.6" font-weight="700" fill="#B91C1C">-221</text>
+<rect x="474" y="180.0" width="22" height="4.0" rx="3" fill="#0D7377"/>
+<rect x="504" y="184.0" width="22" height="4.0" rx="3" fill="#B91C1C"/>
+<text x="500" y="226" text-anchor="middle" font-size="11" font-weight="700" fill="#0F2B46">4Y</text>
+<text x="485" y="175.0" text-anchor="middle" font-size="8.6" font-weight="700" fill="#0D7377">1,284</text>
+<text x="515" y="199.0" text-anchor="middle" font-size="8.6" font-weight="700" fill="#B91C1C">-299</text>
+<rect x="594" y="90.9" width="22" height="93.1" rx="3" fill="#0D7377"/>
+<rect x="624" y="78.9" width="22" height="105.1" rx="3" fill="#B45309"/>
+<text x="620" y="226" text-anchor="middle" font-size="11" font-weight="700" fill="#0F2B46">5Y</text>
+<text x="605" y="85.9" text-anchor="middle" font-size="8.6" font-weight="700" fill="#0D7377">38,803</text>
+<text x="635" y="73.9" text-anchor="middle" font-size="8.6" font-weight="700" fill="#B45309">43,775</text>
+<rect x="140" y="56" width="260" height="24" rx="5" fill="#F1F5F9"/>
+<rect x="152" y="63" width="12" height="10" fill="#0D7377"/><text x="170" y="72" font-size="9.8" fill="#0F2B46">Spot Node DV01</text>
+<rect x="266" y="63" width="12" height="10" fill="#B45309"/><text x="284" y="72" font-size="9.8" fill="#0F2B46">Par Quote DV01 (음수=적색)</text>
+<text x="380" y="248" text-anchor="middle" font-size="10" fill="#475569">5Y 버킷 비중: Spot 91.93%(38,803원/bp) · Par 5Y 단독 +43,775원/bp (합계 43,036.26원/bp)</text>
+</svg>

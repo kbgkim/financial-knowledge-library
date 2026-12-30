@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" width="760" height="260" role="img" aria-label="금융 전산 역할 경계">
+  <title>금융 전산 역할 경계</title>
+  <desc>금융 전산 역할 경계</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111D2E"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4E89"/>
+    </marker>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13px; font-weight:700; fill:#111D2E; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:8.8px; font-weight:700; fill:#111D2E; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; font-weight:600; fill:#111D2E; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.1px; font-weight:700; fill:#FFFFFF !important; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="760" height="260" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="22" y="25" class="t-title">그림 1.1 · 금융 전산 및 위험관리 역할 경계와 데이터 인계 흐름</text><text x="22" y="40" class="t-sub">Front/Middle/Back Office · Risk Management · Finance/Reg · Model Validation · IT Ops</text><line x1="20" y1="48" x2="740" y2="48" stroke="#DCE4EC" stroke-width="1"/><rect x="24" y="68" width="134" height="108" rx="6" fill="#EFF6FF" stroke="#1D4E89" stroke-width="1.4"/><rect x="24" y="68" width="134" height="27" rx="5" fill="#1D4E89"/><text x="91.0" y="86" text-anchor="middle" class="t-inv">FO · MO</text><text x="91" y="128" text-anchor="middle" class="t-lbl">체결·시장데이터·평가</text><text x="91" y="152" text-anchor="middle" class="t-ax">독립 책임 경계</text><line x1="158" y1="122" x2="170" y2="122" stroke="#111D2E" stroke-width="1.3" marker-end="url(#arr)"/><rect x="170" y="68" width="134" height="108" rx="6" fill="#E6F4F4" stroke="#0D7377" stroke-width="1.4"/><rect x="170" y="68" width="134" height="27" rx="5" fill="#0D7377"/><text x="237.0" y="86" text-anchor="middle" class="t-inv">BO · 정산</text><text x="237" y="128" text-anchor="middle" class="t-lbl">일정·결제·담보원장</text><text x="237" y="152" text-anchor="middle" class="t-ax">독립 책임 경계</text><line x1="304" y1="122" x2="316" y2="122" stroke="#111D2E" stroke-width="1.3" marker-end="url(#arr)"/><rect x="316" y="68" width="134" height="108" rx="6" fill="#EEF2FF" stroke="#3730A3" stroke-width="1.4"/><rect x="316" y="68" width="134" height="27" rx="5" fill="#3730A3"/><text x="383.0" y="86" text-anchor="middle" class="t-inv">Risk 관리</text><text x="383" y="128" text-anchor="middle" class="t-lbl">VaR/ES·CCR·자본배분</text><text x="383" y="152" text-anchor="middle" class="t-ax">독립 책임 경계</text><line x1="450" y1="122" x2="462" y2="122" stroke="#111D2E" stroke-width="1.3" marker-end="url(#arr)"/><rect x="462" y="68" width="134" height="108" rx="6" fill="#FFFBEB" stroke="#B45309" stroke-width="1.4"/><rect x="462" y="68" width="134" height="27" rx="5" fill="#B45309"/><text x="529.0" y="86" text-anchor="middle" class="t-inv">Finance · Reg</text><text x="529" y="128" text-anchor="middle" class="t-lbl">회계·NCR·대사·보고</text><text x="529" y="152" text-anchor="middle" class="t-ax">독립 책임 경계</text><line x1="596" y1="122" x2="608" y2="122" stroke="#111D2E" stroke-width="1.3" marker-end="url(#arr)"/><rect x="608" y="68" width="134" height="108" rx="6" fill="#F1F5F9" stroke="#111D2E" stroke-width="1.4"/><rect x="608" y="68" width="134" height="27" rx="5" fill="#111D2E"/><text x="675.0" y="86" text-anchor="middle" class="t-inv">MV · IT Ops</text><text x="675" y="128" text-anchor="middle" class="t-lbl">독립검증·배치·감사키</text><text x="675" y="152" text-anchor="middle" class="t-ax">독립 책임 경계</text><rect x="24" y="194" width="712" height="36" rx="6" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.1"/><text x="380.0" y="216.0" text-anchor="middle" class="t-lbl">운영 원칙: 검증 프로토타입 ≠ 운영 엔진 · 정상 수치 0 ≠ 계산 실패 · 계산 종료(exit 0) ≠ 보고 승인(READY)</text><text x="22" y="250" class="t-ax">금융 전산 Front-to-Back 논리 책임 경계 · 실제 조직도·시스템 스키마 확정 아님</text>
+</svg>

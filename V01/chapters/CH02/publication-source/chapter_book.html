@@ -1,0 +1,1379 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>CH02 채권의 구조와 현금흐름 (Bond Structure and Cash Flows) — 금융 전문 교재</title>
+  <style>
+/* Editorial Design System v0.2 — Financial Professional Textbook (Financial Knowledge Library) */
+@page {
+  size: A4;
+  margin: 21mm 19mm 21mm 19mm;
+  @top-left {
+    content: "V01 금융상품 평가의 기초";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8pt;
+    color: #5A6B7B;
+    border-bottom: 0.5pt solid #CBD6E2;
+    padding-bottom: 4pt;
+    margin-bottom: 8pt;
+    vertical-align: bottom;
+  }
+  @top-right {
+    content: "제1장 · 금융의 시간가치 (Time Value of Money)";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8pt;
+    color: #5A6B7B;
+    border-bottom: 0.5pt solid #CBD6E2;
+    padding-bottom: 4pt;
+    margin-bottom: 8pt;
+    vertical-align: bottom;
+  }
+  @bottom-left {
+    content: "V01 CH01 주 제작 기준선 v0.2 (내부 검토용)";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 7.8pt;
+    color: #708090;
+    border-top: 0.5pt solid #DCE4EC;
+    padding-top: 5pt;
+    vertical-align: top;
+  }
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8.6pt;
+    font-weight: 700;
+    color: #162A45;
+    border-top: 0.5pt solid #DCE4EC;
+    padding-top: 5pt;
+    vertical-align: top;
+  }
+}
+
+@page :first {
+  margin: 17mm 19mm 19mm 19mm;
+  @top-left { content: none; border: none; }
+  @top-right { content: none; border: none; }
+  @bottom-left {
+    content: "Financial Knowledge Library · 교재 시리즈 금융상품 평가 및 리스크 지식 체계";
+    font-size: 7.8pt; color: #708090; border-top: 0.5pt solid #DCE4EC; padding-top: 5pt;
+  }
+  @bottom-right {
+    content: "1 / " counter(pages);
+    font-size: 8.6pt; font-weight: 700; color: #162A45; border-top: 0.5pt solid #DCE4EC; padding-top: 5pt;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  color: #182532;
+  background: #FFFFFF;
+  font-family: "Noto Serif KR", "Batang", serif;
+  font-size: 10.3pt;
+  line-height: 1.72;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ==================== CHAPTER OPENER ==================== */
+.chapter-opener {
+  page-break-after: always;
+}
+
+.series-bar {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 8.2pt;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  color: #0E6B6E;
+  text-transform: uppercase;
+  border-bottom: 1.5pt solid #162A45;
+  padding-bottom: 4pt;
+  margin-bottom: 10pt;
+  display: flex;
+  justify-content: space-between;
+}
+
+.opener-hero {
+  background: linear-gradient(135deg, #162A45 0%, #23436B 100%);
+  color: #FFFFFF;
+  padding: 17pt 21pt 15pt 21pt;
+  border-radius: 6pt;
+  margin-bottom: 11pt;
+}
+
+.opener-num {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 10.5pt;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #9ED8D6;
+  margin-bottom: 4pt;
+}
+
+.opener-title {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 24pt;
+  font-weight: 800;
+  line-height: 1.18;
+  margin: 0 0 4pt 0;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+
+.opener-en {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 11.5pt;
+  font-weight: 400;
+  color: #D2E1EE;
+  margin: 0 0 10pt 0;
+}
+
+.opener-meta {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.2pt;
+  color: #C7D8E8;
+  border-top: 0.6pt solid rgba(255,255,255,0.25);
+  padding-top: 7pt;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5pt;
+}
+
+.key-question {
+  background: #F4F7FA;
+  border-left: 3.5pt solid #0E6B6E;
+  padding: 9pt 13pt;
+  margin-bottom: 9.5pt;
+  border-radius: 0 4pt 4pt 0;
+}
+
+.key-question .kq-label {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  letter-spacing: 0.06em;
+  margin-bottom: 2.5pt;
+}
+
+.key-question p {
+  margin: 0;
+  font-size: 9.8pt;
+  font-weight: 600;
+  color: #162A45;
+  line-height: 1.54;
+  text-align: left;
+}
+
+.reader-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9pt;
+  margin-bottom: 9.5pt;
+}
+
+.reader-card {
+  border: 0.7pt solid #D4DEE8;
+  border-radius: 4pt;
+  padding: 7.5pt 10pt;
+  background: #FAFBFD;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.3pt;
+  line-height: 1.48;
+}
+
+.reader-card h4 {
+  margin: 0 0 3pt 0;
+  font-size: 8.7pt;
+  color: #162A45;
+  font-weight: 700;
+}
+
+.objectives-box {
+  border: 0.8pt solid #C8D6E3;
+  border-top: 2.5pt solid #162A45;
+  border-radius: 0 0 4pt 4pt;
+  padding: 8.5pt 12pt 8pt 12pt;
+  margin-bottom: 9.5pt;
+}
+
+.objectives-box h3 {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.6pt;
+  font-weight: 700;
+  color: #162A45;
+  margin: 0 0 5.5pt 0;
+}
+
+.objectives-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5pt 12pt;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.1pt;
+  line-height: 1.42;
+}
+
+.objectives-grid li {
+  padding-left: 15pt;
+  position: relative;
+}
+
+.objectives-grid li .obj-n {
+  position: absolute;
+  left: 0;
+  top: 0.5pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 7.8pt;
+}
+
+.toc-strip {
+  background: #F8FAFC;
+  border: 0.6pt solid #DCE4EC;
+  border-radius: 4pt;
+  padding: 7.5pt 10pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 7.9pt;
+  color: #3A5A78;
+  break-inside: avoid;
+}
+
+.toc-strip strong {
+  color: #162A45;
+  display: block;
+  margin-bottom: 3.5pt;
+  font-size: 8.3pt;
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2pt 9pt;
+}
+
+/* ==================== HEADINGS & BODY ==================== */
+h2 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 14.5pt;
+  font-weight: 800;
+  color: #162A45;
+  margin: 18pt 0 8.5pt 0;
+  padding-bottom: 4pt;
+  border-bottom: 1.5pt solid #162A45;
+  break-after: avoid;
+  page-break-after: avoid;
+  letter-spacing: -0.015em;
+}
+
+h2 .sec-num {
+  color: #0E6B6E;
+  margin-right: 5pt;
+}
+
+h3 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 11.3pt;
+  font-weight: 700;
+  color: #1E3A5F;
+  margin: 12pt 0 5pt 0;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+h4 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 10.2pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  margin: 9pt 0 4pt 0;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+p {
+  margin: 0 0 7pt 0;
+  orphans: 3;
+  widows: 3;
+  text-align: justify;
+}
+
+ul, ol {
+  margin: 3.5pt 0 8pt 0;
+  padding-left: 16pt;
+}
+
+li {
+  margin-bottom: 3.5pt;
+  orphans: 2;
+  widows: 2;
+}
+
+code {
+  font-family: "DejaVu Sans Mono", Consolas, monospace;
+  font-size: 8.8pt;
+  background: #F0F4F8;
+  color: #162A45;
+  padding: 0.8pt 3.2pt;
+  border-radius: 2.5pt;
+}
+
+/* ==================== EQUATIONS ==================== */
+.eq-group {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.eq-block {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #F6F9FC;
+  border: 0.7pt solid #D4E0EA;
+  border-left: 3pt solid #162A45;
+  border-radius: 0 4pt 4pt 0;
+  padding: 8.5pt 14pt;
+  margin: 8pt 0 9pt 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.eq-content {
+  flex: 1;
+  text-align: center;
+  font-size: 11.6pt;
+  color: #112233;
+}
+
+.eq-content math {
+  font-size: 12pt;
+}
+
+.eq-num {
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 8.8pt;
+  color: #5A6B7B;
+  margin-left: 12pt;
+  white-space: nowrap;
+}
+
+.eq-notes {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.8pt;
+  color: #36495B;
+  margin: -4pt 0 9pt 0;
+  padding: 5.5pt 10pt;
+  background: #FAFBFD;
+  border-left: 2.2pt solid #CBD6E2;
+  line-height: 1.56;
+  break-inside: avoid;
+}
+
+/* ==================== CALLOUTS & EXAMPLES ==================== */
+.callout {
+  border-radius: 4pt;
+  padding: 9pt 12pt;
+  margin: 9.5pt 0;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.1pt;
+  line-height: 1.62;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.callout p { text-align: left; margin-bottom: 4.5pt; }
+.callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+.callout ul { margin: 4pt 0; padding-left: 15pt; }
+
+.callout-title {
+  font-weight: 700;
+  font-size: 9.4pt;
+  margin-bottom: 4pt;
+  display: block;
+}
+
+.callout.core {
+  background: #EDF6F6;
+  border: 0.7pt solid #B5D9D9;
+  border-left: 3.2pt solid #0E6B6E;
+}
+.callout.core .callout-title { color: #0B5558; }
+
+.callout.warn {
+  background: #FDF5EC;
+  border: 0.7pt solid #E7C7A3;
+  border-left: 3.2pt solid #B56A1C;
+}
+.callout.warn .callout-title { color: #8F4F0F; }
+
+.callout.pro {
+  background: #F3F5F9;
+  border: 0.7pt solid #C5D2E0;
+  border-left: 3.2pt solid #162A45;
+}
+.callout.pro .callout-title { color: #162A45; }
+
+.example-box {
+  border: 0.8pt solid #B8D4D5;
+  border-radius: 5pt;
+  margin: 10pt 0;
+  overflow: hidden;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.1pt;
+  line-height: 1.62;
+}
+
+.example-header {
+  background: #0E6B6E;
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 9.5pt;
+  padding: 6pt 12pt;
+}
+
+.example-body {
+  padding: 9pt 12pt;
+  background: #F9FCFC;
+}
+
+.example-body p {
+  text-align: left;
+  margin-bottom: 5pt;
+}
+.example-body p:last-child { margin-bottom: 0; }
+
+/* ==================== TABLES (Natural Flow, Larger Text) ==================== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8.5pt 0 10pt 0;
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 8.8pt;
+  line-height: 1.48;
+  font-variant-numeric: tabular-nums;
+}
+
+thead {
+  display: table-header-group;
+}
+
+tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+table.compact-table {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+th {
+  background: #162A45;
+  color: #FFFFFF;
+  font-weight: 600;
+  padding: 5.5pt 7pt;
+  text-align: left;
+  border: 0.5pt solid #162A45;
+}
+
+th code {
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+}
+
+th.num, td.num {
+  text-align: right;
+  font-family: "DejaVu Sans Mono", "Noto Sans KR", monospace;
+  font-size: 8.4pt;
+}
+
+td {
+  padding: 5pt 7pt;
+  border-bottom: 0.5pt solid #D4DEE8;
+  vertical-align: top;
+}
+
+tbody tr:nth-child(even) {
+  background: #F7F9FB;
+}
+
+tr.total-row td {
+  background: #EBF2F7;
+  font-weight: 700;
+  border-top: 1pt solid #162A45;
+  border-bottom: 1.2pt solid #162A45;
+}
+
+tr.highlight-row td {
+  background: #EDF6F6;
+  font-weight: 600;
+}
+
+.table-note {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.2pt;
+  color: #506273;
+  margin: -6pt 0 9.5pt 0;
+  line-height: 1.48;
+  text-align: left;
+}
+
+/* ==================== FIGURES ==================== */
+figure {
+  margin: 10pt 0 11pt 0;
+  padding: 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  text-align: center;
+}
+
+figure svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+figcaption {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.4pt;
+  color: #46596C;
+  margin-top: 5pt;
+  text-align: left;
+  line-height: 1.48;
+}
+
+figcaption strong {
+  color: #162A45;
+}
+
+/* ==================== EXERCISES & SUMMARY ==================== */
+.exercise-item {
+  border-left: 2.3pt solid #3A5A78;
+  padding: 3.5pt 0 3.5pt 10pt;
+  margin-bottom: 7pt;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  font-size: 9.7pt;
+  line-height: 1.62;
+}
+
+.ex-badge {
+  display: inline-block;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 7.8pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  background: #E9F4F4;
+  border: 0.5pt solid #B5D9D9;
+  border-radius: 3pt;
+  padding: 0.5pt 5pt;
+  margin-right: 5pt;
+}
+
+.solution-item {
+  background: #F8FAFC;
+  border: 0.6pt solid #DCE4EC;
+  border-radius: 4pt;
+  padding: 6.5pt 10pt;
+  margin-bottom: 6pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.9pt;
+  line-height: 1.56;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.solution-item strong { color: #162A45; }
+
+.summary-box {
+  background: #162A45;
+  color: #FFFFFF;
+  border-radius: 5pt;
+  padding: 13pt 15pt;
+  margin: 11pt 0;
+  break-inside: avoid;
+}
+
+.summary-box h3 {
+  color: #9ED8D6;
+  margin: 0 0 7pt 0;
+  font-size: 10.8pt;
+}
+
+.summary-box ul {
+  margin: 0;
+  padding-left: 15pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9pt;
+  line-height: 1.62;
+  color: #EEF4F9;
+}
+
+.summary-box li strong { color: #FFFFFF; }
+.summary-box code { background: rgba(255, 255, 255, 0.16); color: #FFFFFF; }
+
+
+@page {
+  @top-left { content: "V01 금융상품 평가의 기초"; }
+  @top-right { content: "제2장 · 채권의 구조와 현금흐름 (Bond Structure and Cash Flows)"; }
+  @bottom-left { content: "V01 CH02 제작본 v0.2 (내부 검토용)"; }
+}
+
+  </style>
+</head>
+<body>
+<!-- AUTO-GENERATED FROM chapter.md BY md_to_book.py — DO NOT EDIT MANUALLY -->
+<section class="chapter-opener">
+  <div class="series-bar">
+    <span>금융상품 평가와 리스크 관리 실무 시리즈 · VOLUME V01</span>
+    <span>V01 금융상품 평가의 기초</span>
+  </div>
+  <div class="opener-hero">
+    <div class="opener-num">CHAPTER 02</div>
+    <h1 class="opener-title">채권의 구조와 현금흐름</h1>
+    <p class="opener-en">Bond Structure and Cash Flows</p>
+    <div class="opener-meta">
+      <span>도서: V01 금융상품 평가의 기초 — 현재가치에서 채권 평가와 금리 커브까지</span>
+      <span>연계 Academy: C01-L03 · 판본 v0.2 · 기준일 2026-12-28</span>
+    </div>
+  </div>
+  <div class="key-question">
+    <div class="kq-label">핵심 질문 · OPENING QUESTION</div>
+    <p>“같은 액면 1억 원, 표면금리 연 4%인 5년 만기 채권이라도 이자 지급 주기, Day Count 규약, 영업일 조정, 상환 방식 및 금리 확정(Fixing) 구조가 다르면 실제 현금흐름 일정(Cash Flow Schedule)은 어떻게 달라질까?”</p>
+  </div>
+  <div class="reader-box">
+    <div class="reader-card">
+      <h4>주요 대상 독자</h4>
+      증권회사 및 금융기관 IT 개발·운영 담당자, 채권 상품 등록·결제·평가 실무자, 금융 지식을 체계적으로 학습하는 개발자와 입문자
+    </div>
+    <div class="reader-card">
+      <h4>선수 지식 및 범위</h4>
+      V01 제1장(금융의 시간가치)의 현재·미래 시점과 현금흐름 직관을 전제한다. 이 장은 시장 할인율로 가격을 산출하기 직전 단계인 “계약 현금흐름 생성”을 완결하며, 할인계수(제3장)와 채권 가격 평가(제4장), 멀티커브 변동금리채 심화 평가(후속 권)와는 역할을 명확히 구분한다.
+    </div>
+  </div>
+  <div class="objectives-box">
+    <h3>이 장의 학습 목표 (Learning Objectives)</h3>
+    <ol class="objectives-grid">
+      <li><span class="obj-n">01</span>채권의 경제적 본질(채무증권)과 발행자·투자자 간 원금·이자 지급 의무 및 권리 구조를 설명한다.</li>
+      <li><span class="obj-n">02</span>액면금액, 발행가격, 평가가격, 표면금리, 만기 및 상환 방식의 차이를 구분한다.</li>
+      <li><span class="obj-n">03</span>고정금리채, 변동금리채(FRN), 무이표채, 분할상환채의 현금흐름 구조를 비교하고 생성한다.</li>
+      <li><span class="obj-n">04</span>쿠폰 지급 주기와 이자 기산일·지급일·거래일·결제일·평가일·Fixing일의 역할을 분리한다.</li>
+      <li><span class="obj-n">05</span>실제 달력 일수와 30E/360 일수를 구분하고 30E/360, ACT/360, ACT/365F, ACT/ACT 발생 연분수를 산출한다.</li>
+      <li><span class="obj-n">06</span>조정 전 앵커 일정 생성, 월말 규칙(EOM) 보존, 영업일 조정(Following·Preceding·Modified Following)과 Short/Long Stub을 적용한다.</li>
+      <li><span class="obj-n">07</span>만기 일시상환과 분할상환채의 기초 잔액(Nᵢ₋₁) 변화 및 현금흐름 생성 알고리즘을 구현한다.</li>
+      <li><span class="obj-n">08</span>금융 전산 채권 계약 데이터 스키마, Cash Flow Schedule 검증 5원칙 및 대표 오류 4종을 진단한다.</li>
+    </ol>
+  </div>
+  <div class="toc-strip">
+    <strong>이 장의 구성 (Contents)</strong>
+    <div class="toc-grid">
+      <span>2.1 채권의 경제적 본질과 계약 구조</span>
+      <span>2.2 채권 계약의 핵심 조건: 액면·발행가·표면금리·만기·상환</span>
+      <span>2.3 채권의 주요 유형: 고정금리채·변동금리채·무이표채·분할상환채</span>
+      <span>2.4 쿠폰 지급 주기와 핵심 날짜의 역할 분리</span>
+      <span>2.5 Day Count Convention과 발생 연분수 (αᵢ)</span>
+      <span>2.6 영업일 조정(BDC), 월말 규칙 및 불규칙 쿠폰 기간(Stub)</span>
+      <span>2.7 만기 일시상환 vs 분할상환 구조와 현금흐름 생성 알고리즘</span>
+      <span>2.8 금융 전산 채권 계약 데이터 및 Cash Flow Schedule 설계</span>
+      <span>2.9 현금흐름 검증, 전산 오류 진단 및 결과 대사</span>
+      <span>2.10 종합 계약 유형별 현금흐름 비교 사례</span>
+      <span>2.11 연습문제와 상세 해설</span>
+    </div>
+  </div>
+</section>
+<h2><span class="sec-num">2.1</span>채권의 경제적 본질과 계약 구조</h2>
+<h3>직관적 질문에서 출발하기</h3>
+<p>기업이나 정부가 대규모 자금을 5년 동안 조달하려 할 때, 은행 한 곳에서 빌리는 대신 표준화된 차용 증서를 발행해 다수의 투자자에게 판매하는 금융상품이 바로 <strong>채권(Bond)</strong>이다. 채권은 발행자가 약정된 날짜에 정해진 이자(쿠폰)와 원금을 지급하기로 법적 의무를 부담하는 <strong>채무증권(Debt Instrument)</strong>이며, 투자자는 발행가격(또는 유통시장 매입가격)을 지급하고 그 미래 현금흐름을 수취할 권리를 취득한다.</p>
+<p>이때 투자자의 실제 수취 여부는 계약 조건의 이행과 발행자의 상환 능력(<strong>신용위험, Credit Risk</strong>)에 달려 있다. 국채는 정부의 조세권에 기반해 무위험에 가깝게 취급되지만, 회사채는 발행 기업의 재무 건전성에 따라 채무불이행(Default) 가능성이 존재한다.</p>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 272" width="760" height="272" role="img" aria-labelledby="t d">
+  <title id="t">채권 계약 구조와 평가 입력 분리</title>
+  <desc id="d">발행자, 투자자, 채권 계약서와 현금흐름 생성 및 평가 입력의 책임 분리 구조</desc>
+  <defs>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#162A45"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0E6B6E"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#A65E14"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", sans-serif; fill: #1D2B3A; }
+    .mono { font-family: "DejaVu Sans Mono", "Cascadia Mono", Consolas, monospace; }
+    .title { font-size: 13.5px; font-weight: 700; fill: #162A45; }
+    .sub { font-size: 10.5px; fill: #556575; }
+    .label { font-size: 11px; font-weight: 600; }
+    .small { font-size: 10px; fill: #556575; }
+    .axis { font-size: 10.5px; fill: #556575; }
+    .inv { fill: #FFFFFF !important; }
+    .c-teal { fill: #0E6B6E !important; }
+    .c-amber { fill: #A65E14 !important; }
+    .c-crimson { fill: #9E2A2B !important; }
+    .c-slate { fill: #3A5A78 !important; }
+    .c-navy { fill: #162A45 !important; }
+  </style>
+  <rect x="0.5" y="0.5" width="759" height="271" rx="6" fill="#FAFBFD" stroke="#DCE4EC"/>
+  <text x="24" y="27" class="title">그림 2.1 채권의 경제적 계약 구조와 평가 입력과의 분리</text>
+  <text x="24" y="44" class="sub">발행자는 원금·이자 지급 의무를 부담하고, 투자자는 발행가격을 납입해 미래 현금흐름 수취 권리를 취득한다</text>
+  <rect x="24" y="68" width="176" height="132" rx="6" fill="#EDF2F7" stroke="#162A45" stroke-width="1.5"/>
+  <rect x="24" y="68" width="176" height="26" rx="6" fill="#162A45"/>
+  <text x="112" y="85" text-anchor="middle" class="small inv" font-weight="700">발행자 (Issuer · 차입자)</text>
+  <text x="34" y="114" class="small">• 국채(정부) / 회사채(기업)</text>
+  <text x="34" y="135" class="small">• 조달 자금(발행가) 수취</text>
+  <text x="34" y="156" class="small">• 약정 쿠폰·원금 지급 의무</text>
+  <text x="34" y="177" class="small">• 채무불이행 시 신용위험</text>
+  <rect x="560" y="68" width="176" height="132" rx="6" fill="#E9F4F4" stroke="#0E6B6E" stroke-width="1.5"/>
+  <rect x="560" y="68" width="176" height="26" rx="6" fill="#0E6B6E"/>
+  <text x="648" y="85" text-anchor="middle" class="small inv" font-weight="700">투자자 (Investor · 채권자)</text>
+  <text x="570" y="114" class="small">• 발행/유통시장 매입 대금(−)</text>
+  <text x="570" y="135" class="small">• 정기 쿠폰 수취 권리(+)</text>
+  <text x="570" y="156" class="small">• 만기/분할 원금 상환(+)</text>
+  <text x="570" y="177" class="small">• 시장 매매로 중도 회수 가능</text>
+  <rect x="248" y="68" width="264" height="132" rx="6" fill="#FFFFFF" stroke="#A65E14" stroke-width="1.5"/>
+  <rect x="248" y="68" width="264" height="26" rx="6" fill="#A65E14"/>
+  <text x="380" y="85" text-anchor="middle" class="small inv" font-weight="700">채권 계약서 (Term Sheet · 현금흐름 원천)</text>
+  <text x="260" y="114" class="small">액면(F) 1억 원 · 표면금리(c) 연 4% · 만기 5년</text>
+  <text x="260" y="135" class="small">지급 주기(연 1회) · 상환 방식(일시/분할)</text>
+  <text x="260" y="156" class="small">일수 규약(30E/360) · 달력·영업일 조정(BDC)</text>
+  <text x="260" y="177" class="small">→ 시장 금리와 무관하게 CFᵢ 일정 확정</text>
+  <line x1="200" y1="112" x2="244" y2="112" stroke="#162A45" stroke-width="1.6" marker-end="url(#arr-navy)"/>
+  <line x1="512" y1="112" x2="556" y2="112" stroke="#0E6B6E" stroke-width="1.6" marker-end="url(#arr-teal)"/>
+  <line x1="560" y1="162" x2="516" y2="162" stroke="#A65E14" stroke-width="1.6" marker-end="url(#arr-amber)"/>
+  <line x1="248" y1="162" x2="204" y2="162" stroke="#A65E14" stroke-width="1.6" marker-end="url(#arr-amber)"/>
+  <text x="224" y="105" text-anchor="middle" class="small c-navy" font-weight="700">지급</text>
+  <text x="534" y="105" text-anchor="middle" class="small c-teal" font-weight="700">CF(+)</text>
+  <text x="534" y="178" text-anchor="middle" class="small c-amber" font-weight="700">매입(−)</text>
+  <text x="224" y="178" text-anchor="middle" class="small c-amber" font-weight="700">조달</text>
+  <rect x="24" y="218" width="712" height="38" rx="5" fill="#FFFFFF" stroke="#162A45" stroke-width="1.1"/>
+  <text x="380" y="234" text-anchor="middle" class="small c-navy" font-weight="700">핵심 설계 원칙: 제2장(계약 현금흐름 생성)과 제3~4장(시장 할인율·가격 평가)의 책임 분리</text>
+  <text x="380" y="249" text-anchor="middle" class="small">발행가격(최초 납입가) ≠ 액면금액(계산 기준 원금) ≠ 평가가격(기준일 현재가치) — 전산 스키마에서 세 필드를 반드시 분리 저장</text>
+</svg>
+<figcaption><strong>그림 2.1</strong> 채권의 경제적 계약 구조와 평가 입력과의 분리. 발행자는 지급 의무를 부담하고 투자자는 수취 권리를 취득하며, 전산 시스템에서는 계약 현금흐름 생성과 시장 할인 평가를 분리한다.</figcaption>
+</figure>
+<h3>제2장과 제4장(채권 평가)의 책임 경계</h3>
+<p>금융 전산 아키텍처에서 <strong>“언제 얼마를 주기로 약속했는가(계약 현금흐름 생성)”</strong>와 <strong>“그 현금흐름의 오늘 가치가 얼마인가(시장 할인 평가)”</strong>는 철저히 분리된 모듈이다.</p>
+<ul><li><strong>제2장 (이 장의 범위)</strong>: 계약서(Term Sheet)의 발행 조건, 달력, 영업일 규약, Day Count, 상환표, FRN Fixing을 바탕으로 <strong>Cash Flow Schedule(현금흐름 일정표)</strong>을 한 치의 오차 없이 생성하고 대사하는 과정을 다룬다.</li><li><strong>제3~4장 (후속 연결)</strong>: 생성된 현금흐름에 시장의 할인계수(<code>DF</code>), 단일 YTM, Spot 커브를 적용해 Dirty/Clean Price를 산출하는 평가 산식은 제3장과 제4장에서 상세히 다룬다.</li></ul>
+<h2><span class="sec-num">2.2</span>채권 계약의 핵심 조건: 액면·발행가·표면금리·만기·상환</h2>
+<p>초보 개발자와 실무자가 가장 먼저 혼동하기 쉬운 항목이 <strong>액면금액</strong>, <strong>발행가격</strong>, <strong>평가가격</strong>의 구분이다. 세 금액은 단위가 모두 통화(예: 원)이지만 역할이 완전히 다르다.</p>
+<table class="compact-table">
+  <thead><tr><th>계약 항목</th><th>영문 표기</th><th>경제적·전산 역할</th><th>교육 참고자료 기준채 예시</th></tr></thead>
+  <tbody>
+    <tr><td><strong>액면금액 (Face / Par)</strong></td><td><code>F</code> (<code>Notional</code>)</td><td>쿠폰 금액과 만기 원금 상환을 계산하는 <strong>계약 기준 원금</strong></td><td><code>100,000,000원</code></td></tr>
+    <tr><td><strong>발행가격 (Issue Price)</strong></td><td><code>P_issue</code></td><td>최초 발행 시 투자자가 발행자에게 실제로 납입한 자금 (액면·할인·할증 발행 가능)</td><td>예: 액면 <code>1억</code> 또는 할인 발행</td></tr>
+    <tr><td><strong>평가가격 (Valuation Price)</strong></td><td><code>P_val</code></td><td>평가 기준일 현재 잔존 현금흐름의 시장 현재가치(제4장 범위)</td><td>시장 금리에 따라 매일 변동</td></tr>
+    <tr><td><strong>표면금리 (Coupon Rate)</strong></td><td><code>c</code></td><td>계약서에 명시된 연간 명목 이자율 (시장 금리가 변해도 고정채에서는 불변)</td><td>연 <code>4%</code> (<code>0.04</code>)</td></tr>
+    <tr><td><strong>만기 (Maturity Date)</strong></td><td><code>T</code></td><td>마지막 원금·이자 지급이 완료되어 계약이 종료되는 날짜</td><td><code>2032-01-15</code> (잔존 <code>5년</code>)</td></tr>
+    <tr><td><strong>상환 방식 (Redemption)</strong></td><td><code>Bullet / Amortizing</code></td><td>원금을 만기에 한 번에 갚는지(일시상환), 중간에 나누어 갚는지(분할상환) 구분</td><td>기준채: 만기 일시상환</td></tr>
+  </tbody>
+</table>
+<div class="callout core"><span class="callout-title">핵심 정리 · 부호 규약과 계약 기준의 일관성</span><p>투자자 관점(Holder View)에서는 <strong>쿠폰·원금 수취를 양수(<code>+</code>)</strong>, <strong>채권 매입(발행가·결제 대금 지급)을 음수(<code>−</code>)</strong>로 표현하며, 발행자 관점(Issuer View)에서는 부호가 정반대가 된다. 전산 원장과 현금흐름 테이블에는 반드시 관점(Long/Short 또는 Pay/Receive)을 명시해야 한다.</p></div>
+<h3>시리즈 공통 기준채 (교육 참고자료 Benchmark Bond)</h3>
+<p>제1장 및 제4장과 100% 동일한 기준채를 출발점으로 삼는다.</p>
+<ul><li><strong>계약 조건</strong>: 가상 KRW 액면 <code>100,000,000원</code>, 연 표면금리 <code>4%</code>, 잔존 만기 <code>5년</code>, 연 1회 지급, 만기 일시상환</li><li><strong>일정 및 규약</strong>: 기준일 <code>2027-01-15</code>(쿠폰 지급 직후), 만기일 <code>2032-01-15</code>, Day Count <code>30E/360</code>, 영업일 이동·권리락·세금·수수료 없음</li><li><strong>확정 현금흐름</strong>: <code>2028~2031년 1월 15일</code> 각 <code>4,000,000원</code>, <code>2032년 1월 15일</code> <code>104,000,000원</code> → 총 명목 지급액 <strong><code>120,000,000원</code></strong>(쿠폰 <code>20,000,000원</code> + 원금 <code>100,000,000원</code>).</li></ul>
+<h2><span class="sec-num">2.3</span>채권의 주요 유형: 고정금리채·변동금리채·무이표채·분할상환채</h2>
+<p>채권은 <strong>이자 결정 방식</strong>과 <strong>원금 상환 구조</strong>에 따라 네 가지 기본 유형으로 나뉜다.</p>
+<table class="compact-table">
+  <thead><tr><th>채권 유형</th><th>이자 결정 방식</th><th>원금 상환 방식</th><th>현금흐름 핵심 특성</th></tr></thead>
+  <tbody>
+    <tr><td><strong>고정금리 이표채 (Fixed Coupon)</strong></td><td>발행 시 확정된 고정 <code>c</code></td><td>만기 일시상환(Bullet)</td><td>전 기간 현금흐름 금액이 계약 시점에 100% 확정</td></tr>
+    <tr><td><strong>무이표채 (Zero-Coupon Bond)</strong></td><td>중간 쿠폰 없음 (<code>c = 0%</code>)</td><td>만기 일시상환</td><td>발행가와 액면가의 차액(할인액)이 만기 시점의 내재 이자 역할</td></tr>
+    <tr><td><strong>변동금리채 (FRN, Floating Rate Note)</strong></td><td>기준금리 + 스프레드 (<code>r<sub>ref</sub> + s</code>)</td><td>주로 만기 일시상환</td><td><strong>확정(Fixing 완료) 쿠폰</strong>과 <strong>미확정(전망 필요) 쿠폰</strong>을 반드시 구분</td></tr>
+    <tr><td><strong>분할상환채 (Amortizing Bond)</strong></td><td>고정 또는 변동 금리</td><td>약정표에 따라 중간 상환</td><td>매기 원금이 감소하므로 기초 잔존 원금(<code>Nᵢ₋₁</code>)에 비례하는 쿠폰도 감소</td></tr>
+  </tbody>
+</table>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 344" width="760" height="344" role="img" aria-labelledby="t d">
+  <title id="t">채권 유형별 5년 현금흐름 타임라인</title>
+  <desc id="d">연 이표채, 반기 이표채, 무이표채, 분할상환채의 5년 명목 현금흐름 비교</desc>
+  <defs>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#162A45"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0E6B6E"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#A65E14"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", sans-serif; fill: #1D2B3A; }
+    .mono { font-family: "DejaVu Sans Mono", "Cascadia Mono", Consolas, monospace; }
+    .title { font-size: 13.5px; font-weight: 700; fill: #162A45; }
+    .sub { font-size: 10.5px; fill: #556575; }
+    .label { font-size: 11px; font-weight: 600; }
+    .small { font-size: 10px; fill: #556575; }
+    .axis { font-size: 10.5px; fill: #556575; }
+    .inv { fill: #FFFFFF !important; }
+    .c-teal { fill: #0E6B6E !important; }
+    .c-amber { fill: #A65E14 !important; }
+    .c-crimson { fill: #9E2A2B !important; }
+    .c-slate { fill: #3A5A78 !important; }
+    .c-navy { fill: #162A45 !important; }
+  </style>
+  <rect x="0.5" y="0.5" width="759" height="343" rx="6" fill="#FAFBFD" stroke="#DCE4EC"/>
+  <text x="24" y="27" class="title">그림 2.2 채권 유형별 5년 명목 현금흐름 타임라인 비교 (액면 1억 원, 표면금리 연 4%)</text>
+  <text x="24" y="44" class="sub">2027-01-15 쿠폰 직후 기준 · 동일 액면과 만기라도 지급 주기와 원금 상환 방식에 따라 현금흐름 시점과 총액이 달라진다</text>
+  <text x="24" y="88" class="small c-navy" font-weight="700">1) 연 이표채 (기준채)</text>
+  <text x="24" y="102" class="small">총 1억 2,000만 (쿠폰 2,000만)</text>
+  <line x1="186" y1="104" x2="720" y2="104" stroke="#162A45" stroke-width="1.2"/>
+  <line x1="186.0" y1="104" x2="186.0" y2="108" stroke="#3A5A78"/>
+  <line x1="292.8" y1="104" x2="292.8" y2="108" stroke="#3A5A78"/>
+  <line x1="399.6" y1="104" x2="399.6" y2="108" stroke="#3A5A78"/>
+  <line x1="506.4" y1="104" x2="506.4" y2="108" stroke="#3A5A78"/>
+  <line x1="613.2" y1="104" x2="613.2" y2="108" stroke="#3A5A78"/>
+  <line x1="720.0" y1="104" x2="720.0" y2="108" stroke="#3A5A78"/>
+  <rect x="285.8" y="99.0" width="14" height="5.0" rx="1.5" fill="#0E6B6E"/>
+  <text x="292.8" y="95.0" text-anchor="middle" class="small mono" style="font-size:9px;fill:#162A45;font-weight:700">4M</text>
+  <rect x="392.6" y="99.0" width="14" height="5.0" rx="1.5" fill="#0E6B6E"/>
+  <text x="399.6" y="95.0" text-anchor="middle" class="small mono" style="font-size:9px;fill:#162A45;font-weight:700">4M</text>
+  <rect x="499.4" y="99.0" width="14" height="5.0" rx="1.5" fill="#0E6B6E"/>
+  <text x="506.4" y="95.0" text-anchor="middle" class="small mono" style="font-size:9px;fill:#162A45;font-weight:700">4M</text>
+  <rect x="606.2" y="99.0" width="14" height="5.0" rx="1.5" fill="#0E6B6E"/>
+  <text x="613.2" y="95.0" text-anchor="middle" class="small mono" style="font-size:9px;fill:#162A45;font-weight:700">4M</text>
+  <rect x="713.0" y="71.3" width="14" height="32.7" rx="1.5" fill="#162A45"/>
+  <rect x="713.0" y="66.3" width="14" height="5.0" rx="1.5" fill="#0E6B6E"/>
+  <text x="720.0" y="62.3" text-anchor="middle" class="small mono" style="font-size:9px;fill:#162A45;font-weight:700">104M</text>
+  <text x="24" y="150" class="small c-navy" font-weight="700">2) 반기 이표채 (연 2회)</text>
+  <text x="24" y="164" class="small">총 1억 2,000만 (10회 분할 쿠폰)</text>
+  <line x1="186" y1="166" x2="720" y2="166" stroke="#162A45" stroke-width="1.2"/>
+  <line x1="186.0" y1="166" x2="186.0" y2="170" stroke="#3A5A78"/>
+  <line x1="292.8" y1="166" x2="292.8" y2="170" stroke="#3A5A78"/>
+  <line x1="399.6" y1="166" x2="399.6" y2="170" stroke="#3A5A78"/>
+  <line x1="506.4" y1="166" x2="506.4" y2="170" stroke="#3A5A78"/>
+  <line x1="613.2" y1="166" x2="613.2" y2="170" stroke="#3A5A78"/>
+  <line x1="720.0" y1="166" x2="720.0" y2="170" stroke="#3A5A78"/>
+  <rect x="234.9" y="161.0" width="9" height="5.0" rx="1.5" fill="#0E6B6E"/>
+  <text x="239.4" y="157.0" text-anchor="middle" class="small mono" style="font-size:9px;fill:#162A45;font-weight:700">2M</text>
+  <rect x="288.3" y="161.0" width="9" height="5.0" rx="1.5" fill="#0E6B6E"/>
+  <rect x="341.7" y="161.0" width="9" height="5.0" rx="1.5" fill="#0E6B6E"/>
+  <rect x="395.1" y="161.0" width="9" height="5.0" rx="1.5" fill="#0E6B6E"/>
+  <rect x="448.5" y="161.0" width="9" height="5.0" rx="1.5" fill="#0E6B6E"/>
+  <text x="453.0" y="157.0" text-anchor="middle" class="small mono" style="font-size:9px;fill:#162A45;font-weight:700">2M</text>
+  <rect x="501.9" y="161.0" width="9" height="5.0" rx="1.5" fill="#0E6B6E"/>
+  <rect x="555.3" y="161.0" width="9" height="5.0" rx="1.5" fill="#0E6B6E"/>
+  <rect x="608.7" y="161.0" width="9" height="5.0" rx="1.5" fill="#0E6B6E"/>
+  <rect x="662.1" y="161.0" width="9" height="5.0" rx="1.5" fill="#0E6B6E"/>
+  <rect x="715.5" y="133.3" width="9" height="32.7" rx="1.5" fill="#162A45"/>
+  <rect x="715.5" y="128.3" width="9" height="5.0" rx="1.5" fill="#0E6B6E"/>
+  <text x="720.0" y="124.3" text-anchor="middle" class="small mono" style="font-size:9px;fill:#162A45;font-weight:700">102M</text>
+  <text x="24" y="212" class="small c-navy" font-weight="700">3) 무이표채 (할인채)</text>
+  <text x="24" y="226" class="small">총 1억 원 (중간 쿠폰 없음)</text>
+  <line x1="186" y1="228" x2="720" y2="228" stroke="#162A45" stroke-width="1.2"/>
+  <line x1="186.0" y1="228" x2="186.0" y2="232" stroke="#3A5A78"/>
+  <line x1="292.8" y1="228" x2="292.8" y2="232" stroke="#3A5A78"/>
+  <line x1="399.6" y1="228" x2="399.6" y2="232" stroke="#3A5A78"/>
+  <line x1="506.4" y1="228" x2="506.4" y2="232" stroke="#3A5A78"/>
+  <line x1="613.2" y1="228" x2="613.2" y2="232" stroke="#3A5A78"/>
+  <line x1="720.0" y1="228" x2="720.0" y2="232" stroke="#3A5A78"/>
+  <rect x="713.0" y="195.3" width="14" height="32.7" rx="1.5" fill="#162A45"/>
+  <text x="720.0" y="191.3" text-anchor="middle" class="small mono" style="font-size:9px;fill:#162A45;font-weight:700">100M</text>
+  <text x="24" y="274" class="small c-navy" font-weight="700">4) 분할상환채 (균등 원금)</text>
+  <text x="24" y="288" class="small">총 1억 1,200만 (쿠폰 1,200만)</text>
+  <line x1="186" y1="290" x2="720" y2="290" stroke="#162A45" stroke-width="1.2"/>
+  <line x1="186.0" y1="290" x2="186.0" y2="294" stroke="#3A5A78"/>
+  <text x="186.0" y="307" text-anchor="middle" class="axis">2027 (0년)</text>
+  <line x1="292.8" y1="290" x2="292.8" y2="294" stroke="#3A5A78"/>
+  <text x="292.8" y="307" text-anchor="middle" class="axis">2028 (1년)</text>
+  <line x1="399.6" y1="290" x2="399.6" y2="294" stroke="#3A5A78"/>
+  <text x="399.6" y="307" text-anchor="middle" class="axis">2029 (2년)</text>
+  <line x1="506.4" y1="290" x2="506.4" y2="294" stroke="#3A5A78"/>
+  <text x="506.4" y="307" text-anchor="middle" class="axis">2030 (3년)</text>
+  <line x1="613.2" y1="290" x2="613.2" y2="294" stroke="#3A5A78"/>
+  <text x="613.2" y="307" text-anchor="middle" class="axis">2031 (4년)</text>
+  <line x1="720.0" y1="290" x2="720.0" y2="294" stroke="#3A5A78"/>
+  <text x="720.0" y="307" text-anchor="middle" class="axis">2032 (5년)</text>
+  <rect x="285.8" y="283.5" width="14" height="6.5" rx="1.5" fill="#162A45"/>
+  <rect x="285.8" y="278.5" width="14" height="5.0" rx="1.5" fill="#0E6B6E"/>
+  <text x="292.8" y="274.5" text-anchor="middle" class="small mono" style="font-size:9px;fill:#162A45;font-weight:700">24M</text>
+  <rect x="392.6" y="283.5" width="14" height="6.5" rx="1.5" fill="#162A45"/>
+  <rect x="392.6" y="278.5" width="14" height="5.0" rx="1.5" fill="#0E6B6E"/>
+  <text x="399.6" y="274.5" text-anchor="middle" class="small mono" style="font-size:9px;fill:#162A45;font-weight:700">23.2M</text>
+  <rect x="499.4" y="283.5" width="14" height="6.5" rx="1.5" fill="#162A45"/>
+  <rect x="499.4" y="278.5" width="14" height="5.0" rx="1.5" fill="#0E6B6E"/>
+  <text x="506.4" y="274.5" text-anchor="middle" class="small mono" style="font-size:9px;fill:#162A45;font-weight:700">22.4M</text>
+  <rect x="606.2" y="283.5" width="14" height="6.5" rx="1.5" fill="#162A45"/>
+  <rect x="606.2" y="278.5" width="14" height="5.0" rx="1.5" fill="#0E6B6E"/>
+  <text x="613.2" y="274.5" text-anchor="middle" class="small mono" style="font-size:9px;fill:#162A45;font-weight:700">21.6M</text>
+  <rect x="713.0" y="283.5" width="14" height="6.5" rx="1.5" fill="#162A45"/>
+  <rect x="713.0" y="278.5" width="14" height="5.0" rx="1.5" fill="#0E6B6E"/>
+  <text x="720.0" y="274.5" text-anchor="middle" class="small mono" style="font-size:9px;fill:#162A45;font-weight:700">20.8M</text>
+  <rect x="186" y="321" width="12" height="10" fill="#0E6B6E"/><text x="203" y="330" class="small">쿠폰 지급액 (Coupon Cᵢ)</text>
+  <rect x="360" y="321" width="12" height="10" fill="#162A45"/><text x="377" y="330" class="small">원금 상환액 (Principal Rᵢ, 단위: 백만 원 M)</text>
+</svg>
+<figcaption><strong>그림 2.2</strong> 채권 유형별 5년 명목 현금흐름 타임라인 비교. 동일 액면 1억 원과 표면금리 4%라도 지급 주기와 원금 상환 방식에 따라 현금흐름의 시점과 총액이 달라진다.</figcaption>
+</figure>
+<h3>변동금리채(FRN)의 구조, 스프레드 및 Fixing 원리</h3>
+<p><strong>변동금리채(Floating Rate Note, FRN)</strong>는 매 쿠폰 기간마다 시장 <strong>기준금리(Reference Rate, 예: CD 91일, KOFR, SOFR 등)</strong>에 발행자의 신용·유동성을 반영한 고정 <strong>스프레드(Spread, <code>s</code>)</strong>를 더해 적용 이자율을 결정한다.</p>
+<div class="eq-group"><div class="eq-block"><div class="eq-content"><math display="block"><mrow><msub><mi>c</mi><mi>i</mi></msub><mo>=</mo><msub><mi>r</mi><mrow><mtext>ref</mtext><mo>,</mo><mi>i</mi></mrow></msub><mo>+</mo><mi>s</mi><mo>,</mo><mspace width="1.8em"/><msub><mi>C</mi><mi>i</mi></msub><mo>=</mo><msub><mi>N</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>·</mo><msub><mi>c</mi><mi>i</mi></msub><mo>·</mo><msub><mi>α</mi><mi>i</mi></msub></mrow></math></div><div class="eq-num">(2.1)</div></div><div class="eq-notes"><strong>확정(Confirmed) vs 미확정(Projected) 쿠폰 구분 원칙</strong>: 직전 이자 기간 개시 직전(예: <code>T − 2</code> 영업일)에 <strong>금리 결정일(Fixing Date / Reset Date)</strong>이 도래해 실제 고시 금리가 확정된 회차는 <code>CONFIRMED</code> 상태로 저장한다. 반면 아직 Fixing일이 오지 않은 미래 회차는 확정 금액이 아니므로 <code>PROJECTED</code> 상태로 표시해 전망 커브(Forward Curve) 추정치와 원장 확정액을 절대 혼동하지 않는다. (실제 시장의 복리 RFR 후취 구조나 멀티커브 평가는 후속 전문 권 범위다.)</div></div>
+<div class="example-box"><div class="example-header">예제 2.1 · 가상 반기 변동금리채(FRN) Fixing 및 현금흐름 생성</div><div class="example-body"><p>- <strong>가상 계약 조건</strong>: 액면 <code>100,000,000원</code>, 반기 지급(<code>m = 2</code>), 기준금리(가상 6M 지표금리) + 고정 스프레드 <code>+80bp</code> (<code>0.80%</code>), <code>ACT/365F</code>, <code>Fixing T − 2</code>, 기준일 <code>2027-08-01</code> 시점 조회.</p><p>- <strong>1회차 (<code>2027-01-15 ~ 2027-07-15</code>, 실제 <code>181일</code>, <code>CONFIRMED</code>)</strong>: 확정 기준금리 <code>3.20%</code> + <code>0.80%</code> = <code>4.00%</code> → <code>100,000,000 × 0.0400 × (181 / 365) =</code> <strong><code>1,983,561.64원</code></strong></p><p>- <strong>2회차 (<code>2027-07-15 ~ 2028-01-15</code>, 실제 <code>184일</code>, <code>CONFIRMED</code>)</strong>: 확정 기준금리 <code>3.60%</code> + <code>0.80%</code> = <code>4.40%</code> → <code>100,000,000 × 0.0440 × (184 / 365) =</code> <strong><code>2,218,082.19원</code></strong></p><p>- <strong>3회차 (<code>2028-01-15 ~ 2028-07-15</code>, 윤년 실제 <code>182일</code>, <code>PROJECTED</code>)</strong>: 미확정 전망 기준금리 <code>3.40%</code> + <code>0.80%</code> = <code>4.20%</code> → 전망 쿠폰 <code>100,000,000 × 0.0420 × (182 / 365) =</code> <strong><code>2,094,246.58원</code></strong> (Fixing 확정 시 갱신 필수)</p></div></div>
+<h2><span class="sec-num">2.4</span>쿠폰 지급 주기와 핵심 날짜의 역할 분리</h2>
+<h3>지급 주기(Payment Frequency)와 계약 고정 쿠폰 vs 일수 비례 쿠폰</h3>
+<p>채권의 이자는 연 1회(Annual, <code>m = 1</code>), 반기 1회(Semiannual, <code>m = 2</code>), 분기 1회(Quarterly, <code>m = 4</code>), 월 1회(Monthly, <code>m = 12</code>) 등으로 지급된다.</p>
+<ul><li><strong>계약 고정 분할 규칙 (<code>F · c / m</code>)</strong>: 많은 국채·회사채 고정금리 이표채는 정규 쿠폰 기간의 일수 차이와 무관하게 매 회차 정확히 <code>F · c / m</code>을 지급한다. 예컨대 교육 참고자료 기준채의 반기 지급(<code>m = 2</code>)은 <code>2027-07-15</code>부터 <code>2032-01-15</code>까지 10회 동안 매번 <code>2,000,000원</code>(마지막 10회차 <code>102,000,000원</code>)을 지급하며 총 명목 지급액은 <code>120,000,000원</code>이다.</li><li><strong>발생 연분수 비례 규칙 (<code>Nᵢ₋₁ · c · αᵢ</code>)</strong>: 반면 일수 비례 쿠폰 계약(<code>ACT/365F</code> 등)을 적용하면 상반기(<code>2027-01-15 ~ 07-15</code>, <code>181일</code>)는 <strong><code>1,983,561.64원</code></strong>, 하반기(<code>2027-07-15 ~ 2028-01-15</code>, <code>184일</code>)는 <strong><code>2,016,438.36원</code></strong>으로 회차별 지급액이 달라진다(합계는 정확히 <code>4,000,000.00원</code>). 따라서 전산 계약 테이블에는 <code>coupon_calc_mode = FIXED_OVER_M | DAYCOUNT_FRACTION</code>을 반드시 구분 저장해야 한다.</li></ul>
+<h3>채권 거래·결제·일정의 6대 핵심 날짜</h3>
+<p>실무에서 다음 6개 날짜는 서로 다른 날일 수 있으며, 단 하나라도 혼용하면 현금흐름 누락이나 결제 불일치가 발생한다.</p>
+<ol><li><strong>거래일 (Trade Date)</strong>: 매수자와 매도자가 가격·수량에 합의한 날.</li><li><strong>결제일 (Settlement Date)</strong>: 실제 현금과 채권이 이전되는 날(<code>T+1</code>, <code>T+2</code> 등). 경과이자 정산과 현금흐름 수취 귀속 판정의 기준일이다.</li><li><strong>평가일 (Valuation Date)</strong>: 시장 금리 커브와 호가를 스냅샷하는 기준일.</li><li><strong>이자 기산일·종료일 (Accrual Start / End Date)</strong>: 이자가 실제로 쌓이는 기간의 시작과 끝.</li><li><strong>금리 결정일 (Fixing / Reset Date)</strong>: 변동금리채의 기준금리가 확정되는 날(주로 기산일 전 <code>T−2</code> 영업일).</li><li><strong>지급일 (Payment Date)</strong>: 현금이 실제로 계좌 간 이동하는 날(영업일 조정 또는 지급 지연 반영).</li></ol>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 294" width="760" height="294" role="img" aria-labelledby="t d">
+  <title id="t">채권 날짜 역할과 영업일 조정</title>
+  <desc id="d">거래일·결제일·평가일·기산일·Fixing일·지급일 분리 및 2027-01-31 영업일 조정과 월말 앵커 보존</desc>
+  <defs>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#162A45"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0E6B6E"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#A65E14"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", sans-serif; fill: #1D2B3A; }
+    .mono { font-family: "DejaVu Sans Mono", "Cascadia Mono", Consolas, monospace; }
+    .title { font-size: 13.5px; font-weight: 700; fill: #162A45; }
+    .sub { font-size: 10.5px; fill: #556575; }
+    .label { font-size: 11px; font-weight: 600; }
+    .small { font-size: 10px; fill: #556575; }
+    .axis { font-size: 10.5px; fill: #556575; }
+    .inv { fill: #FFFFFF !important; }
+    .c-teal { fill: #0E6B6E !important; }
+    .c-amber { fill: #A65E14 !important; }
+    .c-crimson { fill: #9E2A2B !important; }
+    .c-slate { fill: #3A5A78 !important; }
+    .c-navy { fill: #162A45 !important; }
+  </style>
+  <rect x="0.5" y="0.5" width="759" height="293" rx="6" fill="#FAFBFD" stroke="#DCE4EC"/>
+  <text x="24" y="27" class="title">그림 2.3 채권 핵심 날짜의 역할 분리와 영업일 조정(BDC) · 월말 앵커 보존</text>
+  <text x="24" y="44" class="sub">상단: 거래·결제·평가·기산·Fixing·지급일 분리 · 하단: 2027-01-31(일) 합성 주말 달력 조정 및 월말 드리프트 방지</text>
+  <rect x="24" y="60" width="110" height="64" rx="5" fill="#EDF2F7" stroke="#162A45" stroke-width="1.3"/>
+  <text x="79.0" y="79" text-anchor="middle" class="small" style="fill:#162A45;font-weight:700">거래일</text>
+  <text x="79.0" y="94" text-anchor="middle" class="small mono" style="font-size:9px">Trade Date</text>
+  <text x="79.0" y="112" text-anchor="middle" class="small">조건 합의</text>
+  <rect x="144" y="60" width="110" height="64" rx="5" fill="#E9F4F4" stroke="#0E6B6E" stroke-width="1.3"/>
+  <text x="199.0" y="79" text-anchor="middle" class="small" style="fill:#0E6B6E;font-weight:700">결제일</text>
+  <text x="199.0" y="94" text-anchor="middle" class="small mono" style="font-size:9px">Settlement</text>
+  <text x="199.0" y="112" text-anchor="middle" class="small">대금·증권 교환</text>
+  <rect x="264" y="60" width="110" height="64" rx="5" fill="#EEF3F7" stroke="#3A5A78" stroke-width="1.3"/>
+  <text x="319.0" y="79" text-anchor="middle" class="small" style="fill:#3A5A78;font-weight:700">평가일</text>
+  <text x="319.0" y="94" text-anchor="middle" class="small mono" style="font-size:9px">Valuation</text>
+  <text x="319.0" y="112" text-anchor="middle" class="small">시장 스냅샷</text>
+  <rect x="384" y="60" width="110" height="64" rx="5" fill="#FDF3E7" stroke="#A65E14" stroke-width="1.3"/>
+  <text x="439.0" y="79" text-anchor="middle" class="small" style="fill:#A65E14;font-weight:700">기산일</text>
+  <text x="439.0" y="94" text-anchor="middle" class="small mono" style="font-size:9px">Accrual Start</text>
+  <text x="439.0" y="112" text-anchor="middle" class="small">이자 발생 개시</text>
+  <rect x="504" y="60" width="110" height="64" rx="5" fill="#FCECEC" stroke="#9E2A2B" stroke-width="1.3"/>
+  <text x="559.0" y="79" text-anchor="middle" class="small" style="fill:#9E2A2B;font-weight:700">Fixing일</text>
+  <text x="559.0" y="94" text-anchor="middle" class="small mono" style="font-size:9px">Reset Date</text>
+  <text x="559.0" y="112" text-anchor="middle" class="small">FRN 금리 확정</text>
+  <rect x="624" y="60" width="110" height="64" rx="5" fill="#EDF2F7" stroke="#162A45" stroke-width="1.3"/>
+  <text x="679.0" y="79" text-anchor="middle" class="small" style="fill:#162A45;font-weight:700">지급일</text>
+  <text x="679.0" y="94" text-anchor="middle" class="small mono" style="font-size:9px">Payment Date</text>
+  <text x="679.0" y="112" text-anchor="middle" class="small">실제 현금 이동</text>
+  <rect x="24" y="142" width="358" height="134" rx="6" fill="#FFFFFF" stroke="#162A45" stroke-width="1.2"/>
+  <text x="38" y="162" class="label c-navy">(a) 영업일 조정 사례: 2027-01-31 (일요일, 합성 주말 달력)</text>
+  <rect x="42" y="174" width="74" height="44" rx="4" fill="#E9F4F4" stroke="#0E6B6E"/>
+  <text x="79" y="193" text-anchor="middle" class="small mono" style="fill:#0E6B6E;font-weight:700">1/29 (금)</text>
+  <text x="79" y="209" text-anchor="middle" class="small">영업일</text>
+  <rect x="124" y="174" width="74" height="44" rx="4" fill="#F4F6F8" stroke="#556575"/>
+  <text x="161" y="193" text-anchor="middle" class="small mono" style="fill:#556575;font-weight:700">1/30 (토)</text>
+  <text x="161" y="209" text-anchor="middle" class="small">휴일</text>
+  <rect x="206" y="174" width="74" height="44" rx="4" fill="#FCECEC" stroke="#9E2A2B"/>
+  <text x="243" y="193" text-anchor="middle" class="small mono" style="fill:#9E2A2B;font-weight:700">1/31 (일)</text>
+  <text x="243" y="209" text-anchor="middle" class="small">원래 지급일</text>
+  <rect x="288" y="174" width="74" height="44" rx="4" fill="#FDF3E7" stroke="#A65E14"/>
+  <text x="325" y="193" text-anchor="middle" class="small mono" style="fill:#A65E14;font-weight:700">2/01 (월)</text>
+  <text x="325" y="209" text-anchor="middle" class="small">다음 달</text>
+  <text x="38" y="240" class="small c-amber" font-weight="700">• Following → 2027-02-01 (월): 다음 영업일로 이동</text>
+  <text x="38" y="258" class="small c-teal" font-weight="700">• Modified Following → 2027-01-29 (금): 월 변경 시 이전 영업일</text>
+  <rect x="398" y="142" width="338" height="134" rx="6" fill="#FFFFFF" stroke="#0E6B6E" stroke-width="1.2"/>
+  <text x="412" y="162" class="label c-teal">(b) 조정 전 앵커 보존 vs 월말 드리프트 오류</text>
+  <rect x="412" y="174" width="310" height="40" rx="4" fill="#E9F4F4" stroke="#0E6B6E"/>
+  <text x="422" y="191" class="small c-teal" font-weight="700">✓ 정상 (앵커 보존): 1/31 → 2/28 → 3/31 → 4/30</text>
+  <text x="422" y="206" class="small">조정 전 월말 앵커에서 일정 생성 후 개별 영업일 조정 적용</text>
+  <rect x="412" y="222" width="310" height="40" rx="4" fill="#FCECEC" stroke="#9E2A2B"/>
+  <text x="422" y="239" class="small c-crimson" font-weight="700">✕ 오류 (드리프트): 1/29(조정일) + 1M → 2/28 → 3/28</text>
+  <text x="422" y="254" class="small">직전 조정일에서 날짜를 누적 가산하면 모든 후속 지급일 왜곡</text>
+</svg>
+<figcaption><strong>그림 2.3</strong> 채권 핵심 날짜의 역할 분리와 영업일 조정(BDC) 및 월말 앵커 보존. 2027-01-31(일)의 Following(2/01)과 Modified Following(1/29) 차이 및 월말 드리프트 오류 차단을 보여준다.</figcaption>
+</figure>
+<h2><span class="sec-num">2.5</span>Day Count Convention과 발생 연분수 (αᵢ)</h2>
+<p><strong>일수 계산 규약(Day Count Convention)</strong>은 두 날짜 <code>D_1</code>과 <code>D_2</code> 사이의 기간을 1년 단위 비율인 <strong>발생 연분수(Accrual Year Fraction, <code>α</code>)</strong>로 환산하는 약속이다. 가장 중요한 실무 원칙은 <strong>실제 달력 경과일수(<code>actual_days</code>)</strong>와 <strong><code>30E/360</code> 산정 일수(<code>d_30E</code>)</strong>를 절대 혼용하지 않고 실제 날짜로부터 각각 계산하는 것이다.</p>
+<div class="eq-group"><div class="eq-block"><div class="eq-content"><math display="block"><mrow><msub><mi>α</mi><mtext>ACT/360</mtext></msub><mo>=</mo><mfrac><msub><mi>d</mi><mtext>act</mtext></msub><mn>360</mn></mfrac><mo>,</mo><mspace width="1.8em"/><msub><mi>α</mi><mtext>ACT/365F</mtext></msub><mo>=</mo><mfrac><msub><mi>d</mi><mtext>act</mtext></msub><mn>365</mn></mfrac><mo>,</mo><mspace width="1.8em"/><msub><mi>α</mi><mtext>30E/360</mtext></msub><mo>=</mo><mfrac><mrow><mn>360</mn><mrow><mo stretchy="false">(</mo><mrow><msub><mi>Y</mi><mn>2</mn></msub><mo>−</mo><msub><mi>Y</mi><mn>1</mn></msub></mrow><mo stretchy="false">)</mo></mrow><mo>+</mo><mn>30</mn><mrow><mo stretchy="false">(</mo><mrow><msub><mi>M</mi><mn>2</mn></msub><mo>−</mo><msub><mi>M</mi><mn>1</mn></msub></mrow><mo stretchy="false">)</mo></mrow><mo>+</mo><mi mathvariant="normal">min</mi><mrow><mo stretchy="false">(</mo><mrow><msub><mi>D</mi><mn>2</mn></msub><mo>,</mo><mn>30</mn></mrow><mo stretchy="false">)</mo></mrow><mo>−</mo><mi mathvariant="normal">min</mi><mrow><mo stretchy="false">(</mo><mrow><msub><mi>D</mi><mn>1</mn></msub><mo>,</mo><mn>30</mn></mrow><mo stretchy="false">)</mo></mrow></mrow><mn>360</mn></mfrac></mrow></math></div><div class="eq-num">(2.2)</div></div><div class="eq-notes"><strong>하위 규약 특정 주의</strong>: 위 <code>30E/360</code>은 일반 유로본드 기준이며, 2월 말일을 별도 처리하는 <code>30E/360 ISDA</code> 변형과 구분해야 한다. 또한 <code>ACT/ACT</code>는 윤년 경계 일수를 연도별로 분할하는 <code>ACT/ACT ISDA</code>와 참조 쿠폰 기간의 실제 일수로 나누는 <code>ACT/ACT ICMA</code>의 산식이 완전히 다르므로 계약 명세에 하위 규약까지 명시해야 한다.</div></div>
+<h3>실제 달력 날짜 기준 Day Count 비교표 (액면 1억 원, 연 4%, 연 쿠폰 400만 원)</h3>
+<table class="compact-table">
+  <thead><tr><th>기간 (<code>D_1 ~ D_2</code>)</th><th class="num">실제 일수</th><th class="num"><code>30E/360</code> 일수</th><th class="num"><code>30E/360</code> 이자 (원)</th><th class="num"><code>ACT/360</code> 이자 (원)</th><th class="num"><code>ACT/365F</code> 이자 (원)</th><th>특징</th></tr></thead>
+  <tbody>
+    <tr><td><code>2027-01-15 ~ 2027-04-15</code></td><td class="num">90</td><td class="num">90</td><td class="num"><code>1,000,000.00</code></td><td class="num"><code>1,000,000.00</code></td><td class="num"><code>986,301.37</code></td><td>교육 참고자료 기준 1분기</td></tr>
+    <tr><td><code>2027-01-15 ~ 2027-07-15</code></td><td class="num"><strong>181</strong></td><td class="num"><strong>180</strong></td><td class="num"><strong><code>2,000,000.00</code></strong></td><td class="num"><strong><code>2,011,111.11</code></strong></td><td class="num"><strong><code>1,983,561.64</code></strong></td><td>상반기 실제 181일 분리</td></tr>
+    <tr><td><code>2027-07-15 ~ 2028-01-15</code></td><td class="num"><strong>184</strong></td><td class="num"><strong>180</strong></td><td class="num"><code>2,000,000.00</code></td><td class="num"><code>2,044,444.44</code></td><td class="num"><code>2,016,438.36</code></td><td>하반기 실제 184일 분리</td></tr>
+    <tr><td><code>2027-02-15 ~ 2027-04-15</code></td><td class="num"><strong>59</strong></td><td class="num"><strong>60</strong></td><td class="num"><code>666,666.67</code></td><td class="num"><code>655,555.56</code></td><td class="num"><strong><code>646,575.34</code></strong></td><td>S01 59일 Short Stub</td></tr>
+    <tr><td><code>2027-01-15 ~ 2027-09-15</code></td><td class="num"><strong>243</strong></td><td class="num"><strong>240</strong></td><td class="num"><code>2,666,666.67</code></td><td class="num"><code>2,700,000.00</code></td><td class="num"><strong><code>2,663,013.70</code></strong></td><td>가상 243일 Long Stub</td></tr>
+    <tr><td><code>2028-01-15 ~ 2028-02-29</code></td><td class="num"><strong>45</strong></td><td class="num"><strong>44</strong></td><td class="num"><code>488,888.89</code></td><td class="num"><code>500,000.00</code></td><td class="num"><code>493,150.68</code></td><td>윤년 2월 29일 경계</td></tr>
+  </tbody>
+</table>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" width="760" height="290" role="img" aria-labelledby="t d">
+  <title id="t">Day Count 규약 및 Short Stub 이자 비교</title>
+  <desc id="d">2027-04-15, 2027-07-15, 59일 Short Stub의 30E/360, ACT/360, ACT/365F 발생 이자 비교</desc>
+  <defs>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#162A45"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0E6B6E"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#A65E14"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", sans-serif; fill: #1D2B3A; }
+    .mono { font-family: "DejaVu Sans Mono", "Cascadia Mono", Consolas, monospace; }
+    .title { font-size: 13.5px; font-weight: 700; fill: #162A45; }
+    .sub { font-size: 10.5px; fill: #556575; }
+    .label { font-size: 11px; font-weight: 600; }
+    .small { font-size: 10px; fill: #556575; }
+    .axis { font-size: 10.5px; fill: #556575; }
+    .inv { fill: #FFFFFF !important; }
+    .c-teal { fill: #0E6B6E !important; }
+    .c-amber { fill: #A65E14 !important; }
+    .c-crimson { fill: #9E2A2B !important; }
+    .c-slate { fill: #3A5A78 !important; }
+    .c-navy { fill: #162A45 !important; }
+  </style>
+  <rect x="0.5" y="0.5" width="759" height="289" rx="6" fill="#FAFBFD" stroke="#DCE4EC"/>
+  <text x="24" y="27" class="title">그림 2.4 실제 날짜 기준 Day Count 규약별 발생 이자 비교 (액면 1억 원, 연 4%)</text>
+  <text x="24" y="44" class="sub">실제 달력 일수와 30E/360 일수가 달라지는 반년(07-15)·Short Stub(59일) 구간에서 규약 간 금액 차이가 뚜렷해진다</text>
+  <line x1="76" y1="230.0" x2="726" y2="230.0" stroke="#DCE4EC"/>
+  <text x="68" y="234.0" text-anchor="end" class="axis mono">0</text>
+  <line x1="76" y1="193.2" x2="726" y2="193.2" stroke="#DCE4EC"/>
+  <text x="68" y="197.2" text-anchor="end" class="axis mono">50</text>
+  <line x1="76" y1="156.4" x2="726" y2="156.4" stroke="#DCE4EC"/>
+  <text x="68" y="160.4" text-anchor="end" class="axis mono">100</text>
+  <line x1="76" y1="119.5" x2="726" y2="119.5" stroke="#DCE4EC"/>
+  <text x="68" y="123.5" text-anchor="end" class="axis mono">150</text>
+  <line x1="76" y1="82.7" x2="726" y2="82.7" stroke="#DCE4EC"/>
+  <text x="68" y="86.7" text-anchor="end" class="axis mono">200</text>
+  <text x="68" y="61" text-anchor="end" class="small">(만원)</text>
+  <line x1="76" y1="230" x2="726" y2="230" stroke="#162A45" stroke-width="1.3"/>
+  <line x1="76" y1="68" x2="76" y2="230" stroke="#162A45" stroke-width="1.3"/>
+  <rect x="112.3" y="156.4" width="44" height="73.6" rx="3" fill="#162A45"/>
+  <text x="134.3" y="151.4" text-anchor="middle" class="small mono" style="font-size:9px;fill:#162A45;font-weight:700">100.00</text>
+  <rect x="162.3" y="156.4" width="44" height="73.6" rx="3" fill="#A65E14"/>
+  <text x="184.3" y="151.4" text-anchor="middle" class="small mono" style="font-size:9px;fill:#A65E14;font-weight:700">100.00</text>
+  <rect x="212.3" y="157.4" width="44" height="72.6" rx="3" fill="#0E6B6E"/>
+  <text x="234.3" y="152.4" text-anchor="middle" class="small mono" style="font-size:9px;fill:#0E6B6E;font-weight:700">98.63</text>
+  <text x="184.3" y="246" text-anchor="middle" class="small c-navy" font-weight="700">2027-04-15 기준</text>
+  <text x="184.3" y="260" text-anchor="middle" class="small">(실제 90 / 30E 90일)</text>
+  <rect x="329.0" y="82.7" width="44" height="147.3" rx="3" fill="#162A45"/>
+  <text x="351.0" y="77.7" text-anchor="middle" class="small mono" style="font-size:9px;fill:#162A45;font-weight:700">200.00</text>
+  <rect x="379.0" y="81.9" width="44" height="148.1" rx="3" fill="#A65E14"/>
+  <text x="401.0" y="76.9" text-anchor="middle" class="small mono" style="font-size:9px;fill:#A65E14;font-weight:700">201.11</text>
+  <rect x="429.0" y="83.9" width="44" height="146.1" rx="3" fill="#0E6B6E"/>
+  <text x="451.0" y="78.9" text-anchor="middle" class="small mono" style="font-size:9px;fill:#0E6B6E;font-weight:700">198.36</text>
+  <text x="401.0" y="246" text-anchor="middle" class="small c-navy" font-weight="700">2027-07-15 반년</text>
+  <text x="401.0" y="260" text-anchor="middle" class="small">(실제 181 / 30E 180일)</text>
+  <rect x="545.7" y="180.9" width="44" height="49.1" rx="3" fill="#162A45"/>
+  <text x="567.7" y="175.9" text-anchor="middle" class="small mono" style="font-size:9px;fill:#162A45;font-weight:700">66.67</text>
+  <rect x="595.7" y="181.7" width="44" height="48.3" rx="3" fill="#A65E14"/>
+  <text x="617.7" y="176.7" text-anchor="middle" class="small mono" style="font-size:9px;fill:#A65E14;font-weight:700">65.56</text>
+  <rect x="645.7" y="182.4" width="44" height="47.6" rx="3" fill="#0E6B6E"/>
+  <text x="667.7" y="177.4" text-anchor="middle" class="small mono" style="font-size:9px;fill:#0E6B6E;font-weight:700">64.66</text>
+  <text x="617.7" y="246" text-anchor="middle" class="small c-navy" font-weight="700">S01 59일 Short Stub</text>
+  <text x="617.7" y="260" text-anchor="middle" class="small">(2/15~4/15, 59 vs 60일)</text>
+  <rect x="220" y="272" width="12" height="10" fill="#162A45"/><text x="237" y="281" class="small">30E/360</text>
+  <rect x="340" y="272" width="12" height="10" fill="#A65E14"/><text x="357" y="281" class="small">ACT/360</text>
+  <rect x="460" y="272" width="12" height="10" fill="#0E6B6E"/><text x="477" y="281" class="small">ACT/365F</text>
+</svg>
+<figcaption><strong>그림 2.4</strong> 실제 날짜 기준 Day Count 규약별 발생 이자 비교. 반년 시점(07-15)과 59일 Short Stub에서 실제 일수와 30E/360 일수 차이가 명확한 금액 차이를 만든다.</figcaption>
+</figure>
+<h2><span class="sec-num">2.6</span>영업일 조정(BDC), 월말 규칙 및 불규칙 쿠폰 기간(Stub)</h2>
+<h3>1) 조정 전 일정(Unadjusted Schedule)과 월말 앵커 보존</h3>
+<p>현금흐름 일정을 생성할 때는 먼저 영업일 조정을 적용하지 않은 <strong>조정 전 일정(Unadjusted Schedule)</strong>을 계약 앵커(보통 만기일 역산 또는 발행일 순산)로부터 생성한다.</p>
+<ul><li><strong>월말 규칙(End-of-Month, EOM)</strong>: 앵커가 월말(<code>2027-01-31</code>)이면 다음 달은 <code>2027-02-28</code>, 그다음 달은 다시 <code>2027-03-31</code>, <code>2027-04-30</code>으로 원래 월말 앵커를 보존한다.</li><li><strong>월말 드리프트 오류 금지</strong>: 직전 영업일 조정일(예: <code>1/29</code>)에 단순히 1개월을 더해 <code>2/28 → 3/28</code>을 만들면 모든 후속 지급일이 영구히 어긋나는 <strong>일정 드리프트(Date Drift)</strong> 버그가 발생한다.</li></ul>
+<h3>2) 영업일 조정 규약 (Business Day Convention, BDC)</h3>
+<p>조정 전 날짜가 휴일(주말 또는 시장 공휴일)일 때 실제 영업일로 이동하는 규칙이다. 실무 보강 <code>S01</code>의 합성 주말 달력 사례인 <strong><code>2027-01-31</code>(일요일)</strong>에 네 가지 규약을 적용하면 다음과 같다.</p>
+<table class="compact-table">
+  <thead><tr><th>영업일 조정 규약</th><th>정의</th><th><code>2027-01-31</code> (일요일) 결과</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Unadjusted</strong></td><td>날짜를 이동하지 않음</td><td><code>2027-01-31</code> (일)</td></tr>
+    <tr><td><strong>Following</strong></td><td>직후 가장 가까운 영업일로 이동</td><td><strong><code>2027-02-01</code> (월)</strong></td></tr>
+    <tr><td><strong>Preceding</strong></td><td>직전 가장 가까운 영업일로 이동</td><td><strong><code>2027-01-29</code> (금)</strong></td></tr>
+    <tr><td><strong>Modified Following</strong></td><td>Following을 우선하되, <strong>월이 바뀌면 Preceding 적용</strong></td><td><strong><code>2027-01-29</code> (금)</strong></td></tr>
+  </tbody>
+</table>
+<div class="callout warn"><span class="callout-title">실무 주의 · 휴일 달력 버전 관리 및 발생기간 조정 여부</span><p>1. <strong>달력 부재 시 자동 대체 금지</strong>: 거래 통화·시장의 공식 휴일 달력(<code>KR_SEOUL</code>, <code>US_NY</code> 등)이 누락되었을 때 주말 전용 달력으로 몰래 대체하면 공휴일 결제 사고가 발생하므로 오류로 차단해야 한다. 또한 휴일 추가·임시공휴일 지정으로 달력이 갱신되면 과거 평가 재현을 위해 <strong>달력 버전(Calendar Version)</strong>을 보존한다.</p><p>2. <strong>Adjusted vs Unadjusted Accrual</strong>: 지급일이 영업일 조정으로 1~3일 밀렸을 때 이자 발생기간 종료일도 함께 조정하는지(<code>Adjusted</code>) 아니면 원래 날짜를 유지하는지(<code>Unadjusted</code>)는 계약서에 따라 다르다.</p></div>
+<h3>3) 정규 쿠폰 기간과 불규칙 기간 (Short Stub / Long Stub)</h3>
+<p>발행일과 만기일 사이의 전체 기간이 쿠폰 주기의 정수 배가 아닐 때, 첫 기간(Front Stub) 또는 마지막 기간(Back Stub)에 정규 주기보다 짧은 <strong>Short Stub</strong>이나 긴 <strong>Long Stub</strong>이 발생한다.</p>
+<ul><li><strong>Short Stub 사례 (<code>S01</code> 가상 계약)</strong>: <code>2027-02-15 ~ 2027-04-15</code> (실제 <code>59일</code>, 액면 1억 원, 연 4%, <code>ACT/365F</code>) → 쿠폰 = <code>100,000,000 × 0.04 × (59 / 365) =</code> <strong><code>646,575.34원</code></strong> <em>(단순 일수 비례 가상 계약 예시이며, <code>ACT/ACT ICMA</code>의 참조 쿠폰기간(reference period) 분할 공식과 구별한다).</em></li><li><strong>Long Stub 사례 (가상 계약)</strong>: <code>2027-01-15 ~ 2027-09-15</code> (실제 <code>243일</code>, 동일 조건 <code>ACT/365F</code>) → 쿠폰 = <code>100,000,000 × 0.04 × (243 / 365) =</code> <strong><code>2,663,013.70원</code></strong>.</li></ul>
+<h2><span class="sec-num">2.7</span>만기 일시상환 vs 분할상환 구조와 현금흐름 생성 알고리즘</h2>
+<h3>원금 잔액과 현금흐름 생성 일반식</h3>
+<p>기초 잔존 원금을 <code>Nᵢ₋₁</code>(<code>N₀ = F</code>), <code>i</code>번째 기간의 적용 연 쿠폰율을 <code>cᵢ</code>, 발생 연분수를 <code>αᵢ</code>, 약정 원금 상환액을 <code>Rᵢ</code>라 하면 각 회차의 쿠폰 <code>Cᵢ</code>, 총 현금흐름 <code>CFᵢ</code>, 기말 잔존 원금 <code>Nᵢ</code>는 식 (2.3)~(2.5)의 순환 알고리즘으로 생성된다.</p>
+<div class="eq-block"><div class="eq-content"><math display="block"><mrow><msub><mi>C</mi><mi>i</mi></msub><mo>=</mo><msub><mi>N</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>·</mo><msub><mi>c</mi><mi>i</mi></msub><mo>·</mo><msub><mi>α</mi><mi>i</mi></msub></mrow></math></div><div class="eq-num">(2.3)</div></div>
+<div class="eq-block"><div class="eq-content"><math display="block"><mrow><msub><mi mathvariant="normal">CF</mi><mi>i</mi></msub><mo>=</mo><msub><mi>C</mi><mi>i</mi></msub><mo>+</mo><msub><mi>R</mi><mi>i</mi></msub></mrow></math></div><div class="eq-num">(2.4)</div></div>
+<div class="eq-block"><div class="eq-content"><math display="block"><mrow><msub><mi>N</mi><mi>i</mi></msub><mo>=</mo><msub><mi>N</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>−</mo><msub><mi>R</mi><mi>i</mi></msub></mrow></math></div><div class="eq-num">(2.5)</div></div>
+<p>그리고 모든 상환 구조(일시상환·균등 분할상환·비균등 상환표)는 반드시 식 (2.6)의 <strong>원금 보존 항등식</strong>을 만족해야 한다.</p>
+<div class="eq-block"><div class="eq-content"><math display="block"><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>R</mi><mi>i</mi></msub><mo>=</mo><mi>F</mi><mo>,</mo><mspace width="1.8em"/><msub><mi>N</mi><mi>n</mi></msub><mo>=</mo><mn>0</mn></mrow></math></div><div class="eq-num">(2.6)</div></div>
+<h3>교육 참고자료 M02 분할상환채 5년 현금흐름표 (매년 원금 2,000만 원 균등 상환, 연 4%)</h3>
+<table class="compact-table">
+  <thead><tr><th class="num">지급 연도</th><th>지급일</th><th class="num">기초 원금 <code>Nᵢ₋₁</code> (원)</th><th class="num">쿠폰 <code>Cᵢ</code> (원)</th><th class="num">원금 상환 <code>Rᵢ</code> (원)</th><th class="num">총 지급 <code>CFᵢ</code> (원)</th><th class="num">기말 잔액 <code>Nᵢ</code> (원)</th></tr></thead>
+  <tbody>
+    <tr><td class="num">1</td><td><code>2028-01-15</code></td><td class="num">100,000,000</td><td class="num">4,000,000</td><td class="num">20,000,000</td><td class="num">24,000,000</td><td class="num">80,000,000</td></tr>
+    <tr><td class="num">2</td><td><code>2029-01-15</code></td><td class="num">80,000,000</td><td class="num">3,200,000</td><td class="num">20,000,000</td><td class="num">23,200,000</td><td class="num">60,000,000</td></tr>
+    <tr><td class="num">3</td><td><code>2030-01-15</code></td><td class="num">60,000,000</td><td class="num">2,400,000</td><td class="num">20,000,000</td><td class="num">22,400,000</td><td class="num">40,000,000</td></tr>
+    <tr><td class="num">4</td><td><code>2031-01-15</code></td><td class="num">40,000,000</td><td class="num">1,600,000</td><td class="num">20,000,000</td><td class="num">21,600,000</td><td class="num">20,000,000</td></tr>
+    <tr><td class="num">5</td><td><code>2032-01-15</code></td><td class="num">20,000,000</td><td class="num">800,000</td><td class="num">20,000,000</td><td class="num">20,800,000</td><td class="num"><strong>0</strong></td></tr>
+    <tr class="total-row"><td class="num"><strong>합계</strong></td><td>—</td><td class="num">—</td><td class="num"><strong>12,000,000</strong></td><td class="num"><strong>100,000,000</strong></td><td class="num"><strong>112,000,000</strong></td><td class="num"><strong>종료 잔액 0</strong></td></tr>
+  </tbody>
+</table>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" width="760" height="290" role="img" aria-labelledby="t d">
+  <title id="t">분할상환채 잔존 원금 및 현금흐름</title>
+  <desc id="d">분할상환채의 기초 원금 감소 추이와 연간 원금 상환 및 쿠폰 지급 분해</desc>
+  <defs>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#162A45"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0E6B6E"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#A65E14"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", sans-serif; fill: #1D2B3A; }
+    .mono { font-family: "DejaVu Sans Mono", "Cascadia Mono", Consolas, monospace; }
+    .title { font-size: 13.5px; font-weight: 700; fill: #162A45; }
+    .sub { font-size: 10.5px; fill: #556575; }
+    .label { font-size: 11px; font-weight: 600; }
+    .small { font-size: 10px; fill: #556575; }
+    .axis { font-size: 10.5px; fill: #556575; }
+    .inv { fill: #FFFFFF !important; }
+    .c-teal { fill: #0E6B6E !important; }
+    .c-amber { fill: #A65E14 !important; }
+    .c-crimson { fill: #9E2A2B !important; }
+    .c-slate { fill: #3A5A78 !important; }
+    .c-navy { fill: #162A45 !important; }
+  </style>
+  <rect x="0.5" y="0.5" width="759" height="289" rx="6" fill="#FAFBFD" stroke="#DCE4EC"/>
+  <text x="24" y="27" class="title">그림 2.5 분할상환채의 기초 잔존 원금(Nᵢ₋₁) 감소와 쿠폰·원금 현금흐름 구조</text>
+  <text x="24" y="44" class="sub">교육 참고자료 M02 균등 원금 상환채(매년 원금 2,000만 원 상환, 쿠폰 4%) · 잔존 원금이 줄어 쿠폰이 400만 → 80만 원으로 감소</text>
+  <text x="207.0" y="62" text-anchor="middle" class="label">(a) 기초 잔존 원금 추이 (백만원)</text>
+  <line x1="64" y1="240.0" x2="350" y2="240.0" stroke="#DCE4EC"/>
+  <text x="57" y="243.5" text-anchor="end" class="axis mono">0</text>
+  <line x1="64" y1="206.4" x2="350" y2="206.4" stroke="#DCE4EC"/>
+  <text x="57" y="209.9" text-anchor="end" class="axis mono">20</text>
+  <line x1="64" y1="172.8" x2="350" y2="172.8" stroke="#DCE4EC"/>
+  <text x="57" y="176.3" text-anchor="end" class="axis mono">40</text>
+  <line x1="64" y1="139.2" x2="350" y2="139.2" stroke="#DCE4EC"/>
+  <text x="57" y="142.7" text-anchor="end" class="axis mono">60</text>
+  <line x1="64" y1="105.6" x2="350" y2="105.6" stroke="#DCE4EC"/>
+  <text x="57" y="109.1" text-anchor="end" class="axis mono">80</text>
+  <line x1="64" y1="72.0" x2="350" y2="72.0" stroke="#DCE4EC"/>
+  <text x="57" y="75.5" text-anchor="end" class="axis mono">100</text>
+  <line x1="64" y1="240" x2="350" y2="240" stroke="#162A45"/><line x1="64" y1="72" x2="64" y2="240" stroke="#162A45"/>
+  <rect x="80.0" y="72.0" width="38" height="168.0" rx="3" fill="#3A5A78"/>
+  <text x="99.0" y="67.0" text-anchor="middle" class="small mono c-navy" font-weight="700">100M</text>
+  <text x="99.0" y="255" text-anchor="middle" class="axis">2028</text>
+  <rect x="134.0" y="105.6" width="38" height="134.4" rx="3" fill="#3A5A78"/>
+  <text x="153.0" y="100.6" text-anchor="middle" class="small mono c-navy" font-weight="700">80M</text>
+  <text x="153.0" y="255" text-anchor="middle" class="axis">2029</text>
+  <rect x="188.0" y="139.2" width="38" height="100.8" rx="3" fill="#3A5A78"/>
+  <text x="207.0" y="134.2" text-anchor="middle" class="small mono c-navy" font-weight="700">60M</text>
+  <text x="207.0" y="255" text-anchor="middle" class="axis">2030</text>
+  <rect x="242.0" y="172.8" width="38" height="67.2" rx="3" fill="#3A5A78"/>
+  <text x="261.0" y="167.8" text-anchor="middle" class="small mono c-navy" font-weight="700">40M</text>
+  <text x="261.0" y="255" text-anchor="middle" class="axis">2031</text>
+  <rect x="296.0" y="206.4" width="38" height="33.6" rx="3" fill="#3A5A78"/>
+  <text x="315.0" y="201.4" text-anchor="middle" class="small mono c-navy" font-weight="700">20M</text>
+  <text x="315.0" y="255" text-anchor="middle" class="axis">2032</text>
+  <text x="575.0" y="62" text-anchor="middle" class="label">(b) 연간 지급 현금흐름: 원금 + 쿠폰 (백만원)</text>
+  <line x1="420" y1="240.0" x2="730" y2="240.0" stroke="#DCE4EC"/>
+  <text x="413" y="243.5" text-anchor="end" class="axis mono">0</text>
+  <line x1="420" y1="198.0" x2="730" y2="198.0" stroke="#DCE4EC"/>
+  <text x="413" y="201.5" text-anchor="end" class="axis mono">7</text>
+  <line x1="420" y1="156.0" x2="730" y2="156.0" stroke="#DCE4EC"/>
+  <text x="413" y="159.5" text-anchor="end" class="axis mono">14</text>
+  <line x1="420" y1="114.0" x2="730" y2="114.0" stroke="#DCE4EC"/>
+  <text x="413" y="117.5" text-anchor="end" class="axis mono">21</text>
+  <line x1="420" y1="72.0" x2="730" y2="72.0" stroke="#DCE4EC"/>
+  <text x="413" y="75.5" text-anchor="end" class="axis mono">28</text>
+  <line x1="420" y1="240" x2="730" y2="240" stroke="#162A45"/><line x1="420" y1="72" x2="420" y2="240" stroke="#162A45"/>
+  <rect x="438.3" y="120.0" width="40" height="120.0" rx="2" fill="#162A45"/>
+  <rect x="438.3" y="96.0" width="40" height="24.0" rx="2" fill="#0E6B6E"/>
+  <text x="458.3" y="184.0" text-anchor="middle" class="small mono inv" font-weight="700">20</text>
+  <text x="458.3" y="91.0" text-anchor="middle" class="small mono c-teal" font-weight="700">24.0</text>
+  <text x="458.3" y="255" text-anchor="middle" class="axis">2028</text>
+  <rect x="496.7" y="120.0" width="40" height="120.0" rx="2" fill="#162A45"/>
+  <rect x="496.7" y="100.8" width="40" height="19.2" rx="2" fill="#0E6B6E"/>
+  <text x="516.7" y="184.0" text-anchor="middle" class="small mono inv" font-weight="700">20</text>
+  <text x="516.7" y="95.8" text-anchor="middle" class="small mono c-teal" font-weight="700">23.2</text>
+  <text x="516.7" y="255" text-anchor="middle" class="axis">2029</text>
+  <rect x="555.0" y="120.0" width="40" height="120.0" rx="2" fill="#162A45"/>
+  <rect x="555.0" y="105.6" width="40" height="14.4" rx="2" fill="#0E6B6E"/>
+  <text x="575.0" y="184.0" text-anchor="middle" class="small mono inv" font-weight="700">20</text>
+  <text x="575.0" y="100.6" text-anchor="middle" class="small mono c-teal" font-weight="700">22.4</text>
+  <text x="575.0" y="255" text-anchor="middle" class="axis">2030</text>
+  <rect x="613.3" y="120.0" width="40" height="120.0" rx="2" fill="#162A45"/>
+  <rect x="613.3" y="110.4" width="40" height="9.6" rx="2" fill="#0E6B6E"/>
+  <text x="633.3" y="184.0" text-anchor="middle" class="small mono inv" font-weight="700">20</text>
+  <text x="633.3" y="105.4" text-anchor="middle" class="small mono c-teal" font-weight="700">21.6</text>
+  <text x="633.3" y="255" text-anchor="middle" class="axis">2031</text>
+  <rect x="671.7" y="120.0" width="40" height="120.0" rx="2" fill="#162A45"/>
+  <rect x="671.7" y="115.2" width="40" height="4.8" rx="2" fill="#0E6B6E"/>
+  <text x="691.7" y="184.0" text-anchor="middle" class="small mono inv" font-weight="700">20</text>
+  <text x="691.7" y="110.2" text-anchor="middle" class="small mono c-teal" font-weight="700">20.8</text>
+  <text x="691.7" y="255" text-anchor="middle" class="axis">2032</text>
+  <rect x="24" y="260" width="712" height="22" rx="4" fill="#E9F4F4" stroke="#0E6B6E"/>
+  <text x="380" y="275" text-anchor="middle" class="small mono c-teal" font-weight="700">대사 항등식 검증: Σ Rᵢ = 100,000,000원 (= 최초 액면)  |  종료 잔액 N₅ = 0원  |  총 쿠폰 12,000,000원  |  총 지급 112,000,000원</text>
+</svg>
+<figcaption><strong>그림 2.5</strong> 분할상환채의 기초 잔존 원금 감소와 쿠폰·원금 현금흐름 구조. 2년 차 쿠폰은 직전 기말 잔액 8,000만 원 × 4% = 320만 원으로 줄어들고, 총 쿠폰은 2,000만 원에서 1,200만 원으로 감소한다.</figcaption>
+</figure>
+<h2><span class="sec-num">2.8</span>금융 전산 채권 계약 데이터 및 Cash Flow Schedule 설계</h2>
+<p>금융기관 원장·평가 시스템에서는 채권 계약을 <strong>종목 마스터(Instrument Master)</strong>와 생성된 <strong>현금흐름 일정표(Cash Flow Schedule)</strong>의 2계층으로 정규화해 관리한다.</p>
+<h3>1) 필수 계약 데이터 스키마 (Instrument Master)</h3>
+<table class="compact-table">
+  <thead><tr><th>분류</th><th>필수 필드</th><th>설계 주의사항</th></tr></thead>
+  <tbody>
+    <tr><td><strong>기본 식별·통화</strong></td><td><code>isin</code>, <code>currency</code>, <code>face_amount</code>, <code>issue_price</code>, <code>redemption_type</code></td><td><code>face_amount</code>와 <code>issue_price</code> 분리</td></tr>
+    <tr><td><strong>금리·쿠폰 규약</strong></td><td><code>rate_type(FIXED/FRN/ZERO)</code>, <code>coupon_rate</code>, <code>ref_index</code>, <code>spread_bp</code>, <code>coupon_calc_mode</code></td><td><code>%</code> vs 소수 단위 통일, FRN 스프레드 bp 명시</td></tr>
+    <tr><td><strong>일정·달력 규약</strong></td><td><code>issue_date</code>, <code>accrual_start</code>, <code>maturity_date</code>, <code>freq</code>, <code>calendar_id</code>, <code>calendar_version</code>, <code>bdc</code>, <code>eom_rule</code>, <code>stub_type</code></td><td>달력 버전 저장, 조정 전 앵커 보존</td></tr>
+    <tr><td><strong>Day Count·권리</strong></td><td><code>accrual_day_count</code>, <code>discount_day_count</code>, <code>ex_coupon_days</code>, <code>fixing_lag_days</code>, <code>payment_lag_days</code></td><td>발생·할인 연분수 분리, 권리락 일수 명시</td></tr>
+  </tbody>
+</table>
+<h3>2) Cash Flow Schedule 행(Row) 구조 및 권리 귀속 판정</h3>
+<p>생성된 각 행은 <code>(seq_no, accrual_start, accrual_end, fixing_date, payment_date, beg_notional, applied_rate, rate_status[CONFIRMED|PROJECTED], accrual_fraction, coupon_amt, principal_amt, total_cf, end_notional, ex_coupon_flag)</code>를 포함한다.</p>
+<div class="callout warn"><span class="callout-title">실무 주의 · 권리락(Ex-coupon)과 지급 귀속 필터링</span><p>결제일 기준으로 매수자가 수취할 현금흐름을 고를 때 단순히 <strong><code>settlement_date &lt; payment_date</code></strong> 조건 하나만으로 필터링하면 권리락(Ex-coupon) 기간에 매수한 채권의 직전 쿠폰을 잘못 포함하게 된다. 반드시 시장·종목별 권리락 기준일(<code>ex_coupon_date</code>)을 별도 판정해야 한다.</p></div>
+<h2><span class="sec-num">2.9</span>현금흐름 검증, 전산 오류 진단 및 결과 대사</h2>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 278" width="760" height="278" role="img" aria-labelledby="t d">
+  <title id="t">Cash Flow Schedule 파이프라인 및 대사</title>
+  <desc id="d">금융 전산 채권 현금흐름 생성 5단계와 5대 필수 대사 원칙</desc>
+  <defs>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#162A45"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0E6B6E"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#A65E14"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", sans-serif; fill: #1D2B3A; }
+    .mono { font-family: "DejaVu Sans Mono", "Cascadia Mono", Consolas, monospace; }
+    .title { font-size: 13.5px; font-weight: 700; fill: #162A45; }
+    .sub { font-size: 10.5px; fill: #556575; }
+    .label { font-size: 11px; font-weight: 600; }
+    .small { font-size: 10px; fill: #556575; }
+    .axis { font-size: 10.5px; fill: #556575; }
+    .inv { fill: #FFFFFF !important; }
+    .c-teal { fill: #0E6B6E !important; }
+    .c-amber { fill: #A65E14 !important; }
+    .c-crimson { fill: #9E2A2B !important; }
+    .c-slate { fill: #3A5A78 !important; }
+    .c-navy { fill: #162A45 !important; }
+  </style>
+  <rect x="0.5" y="0.5" width="759" height="277" rx="6" fill="#FAFBFD" stroke="#DCE4EC"/>
+  <text x="24" y="27" class="title">그림 2.6 금융 전산 Cash Flow Schedule 생성 파이프라인 및 5대 대사 체크포인트</text>
+  <text x="24" y="44" class="sub">조정 전 일정 생성 → 영업일 조정 → Day Count/Fixing 계산 → 권리 귀속 필터 → 대사 검증의 표준 흐름</text>
+  <rect x="24" y="62" width="132" height="106" rx="5" fill="#EDF2F7" stroke="#162A45" stroke-width="1.3"/>
+  <rect x="24" y="62" width="132" height="24" rx="5" fill="#162A45"/>
+  <text x="90.0" y="78" text-anchor="middle" class="small inv" font-weight="700">1. 계약 로드</text>
+  <text x="33" y="106" class="small">통화·액면·금리</text>
+  <text x="33" y="126" class="small">달력 ID·버전</text>
+  <text x="33" y="146" class="small">상환·Stub 규약</text>
+  <line x1="156" y1="115" x2="167" y2="115" stroke="#162A45" stroke-width="1.4" marker-end="url(#arr-navy)"/>
+  <rect x="169" y="62" width="132" height="106" rx="5" fill="#E9F4F4" stroke="#0E6B6E" stroke-width="1.3"/>
+  <rect x="169" y="62" width="132" height="24" rx="5" fill="#0E6B6E"/>
+  <text x="235.0" y="78" text-anchor="middle" class="small inv" font-weight="700">2. 일정 생성</text>
+  <text x="178" y="106" class="small">앵커 기준 롤</text>
+  <text x="178" y="126" class="small">Stub 분기 생성</text>
+  <text x="178" y="146" class="small">단조성 확인</text>
+  <line x1="301" y1="115" x2="312" y2="115" stroke="#162A45" stroke-width="1.4" marker-end="url(#arr-navy)"/>
+  <rect x="314" y="62" width="132" height="106" rx="5" fill="#FDF3E7" stroke="#A65E14" stroke-width="1.3"/>
+  <rect x="314" y="62" width="132" height="24" rx="5" fill="#A65E14"/>
+  <text x="380.0" y="78" text-anchor="middle" class="small inv" font-weight="700">3. BDC·Fixing</text>
+  <text x="323" y="106" class="small">영업일 조정</text>
+  <text x="323" y="126" class="small">FRN 확정/전망</text>
+  <text x="323" y="146" class="small">누락 오류 차단</text>
+  <line x1="446" y1="115" x2="457" y2="115" stroke="#162A45" stroke-width="1.4" marker-end="url(#arr-navy)"/>
+  <rect x="459" y="62" width="132" height="106" rx="5" fill="#EEF3F7" stroke="#3A5A78" stroke-width="1.3"/>
+  <rect x="459" y="62" width="132" height="24" rx="5" fill="#3A5A78"/>
+  <text x="525.0" y="78" text-anchor="middle" class="small inv" font-weight="700">4. 금액 산출</text>
+  <text x="468" y="106" class="small">αᵢ(Day Count)</text>
+  <text x="468" y="126" class="small">Cᵢ = Nᵢ₋₁cᵢαᵢ</text>
+  <text x="468" y="146" class="small">CFᵢ = Cᵢ + Rᵢ</text>
+  <line x1="591" y1="115" x2="602" y2="115" stroke="#162A45" stroke-width="1.4" marker-end="url(#arr-navy)"/>
+  <rect x="604" y="62" width="132" height="106" rx="5" fill="#FCECEC" stroke="#9E2A2B" stroke-width="1.3"/>
+  <rect x="604" y="62" width="132" height="24" rx="5" fill="#9E2A2B"/>
+  <text x="670.0" y="78" text-anchor="middle" class="small inv" font-weight="700">5. 귀속·대사</text>
+  <text x="613" y="106" class="small">결제·권리락</text>
+  <text x="613" y="126" class="small">ΣRᵢ=F, Nₙ=0</text>
+  <text x="613" y="146" class="small">중복·누락 점검</text>
+  <rect x="24" y="186" width="712" height="76" rx="5" fill="#FFFFFF" stroke="#162A45" stroke-width="1.2"/>
+  <text x="38" y="206" class="label c-navy">필수 전산 Cash Flow Schedule 검증 5원칙 (S01 · S06 기준)</text>
+  <text x="38" y="228" class="small mono c-teal" font-weight="700">① 원금 상환 합계 Σ Rᵢ = 최초 액면 F, 종료 잔액 Nₙ = 0     ② 지급일 단조 증가 및 만기 중복·누락 0건</text>
+  <text x="38" y="248" class="small mono c-teal" font-weight="700">③ 달력 부재 시 주말 자동 대체 금지(버전 보존)   ④ 확정 Fixing vs 전망 커브 구분   ⑤ 권리락(Ex-coupon) 별도 판정</text>
+</svg>
+<figcaption><strong>그림 2.6</strong> 금융 전산 Cash Flow Schedule 생성 파이프라인 및 5대 대사 체크포인트. 일정 생성, 영업일 조정, Fixing, 금액 산출, 권리 귀속의 각 단계에서 구조적 오류를 차단한다.</figcaption>
+</figure>
+<h3>현금흐름 전산 4대 대표 오류와 대사 체크리스트</h3>
+<ol><li><strong>만기일 쿠폰·원금 중복 또는 누락</strong>: 만기 원금 행과 마지막 쿠폰 행을 별도 생성했다가 병합·집계 과정에서 원금을 이중 계상(<code>2억 원</code>)하거나 마지막 쿠폰(<code>400만 원</code>)을 누락하는 사고 → <code>Σ R<sub>i</sub> = F</code>, <code>N_n = 0</code>, 지급일별 행 고유성 검사 필수.</li><li><strong>월말 드리프트 및 달력 부재 대체</strong>: 직전 조정일 기준 월 가산으로 <code>1/31 → 2/28 → 3/28</code>이 되거나, 공휴일 달력 누락을 주말 달력으로 자동 대체 → 조정 전 앵커 보존 및 달력 ID·버전 필수 검증.</li><li><strong>FRN 확정 Fixing 누락 및 전망 혼용</strong>: Fixing일이 이미 지났는데 확정 고시 금리가 없어 전망 커브나 직전 금리를 조용히 대체 → <code>fixing_date &lt;= valuation_date</code>인데 확정값 부재 시 즉시 <strong>누락 오류(Missing Fixing Error)</strong> 발생.</li><li><strong>Day Count 실제 일수·30E 일수 혼용 및 권리락 오판</strong>: <code>2027-07-15</code>에서 실제 <code>181일</code>과 <code>30E/360</code> <code>180일</code>을 같은 숫자로 나누거나, <code>settlement &lt; payment</code>만으로 권리 귀속 판정 → 실제 날짜 기반 일수 함수 분리 및 <code>ex_coupon_date</code> 별도 체크.</li></ol>
+<h2><span class="sec-num">2.10</span>종합 계약 유형별 현금흐름 비교 사례</h2>
+<p>액면 <code>100,000,000원</code>, 기준 연 쿠폰율 <code>4%</code>(<code>2027-01-15</code> 출발, 만기 <code>5년</code> 또는 약정 기간) 조건에서 6가지 계약 유형의 현금흐름 구조를 한눈에 비교한다.</p>
+<table class="compact-table">
+  <thead><tr><th>계약 유형</th><th class="num">지급 횟수</th><th class="num">1회차 쿠폰 (원)</th><th class="num">만기(최종) 지급액 (원)</th><th class="num">총 명목 쿠폰 (원)</th><th class="num">총 명목 지급액 (원)</th><th>핵심 체크포인트</th></tr></thead>
+  <tbody>
+    <tr><td><strong>연간 이표채 (기준채)</strong></td><td class="num">5회</td><td class="num">4,000,000.00</td><td class="num">104,000,000.00</td><td class="num">20,000,000.00</td><td class="num">120,000,000.00</td><td>매년 <code>400만</code>, 만기 <code>1억 400만</code></td></tr>
+    <tr><td><strong>반기 이표채 (<code>F·c/2</code>)</strong></td><td class="num">10회</td><td class="num">2,000,000.00</td><td class="num">102,000,000.00</td><td class="num">20,000,000.00</td><td class="num">120,000,000.00</td><td>6개월마다 <code>200만</code> (총액 동일)</td></tr>
+    <tr><td><strong>반기 이표채 (<code>ACT/365F</code>)</strong></td><td class="num">10회</td><td class="num">1,983,561.64</td><td class="num">102,016,438.36</td><td class="num">20,010,958.90*</td><td class="num">120,010,958.90*</td><td>상반기 181d vs 하반기 184d·윤년 반영</td></tr>
+    <tr><td><strong>무이표채 (할인채)</strong></td><td class="num">1회</td><td class="num">0.00</td><td class="num">100,000,000.00</td><td class="num">0.00</td><td class="num">100,000,000.00</td><td>발행 할인 차액이 내재 이자</td></tr>
+    <tr><td><strong>분할상환채 (연 2,000만)</strong></td><td class="num">5회</td><td class="num">4,000,000.00</td><td class="num">20,800,000.00</td><td class="num">12,000,000.00</td><td class="num">112,000,000.00</td><td><code>Nᵢ₋₁</code> 감소 → 쿠폰 <code>400→80만</code></td></tr>
+    <tr><td><strong>Short Stub (<code>S01</code>, 59일)</strong></td><td class="num">1기간</td><td class="num">646,575.34</td><td class="num">— (단일 구간)</td><td class="num">646,575.34</td><td class="num">—</td><td><code>2/15~4/15</code> 실제 59일 <code>ACT/365F</code></td></tr>
+    <tr><td><strong>FRN 가상 Fixing (3기간)</strong></td><td class="num">3기간</td><td class="num">1,983,561.64</td><td class="num">— (변동 쿠폰)</td><td class="num">6,295,890.41</td><td class="num">—</td><td>P1·P2 <code>CONFIRMED</code>, P3 <code>PROJECTED</code></td></tr>
+  </tbody>
+</table>
+<p class="table-note">※ 5년(<code>2027-01-15 ~ 2032-01-15</code>)은 윤년(<code>2028년</code>) 1일을 포함해 총 실제 일수 <code>1,826일</code>이므로 <code>ACT/365F</code> 기준 5년 총 쿠폰은 <code>100M × 0.04 × 1,826 / 365 = 20,010,958.90원</code>(평년 5년 <code>2,000만 원</code> 대비 윤년 하루치 <code>+10,958.90원</code>)이다.</p>
+<h2><span class="sec-num">2.11</span>연습문제와 상세 해설</h2>
+<h3>연습문제</h3>
+<div class="exercise-item"><span class="ex-badge">개념 1</span>채권의 액면금액(<code>F</code>), 발행가격(<code>P_issue</code>), 평가가격(<code>P_val</code>)의 차이를 설명하고, 전산 시스템에서 세 필드를 하나로 합쳐 저장하면 안 되는 이유를 말하라.</div>
+<div class="exercise-item"><span class="ex-badge">현금흐름 2</span>교육 참고자료 기준채(액면 <code>1억 원</code>, 연 <code>4%</code>, <code>5년</code>)의 <strong>반기 이표채(<code>F·c/2</code>)</strong>와 <strong>분할상환채(매년 원금 <code>2,000만 원</code> 상환)</strong>의 5년 총 명목 쿠폰 합계와 총 명목 지급액을 각각 구하라.</div>
+<div class="exercise-item"><span class="ex-badge">Day Count 3</span>액면 <code>100,000,000원</code>, 연 표면금리 <code>4%</code>인 채권의 <code>2027-01-15 ~ 2027-07-15</code> 기간(실제 <code>181일</code>, <code>30E/360</code> <code>180일</code>) 발생 이자를 <code>30E/360</code>, <code>ACT/360</code>, <code>ACT/365F</code> 규약으로 각각 계산하라.</div>
+<div class="exercise-item"><span class="ex-badge">영업일 조정 4</span>합성 주말 달력에서 조정 전 지급일이 <strong><code>2027-01-31</code>(일요일)</strong>일 때 <code>Following</code>, <code>Preceding</code>, <code>Modified Following</code> 규약의 조정 후 지급일을 각각 구하고, 월말 드리프트 오류가 왜 발생하는지 설명하라.</div>
+<div class="exercise-item"><span class="ex-badge">Stub 5</span>실무 보강 <code>S01</code>의 가상 Short Stub 계약(<code>2027-02-15 ~ 2027-04-15</code>, 실제 <code>59일</code>, 액면 <code>1억 원</code>, 연 <code>4%</code>, <code>ACT/365F</code>)의 쿠폰 지급액을 구하고, <code>30E/360</code>(<code>60/360</code>)을 잘못 적용했을 때의 차이를 계산하라.</div>
+<div class="exercise-item"><span class="ex-badge">FRN 6</span>액면 <code>1억 원</code>, 반기 지급, <code>기준금리 + 80bp</code>, <code>ACT/365F</code> 변동금리채에서 2회차(<code>2027-07-15 ~ 2028-01-15</code>, 실제 <code>184일</code>)의 확정 기준금리가 <code>3.60%</code>일 때 쿠폰 지급액을 구하고, 3회차(<code>PROJECTED</code>)와 상태 관리가 달라야 하는 이유를 설명하라.</div>
+<div class="exercise-item"><span class="ex-badge">분할상환 7</span>매년 원금 <code>2,000만 원</code>을 상환하는 분할상환채(액면 <code>1억 원</code>, 연 <code>4%</code>)에서 2년 차와 5년 차의 쿠폰 및 총 지급액을 구하고, 원금 상환표 대사 항등식 2가지를 제시하라.</div>
+<div class="exercise-item"><span class="ex-badge">전산 오류 8</span>채권 현금흐름 생성 배치 프로그램이 ① 공휴일 달력 파일이 없으면 주말 달력으로 자동 실행되고, ② <code>settlement_date &lt; payment_date</code> 조건만으로 매수자 수취 쿠폰을 필터링하도록 구현되어 있다. 두 구현의 실무 위험을 지적하고 올바른 통제 방안을 제시하라.</div>
+<h3>상세 해설</h3>
+<div class="solution-item"><strong>1.</strong> 액면금액(<code>F</code>)은 쿠폰·상환 계산의 고정 기준 원금, 발행가격(<code>P_issue</code>)은 최초 발행 시 납입가(회계 상각 기준), 평가가격(<code>P_val</code>)은 시장 금리에 따라 매일 변하는 현재가치다. 이를 하나로 합치면 쿠폰 계산 기준이 시가에 따라 왜곡되거나 취득 원가 추적이 불가능해진다.</div>
+<div class="solution-item"><strong>2.</strong> 반기 이표채(<code>F·c/2</code>)는 <code>2,000,000 × 10 = 20,000,000원</code>(총 지급 <code>120,000,000원</code>). 분할상환채는 쿠폰 <code>400 + 320 + 240 + 160 + 80 = 12,000,000원</code>, 원금 <code>100,000,000원</code>, 총 지급 <strong><code>112,000,000원</code></strong>이다.</div>
+<div class="solution-item"><strong>3.</strong> <code>30E/360</code>: <code>4,000,000 × 180 / 360 = 2,000,000.00원</code>, <code>ACT/360</code>: <code>4,000,000 × 181 / 360 = 2,011,111.11원</code>, <code>ACT/365F</code>: <code>4,000,000 × 181 / 365 = 1,983,561.64원</code>. <em>(오개념 주의: 실제 181일을 30E/360에 넣거나 180일을 ACT 계열에 넣으면 안 된다.)</em></div>
+<div class="solution-item"><strong>4.</strong> <code>Following</code> → <code>2027-02-01</code>(월), <code>Preceding</code> → <code>2027-01-29</code>(금), <code>Modified Following</code> → 다음 영업일(<code>2/01</code>)이 다음 달로 넘어가므로 이전 영업일 <strong><code>2027-01-29</code>(금)</strong>. 직전 조정일(<code>1/29</code>)에 1개월을 더해 다음 지급일을 만들면 <code>2/28 → 3/28</code>로 앵커가 무너지는 월말 드리프트가 발생하므로 반드시 조정 전 앵커(<code>1/31 → 2/28 → 3/31</code>)에서 일정을 생성한 뒤 조정해야 한다.</div>
+<div class="solution-item"><strong>5.</strong> <code>ACT/365F</code>: <code>100,000,000 × 0.04 × (59 / 365) = 646,575.34원</code>. <code>30E/360</code>(<code>60 / 360</code>) 오적용 시 <code>666,666.67원</code>이 되어 <strong><code>+20,091.33원</code></strong> 과대 산출된다.</div>
+<div class="solution-item"><strong>6.</strong> 적용 금리 <code>3.60% + 0.80% = 4.40%</code> → <code>100,000,000 × 0.044 × (184 / 365) = 2,218,082.19원</code>. 2회차는 Fixing이 완료된 확정 채무(<code>CONFIRMED</code>)이지만 3회차는 금리가 확정되지 않은 추정치(<code>PROJECTED</code>)이므로, 원장 정산과 전망 평가를 분리하고 확정 Fixing 누락 시 오류로 차단해야 한다.</div>
+<div class="solution-item"><strong>7.</strong> 2년 차 기초 잔액 <code>8,000만</code> → 쿠폰 <code>3,200,000원</code>, 총 지급 <code>23,200,000원</code>. 5년 차 기초 잔액 <code>2,000만</code> → 쿠폰 <code>800,000원</code>, 총 지급 <code>20,800,000원</code>. 대사 항등식: ① <code>Σ R<sub>i</sub> = F</code>(<code>1억 원</code>), ② 종료 잔액 <code>N_5 = 0</code>.</div>
+<div class="solution-item"><strong>8.</strong> ① 달력 부재 시 주말 달력으로 자동 대체하면 국경일·임시공휴일이 지급일로 남아 결제 사고가 나므로 즉시 실행을 차단하고 달력 ID·버전을 관리해야 한다. ② 권리락(Ex-coupon) 기간에는 <code>settlement &lt; payment</code>여도 매도자가 쿠폰을 수취하므로 별도의 <code>ex_coupon_date</code> 규칙으로 귀속을 판정해야 한다.</div>
+<div class="summary-box"><h3>제2장 핵심 요약 및 다음 학습 안내</h3><ul><li><strong>계약과 평가의 분리</strong>: 채권 현금흐름 일정(Cash Flow Schedule)은 시장 금리와 무관하게 계약 조건·달력·Day Count·상환표·Fixing으로 결정된다.</li><li><strong>실제 날짜와 규약 정밀 통제</strong>: 실제 경과일수와 <code>30E/360</code> 일수를 분리 산출하고, 조정 전 월말 앵커 보존, <code>Following</code>/<code>Modified Following</code>, <code>Short/Long Stub</code>, <code>CONFIRMED</code>/<code>PROJECTED</code> 상태를 엄격히 구분한다.</li><li><strong>전산 대사 5원칙</strong>: <code>Σ R<sub>i</sub> = F</code>, <code>N_n = 0</code>, 지급일 단조성·만기 중복 0건, 달력 버전 보존, 권리락 별도 판정.</li><li><strong>다음 학습 연결</strong>: 생성된 현금흐름에 할인계수를 결합하는 <strong>제3장. 현재가치와 할인계수</strong>(<code>교육 참고자료 M03</code>), 이론가격과 Clean/Dirty를 산출하는 <strong>제4장. 채권 평가</strong>(<code>CH04 v0.2</code>), 그리고 연계 Academy <code>learning.html</code>(<code>C01-L03</code>)로 이어진다.</li></ul></div>
+<div class="callout pro"><span class="callout-title">원천 추적 · 교재 편집 기준 적용 프로필 · 출판 권리 고지</span><p><strong>원천</strong>: <code>제작 시 참조한 검토 자료</code>(SHA-256 일치 검증) <code>M02</code>(<code>CONSOLIDATED</code>, 중심)·<code>M01</code>·<code>M03</code>(<code>RECONSTRUCTED</code>)·<code>M04</code>(<code>CONSOLIDATED</code>)·<code>M07</code>(<code>PARTIALLY_RECOVERED + CONSOLIDATED</code>), 실무 보강 <code>S01</code>, <code>TA-10</code> 출판 기획, <code>CH01 v0.2</code> &amp; <code>CH04 v0.2</code> 기준선.</p><p><strong>교재 편집 기준 속성</strong>: Knowledge Type <code>concept/formula/process/implementation</code> · Format <code>guided-learning + technical-reference</code> · Language <code>publication-ko</code> · Depth <code>D1–D3</code> · Level <code>L0–L3</code> · Presentation <code>Single-Source Markdown → PDF/SVG</code> · Verification <code>V1–V3 검증 / V4 설계 검토(객관적 학습 효과 NOT_VERIFIED)</code>.</p><p><strong>권리</strong>: 서술, SVG 도식 6종, 가상 사례(FRN·Stub 포함) 및 연습문제는 연구 원천에 기반해 자체 작성·재계산했으며 비공개 자료를 포함하지 않는다. 본 판본은 내부 제작본(<code>v0.1</code>)이며 외부 공개·출판 승인은 별도 절차 대상이다.</p></div>
+</body>
+</html>

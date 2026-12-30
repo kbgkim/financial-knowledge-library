@@ -1,0 +1,796 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>CH05 Black–Scholes–Merton 모형 (Black–Scholes–Merton Model and Continuous-Time Pricing) — 금융 전문 교재</title>
+  <style>
+/* Editorial Design System v0.2 — Financial Professional Textbook (Financial Knowledge Library) */
+@page {
+  size: A4;
+  margin: 21mm 19mm 21mm 19mm;
+  @top-left {
+    content: "V01 금융상품 평가의 기초";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8pt;
+    color: #5A6B7B;
+    border-bottom: 0.5pt solid #CBD6E2;
+    padding-bottom: 4pt;
+    margin-bottom: 8pt;
+    vertical-align: bottom;
+  }
+  @top-right {
+    content: "제1장 · 금융의 시간가치 (Time Value of Money)";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8pt;
+    color: #5A6B7B;
+    border-bottom: 0.5pt solid #CBD6E2;
+    padding-bottom: 4pt;
+    margin-bottom: 8pt;
+    vertical-align: bottom;
+  }
+  @bottom-left {
+    content: "V01 CH01 주 제작 기준선 v0.2 (내부 검토용)";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 7.8pt;
+    color: #708090;
+    border-top: 0.5pt solid #DCE4EC;
+    padding-top: 5pt;
+    vertical-align: top;
+  }
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8.6pt;
+    font-weight: 700;
+    color: #162A45;
+    border-top: 0.5pt solid #DCE4EC;
+    padding-top: 5pt;
+    vertical-align: top;
+  }
+}
+
+@page :first {
+  margin: 17mm 19mm 19mm 19mm;
+  @top-left { content: none; border: none; }
+  @top-right { content: none; border: none; }
+  @bottom-left {
+    content: "Financial Knowledge Library · 교재 시리즈 금융상품 평가 및 리스크 지식 체계";
+    font-size: 7.8pt; color: #708090; border-top: 0.5pt solid #DCE4EC; padding-top: 5pt;
+  }
+  @bottom-right {
+    content: "1 / " counter(pages);
+    font-size: 8.6pt; font-weight: 700; color: #162A45; border-top: 0.5pt solid #DCE4EC; padding-top: 5pt;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  color: #182532;
+  background: #FFFFFF;
+  font-family: "Noto Serif KR", "Batang", serif;
+  font-size: 10.3pt;
+  line-height: 1.72;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ==================== CHAPTER OPENER ==================== */
+.chapter-opener {
+  page-break-after: always;
+}
+
+.series-bar {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 8.2pt;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  color: #0E6B6E;
+  text-transform: uppercase;
+  border-bottom: 1.5pt solid #162A45;
+  padding-bottom: 4pt;
+  margin-bottom: 10pt;
+  display: flex;
+  justify-content: space-between;
+}
+
+.opener-hero {
+  background: linear-gradient(135deg, #162A45 0%, #23436B 100%);
+  color: #FFFFFF;
+  padding: 17pt 21pt 15pt 21pt;
+  border-radius: 6pt;
+  margin-bottom: 11pt;
+}
+
+.opener-num {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 10.5pt;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #9ED8D6;
+  margin-bottom: 4pt;
+}
+
+.opener-title {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 24pt;
+  font-weight: 800;
+  line-height: 1.18;
+  margin: 0 0 4pt 0;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+
+.opener-en {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 11.5pt;
+  font-weight: 400;
+  color: #D2E1EE;
+  margin: 0 0 10pt 0;
+}
+
+.opener-meta {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.2pt;
+  color: #C7D8E8;
+  border-top: 0.6pt solid rgba(255,255,255,0.25);
+  padding-top: 7pt;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5pt;
+}
+
+.key-question {
+  background: #F4F7FA;
+  border-left: 3.5pt solid #0E6B6E;
+  padding: 9pt 13pt;
+  margin-bottom: 9.5pt;
+  border-radius: 0 4pt 4pt 0;
+}
+
+.key-question .kq-label {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  letter-spacing: 0.06em;
+  margin-bottom: 2.5pt;
+}
+
+.key-question p {
+  margin: 0;
+  font-size: 9.8pt;
+  font-weight: 600;
+  color: #162A45;
+  line-height: 1.54;
+  text-align: left;
+}
+
+.reader-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9pt;
+  margin-bottom: 9.5pt;
+}
+
+.reader-card {
+  border: 0.7pt solid #D4DEE8;
+  border-radius: 4pt;
+  padding: 7.5pt 10pt;
+  background: #FAFBFD;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.3pt;
+  line-height: 1.48;
+}
+
+.reader-card h4 {
+  margin: 0 0 3pt 0;
+  font-size: 8.7pt;
+  color: #162A45;
+  font-weight: 700;
+}
+
+.objectives-box {
+  border: 0.8pt solid #C8D6E3;
+  border-top: 2.5pt solid #162A45;
+  border-radius: 0 0 4pt 4pt;
+  padding: 8.5pt 12pt 8pt 12pt;
+  margin-bottom: 9.5pt;
+}
+
+.objectives-box h3 {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.6pt;
+  font-weight: 700;
+  color: #162A45;
+  margin: 0 0 5.5pt 0;
+}
+
+.objectives-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5pt 12pt;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.1pt;
+  line-height: 1.42;
+}
+
+.objectives-grid li {
+  padding-left: 15pt;
+  position: relative;
+}
+
+.objectives-grid li .obj-n {
+  position: absolute;
+  left: 0;
+  top: 0.5pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 7.8pt;
+}
+
+.toc-strip {
+  background: #F8FAFC;
+  border: 0.6pt solid #DCE4EC;
+  border-radius: 4pt;
+  padding: 7.5pt 10pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 7.9pt;
+  color: #3A5A78;
+  break-inside: avoid;
+}
+
+.toc-strip strong {
+  color: #162A45;
+  display: block;
+  margin-bottom: 3.5pt;
+  font-size: 8.3pt;
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2pt 9pt;
+}
+
+/* ==================== HEADINGS & BODY ==================== */
+h2 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 14.5pt;
+  font-weight: 800;
+  color: #162A45;
+  margin: 18pt 0 8.5pt 0;
+  padding-bottom: 4pt;
+  border-bottom: 1.5pt solid #162A45;
+  break-after: avoid;
+  page-break-after: avoid;
+  letter-spacing: -0.015em;
+}
+
+h2 .sec-num {
+  color: #0E6B6E;
+  margin-right: 5pt;
+}
+
+h3 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 11.3pt;
+  font-weight: 700;
+  color: #1E3A5F;
+  margin: 12pt 0 5pt 0;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+h4 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 10.2pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  margin: 9pt 0 4pt 0;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+p {
+  margin: 0 0 7pt 0;
+  orphans: 3;
+  widows: 3;
+  text-align: justify;
+}
+
+ul, ol {
+  margin: 3.5pt 0 8pt 0;
+  padding-left: 16pt;
+}
+
+li {
+  margin-bottom: 3.5pt;
+  orphans: 2;
+  widows: 2;
+}
+
+code {
+  font-family: "DejaVu Sans Mono", Consolas, monospace;
+  font-size: 8.8pt;
+  background: #F0F4F8;
+  color: #162A45;
+  padding: 0.8pt 3.2pt;
+  border-radius: 2.5pt;
+}
+
+/* ==================== EQUATIONS ==================== */
+.eq-group {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.eq-block {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #F6F9FC;
+  border: 0.7pt solid #D4E0EA;
+  border-left: 3pt solid #162A45;
+  border-radius: 0 4pt 4pt 0;
+  padding: 8.5pt 14pt;
+  margin: 8pt 0 9pt 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.eq-content {
+  flex: 1;
+  text-align: center;
+  font-size: 11.6pt;
+  color: #112233;
+}
+
+.eq-content math {
+  font-size: 12pt;
+}
+
+.eq-num {
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 8.8pt;
+  color: #5A6B7B;
+  margin-left: 12pt;
+  white-space: nowrap;
+}
+
+.eq-notes {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.8pt;
+  color: #36495B;
+  margin: -4pt 0 9pt 0;
+  padding: 5.5pt 10pt;
+  background: #FAFBFD;
+  border-left: 2.2pt solid #CBD6E2;
+  line-height: 1.56;
+  break-inside: avoid;
+}
+
+/* ==================== CALLOUTS & EXAMPLES ==================== */
+.callout {
+  border-radius: 4pt;
+  padding: 9pt 12pt;
+  margin: 9.5pt 0;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.1pt;
+  line-height: 1.62;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.callout p { text-align: left; margin-bottom: 4.5pt; }
+.callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+.callout ul { margin: 4pt 0; padding-left: 15pt; }
+
+.callout-title {
+  font-weight: 700;
+  font-size: 9.4pt;
+  margin-bottom: 4pt;
+  display: block;
+}
+
+.callout.core {
+  background: #EDF6F6;
+  border: 0.7pt solid #B5D9D9;
+  border-left: 3.2pt solid #0E6B6E;
+}
+.callout.core .callout-title { color: #0B5558; }
+
+.callout.warn {
+  background: #FDF5EC;
+  border: 0.7pt solid #E7C7A3;
+  border-left: 3.2pt solid #B56A1C;
+}
+.callout.warn .callout-title { color: #8F4F0F; }
+
+.callout.pro {
+  background: #F3F5F9;
+  border: 0.7pt solid #C5D2E0;
+  border-left: 3.2pt solid #162A45;
+}
+.callout.pro .callout-title { color: #162A45; }
+
+.example-box {
+  border: 0.8pt solid #B8D4D5;
+  border-radius: 5pt;
+  margin: 10pt 0;
+  overflow: hidden;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.1pt;
+  line-height: 1.62;
+}
+
+.example-header {
+  background: #0E6B6E;
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 9.5pt;
+  padding: 6pt 12pt;
+}
+
+.example-body {
+  padding: 9pt 12pt;
+  background: #F9FCFC;
+}
+
+.example-body p {
+  text-align: left;
+  margin-bottom: 5pt;
+}
+.example-body p:last-child { margin-bottom: 0; }
+
+/* ==================== TABLES (Natural Flow, Larger Text) ==================== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8.5pt 0 10pt 0;
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 8.8pt;
+  line-height: 1.48;
+  font-variant-numeric: tabular-nums;
+}
+
+thead {
+  display: table-header-group;
+}
+
+tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+table.compact-table {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+th {
+  background: #162A45;
+  color: #FFFFFF;
+  font-weight: 600;
+  padding: 5.5pt 7pt;
+  text-align: left;
+  border: 0.5pt solid #162A45;
+}
+
+th code {
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+}
+
+th.num, td.num {
+  text-align: right;
+  font-family: "DejaVu Sans Mono", "Noto Sans KR", monospace;
+  font-size: 8.4pt;
+}
+
+td {
+  padding: 5pt 7pt;
+  border-bottom: 0.5pt solid #D4DEE8;
+  vertical-align: top;
+}
+
+tbody tr:nth-child(even) {
+  background: #F7F9FB;
+}
+
+tr.total-row td {
+  background: #EBF2F7;
+  font-weight: 700;
+  border-top: 1pt solid #162A45;
+  border-bottom: 1.2pt solid #162A45;
+}
+
+tr.highlight-row td {
+  background: #EDF6F6;
+  font-weight: 600;
+}
+
+.table-note {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.2pt;
+  color: #506273;
+  margin: -6pt 0 9.5pt 0;
+  line-height: 1.48;
+  text-align: left;
+}
+
+/* ==================== FIGURES ==================== */
+figure {
+  margin: 10pt 0 11pt 0;
+  padding: 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  text-align: center;
+}
+
+figure svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+figcaption {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.4pt;
+  color: #46596C;
+  margin-top: 5pt;
+  text-align: left;
+  line-height: 1.48;
+}
+
+figcaption strong {
+  color: #162A45;
+}
+
+/* ==================== EXERCISES & SUMMARY ==================== */
+.exercise-item {
+  border-left: 2.3pt solid #3A5A78;
+  padding: 3.5pt 0 3.5pt 10pt;
+  margin-bottom: 7pt;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  font-size: 9.7pt;
+  line-height: 1.62;
+}
+
+.ex-badge {
+  display: inline-block;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 7.8pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  background: #E9F4F4;
+  border: 0.5pt solid #B5D9D9;
+  border-radius: 3pt;
+  padding: 0.5pt 5pt;
+  margin-right: 5pt;
+}
+
+.solution-item {
+  background: #F8FAFC;
+  border: 0.6pt solid #DCE4EC;
+  border-radius: 4pt;
+  padding: 6.5pt 10pt;
+  margin-bottom: 6pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.9pt;
+  line-height: 1.56;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.solution-item strong { color: #162A45; }
+
+.summary-box {
+  background: #162A45;
+  color: #FFFFFF;
+  border-radius: 5pt;
+  padding: 13pt 15pt;
+  margin: 11pt 0;
+  break-inside: avoid;
+}
+
+.summary-box h3 {
+  color: #9ED8D6;
+  margin: 0 0 7pt 0;
+  font-size: 10.8pt;
+}
+
+.summary-box ul {
+  margin: 0;
+  padding-left: 15pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9pt;
+  line-height: 1.62;
+  color: #EEF4F9;
+}
+
+.summary-box li strong { color: #FFFFFF; }
+.summary-box code { background: rgba(255, 255, 255, 0.16); color: #FFFFFF; }
+
+
+@page {
+  @top-left { content: "V03 파생상품 평가와 위험관리"; }
+  @top-right { content: "제5장 · Black–Scholes–Merton 모형"; }
+  @bottom-left { content: "V03 CH05 제작본 v0.2.1 (내부 검토용)"; }
+}
+@page :first {
+  @bottom-left { content: "Financial Knowledge Library · V03 파생상품 평가와 위험관리"; }
+}
+
+  </style>
+</head>
+<body>
+<!-- AUTO-GENERATED FROM chapter.md BY md_to_book.py — DO NOT EDIT MANUALLY -->
+<section class="chapter-opener">
+  <div class="series-bar">
+    <span>금융상품 평가와 리스크 관리 실무 시리즈 · VOLUME V03</span>
+    <span>V03 파생상품 평가와 위험관리</span>
+  </div>
+  <div class="opener-hero">
+    <div class="opener-num">CHAPTER 05</div>
+    <h1 class="opener-title">Black–Scholes–Merton 모형</h1>
+    <p class="opener-en">Black–Scholes–Merton Model and Continuous-Time Pricing</p>
+    <div class="opener-meta">
+      <span>도서: V03 파생상품 평가와 위험관리 — 선도·스왑에서 옵션 평가·변동성·Greeks까지</span>
+      <span>연계 Academy: C03-L05 (V03 연계 후보) · 판본 v0.2.1 · 기준일 2026-12-28</span>
+    </div>
+  </div>
+  <div class="key-question">
+    <div class="kq-label">핵심 질문 · OPENING QUESTION</div>
+    <p>“연속시간 자기금융 동적 복제에서 왜 실제 기대수익률 μ가 완전히 사라지고 BSM 편미분방정식이 성립하며, 위험중립 적분에서 d₁·d₂와 Black-76·Bachelier 모형은 어떻게 도출·선택되는가?”</p>
+  </div>
+  <div class="reader-box">
+    <div class="reader-card">
+      <h4>주요 대상 독자</h4>
+      증권회사 및 금융기관 IT 개발·운영 담당자, 파생상품 평가·리스크 실무자, V03 CH04를 마친 학습자
+    </div>
+    <div class="reader-card">
+      <h4>선수 지식 및 범위</h4>
+      V03 CH01~CH04(복제, 위험중립, CRR 이항 수렴)와 기초 미적분·표준정규분포를 전제한다.
+    </div>
+  </div>
+  <div class="objectives-box">
+    <h3>이 장의 학습 목표 (Learning Objectives)</h3>
+    <ol class="objectives-grid">
+      <li><span class="obj-n">01</span>기하 브라운 운동(GBM)과 Itô 보조정리((dW)^2 = dt, −½σ^2 보정항)의 수학적·금융적 의미를 설명한다.</li>
+      <li><span class="obj-n">02</span>배당 현금흐름을 포함한 자기금융 동적 복제 포트폴리오에서 위험항(dW)을 소거해 BSM PDE를 단계별로 도출한다.</li>
+      <li><span class="obj-n">03</span>위험중립 적분의 완전제곱 전개로 BSM 콜·풋 폐형식 해를 직접 유도하고 N(d₁)과 N(d₂)의 경제적 의미를 구분한다.</li>
+      <li><span class="obj-n">04</span>교육 참고자료 기준 사례를 BSM·수치적분·CRR·Monte Carlo로 교차 검증하고, 원시 선도가격과 표시 선도가격의 차이를 확인한다.</li>
+      <li><span class="obj-n">05</span>Black-76(선도 로그정규)과 Bachelier(음수 금리 허용 정규) 모형의 선택 기준 및 ATM 변동성 환산을 적용한다.</li>
+      <li><span class="obj-n">06</span>BSM 경계 수치 안정성(T=0, σ=0, 깊은 ITM 상쇄오차)과 금융 IT 구현 오류 통제 기준을 숙지한다.</li>
+    </ol>
+  </div>
+  <div class="toc-strip">
+    <strong>이 장의 구성 (Contents)</strong>
+    <div class="toc-grid">
+      <span>5.1 연속시간 주가 동학, Itô 보조정리와 BSM PDE의 단계별 도출</span>
+      <span>5.2 위험중립 적분의 완전제곱 전개와 BSM 폐형식 해</span>
+      <span>5.3 Black-76과 Bachelier(정규) 모형: 좌표와 음수 금리 대응</span>
+      <span>5.4 금융 전산 BSM 구현 안정성과 모형의 적용 한계</span>
+      <span>5.5 연습문제와 상세 해설</span>
+    </div>
+  </div>
+</section>
+<h2><span class="sec-num">5.1</span>연속시간 주가 동학, Itô 보조정리와 BSM PDE의 단계별 도출</h2>
+<h3>실무 시나리오에서 출발하기: 이항 트리의 시간 간격을 0으로 보내면 무슨 일이 벌어지는가?</h3>
+<p>제4장에서 CRR 이항 트리의 단계 수 <code>n</code>을 <code>10</code>에서 <code>2,000</code>으로 늘릴수록 유럽형 콜옵션 가격이 <code>9.2270</code>에 수렴하는 현상을 확인했다. 그런데 금융기관의 트레이딩 데스크는 하루에도 수십만 개의 옵션 호가를 밀리초 단위로 평가하고 Greeks를 산출해야 한다. 매번 <code>n = 2,000</code>단계 트리를 돌리는 대신, 시간 간격 <code>Δt</code>를 아예 <code>0</code>으로 보낸 연속시간 극한에서 <strong>닫힌 공식(Closed-Form Formula)</strong>을 얻을 수는 없을까?</p>
+<p>바로 이 질문에 답한 것이 현대 금융공학의 출발점인 <strong>Black–Scholes(1973)</strong>와 <strong>Merton(1973)</strong>의 업적이다. 그들은 마찰 없는 연속 거래, 자유로운 공매도, 확정 무위험금리 <code>r</code>, 연속 배당수익률 <code>q</code>, 상수 변동성 <code>σ</code>가 성립하는 이상적 연속시간 시장에서 주가 <code>S_t</code>가 <strong>기하 브라운 운동(Geometric Brownian Motion, GBM)</strong>을 따른다고 가정했다.</p>
+<h3>기하 브라운 운동(GBM)과 Itô 보조정리의 <code>−½σ²</code> 보정항</h3>
+<p>기하 브라운 운동에서 주가의 순간 수익률 <code>dS_t / S_t</code>는 결정론적 추세(배당 제외 자본이득률 <code>(μ − q)dt</code>)와 표준 브라운 운동의 무작위 충격 <code>σ dW_t<sup>P</sup></code>의 합으로 표현된다. 여기서 일반 미적분학과 확률미적분학을 가르는 결정적 차이가 등장한다. 일반 미적분에서는 <code>(dt)² = 0</code>이므로 1차 미분항만 남지만, 브라운 운동 <code>W_t</code>는 경로가 무한히 거칠어 <strong><code>(dW_t)² = dt</code></strong>라는 0이 아닌 2차 변동성(Quadratic Variation)을 갖는다(<code>dt·dW_t = 0</code>, <code>(dt)² = 0</code>).</p>
+<p>따라서 시간 <code>t</code>와 주가 <code>S_t</code>의 두 번 미분 가능한 함수 <code>f(t, S_t)</code>를 테일러 전개하면 2차 주가 미분항 <code>½ f_{SS} (dS_t)² = ½ σ² S_t² f_{SS} dt</code>가 사라지지 않고 살아남는다. 이것이 <strong>Itô 보조정리(Itô&#x27;s Lemma)</strong>이다.</p>
+<ul><li><code>df(t, S_t) = (f_t + (μ − q)S_t f_S + ½ σ² S_t² f_{SS}) dt + σ S_t f_S dW_t<sup>P</sup></code></li></ul>
+<p>이 공식을 로그 주가 <code>f(S) = ln S</code>에 적용해 보자. <code>f_t = 0</code>, <code>f_S = 1/S</code>, <code>f_{SS} = −1/S²</code>이므로 <strong><code>d(ln S_t) = (μ − q − ½σ²)dt + σ dW_t<sup>P</sup></code></strong>가 된다. 주가의 산술 기대수익률은 <code>μ − q</code>인데 로그수익률(복리 수익률)의 기대값에는 <strong><code>−½σ²</code></strong>가 빠지는 이유(예: <code>+50%</code> 오른 뒤 <code>−50%</code> 내리면 원금이 <code>0.75</code>로 줄어드는 변동성 끌림 효과)가 바로 이 Itô 2차항이며, 제4장 CRR 트리의 확산 한계에서 도출한 <code>−½σ²</code>와 정확히 일치한다.</p>
+<h3>배당 현금흐름을 포함한 자기금융 동적 복제와 BSM PDE 도출</h3>
+<p>이제 옵션 가격 함수 <code>V(t, S_t)</code>가 만족해야 할 편미분방정식을 <strong>포트폴리오 가치의 미분</strong>과 <strong>거래 전략의 자기금융 이득 과정(Gains Process)</strong>을 엄격히 구분해 4단계로 도출해 보자. (주의: 헤지 비율 <code>Δ_t</code>가 시간에 따라 변할 때 단순 곱의 미분 <code>d(V − Δ·S)</code>에는 <code>−S dΔ − d⟨Δ, S⟩</code> 항이 포함되므로, 이를 임의로 생략하거나 자기금융 이득 과정과 동일시해서는 안 된다.)</p>
+<ol><li><strong>자기금융 복제 포트폴리오 정의</strong>: 시각 <code>t</code>에 주식 <strong><code>Δ_t</code>주</strong>와 무위험 현금계정 평가액 <strong><code>B_t</code></strong>를 보유해 옵션 가치를 복제하는 포트폴리오 <strong><code>V(t, S_t) = Δ_t · S_t + B_t</code></strong>를 구성한다.</li><li><strong>자기금융 조건(Self-Financing Condition)</strong>: 외부 자금의 추가 유입·유출 없이, 주식 보유 수량 <code>Δ_t</code>를 재조정하는 데 드는 비용은 전부 <strong>현금계정 <code>B_t</code>의 증감으로 충당</strong>된다(<code>S_t dΔ_t + d⟨Δ, S⟩_t + dB_t^{\text{rebal}} = 0</code>). 따라서 포트폴리오 총가치 변화 <code>dV_t</code>는 오직 보유 주식의 가격 변동·배당 현금흐름 <code>Δ_t (dS_t + q S_t dt)</code>와 현금계정의 무위험 이자 <code>r B_t dt</code>의 합으로 주어진다.</li></ol>
+<ul><li><strong><code>dV_t = Δ_t (dS_t + q S_t dt) + r B_t dt</code></strong></li><li>여기에 <code>B_t = V_t − Δ_t S_t</code>와 <code>dS_t = (μ − q) S_t dt + σ S_t dW_t<sup>P</sup></code>를 대입하면:</li><li><code>dV_t = [Δ_t μ S_t + r (V_t − Δ_t S_t)] dt + σ Δ_t S_t dW_t<sup>P</sup></code></li></ul>
+<ol><li><strong>Itô 보조정리 비교 및 <code>Δ_t = V_S</code> 도출</strong>: 한편 <code>V(t, S_t)</code>에 Itô 보조정리를 적용하면 <code>dV_t = [V_t + (μ − q) S_t V_S + ½ σ² S_t² V_{SS}] dt + σ S_t V_S dW_t<sup>P</sup></code>이다. 두 식의 확률항(<code>dW_t<sup>P</sup></code> 계수)이 모든 순간 일치해야 하므로 <strong><code>Δ_t = V_S</code></strong>가 도출된다!</li><li><strong>드리프트 항 일치 및 BSM PDE 완성</strong>: 이제 <code>Δ_t = V_S</code>를 두 식의 <code>dt</code> 계수에 대입해 같다고 놓으면 <strong><code>μ S_t V_S</code> 항이 양변에서 정확히 소거</strong>되면서:</li></ol>
+<ul><li><code>V_t + (μ − q) S V_S + ½ σ² S² V_{SS} = μ S V_S + r V − r S V_S</code></li><li>양변을 정리하면 <strong>BSM 편미분방정식(PDE)</strong>이 완성된다(식 5.1).</li></ul>
+<div class="eq-group"><div class="eq-block"><div class="eq-content"><math display="block"><mrow><msub><mi mathvariant="normal">dS</mi><mi>t</mi></msub><mo>=</mo><mrow><mo stretchy="false">(</mo><mrow><mi>μ</mi><mo>−</mo><mi>q</mi></mrow><mo stretchy="false">)</mo></mrow><msub><mi>S</mi><mi>t</mi></msub><mi mathvariant="normal">dt</mi><mo>+</mo><mi>σ</mi><msub><mi>S</mi><mi>t</mi></msub><msubsup><mi mathvariant="normal">dW</mi><mi>t</mi><mi>P</mi></msubsup><mo>,</mo><mspace width="1.8em"/><msub><mi>V</mi><mi>t</mi></msub><mo>+</mo><mrow><mo stretchy="false">(</mo><mrow><mi>r</mi><mo>−</mo><mi>q</mi></mrow><mo stretchy="false">)</mo></mrow><mi>S</mi><msub><mi>V</mi><mi>S</mi></msub><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>σ</mi><mn>2</mn></msup><msup><mi>S</mi><mn>2</mn></msup><msub><mi>V</mi><mi mathvariant="normal">SS</mi></msub><mo>−</mo><mi>r</mi><mi>V</mi><mo>=</mo><mn>0</mn></mrow></math></div><div class="eq-num">(5.1)</div></div><div class="eq-notes"><strong>BSM PDE의 경제적 해석과 <code>μ</code> 소거의 본질</strong>:<br>- <code>V_t</code>는 시간가치 변화(<strong>Theta</strong>), <code>V_S</code>는 현물 민감도(<strong>Delta</strong>), <code>V_{SS}</code>는 곡률(<strong>Gamma</strong>)이다. 따라서 BSM PDE는 곧 <strong><code>Θ + (r − q)S·Δ + ½σ²S²·Γ = r·V</code></strong>라는 Greeks 간 항등식(제8·9장 검산의 핵심 도구!)을 뜻한다.<br>- 실제 기대수익률 <code>μ</code>가 사라진 이유는 투자자가 위험을 무시해서가 아니라, 주식 <code>Δ = V_S</code>주로 옵션의 유일한 확률 위험원(<code>dW<sup>P</sup></code>)을 순간적으로 복제·상쇄했기 때문이다.</div></div>
+<h2><span class="sec-num">5.2</span>위험중립 적분의 완전제곱 전개와 BSM 폐형식 해</h2>
+<p>BSM PDE의 해는 Feynman–Kac 정리에 의해 위험중립 측도 <code>Q</code> 하의 할인 기댓값 <code>C = e<sup>−rτ</sup> E<sup>Q</sup>[max(S_T − K, 0)]</code>와 같다(잔존만기 <code>τ = T − t</code>). <code>Q</code> 하에서 만기 주가는 표준정규 확률변수 <code>Z ~ N(0, 1)</code>에 대해 <code>S_T = S · exp((r − q − ½σ²)τ + σ√τ · Z)</code>로 표현된다.</p>
+<h3>단계별 적분 전개</h3>
+<ol><li><strong>내가격 영역(행사 조건) 결정</strong>: <code>S_T &gt; K</code> 조건을 <code>Z</code>에 대해 풀면 <code>ln(S/K) + (r − q − ½σ²)τ + σ√τ · Z &gt; 0</code>, 즉 <strong><code>Z &gt; −d₂</code></strong>가 된다. 여기서 <code>d₂ = [ln(S/K) + (r − q − ½σ²)τ] / (σ√τ)</code>이다.</li><li><strong>적분 분리</strong>: <code>C = e<sup>−rτ</sup> ∫_{−d₂}^{∞} S_T φ(z) dz − K e<sup>−rτ</sup> ∫_{−d₂}^{∞} φ(z) dz</code>로 두 항을 나눈다.</li></ol>
+<ul><li><strong>둘째 항</strong>: 표준정규분포의 대칭성으로 <code>∫_{−d₂}^{∞} φ(z) dz = P(Z &gt; −d₂) = P(Z &lt; d₂) = N(d₂)</code>이므로 즉시 <strong><code>−K e<sup>−rτ</sup> N(d₂)</code></strong>가 된다.</li></ul>
+<ol><li><strong>첫째 항의 완전제곱(Completing the Square)</strong>: <code>e<sup>−rτ</sup> · S_T · φ(z)</code>의 지수부를 합치면:</li></ol>
+<ul><li><code>−rτ + (r − q − ½σ²)τ + σ√τ·z − ½z² = −qτ − ½(z − σ√τ)²</code></li><li>이제 치환 변수 <strong><code>y = z − σ√τ</code></strong>를 도입하면 적분 하한 <code>z = −d₂</code>는 <code>y = −d₂ − σ√τ = −d₁</code>로 바뀐다(<code>d₁ = d₂ + σ√τ</code>).</li><li>따라서 첫째 항은 <code>S e<sup>−qτ</sup> ∫_{−d₁}^{∞} φ(y) dy =</code> <strong><code>S e<sup>−qτ</sup> N(d₁)</code></strong>으로 깔끔하게 닫힌다!</li></ul>
+<p>여기에 제3장의 Put–Call Parity(<code>P = C − S e<sup>−qτ</sup> + K e<sup>−rτ</sup></code>)와 대칭성 <code>1 − N(x) = N(−x)</code>를 적용하면 유럽형 콜과 풋의 <strong>BSM 폐형식 해</strong>(식 5.2a~5.2b)가 완성된다.</p>
+<div class="eq-block"><div class="eq-content"><math display="block"><mrow><msub><mi>d</mi><mn>1</mn></msub><mo>=</mo><mfrac><mrow><mi mathvariant="normal">ln</mi><mrow><mo stretchy="false">(</mo><mrow><mi>S</mi><mo>/</mo><mi>K</mi></mrow><mo stretchy="false">)</mo></mrow><mo>+</mo><mrow><mo stretchy="false">(</mo><mrow><mi>r</mi><mo>−</mo><mi>q</mi><mo>+</mo><msup><mi>σ</mi><mn>2</mn></msup><mo>/</mo><mn>2</mn></mrow><mo stretchy="false">)</mo></mrow><mi>τ</mi></mrow><mrow><mi>σ</mi><msqrt><mi>τ</mi></msqrt></mrow></mfrac><mo>,</mo><mspace width="1.8em"/><msub><mi>d</mi><mn>2</mn></msub><mo>=</mo><msub><mi>d</mi><mn>1</mn></msub><mo>−</mo><mi>σ</mi><msqrt><mi>τ</mi></msqrt></mrow></math></div><div class="eq-num">(5.2a)</div></div>
+<div class="eq-block"><div class="eq-content"><math display="block"><mrow><mi>C</mi><mo>=</mo><mi>S</mi><msup><mi>e</mi><mrow><mo>−</mo><mi>q</mi><mi>τ</mi></mrow></msup><mi>N</mi><mrow><mo stretchy="false">(</mo><msub><mi>d</mi><mn>1</mn></msub><mo stretchy="false">)</mo></mrow><mo>−</mo><mi>K</mi><msup><mi>e</mi><mrow><mo>−</mo><mi>r</mi><mi>τ</mi></mrow></msup><mi>N</mi><mrow><mo stretchy="false">(</mo><msub><mi>d</mi><mn>2</mn></msub><mo stretchy="false">)</mo></mrow><mo>,</mo><mspace width="1.8em"/><mi>P</mi><mo>=</mo><mi>K</mi><msup><mi>e</mi><mrow><mo>−</mo><mi>r</mi><mi>τ</mi></mrow></msup><mi>N</mi><mrow><mo stretchy="false">(</mo><mrow><mo>−</mo><msub><mi>d</mi><mn>2</mn></msub></mrow><mo stretchy="false">)</mo></mrow><mo>−</mo><mi>S</mi><msup><mi>e</mi><mrow><mo>−</mo><mi>q</mi><mi>τ</mi></mrow></msup><mi>N</mi><mrow><mo stretchy="false">(</mo><mrow><mo>−</mo><msub><mi>d</mi><mn>1</mn></msub></mrow><mo stretchy="false">)</mo></mrow></mrow></math></div><div class="eq-num">(5.2b)</div></div>
+<div class="callout core"><span class="callout-title">핵심 해석 · <code>N(d₂)</code>와 <code>N(d₁)</code>의 경제적·수학적 차이 (배당 재투자 총수익 Numeraire)</span><p>실무에서 가장 자주 나오는 오개념이 “<code>N(d₁)</code>이 옵션 행사 확률”이라는 착각이다.</p><ul><li><strong><code>N(d₂) = Q(S_T &gt; K)</code></strong>: 무위험 은행계정 <code>B_t = e<sup>rt</sup></code>를 Numeraire로 쓰는 위험중립 측도 <code>Q</code>에서 만기 시 콜옵션이 내가격으로 끝나 <strong>행사될 확률</strong>이다. 따라서 만기 시 <code>S_T &gt; K</code>이면 현금 <code>1</code>원을 지급하는 디지털 콜(Cash-or-Nothing Call)의 가격이 <code>e<sup>−rτ</sup> N(d₂)</code>이다.</li><li><strong><code>N(d₁) = Q<sup>N</sup>(S_T &gt; K)</code></strong>: 상수 연속 배당수익률 <code>q</code>가 있는 주식은 배당 유출 때문에 주가 <code>S_t</code> 자체는 거래 가능한 자기금융 자산이 아니다. 대신 배당을 즉시 재투자한 <strong>총수익 자산 <code>N_t = e<sup>qt</sup> S_t</code></strong>를 양의 자기금융 Numeraire로 선택해 바꾼 측도 <code>Q<sup>N</sup></code>에서의 만기 내가격 확률이 정확히 <strong><code>N(d₁)</code></strong>이다. <code>Q<sup>N</sup></code>은 주가가 높은 상태에 더 큰 가중치를 부여하므로 항상 <code>d₁ &gt; d₂</code>이고 <code>N(d₁) &gt; N(d₂)</code>이며, 현물 델타는 <code>Δ_C = e<sup>−qτ</sup> N(d₁)</code>으로 결정된다.</li></ul></div>
+<div class="example-box"><div class="example-header">예제 5.1 · 교육 참고자료 공통 기준 BSM 단계별 계산 및 4중 독립 교차 검증</div><div class="example-body"><p>- <strong>입력 조건</strong>: <code>S = K = 100, τ = 1년, r = 5%, q = 2%, σ = 20%</code> (<code>A = S·e<sup>−0.02</sup> = 98.0198673307</code>, <code>B = K·e<sup>−0.05</sup> = 95.1229424501</code>).</p><p>- <strong>① <code>d₁, d₂</code> 계산</strong>:</p><p>  - <code>d₁ = (ln(100/100) + (0.05 − 0.02 + 0.5 × 0.04) × 1) / (0.20 × 1) = (0 + 0.05) / 0.20 =</code> <strong><code>0.250000</code></strong></p><p>  - <code>d₂ = 0.250000 − 0.200000 =</code> <strong><code>0.050000</code></strong></p><p>- <strong>② 표준정규 CDF</strong>: <code>N(0.25) = 0.5987063257</code>, <code>N(0.05) = 0.5199388058</code>, <code>N(−0.25) = 0.4012936743</code>, <code>N(−0.05) = 0.4800611942</code>.</p><p>- <strong>③ BSM 가격 산출</strong>:</p><p>  - <strong>유럽형 콜 <code>C</code></strong>: <code>98.0198673307 × 0.5987063257 − 95.1229424501 × 0.5199388058 = 58.6851146135 − 49.4581091053 =</code> <strong><code>9.2270055082</code></strong></p><p>  - <strong>유럽형 풋 <code>P</code></strong>: <code>95.1229424501 × 0.4800611942 − 98.0198673307 × 0.4012936743 = 45.6648333447 − 39.3347527172 =</code> <strong><code>6.3300806275</code></strong></p><p>- <strong>④ 4중 독립 교차 검증</strong>: ① Put–Call Parity <code>9.2270055082 − 6.3300806275 = 2.8969248806 = A − B</code> (잔차 <code>&lt; 1e−12</code>), ② 수치 적분(Gauss–Legendre Quadrature) <code>9.2270055082</code> (오차 <code>&lt; 1e−11</code>), ③ CRR <code>n=2000</code> 트리 <code>9.226034</code> (오차 <code>−0.000972</code>), ④ Monte Carlo(<code>500,000</code> 표본, seed <code>20261226</code>) <code>9.220251 ± 0.038289</code> (<code>95% CI [9.181962, 9.258540]</code> 내 포함).</p></div></div>
+<h3>주가(<code>S</code>) 및 변동성(<code>σ</code>) 격자별 BSM 가격표 (<code>K = 100, T = 1, r = 5%, q = 2%</code>)</h3>
+<table class="compact-table">
+  <thead><tr><th class="num">주가 <code>S</code></th><th class="num"><code>σ = 5%</code> 콜 / 풋</th><th class="num"><code>σ = 20%</code> 콜 / 풋</th><th class="num"><code>σ = 60%</code> 콜 / 풋</th><th>해석</th></tr></thead>
+  <tbody>
+    <tr><td class="num"><code>60</code></td><td class="num"><code>≈ 0.0000</code> / <code>36.3110</code></td><td class="num"><code>0.0400</code> / <code>36.3510</code></td><td class="num"><code>5.2407</code> / <code>41.5518</code></td><td>깊은 OTM 콜도 <code>σ=60%</code>에선 큰 시간가치 보유</td></tr>
+    <tr><td class="num"><strong><code>100</code></strong></td><td class="num"><code>3.7111</code> / <code>0.8142</code></td><td class="num"><strong><code>9.2270</code></strong> / <strong><code>6.3301</code></strong></td><td class="num"><code>24.2498</code> / <code>21.3529</code></td><td>모든 <code>σ</code>에서 <code>C − P = 2.8969</code> 동일 유지</td></tr>
+    <tr><td class="num"><code>140</code></td><td class="num"><code>42.1049</code> / <code>≈ 0.0000</code></td><td class="num"><code>42.4043</code> / <code>0.2994</code></td><td class="num"><code>53.1934</code> / <code>11.0885</code></td><td>깊은 ITM 콜은 <code>σ</code>가 작을수록 선도 가치에 수렴</td></tr>
+  </tbody>
+</table>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 256" width="760" height="256" font-family="Noto Sans KR, Malgun Gothic, sans-serif">
+<rect width="760" height="256" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="380" y="26" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0F2B46">그림 5.1 · BSM 콜옵션 가격 곡선 vs 만기 내재가치 (σ = 5% · 20% · 60%)</text><line x1="84" y1="204" x2="674" y2="204" stroke="#64748B" stroke-width="1.2"/><polyline points="84.0,204.0 120.9,204.0 157.8,204.0 194.6,204.0 231.5,204.0 268.4,204.0 305.2,204.0 342.1,204.0 379.0,204.0 415.9,190.5 452.8,177.0 489.6,163.5 526.5,150.0 563.4,136.5 600.2,123.0 637.1,109.5 674.0,96.0" fill="none" stroke="#475569" stroke-width="1.8" stroke-dasharray="4 3"/><polyline points="84.0,204.0 120.9,204.0 157.8,204.0 194.6,204.0 231.5,204.0 268.4,204.0 305.2,203.6 342.1,201.2 379.0,194.0 415.9,182.6 452.8,169.7 489.6,156.5 526.5,143.2 563.4,130.0 600.2,116.8 637.1,103.5 674.0,90.3" fill="none" stroke="#15803D" stroke-width="2.0"/><polyline points="84.0,203.9 120.9,203.6 157.8,203.1 194.6,201.9 231.5,199.9 268.4,196.7 305.2,192.2 342.1,186.3 379.0,179.1 415.9,170.6 452.8,160.9 489.6,150.3 526.5,139.0 563.4,127.2 600.2,114.9 637.1,102.3 674.0,89.5" fill="none" stroke="#0D7377" stroke-width="2.8"/><polyline points="84.0,189.8 120.9,185.5 157.8,180.4 194.6,174.8 231.5,168.6 268.4,161.8 305.2,154.5 342.1,146.7 379.0,138.5 415.9,129.9 452.8,120.9 489.6,111.5 526.5,101.8 563.4,91.9 600.2,81.6 637.1,71.1 674.0,60.4" fill="none" stroke="#B45309" stroke-width="2.4"/><circle cx="379.0" cy="179.1" r="4.5" fill="#B91C1C"/><text x="387.0" y="183.1" font-size="9.5" font-weight="700" fill="#B91C1C">기준점 (100, 9.23)</text><text x="84.0" y="220" text-anchor="middle" font-size="9.2" fill="#0F2B46">60</text><text x="231.5" y="220" text-anchor="middle" font-size="9.2" fill="#0F2B46">80</text><text x="379.0" y="220" text-anchor="middle" font-size="9.2" fill="#0F2B46">100</text><text x="526.5" y="220" text-anchor="middle" font-size="9.2" fill="#0F2B46">120</text><text x="674.0" y="220" text-anchor="middle" font-size="9.2" fill="#0F2B46">140</text><rect x="96" y="42" width="350" height="24" rx="5" fill="#F1F5F9"/><text x="108" y="58" font-size="9.2" fill="#B45309" font-weight="700">━ σ=60%</text><text x="180" y="58" font-size="9.2" fill="#0D7377" font-weight="700">━ σ=20% (기준)</text><text x="284" y="58" font-size="9.2" fill="#15803D" font-weight="700">━ σ=5%</text><text x="352" y="58" font-size="9.2" fill="#475569">╌ 내재가치</text><text x="380" y="244" text-anchor="middle" font-size="9.5" fill="#475569">변동성이 커질수록 시간가치가 확장되며, BSM 가격은 항상 만기 내재가치 위로 볼록하게 놓인다.</text>
+</svg>
+<figcaption><strong>그림 5.1</strong> BSM 콜옵션 가격 곡선 vs 만기 내재가치 및 변동성(5%·20%·60%)에 따른 시간가치 확장. 변동성이 커질수록 가격 곡선이 만기 내재가치 위로 더 높고 완만하게 뜬다.</figcaption>
+</figure>
+<h2><span class="sec-num">5.3</span>Black-76과 Bachelier(정규) 모형: 좌표와 음수 금리 대응</h2>
+<p>실무에서는 모든 파생상품에 현물 기반 BSM을 쓰지 않는다. 기초자산의 거래 관행과 정의역(음수 허용 여부)에 따라 <strong>Black-76</strong>과 <strong>Bachelier(정규) 모형</strong>을 명확히 구분해 선택한다(식 5.3a~5.3b).</p>
+<ul><li><strong>Black-76 모형 (선도 로그정규)</strong>: 선물옵션, 원자재 옵션, 금리 캡릿/스왑션처럼 시장에서 현물보다 <strong>선도가격 <code>F</code></strong>와 <strong>할인계수 <code>D = P(0, T)</code></strong>가 직접 관측되는 상품에 사용한다. 특히 확정 금리·배당에서 <code>F = S·e<sup>(r−q</sup>τ)</code>, <code>D = e<sup>−rτ</sup></code>를 대입하면 Black-76은 BSM과 <strong>대수적으로 완전히 동일한 공식</strong>이 된다.</li><li><strong>Bachelier(정규) 모형 (덧셈형 브라운 운동)</strong>: 유로·엔화 마이너스 금리나 원유 선물 마이너스 가격 사태처럼 <strong><code>F ≤ 0</code> 또는 <code>K ≤ 0</code>이 가능한 시장</strong>에서는 표준 Black-76의 <strong>로그정규 과정과 <code>F &gt; 0, K &gt; 0</code> 모형 정의역 가정</strong>이 성립하지 않는다(설령 <code>F, K</code>가 둘 다 음수여도 <code>F/K &gt; 0</code>이라 수식상 로그가 계산될 수는 있으나, 로그정규 분포는 <code>F_t &gt; 0</code>을 가정하므로 음수 영역을 표현할 수 없다). 이때 <code>dF_t = σ_N dW_t</code>라는 덧셈형 정규 과정을 가정한 Bachelier 모형을 사용하면 음수 금리·행사가를 자연스럽게 평가할 수 있다.</li></ul>
+<div class="eq-block"><div class="eq-content"><math display="block"><mrow><msub><mi>C</mi><mtext>Black</mtext></msub><mo>=</mo><mi>D</mi><mrow><mo>[</mo><mrow><mi>F</mi><mi>N</mi><mrow><mo stretchy="false">(</mo><msub><mi>d</mi><mn>1</mn></msub><mo stretchy="false">)</mo></mrow><mo>−</mo><mi>K</mi><mi>N</mi><mrow><mo stretchy="false">(</mo><msub><mi>d</mi><mn>2</mn></msub><mo stretchy="false">)</mo></mrow></mrow><mo>]</mo></mrow><mo>,</mo><mspace width="1.8em"/><msub><mi>d</mi><mn>1</mn></msub><mo>=</mo><mfrac><mrow><mi mathvariant="normal">ln</mi><mrow><mo stretchy="false">(</mo><mrow><mi>F</mi><mo>/</mo><mi>K</mi></mrow><mo stretchy="false">)</mo></mrow><mo>+</mo><msubsup><mi>σ</mi><mi>L</mi><mn>2</mn></msubsup><mi>τ</mi><mo>/</mo><mn>2</mn></mrow><mrow><msub><mi>σ</mi><mi>L</mi></msub><msqrt><mi>τ</mi></msqrt></mrow></mfrac></mrow></math></div><div class="eq-num">(5.3a)</div></div>
+<div class="eq-block"><div class="eq-content"><math display="block"><mrow><msub><mi>C</mi><mtext>Normal</mtext></msub><mo>=</mo><mi>D</mi><mrow><mo>[</mo><mrow><mrow><mo stretchy="false">(</mo><mrow><mi>F</mi><mo>−</mo><mi>K</mi></mrow><mo stretchy="false">)</mo></mrow><mi>N</mi><mrow><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><mo>+</mo><msub><mi>σ</mi><mi>N</mi></msub><msqrt><mi>τ</mi></msqrt><mspace width="0.18em"/><mo>φ</mo><mrow><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo></mrow></mrow><mo>]</mo></mrow><mo>,</mo><mspace width="1.8em"/><mi>a</mi><mo>=</mo><mfrac><mrow><mi>F</mi><mo>−</mo><mi>K</mi></mrow><mrow><msub><mi>σ</mi><mi>N</mi></msub><msqrt><mi>τ</mi></msqrt></mrow></mfrac></mrow></math></div><div class="eq-num">(5.3b)</div></div>
+<div class="example-box"><div class="example-header">예제 5.2 · 음수 금리 시장 Bachelier 평가 &amp; ATM Black-76 ↔ Bachelier 환산</div><div class="example-body"><p>- <strong>① 마이너스 금리 캡릿(Bachelier)</strong>: 선도금리 <code>F = −0.50% (−0.0050)</code>, 행사가 <code>K = −0.25% (−0.0025)</code>, <code>τ = 1년</code>, 할인계수 <code>D = 1.005</code>, 정규 변동성 <code>σ_N = 60bp (0.0060)</code>라 하자. 표준 Black-76은 로그정규 모형 정의역(<code>F &gt; 0, K &gt; 0</code>)을 벗어나 적용할 수 없지만, Bachelier는 <code>a = (−0.0050 − (−0.0025)) / 0.0060 = −0.416667</code>, <code>N(a) = 0.338461</code>, <code>φ(a) = 0.365772</code>를 거쳐 <strong><code>C_Normal = 1.005 × (−0.0025 × 0.338461 + 0.0060 × 0.365772) = 0.001355</code> (<code>13.55bp</code>)</strong>를 매끄럽게 산출한다.</p><p>- <strong>② ATM 환산 (<code>F = K = 100, τ = 1년, r = 5%</code>)</strong>: Black 상대 변동성 <code>σ_L = 20%</code>일 때 정확한 ATM 정규 변동성은 <strong><code>σ_N = 19.966717 가격단위/√년</code></strong>이며 두 모형의 가격은 모두 <strong><code>7.577082</code></strong>로 일치한다(1차 근사 <code>σ_N ≈ F·σ_L = 20.00</code>). 단, 이 환산은 해당 ATM 단일 행사가에서만 일치할 뿐 전체 스마일을 보존하지 않는다.</p></div></div>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 256" width="760" height="256" font-family="Noto Sans KR, Malgun Gothic, sans-serif">
+<rect width="760" height="256" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="380" y="28" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0F2B46">그림 5.2 · 파생상품 평가 모형 선택 맵 (좌표·부호·행사 조건 기준)</text>
+<rect x="24" y="68" width="169" height="122" rx="8" fill="#EFF6FF" stroke="#0F2B46" stroke-width="1.6"/>
+<rect x="24" y="68" width="169" height="8" rx="4" fill="#0F2B46"/>
+<text x="108.5" y="104" text-anchor="middle" font-size="11.2" font-weight="800" fill="#0F2B46">BSM (현물)</text>
+<text x="108.5" y="130" text-anchor="middle" font-size="9.8" font-weight="700" fill="#0F2B46">양의 현물 S, q</text>
+<text x="108.5" y="156" text-anchor="middle" font-size="9.4" fill="#475569">주식·지수 유럽형</text>
+<rect x="205" y="68" width="169" height="122" rx="8" fill="#F0FDFA" stroke="#0D7377" stroke-width="1.6"/>
+<rect x="205" y="68" width="169" height="8" rx="4" fill="#0D7377"/>
+<text x="289.5" y="104" text-anchor="middle" font-size="11.2" font-weight="800" fill="#0F2B46">Black-76 (선도)</text>
+<text x="289.5" y="130" text-anchor="middle" font-size="9.8" font-weight="700" fill="#0D7377">양의 선도 F, D</text>
+<text x="289.5" y="156" text-anchor="middle" font-size="9.4" fill="#475569">선물옵션·캡릿·스왑션</text>
+<rect x="386" y="68" width="169" height="122" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="1.6"/>
+<rect x="386" y="68" width="169" height="8" rx="4" fill="#B45309"/>
+<text x="470.5" y="104" text-anchor="middle" font-size="11.2" font-weight="800" fill="#0F2B46">Bachelier (정규)</text>
+<text x="470.5" y="130" text-anchor="middle" font-size="9.8" font-weight="700" fill="#B45309">음수 F 허용</text>
+<text x="470.5" y="156" text-anchor="middle" font-size="9.4" fill="#475569">저금리·음금리 금리옵션</text>
+<rect x="567" y="68" width="169" height="122" rx="8" fill="#F0FDF4" stroke="#15803D" stroke-width="1.6"/>
+<rect x="567" y="68" width="169" height="8" rx="4" fill="#15803D"/>
+<text x="651.5" y="104" text-anchor="middle" font-size="11.2" font-weight="800" fill="#0F2B46">Tree / PDE / MC</text>
+<text x="651.5" y="130" text-anchor="middle" font-size="9.8" font-weight="700" fill="#15803D">조기행사·경로의존</text>
+<text x="651.5" y="156" text-anchor="middle" font-size="9.4" fill="#475569">미국형·배리어·아시안</text>
+<text x="380" y="226" text-anchor="middle" font-size="9.6" fill="#475569">ATM(F=100, T=1, r=5%): Black σ_L=20% ↔ Bachelier σ_N=19.9667 (가격 7.5771 일치).</text>
+</svg>
+<figcaption><strong>그림 5.2</strong> 평가 모형 선택 맵: BSM(현물 로그정규) · Black-76(선도 로그정규) · Bachelier(음수 허용 정규) · PDE/MC(경로의존/조기행사).</figcaption>
+</figure>
+<h2><span class="sec-num">5.4</span>금융 전산 BSM 구현 안정성과 모형의 적용 한계</h2>
+<h3>금융 전산 BSM·Black-76 구현 5대 대표 오류 진단표</h3>
+<table class="compact-table">
+  <thead><tr><th>오류 유형</th><th>잘못된 구현 패턴</th><th>교육 참고자료 기준 실제 오차·장애 영향</th><th>전산 통제 기준</th></tr></thead>
+  <tbody>
+    <tr><td><strong>① 반올림 표시값 <code>F</code> 입력</strong></td><td>원시 <code>F = 103.0454533954</code> 대신 표시값 <code>103.0455</code>를 Black-76에 입력</td><td><code>C_Black = 9.227032</code>로 BSM(<code>9.227006</code>) 대비 <strong><code>+0.000027</code> 대사 오차</strong></td><td>전산 파이프라인은 항상 원시 <code>float64</code> 전달, 반올림은 UI 출력 시만 수행</td></tr>
+    <tr><td><strong>② 경계 <code>τ=0</code> / <code>σ=0</code> 미분기</strong></td><td><code>d₁</code> 식에 <code>τ=0</code> 또는 <code>σ=0</code> 그대로 대입</td><td><code>0/0 = NaN</code> 또는 <code>ZeroDivisionError</code> 장애</td><td><code>τ=0</code> → 즉시 지급액, <code>σ=0</code> → <code>max(0, A−B)</code> 명시 분기</td></tr>
+    <tr><td><strong>③ 깊은 ITM 상쇄오차</strong></td><td>매우 깊은 ITM 콜에서 큰 두 수 <code>A·N(d₁) − B·N(d₂)</code> 직접 차감</td><td>유효숫자 손실로 미세 시간가치 왜곡</td><td>OTM 풋을 먼저 계산한 뒤 Put–Call Parity로 복원</td></tr>
+    <tr><td><strong>④ 음수 금리에 Black-76 강제</strong></td><td><code>F ≤ 0</code> 입력 시 <code>ln(F/K)</code> 호출 또는 임의 양수 클리핑</td><td><code>ValueError</code> 또는 심각한 금리 옵션 오평가</td><td>금리 옵션은 Bachelier 또는 Shifted-Black으로 좌표 전환</td></tr>
+    <tr><td><strong>⑤ BSM을 현실 분포로 오해</strong></td><td>BSM의 상수 <code>σ</code>·연속 헤지 가정을 모든 행사가에 고정 적용</td><td>스마일·점프·이산 헤지 비용 누락으로 헤지 손실</td><td>실무에서 BSM은 <strong>내재변동성(IV) 호가 변환 규약</strong>으로 사용</td></tr>
+  </tbody>
+</table>
+<h2><span class="sec-num">5.5</span>연습문제와 상세 해설</h2>
+<h3>연습문제</h3>
+<div class="exercise-item"><span class="ex-badge">Itô 보조정리와 변동성 끌림</span>주가 <code>S_t</code>의 순간 기대수익률이 <code>μ − q</code>인데 만기 로그수익률 <code>ln(S_T / S₀)</code>의 평균이 <code>(μ − q − ½σ²)T</code>로 낮아지는 수학적·직관적 이유를 설명하라.</div>
+<div class="exercise-item"><span class="ex-badge">`N(d₁)` vs `N(d₂)`</span>교육 참고자료 기준 <code>N(d₁) = 0.598706</code>, <code>N(d₂) = 0.519939</code> 중 위험중립 측도 <code>Q</code>에서 만기 시 콜옵션이 행사될 확률은 어느 쪽이며, 나머지 하나는 어떤 금융적 의미를 가지는가?</div>
+<div class="exercise-item"><span class="ex-badge">Black-76 원시 선도가격 vs 표시 선도가격</span>교육 참고자료 기준(<code>S = K = 100, r = 5%, q = 2%, T = 1, σ = 20%</code>)에서 Black-76 공식이 BSM 콜 가격(<code>9.2270055082</code>)과 정확히 일치하기 위한 선도가격 <code>F</code> 조건을 설명하고, 화면 표시 반올림값 <code>F = 103.0455</code>를 그대로 대입했을 때 발생하는 차이를 확인하라.</div>
+<div class="exercise-item"><span class="ex-badge">Bachelier 모형 선택</span>선도금리가 <code>F = −0.50%</code>, 행사가가 <code>K = −0.25%</code>인 마이너스 금리 캡릿 평가에 Black-76을 쓸 수 없는 이유와 Bachelier 모형의 장단점을 설명하라.</div>
+<div class="exercise-item"><span class="ex-badge">극한 경계값</span><code>σ → 0⁺</code> 극한에서 <code>d₁, d₂</code>는 각각 어디로 발산하며, 교육 참고자료 기준(<code>A = 98.0199, B = 95.1229</code>) 유럽형 콜과 풋의 정확한 극한 가격은 얼마인가?</div>
+<h3>상세 해설</h3>
+<div class="solution-item"><strong>1.</strong> <strong>해설 (1)</strong>: 브라운 운동의 2차 변동성 <code>(dW)² = dt</code> 때문에 <code>f(S) = ln S</code>의 2차 도함수 <code>f&#x27;&#x27;(S) = −1/S²</code>가 Itô 보정항 <strong><code>−½σ²dt</code></strong>를 생성한다. 직관적으로는 수익률이 오르내릴 때 기하평균이 산술평균보다 변동성의 절반만큼 낮아지는 비대칭 복리 효과이다.</div>
+<div class="solution-item"><strong>2.</strong> <strong>해설 (2)</strong>: 위험중립 측도 <code>Q</code>의 만기 행사 확률은 <strong><code>N(d₂) = 0.519939</code></strong>이다. 반면 <code>N(d₁) = 0.598706</code>은 배당 재투자 총수익 자산 <code>N_t = e<sup>qt</sup> S_t</code>를 Numeraire로 바꾼 측도 <code>Q<sup>N</sup></code>에서의 만기 내가격 확률이며 현물 델타 <code>Δ_C = e<sup>−qT</sup>N(d₁) = 0.586851</code>을 결정한다.</div>
+<div class="solution-item"><strong>3.</strong> <strong>해설 (3)</strong>: Black-76이 BSM과 정확히 일치하려면 반올림하지 않은 <strong>원시 선도가격 <code>F_raw = 100·e<sup>0.03</sup> = 103.0454533954</code></strong>와 <strong>원시 할인계수 <code>D = e<sup>−0.05</sup> = 0.9512294245</code></strong>를 사용해야 하며, 이때 <code>C_Black = 9.2270055082</code>로 BSM과 <code>10⁻¹⁴</code> 수준까지 정확히 일치한다. 반면 화면 표시 반올림값 <code>F = 103.0455</code>를 대입하면 <code>C_Black = 9.2270320499</code>가 되어 <strong><code>+0.0000265417</code>의 반올림 전파 오차</strong>가 발생한다. 따라서 전산 대사 시에는 항상 원시값 기준 일치 조건을 적용해야 한다.</div>
+<div class="solution-item"><strong>4.</strong> <strong>해설 (4)</strong>: 표준 Black-76은 기초 선도금리가 양수(<code>F &gt; 0, K &gt; 0</code>)인 <strong>로그정규 과정</strong>을 전제하므로 음수 금리 영역의 분포를 표현할 수 없다(음수 <code>F, K</code>의 비율 <code>F/K</code>가 양수라 하더라도 모형 정의역을 위반한다). 반면 Bachelier는 덧셈형 정규 과정이므로 음수 금리(<code>F ≤ 0</code>)를 자연스럽게 수용한다. 다만 주가처럼 <code>0</code> 아래로 떨어질 수 없는 자산에 Bachelier를 쓰면 이론상 음수 주가 확률이 생기는 한계가 있다.</div>
+<div class="solution-item"><strong>5.</strong> <strong>해설 (5)</strong>: <code>A = 98.0199 &gt; B = 95.1229</code>이므로 <code>ln(S/K) + (r−q)T = +0.03 &gt; 0</code>이다. 따라서 <code>σ → 0⁺</code>일 때 <code>d₁, d₂ → +∞</code>, <code>N(d₁), N(d₂) → 1</code>이 되어 콜 극한 가격은 <strong><code>A − B = 2.896925</code></strong>, 풋 극한 가격은 <strong><code>0.000000</code></strong>이 된다.</div>
+<div class="summary-box"><h3>제5장 핵심 요약 및 다음 학습 연결</h3><ul><li><strong>핵심 결과</strong>: Itô 보조정리와 배당 포함 자기금융 복제로 BSM PDE를 도출하고, 완전제곱 적분으로 교육 참고자료 기준 콜 <code>9.227006</code>, 풋 <code>6.330081</code>(<code>d₁=0.25, d₂=0.05</code>)을 4중 독립 검산했다.</li><li><strong>모형 확장</strong>: 선도 좌표의 Black-76(원시 <code>F</code> 일치 조건)과 음수 금리 대응 Bachelier 모형을 목적에 따라 선택한다.</li><li><strong>다음 학습 연결</strong>: BSM 공식에서 유일하게 시장에 직접 보이지 않는 입력이 변동성 <code>σ</code>이다. <strong>CH06(변동성 측정, 예측 및 내재변동성 역산)</strong>에서 역사적·EWMA·GARCH·내재변동성(IV)의 수치 역산과 수렴 통제를 다룬다.</li></ul></div>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 225" width="680" height="225" role="img" aria-label="그림 3.1 위험요인 매핑 흐름">
+  <title>그림 3.1 위험요인 매핑 흐름</title>
+  <desc>그림 3.1 위험요인 매핑 흐름</desc>
+  <defs>
+    <pattern id="hatchTeal" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#0E6B6E" stroke-width="1.4" stroke-opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchAmber" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B56A1C" stroke-width="1.4" stroke-opacity="0.5"/>
+    </pattern>
+    <pattern id="hatchRed" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#A62626" stroke-width="1.5" stroke-opacity="0.45"/>
+    </pattern>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13.5px; font-weight:700; fill:#162A45; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:10px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:9.3px; font-weight:700; fill:#162A45; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:10px; font-weight:600; fill:#162A45; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.8px; font-weight:700; fill:#FFFFFF !important; }
+      .halo { paint-order:stroke fill; stroke:#FFFFFF; stroke-width:3px; stroke-linejoin:round; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="680" height="225" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="20" y="24" class="t-title">그림 3.1 · 평가변수(u) → 공통 위험요인(x) 매핑과 Chain Rule 변환</text>
+<text x="20" y="40" class="t-sub">g_x = Jᵀ g_u · H_x = Jᵀ H_u J + Σ (g_u)_i ∇²f_i · 비선형 변환(S=S₀e^{0.01x})에서는 Delta 2차 항 필수</text>
+<rect x="20" y="62" width="195" height="112" rx="6" fill="#FAFBFD" stroke="#162A45" stroke-width="1.6"/>
+<rect x="20" y="62" width="195" height="28" rx="5" fill="#162A45"/>
+<text x="117.5" y="80" text-anchor="middle" class="t-inv">원시 위험요인 x</text>
+<text x="117.5" y="114" text-anchor="middle" class="t-val">x₁: YTM bp (+1bp)</text>
+<text x="117.5" y="135" text-anchor="middle" class="t-val">x₂: 주식 log % (+1%)</text>
+<text x="117.5" y="156" text-anchor="middle" class="t-val">x₃: 변동성 vol pt (+1pt)</text>
+<line x1="219" y1="118.0" x2="236" y2="118.0" stroke="#475569" stroke-width="1.8"/>
+<polygon points="233,114.0 240,118.0 233,122.0" fill="#475569"/>
+<rect x="242" y="62" width="195" height="112" rx="6" fill="#FAFBFD" stroke="#0E6B6E" stroke-width="1.6"/>
+<rect x="242" y="62" width="195" height="28" rx="5" fill="#0E6B6E"/>
+<text x="339.5" y="80" text-anchor="middle" class="t-inv">좌표 매핑 u = f(x)</text>
+<text x="339.5" y="114" text-anchor="middle" class="t-val">y = 0.05 + 10⁻⁴ x₁</text>
+<text x="339.5" y="135" text-anchor="middle" class="t-val">S = 100·exp(0.01 x₂)</text>
+<text x="339.5" y="156" text-anchor="middle" class="t-val">σ = 0.20 + 0.01 x₃</text>
+<line x1="441" y1="118.0" x2="458" y2="118.0" stroke="#475569" stroke-width="1.8"/>
+<polygon points="455,114.0 462,118.0 455,122.0" fill="#475569"/>
+<rect x="464" y="62" width="195" height="112" rx="6" fill="#FAFBFD" stroke="#B56A1C" stroke-width="1.6"/>
+<rect x="464" y="62" width="195" height="28" rx="5" fill="#B56A1C"/>
+<text x="561.5" y="80" text-anchor="middle" class="t-inv">포트폴리오 민감도 (g, H)</text>
+<text x="561.5" y="114" text-anchor="middle" class="t-val">g_y = −DV01 = −42,098</text>
+<text x="561.5" y="135" text-anchor="middle" class="t-val">g_x2 = +205,869</text>
+<text x="561.5" y="156" text-anchor="middle" class="t-val">g_x3 = +3,790</text>
+<rect x="20" y="190" width="639" height="24" rx="4" fill="#E8EEF5" stroke="#CBD5E1"/>
+<text x="340" y="206" text-anchor="middle" class="t-ax">주의: 옵션 연속금리 r=5%와 배당 q=2%는 교육 참고자료 사례에서 고정 · 채권 YTM과 동일 금리 커브로 자동 결합하지 않음</text>
+</svg>

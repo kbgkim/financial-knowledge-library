@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 258" width="760" height="258" font-family="Noto Sans KR, Malgun Gothic, sans-serif">
+<rect width="760" height="258" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="380" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#0F2B46">그림 4.2 · 1bp 민감도 비교: 하락 이익 vs 중앙차분 vs 해석적 DV01 vs 상승 손실</text>
+<text x="380" y="46" text-anchor="middle" font-size="10.8" fill="#475569">미세 차이 확대 (42,070 ~ 42,120원 구간) — 양의 볼록성으로 하락 이익 − 상승 손실 = 23.41원</text>
+<text x="225" y="90" text-anchor="end" font-size="11" font-weight="600" fill="#0F2B46">−1bp 하락 이익 (G_down)</text>
+<rect x="238" y="74" width="350" height="24" rx="4" fill="#F1F5F9"/>
+<rect x="238" y="74" width="277.8" height="24" rx="4" fill="#15803D"/>
+<text x="598" y="90" font-size="11.2" font-weight="700" fill="#15803D">42,109.68원</text>
+<text x="225" y="128" text-anchor="end" font-size="11" font-weight="600" fill="#0F2B46">중앙차분 1bp DV01</text>
+<rect x="238" y="112" width="350" height="24" rx="4" fill="#F1F5F9"/>
+<rect x="238" y="112" width="195.8" height="24" rx="4" fill="#0F2B46"/>
+<text x="598" y="128" font-size="11.2" font-weight="700" fill="#0F2B46">42,097.97원</text>
+<text x="225" y="166" text-anchor="end" font-size="11" font-weight="600" fill="#0F2B46">해석적 양수 DV01</text>
+<rect x="238" y="150" width="350" height="24" rx="4" fill="#F1F5F9"/>
+<rect x="238" y="150" width="195.8" height="24" rx="4" fill="#0D7377"/>
+<text x="598" y="166" font-size="11.2" font-weight="700" fill="#0D7377">42,097.97원</text>
+<text x="225" y="204" text-anchor="end" font-size="11" font-weight="600" fill="#0F2B46">+1bp 상승 손실 (L_up)</text>
+<rect x="238" y="188" width="350" height="24" rx="4" fill="#F1F5F9"/>
+<rect x="238" y="188" width="113.8" height="24" rx="4" fill="#B91C1C"/>
+<text x="598" y="204" font-size="11.2" font-weight="700" fill="#B91C1C">42,086.26원</text>
+<text x="380" y="242" text-anchor="middle" font-size="10.2" fill="#475569">중앙차분(42,097.9699)은 해석적 DV01(42,097.9673)과 0.0026원/bp 차이로 매우 정밀하게 일치한다.</text>
+</svg>

@@ -1,0 +1,1160 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>CH06 금리 기간구조와 금리 커브 (Term Structure of Interest Rates and Yield Curves) — 금융 전문 교재</title>
+  <style>
+/* Editorial Design System v0.2 — Financial Professional Textbook (Financial Knowledge Library) */
+@page {
+  size: A4;
+  margin: 21mm 19mm 21mm 19mm;
+  @top-left {
+    content: "V01 금융상품 평가의 기초";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8pt;
+    color: #5A6B7B;
+    border-bottom: 0.5pt solid #CBD6E2;
+    padding-bottom: 4pt;
+    margin-bottom: 8pt;
+    vertical-align: bottom;
+  }
+  @top-right {
+    content: "제1장 · 금융의 시간가치 (Time Value of Money)";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8pt;
+    color: #5A6B7B;
+    border-bottom: 0.5pt solid #CBD6E2;
+    padding-bottom: 4pt;
+    margin-bottom: 8pt;
+    vertical-align: bottom;
+  }
+  @bottom-left {
+    content: "V01 CH01 주 제작 기준선 v0.2 (내부 검토용)";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 7.8pt;
+    color: #708090;
+    border-top: 0.5pt solid #DCE4EC;
+    padding-top: 5pt;
+    vertical-align: top;
+  }
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8.6pt;
+    font-weight: 700;
+    color: #162A45;
+    border-top: 0.5pt solid #DCE4EC;
+    padding-top: 5pt;
+    vertical-align: top;
+  }
+}
+
+@page :first {
+  margin: 17mm 19mm 19mm 19mm;
+  @top-left { content: none; border: none; }
+  @top-right { content: none; border: none; }
+  @bottom-left {
+    content: "Financial Knowledge Library · 교재 시리즈 금융상품 평가 및 리스크 지식 체계";
+    font-size: 7.8pt; color: #708090; border-top: 0.5pt solid #DCE4EC; padding-top: 5pt;
+  }
+  @bottom-right {
+    content: "1 / " counter(pages);
+    font-size: 8.6pt; font-weight: 700; color: #162A45; border-top: 0.5pt solid #DCE4EC; padding-top: 5pt;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  color: #182532;
+  background: #FFFFFF;
+  font-family: "Noto Serif KR", "Batang", serif;
+  font-size: 10.3pt;
+  line-height: 1.72;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ==================== CHAPTER OPENER ==================== */
+.chapter-opener {
+  page-break-after: always;
+}
+
+.series-bar {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 8.2pt;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  color: #0E6B6E;
+  text-transform: uppercase;
+  border-bottom: 1.5pt solid #162A45;
+  padding-bottom: 4pt;
+  margin-bottom: 10pt;
+  display: flex;
+  justify-content: space-between;
+}
+
+.opener-hero {
+  background: linear-gradient(135deg, #162A45 0%, #23436B 100%);
+  color: #FFFFFF;
+  padding: 17pt 21pt 15pt 21pt;
+  border-radius: 6pt;
+  margin-bottom: 11pt;
+}
+
+.opener-num {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 10.5pt;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #9ED8D6;
+  margin-bottom: 4pt;
+}
+
+.opener-title {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 24pt;
+  font-weight: 800;
+  line-height: 1.18;
+  margin: 0 0 4pt 0;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+
+.opener-en {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 11.5pt;
+  font-weight: 400;
+  color: #D2E1EE;
+  margin: 0 0 10pt 0;
+}
+
+.opener-meta {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.2pt;
+  color: #C7D8E8;
+  border-top: 0.6pt solid rgba(255,255,255,0.25);
+  padding-top: 7pt;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5pt;
+}
+
+.key-question {
+  background: #F4F7FA;
+  border-left: 3.5pt solid #0E6B6E;
+  padding: 9pt 13pt;
+  margin-bottom: 9.5pt;
+  border-radius: 0 4pt 4pt 0;
+}
+
+.key-question .kq-label {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  letter-spacing: 0.06em;
+  margin-bottom: 2.5pt;
+}
+
+.key-question p {
+  margin: 0;
+  font-size: 9.8pt;
+  font-weight: 600;
+  color: #162A45;
+  line-height: 1.54;
+  text-align: left;
+}
+
+.reader-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9pt;
+  margin-bottom: 9.5pt;
+}
+
+.reader-card {
+  border: 0.7pt solid #D4DEE8;
+  border-radius: 4pt;
+  padding: 7.5pt 10pt;
+  background: #FAFBFD;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.3pt;
+  line-height: 1.48;
+}
+
+.reader-card h4 {
+  margin: 0 0 3pt 0;
+  font-size: 8.7pt;
+  color: #162A45;
+  font-weight: 700;
+}
+
+.objectives-box {
+  border: 0.8pt solid #C8D6E3;
+  border-top: 2.5pt solid #162A45;
+  border-radius: 0 0 4pt 4pt;
+  padding: 8.5pt 12pt 8pt 12pt;
+  margin-bottom: 9.5pt;
+}
+
+.objectives-box h3 {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.6pt;
+  font-weight: 700;
+  color: #162A45;
+  margin: 0 0 5.5pt 0;
+}
+
+.objectives-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5pt 12pt;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.1pt;
+  line-height: 1.42;
+}
+
+.objectives-grid li {
+  padding-left: 15pt;
+  position: relative;
+}
+
+.objectives-grid li .obj-n {
+  position: absolute;
+  left: 0;
+  top: 0.5pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 7.8pt;
+}
+
+.toc-strip {
+  background: #F8FAFC;
+  border: 0.6pt solid #DCE4EC;
+  border-radius: 4pt;
+  padding: 7.5pt 10pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 7.9pt;
+  color: #3A5A78;
+  break-inside: avoid;
+}
+
+.toc-strip strong {
+  color: #162A45;
+  display: block;
+  margin-bottom: 3.5pt;
+  font-size: 8.3pt;
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2pt 9pt;
+}
+
+/* ==================== HEADINGS & BODY ==================== */
+h2 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 14.5pt;
+  font-weight: 800;
+  color: #162A45;
+  margin: 18pt 0 8.5pt 0;
+  padding-bottom: 4pt;
+  border-bottom: 1.5pt solid #162A45;
+  break-after: avoid;
+  page-break-after: avoid;
+  letter-spacing: -0.015em;
+}
+
+h2 .sec-num {
+  color: #0E6B6E;
+  margin-right: 5pt;
+}
+
+h3 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 11.3pt;
+  font-weight: 700;
+  color: #1E3A5F;
+  margin: 12pt 0 5pt 0;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+h4 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 10.2pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  margin: 9pt 0 4pt 0;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+p {
+  margin: 0 0 7pt 0;
+  orphans: 3;
+  widows: 3;
+  text-align: justify;
+}
+
+ul, ol {
+  margin: 3.5pt 0 8pt 0;
+  padding-left: 16pt;
+}
+
+li {
+  margin-bottom: 3.5pt;
+  orphans: 2;
+  widows: 2;
+}
+
+code {
+  font-family: "DejaVu Sans Mono", Consolas, monospace;
+  font-size: 8.8pt;
+  background: #F0F4F8;
+  color: #162A45;
+  padding: 0.8pt 3.2pt;
+  border-radius: 2.5pt;
+}
+
+/* ==================== EQUATIONS ==================== */
+.eq-group {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.eq-block {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #F6F9FC;
+  border: 0.7pt solid #D4E0EA;
+  border-left: 3pt solid #162A45;
+  border-radius: 0 4pt 4pt 0;
+  padding: 8.5pt 14pt;
+  margin: 8pt 0 9pt 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.eq-content {
+  flex: 1;
+  text-align: center;
+  font-size: 11.6pt;
+  color: #112233;
+}
+
+.eq-content math {
+  font-size: 12pt;
+}
+
+.eq-num {
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 8.8pt;
+  color: #5A6B7B;
+  margin-left: 12pt;
+  white-space: nowrap;
+}
+
+.eq-notes {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.8pt;
+  color: #36495B;
+  margin: -4pt 0 9pt 0;
+  padding: 5.5pt 10pt;
+  background: #FAFBFD;
+  border-left: 2.2pt solid #CBD6E2;
+  line-height: 1.56;
+  break-inside: avoid;
+}
+
+/* ==================== CALLOUTS & EXAMPLES ==================== */
+.callout {
+  border-radius: 4pt;
+  padding: 9pt 12pt;
+  margin: 9.5pt 0;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.1pt;
+  line-height: 1.62;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.callout p { text-align: left; margin-bottom: 4.5pt; }
+.callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+.callout ul { margin: 4pt 0; padding-left: 15pt; }
+
+.callout-title {
+  font-weight: 700;
+  font-size: 9.4pt;
+  margin-bottom: 4pt;
+  display: block;
+}
+
+.callout.core {
+  background: #EDF6F6;
+  border: 0.7pt solid #B5D9D9;
+  border-left: 3.2pt solid #0E6B6E;
+}
+.callout.core .callout-title { color: #0B5558; }
+
+.callout.warn {
+  background: #FDF5EC;
+  border: 0.7pt solid #E7C7A3;
+  border-left: 3.2pt solid #B56A1C;
+}
+.callout.warn .callout-title { color: #8F4F0F; }
+
+.callout.pro {
+  background: #F3F5F9;
+  border: 0.7pt solid #C5D2E0;
+  border-left: 3.2pt solid #162A45;
+}
+.callout.pro .callout-title { color: #162A45; }
+
+.example-box {
+  border: 0.8pt solid #B8D4D5;
+  border-radius: 5pt;
+  margin: 10pt 0;
+  overflow: hidden;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.1pt;
+  line-height: 1.62;
+}
+
+.example-header {
+  background: #0E6B6E;
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 9.5pt;
+  padding: 6pt 12pt;
+}
+
+.example-body {
+  padding: 9pt 12pt;
+  background: #F9FCFC;
+}
+
+.example-body p {
+  text-align: left;
+  margin-bottom: 5pt;
+}
+.example-body p:last-child { margin-bottom: 0; }
+
+/* ==================== TABLES (Natural Flow, Larger Text) ==================== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8.5pt 0 10pt 0;
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 8.8pt;
+  line-height: 1.48;
+  font-variant-numeric: tabular-nums;
+}
+
+thead {
+  display: table-header-group;
+}
+
+tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+table.compact-table {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+th {
+  background: #162A45;
+  color: #FFFFFF;
+  font-weight: 600;
+  padding: 5.5pt 7pt;
+  text-align: left;
+  border: 0.5pt solid #162A45;
+}
+
+th code {
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+}
+
+th.num, td.num {
+  text-align: right;
+  font-family: "DejaVu Sans Mono", "Noto Sans KR", monospace;
+  font-size: 8.4pt;
+}
+
+td {
+  padding: 5pt 7pt;
+  border-bottom: 0.5pt solid #D4DEE8;
+  vertical-align: top;
+}
+
+tbody tr:nth-child(even) {
+  background: #F7F9FB;
+}
+
+tr.total-row td {
+  background: #EBF2F7;
+  font-weight: 700;
+  border-top: 1pt solid #162A45;
+  border-bottom: 1.2pt solid #162A45;
+}
+
+tr.highlight-row td {
+  background: #EDF6F6;
+  font-weight: 600;
+}
+
+.table-note {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.2pt;
+  color: #506273;
+  margin: -6pt 0 9.5pt 0;
+  line-height: 1.48;
+  text-align: left;
+}
+
+/* ==================== FIGURES ==================== */
+figure {
+  margin: 10pt 0 11pt 0;
+  padding: 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  text-align: center;
+}
+
+figure svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+figcaption {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.4pt;
+  color: #46596C;
+  margin-top: 5pt;
+  text-align: left;
+  line-height: 1.48;
+}
+
+figcaption strong {
+  color: #162A45;
+}
+
+/* ==================== EXERCISES & SUMMARY ==================== */
+.exercise-item {
+  border-left: 2.3pt solid #3A5A78;
+  padding: 3.5pt 0 3.5pt 10pt;
+  margin-bottom: 7pt;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  font-size: 9.7pt;
+  line-height: 1.62;
+}
+
+.ex-badge {
+  display: inline-block;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 7.8pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  background: #E9F4F4;
+  border: 0.5pt solid #B5D9D9;
+  border-radius: 3pt;
+  padding: 0.5pt 5pt;
+  margin-right: 5pt;
+}
+
+.solution-item {
+  background: #F8FAFC;
+  border: 0.6pt solid #DCE4EC;
+  border-radius: 4pt;
+  padding: 6.5pt 10pt;
+  margin-bottom: 6pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.9pt;
+  line-height: 1.56;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.solution-item strong { color: #162A45; }
+
+.summary-box {
+  background: #162A45;
+  color: #FFFFFF;
+  border-radius: 5pt;
+  padding: 13pt 15pt;
+  margin: 11pt 0;
+  break-inside: avoid;
+}
+
+.summary-box h3 {
+  color: #9ED8D6;
+  margin: 0 0 7pt 0;
+  font-size: 10.8pt;
+}
+
+.summary-box ul {
+  margin: 0;
+  padding-left: 15pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9pt;
+  line-height: 1.62;
+  color: #EEF4F9;
+}
+
+.summary-box li strong { color: #FFFFFF; }
+.summary-box code { background: rgba(255, 255, 255, 0.16); color: #FFFFFF; }
+
+
+@page {
+  @top-left { content: "V01 금융상품 평가의 기초"; }
+  @top-right { content: "제6장 · 금리 기간구조와 금리 커브 (Term Structure of Interest Rates and Yield Curves)"; }
+  @bottom-left { content: "V01 CH06 제작본 v0.2 (내부 검토용)"; }
+}
+
+  </style>
+</head>
+<body>
+<!-- AUTO-GENERATED FROM chapter.md BY md_to_book.py — DO NOT EDIT MANUALLY -->
+<section class="chapter-opener">
+  <div class="series-bar">
+    <span>금융상품 평가와 리스크 관리 실무 시리즈 · VOLUME V01</span>
+    <span>V01 금융상품 평가의 기초</span>
+  </div>
+  <div class="opener-hero">
+    <div class="opener-num">CHAPTER 06</div>
+    <h1 class="opener-title">금리 기간구조와 금리 커브</h1>
+    <p class="opener-en">Term Structure of Interest Rates and Yield Curves</p>
+    <div class="opener-meta">
+      <span>도서: V01 금융상품 평가의 기초 — 현재가치에서 채권 평가와 금리 커브까지</span>
+      <span>연계 Academy: C01-L06 / C01-L07 · 판본 v0.2 · 기준일 2026-12-28</span>
+    </div>
+  </div>
+  <div class="key-question">
+    <div class="kq-label">핵심 질문 · OPENING QUESTION</div>
+    <p>“금융시장에서 직접 호가되는 Par Yield와 채권 가격으로부터 만기별 할인계수 커브는 어떻게 순차 복원되며, 보간·외삽 규약과 커브 형태 변화는 채권 평가가격을 어떻게 바꾸는가?”</p>
+  </div>
+  <div class="reader-box">
+    <div class="reader-card">
+      <h4>주요 대상 독자</h4>
+      증권회사 및 금융기관 IT 개발·운영 담당자, 채권 평가·커브 구축·리스크 관리 실무자, 금리 기간구조와 부트스트래핑 원리를 체계적으로 학습하는 개발자와 입문자
+    </div>
+    <div class="reader-card">
+      <h4>선수 지식 및 범위</h4>
+      V01 제3장(할인계수와 복리 규약), 제4장(채권 가격 평가), 제5장(YTM과 수익률 역산)을 전제한다. 이 장은 단일 할인 커브 기반 기간구조·부트스트래핑·보간·외삽에 집중하며, 상세 멀티 커브 스왑 평가와 키레이트 듀레이션(KRD)은 V02/V03 범위로 연결한다.
+    </div>
+  </div>
+  <div class="objectives-box">
+    <h3>이 장의 학습 목표 (Learning Objectives)</h3>
+    <ol class="objectives-grid">
+      <li><span class="obj-n">01</span>금리 기간구조와 금리 커브의 경제적 의미 및 4대 비교 기준(평가일·통화·신용·규약)을 설명한다.</li>
+      <li><span class="obj-n">02</span>할인계수(DF), Spot Rate, Forward Rate, Par Yield의 정의와 상호 등가 변환식을 도출하고 검산한다.</li>
+      <li><span class="obj-n">03</span>Forward Rate가 미래 실제 금리의 확정 예측이 아니며, Par Yield와 일반 채권 YTM이 다른 이유를 구분한다.</li>
+      <li><span class="obj-n">04</span>가상 Par Bond 순차 부트스트래핑 절차와 입력 가격 재현(Repricing)·노드 복원(Recovery) 검증을 수행한다.</li>
+      <li><span class="obj-n">05</span>Spot 선형, DF 선형, Log-DF 선형 보간 방식별 내재 선도금리 및 반기채 평가가격 차이를 비교한다.</li>
+      <li><span class="obj-n">06</span>관측 만기 밖 외삽(Extrapolation) 규약에 따른 장기 할인계수 발산 위험과 통제 원칙을 제시한다.</li>
+      <li><span class="obj-n">07</span>정상·평탄·역전·굴곡 커브와 음의 금리·음의 선도금리 구조, 할인 커브와 전망 커브의 분리를 설명한다.</li>
+    </ol>
+  </div>
+  <div class="toc-strip">
+    <strong>이 장의 구성 (Contents)</strong>
+    <div class="toc-grid">
+      <span>6.1 금리 기간구조의 경제적 의미와 금리 커브의 역할</span>
+      <span>6.2 Spot, Discount Factor, Forward, Par 커브의 체계와 변환</span>
+      <span>6.3 시장 관측 금리와 순차 부트스트래핑(Bootstrapping)</span>
+      <span>6.4 할인계수·금리 보간(Interpolation)과 외삽(Extrapolation)</span>
+      <span>6.5 커브 형태와 음의 금리 · 음의 선도금리 해석</span>
+      <span>6.6 금융 전산 커브 데이터, 할인·전망 커브 분리 및 품질 검증</span>
+      <span>6.7 종합 계산 사례와 금융 전산 오류 진단</span>
+      <span>6.8 연습문제와 상세 해설</span>
+    </div>
+  </div>
+</section>
+<h2><span class="sec-num">6.1</span>금리 기간구조의 경제적 의미와 금리 커브의 역할</h2>
+<h3>왜 만기마다 금리가 다른가</h3>
+<p>지금까지 제4장과 제5장에서는 5년 만기 기준채를 평가할 때 모든 현금흐름에 단일 만기수익률(YTM) 연 5%를 적용하는 방법과, 1년부터 5년까지 만기별 현물금리(Spot Rate) 3.0%·3.5%·4.0%·4.5%·5.0%를 각각 적용하는 방법을 비교하였다. 금융시장에서 자금을 1년 동안 빌려주는 금리와 5년 동안 빌려주는 금리가 다른 이유는, 만기에 따라 향후 시장 금리 변동 노출(금리 위험), 중도 현금화 가능성(유동성), 미래 물가와 통화정책 경로에 대한 시장 기대, 그리고 기관투자자의 만기별 수급 선호가 모두 다르기 때문이다.</p>
+<p>이처럼 <strong>동일한 평가 기준일, 동일한 통화, 동일한 신용 및 담보 조건</strong>에서 만기(Maturity)에 따라 금리가 분포하는 관계를 <strong>금리 기간구조(Term Structure of Interest Rates)</strong>라고 하며, 이를 만기 축 위에 연결한 곡선을 <strong>금리 커브(Yield Curve)</strong>라고 한다.</p>
+<table class="compact-table">
+  <thead><tr><th>비교 기준</th><th>실무 예시</th><th>혼용 시 발생하는 오류</th></tr></thead>
+  <tbody>
+    <tr><td>평가 기준일 (Valuation Date)</td><td>2027-01-15 마감 스냅샷</td><td>전일 커브와 당일 포지션 결합 시 시점 불일치</td></tr>
+    <tr><td>통화 (Currency)</td><td>KRW vs USD</td><td>서로 다른 통화의 금리 수준·인플레이션 혼동</td></tr>
+    <tr><td>신용·담보 조건 (Credit / Collateral)</td><td>국채·OIS(무위험 근사) vs 회사채(신용스프레드 포함)</td><td>무위험 커브로 회사채 평가 시 가격 과대평가</td></tr>
+    <tr><td>금리·복리 규약 (Convention)</td><td>연 유효복리 vs 반기 명목복리 vs 연속복리</td><td>동일 수치라도 할인계수(DF)가 달라짐</td></tr>
+  </tbody>
+</table>
+<div class="callout core"><span class="callout-title">핵심 정리 · 금리 커브의 역할과 해석 경계</span><p>금리 커브는 금융기관에서 ① 확정 현금흐름의 현재가치 할인(Discounting), ② 비유동·사모 금융상품의 공정가치 산출(Mark-to-Model), ③ 미래 구간 내재 선도금리 추출 및 변동금리 추정(Projection)의 공통 기준이 된다. 단, 금리 커브는 <strong>현재 시점의 시장 가격에 내재된 만기별 균형 금리 구조</strong>일 뿐이며, <strong>미래 실제 금리 경로의 확정적인 예측치</strong>로 해석해서는 안 된다.</p></div>
+<h2><span class="sec-num">6.2</span>Spot, Discount Factor, Forward, Par 커브의 체계와 변환</h2>
+<p>금리 커브는 목적에 따라 네 가지 주요 표현으로 사용된다. 동일한 금리 규약과 무결한 커브 안에서 <strong>할인계수(DF) 커브, Spot 커브, Forward 커브, Par 커브는 서로 일대일로 변환되는 동치(Equivalent) 표현</strong>이다.</p>
+<h3>1) 할인계수 커브(DF Curve)와 Spot Rate(Zero Rate)</h3>
+<p>할인계수 <code>D(t)</code>는 시점 <code>t</code>에 수취하는 1원의 현재가치(<code>D(0) = 1</code>)이며, <strong>현물금리(Spot Rate 또는 Zero Rate)</strong> <code>sₜ</code>는 중간 쿠폰이 없는 만기 <code>t</code> 무이표채의 수익률이다. 연 유효복리 규약에서 두 양은 식 (6.1)로 변환된다(<code>t &gt; 0</code>, <code>1 + sₜ &gt; 0</code>, <code>D(t) &gt; 0</code>).</p>
+<div class="eq-block"><div class="eq-content"><math display="block"><mrow><mi>D</mi><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><mo>=</mo><msup><mrow><mo stretchy="false">(</mo><mrow><mn>1</mn><mo>+</mo><msub><mi>s</mi><mi>t</mi></msub></mrow><mo stretchy="false">)</mo></mrow><mrow><mo>−</mo><mi>t</mi></mrow></msup><mo>,</mo><mspace width="1.8em"/><msub><mi>s</mi><mi>t</mi></msub><mo>=</mo><mi>D</mi><msup><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><mrow><mo>−</mo><mn>1</mn><mo>/</mo><mi>t</mi></mrow></msup><mo>−</mo><mn>1</mn></mrow></math></div><div class="eq-num">(6.1)</div></div>
+<h3>2) 선도금리(Forward Rate)와 조건부 할인계수</h3>
+<p><strong>선도금리(Forward Rate)</strong> <code>f(a, b)</code>는 현재 시점(<code>t = 0</code>)의 할인 커브로부터 내재되어 도출되는 <strong>미래 구간 <code>[a, b]</code>(<code>0 ≤ a &lt; b</code>, <code>h = b − a &gt; 0</code>)의 적용 금리</strong>이다. 동일 커브 내 조건부 할인계수 <code>D(a, b) = D(b) / D(a)</code>를 이용하면 세 가지 복리 규약별 선도금리는 식 (6.2)로 정의된다(<code>D(a) &gt; 0</code>, <code>D(b) &gt; 0</code>).</p>
+<div class="eq-block"><div class="eq-content"><math display="block"><mrow><msub><mi>f</mi><mtext>eff</mtext></msub><mrow><mo stretchy="false">(</mo><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><mo stretchy="false">)</mo></mrow><mo>=</mo><msup><mrow><mo>(</mo><mfrac><mrow><mi>D</mi><mrow><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo></mrow></mrow><mrow><mi>D</mi><mrow><mo stretchy="false">(</mo><mi>b</mi><mo stretchy="false">)</mo></mrow></mrow></mfrac><mo>)</mo></mrow><mrow><mn>1</mn><mo>/</mo><mi>h</mi></mrow></msup><mo>−</mo><mn>1</mn><mo>,</mo><mspace width="1.8em"/><msub><mi>f</mi><mtext>simple</mtext></msub><mrow><mo stretchy="false">(</mo><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><mo stretchy="false">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mi>h</mi></mfrac><mrow><mo>(</mo><mrow><mfrac><mrow><mi>D</mi><mrow><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo></mrow></mrow><mrow><mi>D</mi><mrow><mo stretchy="false">(</mo><mi>b</mi><mo stretchy="false">)</mo></mrow></mrow></mfrac><mo>−</mo><mn>1</mn></mrow><mo>)</mo></mrow><mo>,</mo><mspace width="1.8em"/><msub><mi>f</mi><mtext>cont</mtext></msub><mrow><mo stretchy="false">(</mo><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><mo stretchy="false">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mi>h</mi></mfrac><mi mathvariant="normal">ln</mi><mrow><mo>(</mo><mfrac><mrow><mi>D</mi><mrow><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo></mrow></mrow><mrow><mi>D</mi><mrow><mo stretchy="false">(</mo><mi>b</mi><mo stretchy="false">)</mo></mrow></mrow></mfrac><mo>)</mo></mrow></mrow></math></div><div class="eq-num">(6.2)</div></div>
+<div class="callout pro"><span class="callout-title">주의 · 선도금리(Forward Rate) ≠ 미래 실제 금리의 확정 예측</span><p>교육 참고자료 기준 커브에서 4년→5년 내재 선도금리는 <code>7.024038%</code>이다. 이는 “4년 뒤 실제 1년 금리가 반드시 7.024%가 된다”는 예언이 아니다. 내재 선도금리에는 미래 기대 금리뿐만 아니라 장기 자금 고정에 따른 <strong>기간 프리미엄(Term Premium)</strong>과 만기별 수급 요인이 함께 반영되어 있다. 따라서 선도금리는 “현재 커브와 할인 규약이 모순 없이 성립하기 위해 미래 구간에 내재된 손익분기 금리”로 해석해야 한다.</p></div>
+<h3>3) 액면수익률(Par Yield)과 일반 채권 YTM의 구분</h3>
+<p><strong>액면수익률(Par Rate 또는 Par Yield)</strong> <code>cₙ</code>은 만기 <code>n</code>년(정규 연 1회 쿠폰, 만기 일시상환)의 가상 채권이 현재 할인 커브 <code>D(1), …, D(n)</code> 아래에서 <strong>정확히 액면가(<code>P = 1</code>, 100%)로 거래되도록 만드는 표면금리</strong>이다(식 6.3).</p>
+<div class="eq-block"><div class="eq-content"><math display="block"><mrow><msub><mi>c</mi><mi>n</mi></msub><mo>=</mo><mfrac><mrow><mn>1</mn><mo>−</mo><mi>D</mi><mrow><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow></mrow><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mi>D</mi><mrow><mo stretchy="false">(</mo><mi>i</mi><mo stretchy="false">)</mo></mrow></mrow></mfrac></mrow></math></div><div class="eq-num">(6.3)</div></div>
+<p>실무에서 <strong>Par Yield와 일반 채권의 YTM</strong>을 혼동해서는 안 된다. Par Yield <code>cₙ</code>은 현재 커브에서 가격이 정확히 100인 가상 액면채의 쿠폰율이자 YTM인 반면, 일반 채권의 YTM은 이미 고정된 표면금리를 가진 채권의 현금흐름을 시장가격에 맞추는 단일 내부수익률이다. 실제로 교육 참고자료 기준 커브에서 5년 Par Yield는 <strong><code>4.90262450%</code></strong>이지만, 표면금리 4%인 5년 기준채의 Spot 평가 가격(<code>96,014,490.07원</code>)에서 역산한 단일 YTM은 <strong><code>4.91847887%</code></strong>(<code>+1.59bp</code> 차이)이다. 기준채 표면금리(4%)가 Par Yield(4.9026%)보다 낮아 앞선 저금리 구간(1~4년)의 쿠폰 비중이 작고 5년 만기 원금 비중이 상대적으로 크기 때문이다.</p>
+<h3>4) 교육 참고자료 공통 기준 커브 전체 변환표</h3>
+<table class="compact-table">
+  <thead><tr><th class="num">만기 <code>t</code></th><th class="num">Spot Rate <code>sₜ</code></th><th class="num">할인계수 <code>D(t)</code></th><th class="num">직전 1년 Fwd(유효)</th><th class="num">직전 1년 Fwd(연속)</th><th class="num">Par Yield <code>cₜ</code></th></tr></thead>
+  <tbody>
+    <tr><td class="num">1년</td><td class="num"><code>3.00%</code></td><td class="num"><code>0.9708737864</code></td><td class="num"><code>3.000000%</code></td><td class="num"><code>2.955880%</code></td><td class="num"><code>3.00000000%</code></td></tr>
+    <tr><td class="num">2년</td><td class="num"><code>3.50%</code></td><td class="num"><code>0.9335107004</code></td><td class="num"><code>4.002427%</code></td><td class="num"><code>3.924405%</code></td><td class="num"><code>3.49138003%</code></td></tr>
+    <tr><td class="num">3년</td><td class="num"><code>4.00%</code></td><td class="num"><code>0.8889963587</code></td><td class="num"><code>5.007258%</code></td><td class="num"><code>4.885929%</code></td><td class="num"><code>3.97380978%</code></td></tr>
+    <tr><td class="num">4년</td><td class="num"><code>4.50%</code></td><td class="num"><code>0.8385613436</code></td><td class="num"><code>6.014469%</code></td><td class="num"><code>5.840540%</code></td><td class="num"><code>4.44496768%</code></td></tr>
+    <tr><td class="num">5년</td><td class="num"><code>5.00%</code></td><td class="num"><code>0.7835261665</code></td><td class="num"><code>7.024038%</code></td><td class="num"><code>6.788328%</code></td><td class="num"><code>4.90262450%</code></td></tr>
+  </tbody>
+</table>
+<p class="table-note">※ 1년 만기에서는 중간 쿠폰이 없으므로 <code>Spot = 1년 Forward(유효) = Par Yield = 3.00%</code>로 일치하며, 2년 이후 우상향 구간에서는 항상 <strong><code>Forward &gt; Spot &gt; Par</code></strong>의 순서가 성립한다.</p>
+<figure>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330">
+
+<style>
+  text { font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #0F172A; }
+  .title { font-size: 13.5px; font-weight: 700; fill: #13294B; }
+  .sub { font-size: 10.5px; fill: #64748B; }
+  .lbl { font-size: 10.5px; font-weight: 600; fill: #13294B; }
+  .sm { font-size: 9.5px; fill: #334E68; }
+  .xs { font-size: 8.8px; fill: #64748B; }
+  .mono { font-family: 'DejaVu Sans Mono', Consolas, monospace; font-size: 9.5px; fill: #13294B; }
+  .inv { fill: #FFFFFF !important; }
+  .halo { paint-order: stroke; stroke: #FFFFFF; stroke-width: 3.5px; stroke-linejoin: round; }
+</style>
+
+<rect x="0" y="0" width="760" height="330" fill="#FFFFFF" rx="4"/>
+
+    <text x="20" y="24" class="title">교육 참고자료 기준 정상 금리 커브: Forward &gt; Spot &gt; Par 관계와 할인계수(DF) 구조</text>
+    <text x="20" y="40" class="sub">좌: 만기별 연 유효금리(Spot 3.0%~5.0%, 1년 Forward, Par Yield) · 우: 대응 할인계수 DF(t) 및 4대 표현의 등가 변환</text>
+
+    <!-- Left panel -->
+    <rect x="20" y="48" width="400" height="225" fill="#F8FAFC" stroke="#CBD5E1" rx="4"/>
+    <line x1="62" y1="242.0" x2="402" y2="242.0" stroke="#E2E8F0" stroke-width="1"/><text x="55" y="245.5" text-anchor="end" class="xs">2%</text><line x1="62" y1="211.3" x2="402" y2="211.3" stroke="#E2E8F0" stroke-width="1"/><text x="55" y="214.8" text-anchor="end" class="xs">3%</text><line x1="62" y1="180.7" x2="402" y2="180.7" stroke="#E2E8F0" stroke-width="1"/><text x="55" y="184.2" text-anchor="end" class="xs">4%</text><line x1="62" y1="150.0" x2="402" y2="150.0" stroke="#E2E8F0" stroke-width="1"/><text x="55" y="153.5" text-anchor="end" class="xs">5%</text><line x1="62" y1="119.3" x2="402" y2="119.3" stroke="#E2E8F0" stroke-width="1"/><text x="55" y="122.8" text-anchor="end" class="xs">6%</text><line x1="62" y1="88.7" x2="402" y2="88.7" stroke="#E2E8F0" stroke-width="1"/><text x="55" y="92.2" text-anchor="end" class="xs">7%</text><line x1="62" y1="58.0" x2="402" y2="58.0" stroke="#E2E8F0" stroke-width="1"/><text x="55" y="61.5" text-anchor="end" class="xs">8%</text><line x1="62.0" y1="58" x2="62.0" y2="242" stroke="#F1F5F9" stroke-width="1"/><text x="62.0" y="257" text-anchor="middle" class="xs">1년</text><line x1="147.0" y1="58" x2="147.0" y2="242" stroke="#F1F5F9" stroke-width="1"/><text x="147.0" y="257" text-anchor="middle" class="xs">2년</text><line x1="232.0" y1="58" x2="232.0" y2="242" stroke="#F1F5F9" stroke-width="1"/><text x="232.0" y="257" text-anchor="middle" class="xs">3년</text><line x1="317.0" y1="58" x2="317.0" y2="242" stroke="#F1F5F9" stroke-width="1"/><text x="317.0" y="257" text-anchor="middle" class="xs">4년</text><line x1="402.0" y1="58" x2="402.0" y2="242" stroke="#F1F5F9" stroke-width="1"/><text x="402.0" y="257" text-anchor="middle" class="xs">5년</text>
+    <line x1="62" y1="58" x2="62" y2="242" stroke="#334E68" stroke-width="1.2"/>
+    <line x1="62" y1="242" x2="402" y2="242" stroke="#334E68" stroke-width="1.2"/>
+    <polyline points="62.0,211.3 147.0,180.6 232.0,149.8 317.0,118.9 402.0,87.9" fill="none" stroke="#B91C1C" stroke-width="2.2" stroke-dasharray="6,3"/>
+    <polyline points="62.0,211.3 147.0,196.0 232.0,180.7 317.0,165.3 402.0,150.0" fill="none" stroke="#13294B" stroke-width="2.4"/>
+    <polyline points="62.0,211.3 147.0,196.3 232.0,181.5 317.0,167.0 402.0,153.0" fill="none" stroke="#0E7490" stroke-width="2.0" stroke-dasharray="2,2"/>
+    <circle cx="62.0" cy="211.3" r="3.8" fill="#B91C1C"/><circle cx="62.0" cy="211.3" r="3.8" fill="#13294B"/><rect x="58.7" y="208.0" width="6.6" height="6.6" fill="#0E7490"/><circle cx="147.0" cy="180.6" r="3.8" fill="#B91C1C"/><circle cx="147.0" cy="196.0" r="3.8" fill="#13294B"/><rect x="143.7" y="193.0" width="6.6" height="6.6" fill="#0E7490"/><circle cx="232.0" cy="149.8" r="3.8" fill="#B91C1C"/><circle cx="232.0" cy="180.7" r="3.8" fill="#13294B"/><rect x="228.7" y="178.2" width="6.6" height="6.6" fill="#0E7490"/><circle cx="317.0" cy="118.9" r="3.8" fill="#B91C1C"/><circle cx="317.0" cy="165.3" r="3.8" fill="#13294B"/><rect x="313.7" y="163.7" width="6.6" height="6.6" fill="#0E7490"/><circle cx="402.0" cy="87.9" r="3.8" fill="#B91C1C"/><circle cx="402.0" cy="150.0" r="3.8" fill="#13294B"/><rect x="398.7" y="149.7" width="6.6" height="6.6" fill="#0E7490"/>
+    <text x="398.0" y="79.9" text-anchor="end" class="xs halo" style="fill:#B91C1C;font-weight:700;">1년 Fwd 7.02%</text>
+    <text x="398.0" y="140.0" text-anchor="end" class="xs halo" style="fill:#13294B;font-weight:700;">Spot 5.00%</text>
+    <text x="398.0" y="167.0" text-anchor="end" class="xs halo" style="fill:#0E7490;font-weight:700;">Par 4.90%</text>
+    <!-- Legend left -->
+    <line x1="72" y1="68" x2="94" y2="68" stroke="#B91C1C" stroke-width="2.2" stroke-dasharray="6,3"/>
+    <text x="99" y="71.5" class="xs">1년 Forward f(t-1,t)</text>
+    <line x1="72" y1="84" x2="94" y2="84" stroke="#13294B" stroke-width="2.4"/>
+    <text x="99" y="87.5" class="xs">Spot Rate s(t)</text>
+    <line x1="72" y1="100" x2="94" y2="100" stroke="#0E7490" stroke-width="2.0" stroke-dasharray="2,2"/>
+    <text x="99" y="103.5" class="xs">Par Yield c(t)</text>
+
+    <!-- Right top: DF -->
+    <rect x="432" y="48" width="308" height="154" fill="#F8FAFC" stroke="#CBD5E1" rx="4"/>
+    <line x1="472" y1="178.0" x2="732" y2="178.0" stroke="#E2E8F0" stroke-width="1"/><text x="466" y="181.0" text-anchor="end" class="xs">0.75</text><line x1="472" y1="154.0" x2="732" y2="154.0" stroke="#E2E8F0" stroke-width="1"/><text x="466" y="157.0" text-anchor="end" class="xs">0.80</text><line x1="472" y1="130.0" x2="732" y2="130.0" stroke="#E2E8F0" stroke-width="1"/><text x="466" y="133.0" text-anchor="end" class="xs">0.85</text><line x1="472" y1="106.0" x2="732" y2="106.0" stroke="#E2E8F0" stroke-width="1"/><text x="466" y="109.0" text-anchor="end" class="xs">0.90</text><line x1="472" y1="82.0" x2="732" y2="82.0" stroke="#E2E8F0" stroke-width="1"/><text x="466" y="85.0" text-anchor="end" class="xs">0.95</text><line x1="472" y1="58.0" x2="732" y2="58.0" stroke="#E2E8F0" stroke-width="1"/><text x="466" y="61.0" text-anchor="end" class="xs">1.00</text><text x="472.0" y="192" text-anchor="middle" class="xs">0년</text><text x="524.0" y="192" text-anchor="middle" class="xs">1년</text><text x="576.0" y="192" text-anchor="middle" class="xs">2년</text><text x="628.0" y="192" text-anchor="middle" class="xs">3년</text><text x="680.0" y="192" text-anchor="middle" class="xs">4년</text><text x="732.0" y="192" text-anchor="middle" class="xs">5년</text>
+    <line x1="472" y1="58" x2="472" y2="178" stroke="#334E68" stroke-width="1.2"/>
+    <line x1="472" y1="178" x2="732" y2="178" stroke="#334E68" stroke-width="1.2"/>
+    <polyline points="472.0,58.0 524.0,72.0 576.0,89.9 628.0,111.3 680.0,135.5 732.0,161.9" fill="none" stroke="#15803D" stroke-width="2.4"/>
+    <circle cx="472.0" cy="58.0" r="3.5" fill="#15803D"/><circle cx="524.0" cy="72.0" r="3.5" fill="#15803D"/><circle cx="576.0" cy="89.9" r="3.5" fill="#15803D"/><circle cx="628.0" cy="111.3" r="3.5" fill="#15803D"/><circle cx="680.0" cy="135.5" r="3.5" fill="#15803D"/><circle cx="732.0" cy="161.9" r="3.5" fill="#15803D"/><text x="730.0" y="153.9" text-anchor="end" class="xs halo" style="fill:#15803D;font-weight:700;">0.7835</text><text x="529.0" y="65.0" class="xs halo" style="fill:#15803D;">0.9709</text>
+    <text x="602" y="72" text-anchor="middle" class="sm" style="fill:#15803D;font-weight:700;">Discount Factor D(t)</text>
+
+    <!-- Right bottom: Conversion Hub -->
+    <rect x="432" y="210" width="308" height="63" fill="#F0F9FF" stroke="#0E7490" rx="4"/>
+    <text x="586" y="226" text-anchor="middle" class="lbl" style="fill:#0E7490;">동일 커브의 4가지 동치 표현 (기준: D(t))</text>
+    <text x="586" y="244" text-anchor="middle" class="xs">Spot s(t) = D(t)^(-1/t) - 1   ·   1년 Fwd = D(t-1)/D(t) - 1</text>
+    <text x="586" y="260" text-anchor="middle" class="xs">Par c(n) = [1 - D(n)] / SUM D(i)   (상승 커브: Fwd &gt; Spot &gt; Par)</text>
+
+    <!-- Bottom summary strip -->
+    <rect x="20" y="284" width="720" height="32" fill="#13294B" rx="4"/>
+    <text x="380" y="304" text-anchor="middle" class="sm inv">핵심 원리: 우상향 정상 커브에서 Par Yield는 앞선 저금리 쿠폰의 가중평균이므로 Spot보다 낮고, Forward는 한계 구간 금리이므로 Spot보다 높다.</text>
+    
+</svg>
+<figcaption><strong>그림 6.1</strong> 교육 참고자료 기준 정상 금리 커브의 4대 표현(Spot·Forward·Par·DF)과 상호 변환 관계. 우상향 커브에서는 한계 금리인 Forward가 가장 높고, 단기 저금리 쿠폰이 반영된 Par Yield가 가장 낮다.</figcaption>
+</figure>
+<h2><span class="sec-num">6.3</span>시장 관측 금리와 순차 부트스트래핑(Bootstrapping)</h2>
+<p>실제 금융시장에서는 할인계수 <code>D(t)</code>나 무이표 Spot Rate가 모든 만기에서 직접 호가되지 않는다. 시장에서 직접 관측되는 값은 단기 예금(Deposit)·CD 금리, FRA·금리선물, 중장기 이표채 또는 이자율스왑(IRS/OIS)의 Par 금리처럼 <strong>중간 쿠폰 현금흐름이 결합된 호가</strong>이다. 따라서 평가 엔진은 짧은 만기부터 긴 만기 순서로 이미 구한 할인계수를 대입해 다음 만기의 할인계수를 하나씩 역산하는 <strong>부트스트래핑(Bootstrapping)</strong>을 수행한다.</p>
+<p>만기 <code>1, 2, …, n</code>년의 정규 연 지급 가상 Par Bond(액면 <code>F = 100</code>, 시장가격 <code>Pₙ = 100</code>, 표면금리 <code>cₙ</code>)에서 직전 단계까지 <code>D(1), …, D(n − 1)</code>이 확정되었다면, 미지수는 마지막 할인계수 <code>D(n)</code> 하나뿐이다(식 6.4).</p>
+<div class="eq-group"><div class="eq-block"><div class="eq-content"><math display="block"><mrow><mi>D</mi><mrow><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><mo>=</mo><mfrac><mrow><msub><mi>P</mi><mi>n</mi></msub><mo>−</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></munderover><msub><mi mathvariant="normal">CF</mi><mi>i</mi></msub><mo>·</mo><mi>D</mi><mrow><mo stretchy="false">(</mo><mi>i</mi><mo stretchy="false">)</mo></mrow></mrow><msub><mi mathvariant="normal">CF</mi><mi>n</mi></msub></mfrac></mrow></math></div><div class="eq-num">(6.4)</div></div><div class="eq-notes"><strong>순차 부트스트래핑 성립 조건 및 일반화</strong>:<br>Par Bond에서는 <code>Pₙ = 100</code>, 중간 쿠폰 <code>CFᵢ = 100 · cₙ</code>, 최종 현금흐름 <code>CFₙ = 100 · (1 + cₙ)</code>이다. 식 (6.4)는 <strong>각 단계에 미지 할인계수가 1개</strong>이고 <strong>최종 지급액 <code>CFₙ ≠ 0</code></strong>일 때 닫힌 식으로 풀린다. 만약 시장 호가 사이에 빈 만기가 있거나 복수의 미지 노드가 동시에 얽혀 있으면 보간 규칙과 결합된 비선형 수치 보정(Calibration)을 사용한다.</div></div>
+<div class="example-box"><div class="example-header">계산 사례 6.1 · 교육 참고자료 가상 Par Bond 5단계 순차 부트스트래핑 및 복원 검증</div><div class="example-body"><p>1~5년 Par Yield(액면·가격 100)를 시장 입력으로 받아 <code>D(1)</code>~<code>D(5)</code>를 순차 추출한다.</p><p>- <strong>Step 1 (<code>c₁ = 3.00000000%</code>)</strong>: <code>D(1) = 100 / 103.00000000 = 0.9708737864</code> → <code>s₁ = 3.0000%</code></p><p>- <strong>Step 2 (<code>c₂ = 3.49138003%</code>)</strong>: 기지 쿠폰 PV <code>3.49138003 × 0.9708737864 = 3.38968935</code> → <code>D(2) = (100 − 3.38968935) / 103.49138003 = 0.9335107004</code> → <code>s₂ = 3.5000%</code></p><p>- <strong>Step 3 (<code>c₃ = 3.97380978%</code>)</strong>: 기지 쿠폰 PV 합 <code>7.56766171</code> → <code>D(3) = (100 − 7.56766171) / 103.97380978 = 0.8889963587</code> → <code>s₃ = 4.0000%</code></p><p>- <strong>Step 4 (<code>c₄ = 4.44496768%</code>)</strong>: 기지 쿠폰 PV 합 <code>4.44496768 × 2.7933808454 = 12.41648757</code> → <code>D(4) = 0.8385613436</code> → <code>s₄ = 4.5000%</code></p><p>- <strong>Step 5 (<code>c₅ = 4.90262450%</code>)</strong>: 기지 쿠폰 PV 합 <code>4.90262450 × 3.6319421890 = 17.80604877</code> → <code>D(5) = 0.7835261665</code> → <code>s₅ = 5.0000%</code></p><p>- <strong>시장 입력 재현(Input Repricing)</strong>: 복원된 <code>D(1)</code>~<code>D(5)</code>로 5개 Par Bond를 재평가하면 모두 정확히 <code>100.00000000</code>(잔차 <code>0</code>)이며, 교육 참고자료 기준채(1억, 4%, 5년) 평가액은 <strong><code>96,014,490.07원</code></strong>(단일 YTM 5% 평가 <code>95,670,523.33원</code> 대비 <strong><code>+343,966.74원</code></strong>)으로 일치한다.</p></div></div>
+<h3>Input Repricing과 Curve Recovery를 분리 검증해야 하는 이유</h3>
+<p>만약 위 5개 Par Yield를 <strong>퍼센트 소수 넷째 자리</strong>(<code>3.0000%, 3.4914%, 3.9738%, 4.4450%, 4.9026%</code>)로 반올림해 부트스트래핑하면 어떤 결과가 나올까? 복원된 <code>D(1)</code>~<code>D(5)</code>로 반올림 입력 Par Bond 5개를 재평가하면 <strong>여전히 모두 가격 <code>100.00000000</code>(잔차 <code>0</code>)으로 재현</strong>된다. 그러나 미세한 입력 반올림 오차가 뒤쪽 노드로 순차 전파되어 <code>D(5)</code>가 <code>0.7835261665</code> 대신 <code>0.7835272544</code>로 변하며, 그 결과 기준채 평가금액은 <code>96,014,598.37원</code>으로 정밀 커브 대비 <strong><code>+108.30원</code></strong> 차이가 발생한다. 따라서 실무 커브 검증에서는 <strong>① 입력 상품 가격 재현(Input Repricing)</strong>과 <strong>② 기준 노드 정밀 복원(Curve Recovery)</strong>을 반드시 별도 항목으로 점검한다.</p>
+<figure>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" width="760" height="310">
+
+<style>
+  text { font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #0F172A; }
+  .title { font-size: 13.5px; font-weight: 700; fill: #13294B; }
+  .sub { font-size: 10.5px; fill: #64748B; }
+  .lbl { font-size: 10.5px; font-weight: 600; fill: #13294B; }
+  .sm { font-size: 9.5px; fill: #334E68; }
+  .xs { font-size: 8.8px; fill: #64748B; }
+  .mono { font-family: 'DejaVu Sans Mono', Consolas, monospace; font-size: 9.5px; fill: #13294B; }
+  .inv { fill: #FFFFFF !important; }
+  .halo { paint-order: stroke; stroke: #FFFFFF; stroke-width: 3.5px; stroke-linejoin: round; }
+</style>
+
+<rect x="0" y="0" width="760" height="310" fill="#FFFFFF" rx="4"/>
+
+    <text x="20" y="24" class="title">가상 Par Bond(액면·가격 100) 기반 순차 부트스트래핑(Sequential Bootstrapping) 절차</text>
+    <text x="20" y="42" class="sub">공식: D(n) = [ 100 - SUM(i=1..n-1, c_n × D(i)) ] / (100 + c_n)   (단, 미지 DF 1개 · 최종 CF ≠ 0 조건)</text>
+    <rect x="20" y="66" width="132" height="142" fill="#F8FAFC" stroke="#CBD5E1" rx="4"/><rect x="20" y="66" width="132" height="24" fill="#13294B" rx="4"/><text x="86.0" y="82" text-anchor="middle" class="sm inv" style="font-weight:700;">Step 1 (1년물)</text><text x="28" y="108" class="xs">입력 Par c1</text><text x="144" y="108" text-anchor="end" class="mono" style="font-weight:700;">3.0000%</text><line x1="28" y1="116" x2="144" y2="116" stroke="#E2E8F0"/><text x="28" y="131" class="xs">기지 쿠폰 PV합</text><text x="144" y="131" text-anchor="end" class="mono">0.0000</text><text x="28" y="148" class="xs">잔여 분자(100-PV)</text><text x="144" y="148" text-anchor="end" class="mono">100.0000</text><text x="28" y="165" class="xs">최종 CF (100+c)</text><text x="144" y="165" text-anchor="end" class="mono">103.0000</text><rect x="26" y="174" width="120" height="28" fill="#EFF6FF" stroke="#BFDBFE" rx="3"/><text x="86.0" y="186" text-anchor="middle" class="xs" style="fill:#13294B;font-weight:700;">D(1) = 0.970874</text><text x="86.0" y="198" text-anchor="middle" class="xs" style="fill:#0E7490;">Spot = 3.00%</text><line x1="154" y1="136" x2="165" y2="136" stroke="#B45309" stroke-width="2"/><polygon points="167,136 161,132 161,140" fill="#B45309"/><rect x="167" y="66" width="132" height="142" fill="#F8FAFC" stroke="#CBD5E1" rx="4"/><rect x="167" y="66" width="132" height="24" fill="#13294B" rx="4"/><text x="233.0" y="82" text-anchor="middle" class="sm inv" style="font-weight:700;">Step 2 (2년물)</text><text x="175" y="108" class="xs">입력 Par c2</text><text x="291" y="108" text-anchor="end" class="mono" style="font-weight:700;">3.4914%</text><line x1="175" y1="116" x2="291" y2="116" stroke="#E2E8F0"/><text x="175" y="131" class="xs">기지 쿠폰 PV합</text><text x="291" y="131" text-anchor="end" class="mono">3.3897</text><text x="175" y="148" class="xs">잔여 분자(100-PV)</text><text x="291" y="148" text-anchor="end" class="mono">96.6103</text><text x="175" y="165" class="xs">최종 CF (100+c)</text><text x="291" y="165" text-anchor="end" class="mono">103.4914</text><rect x="173" y="174" width="120" height="28" fill="#EFF6FF" stroke="#BFDBFE" rx="3"/><text x="233.0" y="186" text-anchor="middle" class="xs" style="fill:#13294B;font-weight:700;">D(2) = 0.933511</text><text x="233.0" y="198" text-anchor="middle" class="xs" style="fill:#0E7490;">Spot = 3.50%</text><line x1="301" y1="136" x2="312" y2="136" stroke="#B45309" stroke-width="2"/><polygon points="314,136 308,132 308,140" fill="#B45309"/><rect x="314" y="66" width="132" height="142" fill="#F8FAFC" stroke="#CBD5E1" rx="4"/><rect x="314" y="66" width="132" height="24" fill="#13294B" rx="4"/><text x="380.0" y="82" text-anchor="middle" class="sm inv" style="font-weight:700;">Step 3 (3년물)</text><text x="322" y="108" class="xs">입력 Par c3</text><text x="438" y="108" text-anchor="end" class="mono" style="font-weight:700;">3.9738%</text><line x1="322" y1="116" x2="438" y2="116" stroke="#E2E8F0"/><text x="322" y="131" class="xs">기지 쿠폰 PV합</text><text x="438" y="131" text-anchor="end" class="mono">7.5677</text><text x="322" y="148" class="xs">잔여 분자(100-PV)</text><text x="438" y="148" text-anchor="end" class="mono">92.4323</text><text x="322" y="165" class="xs">최종 CF (100+c)</text><text x="438" y="165" text-anchor="end" class="mono">103.9738</text><rect x="320" y="174" width="120" height="28" fill="#EFF6FF" stroke="#BFDBFE" rx="3"/><text x="380.0" y="186" text-anchor="middle" class="xs" style="fill:#13294B;font-weight:700;">D(3) = 0.888996</text><text x="380.0" y="198" text-anchor="middle" class="xs" style="fill:#0E7490;">Spot = 4.00%</text><line x1="448" y1="136" x2="459" y2="136" stroke="#B45309" stroke-width="2"/><polygon points="461,136 455,132 455,140" fill="#B45309"/><rect x="461" y="66" width="132" height="142" fill="#F8FAFC" stroke="#CBD5E1" rx="4"/><rect x="461" y="66" width="132" height="24" fill="#13294B" rx="4"/><text x="527.0" y="82" text-anchor="middle" class="sm inv" style="font-weight:700;">Step 4 (4년물)</text><text x="469" y="108" class="xs">입력 Par c4</text><text x="585" y="108" text-anchor="end" class="mono" style="font-weight:700;">4.4450%</text><line x1="469" y1="116" x2="585" y2="116" stroke="#E2E8F0"/><text x="469" y="131" class="xs">기지 쿠폰 PV합</text><text x="585" y="131" text-anchor="end" class="mono">12.4165</text><text x="469" y="148" class="xs">잔여 분자(100-PV)</text><text x="585" y="148" text-anchor="end" class="mono">87.5835</text><text x="469" y="165" class="xs">최종 CF (100+c)</text><text x="585" y="165" text-anchor="end" class="mono">104.4450</text><rect x="467" y="174" width="120" height="28" fill="#EFF6FF" stroke="#BFDBFE" rx="3"/><text x="527.0" y="186" text-anchor="middle" class="xs" style="fill:#13294B;font-weight:700;">D(4) = 0.838561</text><text x="527.0" y="198" text-anchor="middle" class="xs" style="fill:#0E7490;">Spot = 4.50%</text><line x1="595" y1="136" x2="606" y2="136" stroke="#B45309" stroke-width="2"/><polygon points="608,136 602,132 602,140" fill="#B45309"/><rect x="608" y="66" width="132" height="142" fill="#F8FAFC" stroke="#CBD5E1" rx="4"/><rect x="608" y="66" width="132" height="24" fill="#0E7490" rx="4"/><text x="674.0" y="82" text-anchor="middle" class="sm inv" style="font-weight:700;">Step 5 (5년물)</text><text x="616" y="108" class="xs">입력 Par c5</text><text x="732" y="108" text-anchor="end" class="mono" style="font-weight:700;">4.9026%</text><line x1="616" y1="116" x2="732" y2="116" stroke="#E2E8F0"/><text x="616" y="131" class="xs">기지 쿠폰 PV합</text><text x="732" y="131" text-anchor="end" class="mono">17.8060</text><text x="616" y="148" class="xs">잔여 분자(100-PV)</text><text x="732" y="148" text-anchor="end" class="mono">82.1940</text><text x="616" y="165" class="xs">최종 CF (100+c)</text><text x="732" y="165" text-anchor="end" class="mono">104.9026</text><rect x="614" y="174" width="120" height="28" fill="#EFF6FF" stroke="#BFDBFE" rx="3"/><text x="674.0" y="186" text-anchor="middle" class="xs" style="fill:#13294B;font-weight:700;">D(5) = 0.783526</text><text x="674.0" y="198" text-anchor="middle" class="xs" style="fill:#0E7490;">Spot = 5.00%</text>
+
+    <!-- Verification & Rounding Caveat Panel -->
+    <rect x="20" y="220" width="350" height="44" fill="#F0FDF4" stroke="#15803D" rx="4"/>
+    <text x="32" y="237" class="lbl" style="fill:#15803D;">① 시장 입력 가격 재현 검증 (Input Repricing)</text>
+    <text x="32" y="253" class="xs">복원 D(1)..D(5)로 5개 Par Bond 재평가 시 잔차 |P_reprice - 100| = 0.0000</text>
+
+    <rect x="382" y="220" width="358" height="44" fill="#FFFBEB" stroke="#B45309" rx="4"/>
+    <text x="394" y="237" class="lbl" style="fill:#B45309;">② 입력 반올림 전파 주의 (Curve Recovery 분리)</text>
+    <text x="394" y="253" class="xs">Par를 소수 4자리(% 기준) 반올림 입력 시 재평가 100 유지, 단 기준채 +108.30원 차이</text>
+
+    <rect x="20" y="274" width="720" height="26" fill="#13294B" rx="4"/>
+    <text x="380" y="291" text-anchor="middle" class="sm inv">실무 점검: 입력 호가 재현(Repricing) 통과만으로는 부족하며, 반올림 전파·노드 복원(Recovery)·내재 Forward 정합성을 분리 검증한다.</text>
+    
+</svg>
+<figcaption><strong>그림 6.2</strong> Par Bond 기반 순차 부트스트래핑 파이프라인. 입력 Par Yield가 소수 4자리(% 기준)로 반올림되면 입력 상품 재평가 잔차는 0을 유지하지만 기준채 평가액은 +108.30원 달라진다.</figcaption>
+</figure>
+<h2><span class="sec-num">6.4</span>할인계수·금리 보간(Interpolation)과 외삽(Extrapolation)</h2>
+<p>부트스트래핑 결과는 시장 호가가 존재하는 이산 노드(1~5년)에서만 확정된다. 실제 채권의 현금흐름이 두 인접 노드 <code>a &lt; t &lt; b</code> 사이에 놓이면 가중치 <code>w = (t − a) / (b − a)</code>(<code>0 &lt; w &lt; 1</code>)를 이용한 <strong>보간(Interpolation)</strong>으로 중간 시점의 할인계수를 산출한다(식 6.5).</p>
+<div class="eq-block"><div class="eq-content"><math display="block"><mrow><mi>X</mi><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><mo>=</mo><mrow><mo stretchy="false">(</mo><mrow><mn>1</mn><mo>−</mo><mi>w</mi></mrow><mo stretchy="false">)</mo></mrow><mi>X</mi><mrow><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><mo>+</mo><mi>w</mi><mi>X</mi><mrow><mo stretchy="false">(</mo><mi>b</mi><mo stretchy="false">)</mo></mrow><mo>,</mo><mspace width="1.8em"/><mi>w</mi><mo>=</mo><mfrac><mrow><mi>t</mi><mo>−</mo><mi>a</mi></mrow><mrow><mi>b</mi><mo>−</mo><mi>a</mi></mrow></mfrac></mrow></math></div><div class="eq-num">(6.5)</div></div>
+<table class="compact-table">
+  <thead><tr><th>보간 방식</th><th>보간 대상 <code>X(t)</code></th><th>할인계수 복원식</th><th>핵심 금융 성질 및 장단점</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Spot 선형 보간</strong></td><td><code>s(t)</code></td><td><code>D(t) = (1 + s(t))<sup>-t</sup></code></td><td>직관적이며 구간 내부에서 순간선도금리는 연속이지만, 보간 기울기가 바뀌는 <strong>노드 경계에서 불연속(점프)</strong>이 발생할 수 있음 (<code>1 + s(t) &gt; 0</code> 필요)</td></tr>
+    <tr><td><strong>DF 선형 보간</strong></td><td><code>D(t)</code></td><td><code>D(t)</code> 직접 사용</td><td>양수 노드 사이 <code>D(t) &gt; 0</code> 보존. <code>D(t)</code>의 지수 곡률을 직선 근사해 구간 내 선도금리가 완만히 변동</td></tr>
+    <tr><td><strong>Log-DF 선형 보간</strong></td><td><code>ln D(t)</code></td><td><code>D(t) = exp(ln D(t))</code></td><td>항상 <code>D(t) &gt; 0</code> 보장. <strong>구간 내 순간선도금리가 일정</strong>하며, <strong>동일한 연율화 규약으로 환산한 구간 선도금리</strong>도 구간 내에서 일정 (단, 비연율화 기간수익률은 구간 길이에 비례해 다름)</td></tr>
+  </tbody>
+</table>
+<p><em>※ 참고</em>: 스플라인(Cubic Spline)이나 Forward 적분 보간은 곡선을 매끄럽게 만들지만 노드 사이 오버슈트(Overshoot)로 비현실적인 Forward 진동을 유발할 수 있으므로 금융적 제약을 별도 검증해야 한다.</p>
+<div class="example-box"><div class="example-header">계산 사례 6.2 · 동일 정수 노드에서 반기채(200만 원 × 10회) 3대 보간 방식 비교</div><div class="example-body"><p>교육 참고자료 기준 커브(1~5년)와 단기 0.5년 Spot <code>3.00%</code>(<code>D(0.5) = 0.9853292782</code>)를 공통 고정하고, 연 4% 반기 이표채(0.5년마다 200만 원, 5년 만기 1억 200만 원)를 평가하면 비정수 만기(<code>1.5, 2.5, 3.5, 4.5년</code>)의 할인계수와 0.5년 선도금리는 다음과 같이 달라진다.</p><p>- <strong>Spot 선형</strong>: <code>D(1.5) = 0.9531580267</code>, <code>0.5년 Fwd = 3.751822%</code> → 반기채 PV <strong><code>96,236,618.77원</code></strong> (Log-DF 대비 <strong><code>+8,450.63원</code></strong>)</p><p>- <strong>DF 선형</strong>: <code>D(1.5) = 0.9521922434</code>, <code>0.5년 Fwd = 3.962394%</code> → 반기채 PV <strong><code>96,230,748.67원</code></strong> (Log-DF 대비 <strong><code>+2,580.54원</code></strong>)</p><p>- <strong>Log-DF 선형</strong>: <code>D(1.5) = 0.9520089644</code>, 연율화 0.5년 유효 Fwd <code>4.002427%</code>(1년 유효 Forward와 정확 일치; 단, 비연율화 0.5년 기간수익률은 <code>1.981580%</code>로 구간 길이에 따라 다름) → 반기채 PV <strong><code>96,228,168.14원</code></strong> (기준)</p></div></div>
+<div class="eq-notes"><strong>보간 정밀 해설 (<code>CH06-F01</code> · <code>CH06-F02</code> 보완)</strong>:<br>1. <strong>Spot 선형 보간의 순간선도금리 연속성과 노드 경계 불연속</strong>: Spot 선형 보간에서는 <code>s(t)</code>가 열린 구간 <code>(a, b)</code> 안에서 미분 가능하므로 순간선도금리 <code>f_inst(t) = ln(1 + s(t)) + t·s&#x27;(t)/(1 + s(t))</code>도 일반적으로 구간 내부에서는 연속적이다. 불연속(점프)은 구간 기울기 <code>s&#x27;(t)</code>가 달라지는 <strong>노드 경계</strong>에서 발생한다(예: 굴곡 커브 <code>t = 2</code>에서 좌극한 <code>7.2725%</code> → 우극한 <code>5.8371%</code>, <code>−1.4354%p</code> 점프).<br>2. <strong>Log-DF 선형 보간의 일정성 범위</strong>: <code>ln D(t)</code> 기울기가 일정하므로 구간 내 순간선도금리(<code>3.924405%</code> 연속복리)와 이를 <strong>동일 연율화 규약으로 환산한 구간 선도금리</strong>(<code>4.002427%</code> 연 유효복리)가 구간 내 일정하다. 이는 기간 길이가 다른 비연율화 수익률(예: 0.5년 <code>1.981580%</code> vs 1년 <code>4.002427%</code>)이 동일하다는 뜻이 아니다.</div>
+<figure>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 325" width="760" height="325">
+
+<style>
+  text { font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #0F172A; }
+  .title { font-size: 13.5px; font-weight: 700; fill: #13294B; }
+  .sub { font-size: 10.5px; fill: #64748B; }
+  .lbl { font-size: 10.5px; font-weight: 600; fill: #13294B; }
+  .sm { font-size: 9.5px; fill: #334E68; }
+  .xs { font-size: 8.8px; fill: #64748B; }
+  .mono { font-family: 'DejaVu Sans Mono', Consolas, monospace; font-size: 9.5px; fill: #13294B; }
+  .inv { fill: #FFFFFF !important; }
+  .halo { paint-order: stroke; stroke: #FFFFFF; stroke-width: 3.5px; stroke-linejoin: round; }
+</style>
+
+<rect x="0" y="0" width="760" height="325" fill="#FFFFFF" rx="4"/>
+
+    <text x="20" y="24" class="title">보간 방식별(Log-DF · Spot · DF 선형) 0.5년 내재 선도금리 및 반기채 가격 비교</text>
+    <text x="20" y="40" class="sub">정수 만기(1~5년) 노드와 0.5년 Spot(3%)은 공통 · 비정수 만기(1.5/2.5/3.5/4.5년) 보간 규약 차이만 분리</text>
+
+    <rect x="20" y="48" width="462" height="220" fill="#F8FAFC" stroke="#CBD5E1" rx="4"/>
+    <line x1="62" y1="225.3" x2="468" y2="225.3" stroke="#E2E8F0" stroke-width="1"/><text x="55" y="228.8" text-anchor="end" class="xs">3%</text><line x1="62" y1="191.8" x2="468" y2="191.8" stroke="#E2E8F0" stroke-width="1"/><text x="55" y="195.3" text-anchor="end" class="xs">4%</text><line x1="62" y1="158.4" x2="468" y2="158.4" stroke="#E2E8F0" stroke-width="1"/><text x="55" y="161.9" text-anchor="end" class="xs">5%</text><line x1="62" y1="124.9" x2="468" y2="124.9" stroke="#E2E8F0" stroke-width="1"/><text x="55" y="128.4" text-anchor="end" class="xs">6%</text><line x1="62" y1="91.5" x2="468" y2="91.5" stroke="#E2E8F0" stroke-width="1"/><text x="55" y="95.0" text-anchor="end" class="xs">7%</text><line x1="62" y1="58.0" x2="468" y2="58.0" stroke="#E2E8F0" stroke-width="1"/><text x="55" y="61.5" text-anchor="end" class="xs">8%</text><line x1="107.1" y1="58" x2="107.1" y2="242" stroke="#E2E8F0" stroke-dasharray="3,3"/><text x="107.1" y="257" text-anchor="middle" class="xs">1년</text><line x1="197.3" y1="58" x2="197.3" y2="242" stroke="#E2E8F0" stroke-dasharray="3,3"/><text x="197.3" y="257" text-anchor="middle" class="xs">2년</text><line x1="287.6" y1="58" x2="287.6" y2="242" stroke="#E2E8F0" stroke-dasharray="3,3"/><text x="287.6" y="257" text-anchor="middle" class="xs">3년</text><line x1="377.8" y1="58" x2="377.8" y2="242" stroke="#E2E8F0" stroke-dasharray="3,3"/><text x="377.8" y="257" text-anchor="middle" class="xs">4년</text><line x1="468.0" y1="58" x2="468.0" y2="242" stroke="#E2E8F0" stroke-dasharray="3,3"/><text x="468.0" y="257" text-anchor="middle" class="xs">5년</text>
+    <line x1="62" y1="58" x2="62" y2="242" stroke="#334E68" stroke-width="1.2"/>
+    <line x1="62" y1="242" x2="468" y2="242" stroke="#334E68" stroke-width="1.2"/>
+    <polyline points="62.0,225.3 107.1,225.3 107.1,191.7 152.2,191.7 152.2,191.7 197.3,191.7 197.3,158.1 242.4,158.1 242.4,158.1 287.6,158.1 287.6,124.4 332.7,124.4 332.7,124.4 377.8,124.4 377.8,90.7 422.9,90.7 422.9,90.7 468.0,90.7" fill="none" stroke="#13294B" stroke-width="2.4"/><polyline points="62.0,225.3 107.1,225.3 107.1,200.1 152.2,200.1 152.2,183.3 197.3,183.3 197.3,166.5 242.4,166.5 242.4,149.7 287.6,149.7 287.6,132.8 332.7,132.8 332.7,116.0 377.8,116.0 377.8,99.1 422.9,99.1 422.9,82.2 468.0,82.2" fill="none" stroke="#B91C1C" stroke-width="1.8" stroke-dasharray="5,3"/><polyline points="62.0,225.3 107.1,225.3 107.1,193.1 152.2,193.1 152.2,190.4 197.3,190.4 197.3,160.2 242.4,160.2 242.4,156.0 287.6,156.0 287.6,127.4 332.7,127.4 332.7,121.4 377.8,121.4 377.8,94.8 422.9,94.8 422.9,86.5 468.0,86.5" fill="none" stroke="#0E7490" stroke-width="1.8" stroke-dasharray="2,2"/>
+    <line x1="74" y1="68" x2="96" y2="68" stroke="#13294B" stroke-width="2.4"/>
+    <text x="102" y="71.5" class="xs">Log-DF 선형 (구간 내 평탄 Forward)</text>
+    <line x1="74" y1="84" x2="96" y2="84" stroke="#B91C1C" stroke-width="1.8" stroke-dasharray="5,3"/>
+    <text x="102" y="87.5" class="xs">Spot 선형 (구간 내 계단 톱니 발생)</text>
+    <line x1="74" y1="100" x2="96" y2="100" stroke="#0E7490" stroke-width="1.8" stroke-dasharray="2,2"/>
+    <text x="102" y="103.5" class="xs">DF 선형 (노드 사이 선도금리 완만 이동)</text>
+
+    <rect x="492" y="48" width="248" height="220" fill="#F8FAFC" stroke="#CBD5E1" rx="4"/>
+    <text x="616" y="68" text-anchor="middle" class="lbl">반기채(200만원×10회) 평가금액</text>
+    <text x="504" y="87" class="sm" style="font-weight:700;fill:#B91C1C;">Spot 선형</text><text x="732" y="87" text-anchor="end" class="xs">+8,450.63원</text><rect x="504" y="92" width="188.5" height="20" fill="#B91C1C" rx="3"/><text x="510" y="105.5" class="xs inv" style="font-weight:700;">96,236,618.77원</text><text x="504" y="135" class="sm" style="font-weight:700;fill:#0E7490;">DF 선형</text><text x="732" y="135" text-anchor="end" class="xs">+2,580.54원</text><rect x="504" y="140" width="137.3" height="20" fill="#0E7490" rx="3"/><text x="510" y="153.5" class="xs inv" style="font-weight:700;">96,230,748.67원</text><text x="504" y="183" class="sm" style="font-weight:700;fill:#13294B;">Log-DF 선형</text><text x="732" y="183" text-anchor="end" class="xs">기준 (0원)</text><rect x="504" y="188" width="114.8" height="20" fill="#13294B" rx="3"/><text x="510" y="201.5" class="xs inv" style="font-weight:700;">96,228,168.14원</text>
+    <text x="616" y="256" text-anchor="middle" class="xs">최대 가격 차이: 8,450.63원 (약 0.88bp 수준)</text>
+
+    <rect x="20" y="278" width="720" height="32" fill="#13294B" rx="4"/>
+    <text x="380" y="298" text-anchor="middle" class="sm inv">결론: 정수 노드는 100% 일치해도 보간 대상에 따라 중간 DF와 내재 Forward 형태가 달라지며, Log-DF 선형은 구간 내 일정 Forward를 보장한다.</text>
+    
+</svg>
+<figcaption><strong>그림 6.3</strong> 보간 방식별 0.5년 내재 선도금리 및 반기채 가격 비교. Log-DF 선형 보간은 구간 내 평탄 선도금리를 유지하는 반면, Spot 선형 보간은 계단 톱니 왜곡을 만들며 +8,450.63원 차이를 발생시킨다.</figcaption>
+</figure>
+<h3>외삽(Extrapolation)과 단기 구간(<code>0 &lt; t &lt; t₁</code>) 처리 구분</h3>
+<p>시장 관측 마지막 노드(5년) 바깥(<code>t &gt; 5년</code>)의 할인계수를 추정하는 행위는 명백한 <strong>장기 외삽(Extrapolation)</strong>이다. 한편 최단 시장 관측 노드(예: 1년) 이전의 단기 구간(<code>0 &lt; t &lt; t₁</code>)은 두 가지 방식을 엄격히 구분해야 한다(<code>CH06-F03</code>):</p>
+<ul><li><strong>단기 외삽</strong>: 별도 단기 시장 노드 없이 최단 노드 Spot 금리를 그대로 역방향 연장(<code>s(0.5) = s₁ = 3.0%</code> — 본 장의 교육 참고자료 반기채 사례).</li><li><strong>단기 보간</strong>: 이론적 기준점인 <strong><code>D(0) = 1</code> 앵커(Anchor)</strong>와 <code>D(t₁)</code> 사이를 Log-DF 등으로 보간하거나, 익일물(O/N)·1개월·3개월 등 <strong>별도 단기 시장 노드</strong>를 커브에 편입해 보간하는 방식.</li></ul>
+<p>장기 외삽 구간에는 시장 호가라는 기준점이 없으므로 규약 선택이 장기 현금흐름 평가액을 직접 좌우한다. 5년 노드(<code>s₅ = 5.00%</code>, <code>f(4,5) = 7.024038%</code>) 너머 <strong>7년 만기 액면 1억 원 무이표채</strong>를 외삽 평가하면 규약에 따라 결과가 크게 발산한다.</p>
+<ul><li><strong>평탄 Spot 외삽 (<code>s₇ = 5.00%</code>)</strong>: <code>D(7) = 0.7106813301</code> → PV <strong><code>71,068,133.01원</code></strong></li><li><strong>평탄 Forward 외삽 (<code>f(5,7) = 7.024038%</code>)</strong>: <code>s₇ = 5.574359%</code>, <code>D(7) = 0.6840547100</code> → PV <strong><code>68,405,471.00원</code></strong></li><li><strong>선형 Spot 연장 (<code>+0.5%/년 → s₇ = 6.00%</code>)</strong>: <code>D(7) = 0.6650571136</code> → PV <strong><code>66,505,711.36원</code></strong> (평탄 Spot 대비 <strong><code>−4,562,421.65원</code>, 6.42% 차이</strong>)</li></ul>
+<p>따라서 금융 전산에서는 보간 규약과 외삽 규약을 별도 파라미터로 분리하고, 장기 선형 외삽의 발산을 차단하며, 외삽이 발생한 포지션에는 감사 로그 경고 플래그(<code>extrap_flag = True</code>)를 남겨야 한다.</p>
+<figure>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 305" width="760" height="305">
+
+<style>
+  text { font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #0F172A; }
+  .title { font-size: 13.5px; font-weight: 700; fill: #13294B; }
+  .sub { font-size: 10.5px; fill: #64748B; }
+  .lbl { font-size: 10.5px; font-weight: 600; fill: #13294B; }
+  .sm { font-size: 9.5px; fill: #334E68; }
+  .xs { font-size: 8.8px; fill: #64748B; }
+  .mono { font-family: 'DejaVu Sans Mono', Consolas, monospace; font-size: 9.5px; fill: #13294B; }
+  .inv { fill: #FFFFFF !important; }
+  .halo { paint-order: stroke; stroke: #FFFFFF; stroke-width: 3.5px; stroke-linejoin: round; }
+</style>
+
+<rect x="0" y="0" width="760" height="305" fill="#FFFFFF" rx="4"/>
+
+    <text x="20" y="24" class="title">관측 구간(1~5년) 밖 외삽(Extrapolation) 규약에 따른 7년 Spot 및 할인계수 발산</text>
+    <text x="20" y="40" class="sub">시장 관측 마지막 노드(5년) 이후에는 데이터가 없으므로 외삽 가정이 장기 현금흐름 평가금액을 직접 좌우한다.</text>
+
+    <rect x="20" y="48" width="450" height="205" fill="#F8FAFC" stroke="#CBD5E1" rx="4"/>
+    <!-- Shaded extrapolation region -->
+    <rect x="322.0" y="58" width="130.0" height="166" fill="#FEF2F2" opacity="0.65"/>
+    <line x1="322.0" y1="58" x2="322.0" y2="224" stroke="#B91C1C" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <text x="387.0" y="72" text-anchor="middle" class="xs" style="fill:#B91C1C;font-weight:700;">외삽 구간 (시장 호가 없음)</text>
+    <text x="192.0" y="72" text-anchor="middle" class="xs" style="fill:#13294B;font-weight:700;">관측·보간 구간 (1~5년)</text>
+    <line x1="62" y1="206.3" x2="452" y2="206.3" stroke="#E2E8F0" stroke-width="1"/><text x="55" y="209.8" text-anchor="end" class="xs">3%</text><line x1="62" y1="171.0" x2="452" y2="171.0" stroke="#E2E8F0" stroke-width="1"/><text x="55" y="174.5" text-anchor="end" class="xs">4%</text><line x1="62" y1="135.7" x2="452" y2="135.7" stroke="#E2E8F0" stroke-width="1"/><text x="55" y="139.2" text-anchor="end" class="xs">5%</text><line x1="62" y1="100.4" x2="452" y2="100.4" stroke="#E2E8F0" stroke-width="1"/><text x="55" y="103.9" text-anchor="end" class="xs">6%</text><text x="62.0" y="239" text-anchor="middle" class="xs">1년</text><text x="127.0" y="239" text-anchor="middle" class="xs">2년</text><text x="192.0" y="239" text-anchor="middle" class="xs">3년</text><text x="257.0" y="239" text-anchor="middle" class="xs">4년</text><text x="322.0" y="239" text-anchor="middle" class="xs">5년</text><text x="387.0" y="239" text-anchor="middle" class="xs">6년</text><text x="452.0" y="239" text-anchor="middle" class="xs">7년</text>
+    <line x1="62" y1="58" x2="62" y2="224" stroke="#334E68" stroke-width="1.2"/>
+    <line x1="62" y1="224" x2="452" y2="224" stroke="#334E68" stroke-width="1.2"/>
+    <polyline points="62.0,206.3 127.0,188.7 192.0,171.0 257.0,153.4 322.0,135.7" fill="none" stroke="#13294B" stroke-width="2.6"/>
+    <circle cx="62.0" cy="206.3" r="3.6" fill="#13294B"/><circle cx="127.0" cy="188.7" r="3.6" fill="#13294B"/><circle cx="192.0" cy="171.0" r="3.6" fill="#13294B"/><circle cx="257.0" cy="153.4" r="3.6" fill="#13294B"/><circle cx="322.0" cy="135.7" r="3.6" fill="#13294B"/>
+    <!-- Extrapolation branches -->
+    <line x1="322.0" y1="135.7" x2="452.0" y2="100.4" stroke="#B91C1C" stroke-width="2.0" stroke-dasharray="5,3"/>
+    <line x1="322.0" y1="135.7" x2="452.0" y2="115.4" stroke="#B45309" stroke-width="2.0" stroke-dasharray="5,3"/>
+    <line x1="322.0" y1="135.7" x2="452.0" y2="135.7" stroke="#0E7490" stroke-width="2.0" stroke-dasharray="5,3"/>
+    <circle cx="452.0" cy="100.4" r="3.5" fill="#B91C1C"/>
+    <circle cx="452.0" cy="115.4" r="3.5" fill="#B45309"/>
+    <circle cx="452.0" cy="135.7" r="3.5" fill="#0E7490"/>
+    <text x="448.0" y="93.4" text-anchor="end" class="xs halo" style="fill:#B91C1C;font-weight:700;">선형 외삽 6.00%</text>
+    <text x="448.0" y="108.4" text-anchor="end" class="xs halo" style="fill:#B45309;font-weight:700;">평탄 Fwd 5.57%</text>
+    <text x="448.0" y="148.7" text-anchor="end" class="xs halo" style="fill:#0E7490;font-weight:700;">평탄 Spot 5.00%</text>
+
+    <!-- Right table card -->
+    <rect x="482" y="48" width="258" height="205" fill="#F8FAFC" stroke="#CBD5E1" rx="4"/>
+    <text x="611" y="68" text-anchor="middle" class="lbl">7년 만기 외삽 결과 (액면 1억 무이표채)</text>
+    <line x1="494" y1="76" x2="728" y2="76" stroke="#CBD5E1"/>
+    <text x="496" y="96" class="sm" style="fill:#0E7490;font-weight:700;">① 평탄 Spot 유지 (5.00%)</text>
+    <text x="496" y="112" class="mono">DF(7) = 0.710681  →  7,106.8만원</text>
+    <text x="496" y="136" class="sm" style="fill:#B45309;font-weight:700;">② 평탄 Forward 유지 (7.024%)</text>
+    <text x="496" y="152" class="mono">DF(7) = 0.684055  →  6,840.5만원</text>
+    <text x="496" y="176" class="sm" style="fill:#B91C1C;font-weight:700;">③ 선형 Spot 연장 (6.00%)</text>
+    <text x="496" y="192" class="mono">DF(7) = 0.665057  →  6,650.6만원</text>
+    <rect x="494" y="206" width="234" height="36" fill="#FEF2F2" stroke="#FECACA" rx="3"/>
+    <text x="611" y="221" text-anchor="middle" class="xs" style="fill:#B91C1C;font-weight:700;">동일 커브에서 7년 PV 최대 456.2만원(6.4%) 차이!</text>
+    <text x="611" y="234" text-anchor="middle" class="xs">전산 시스템은 외삽 발생 시 경고 플래그를 반드시 기록</text>
+
+    <rect x="20" y="264" width="720" height="28" fill="#13294B" rx="4"/>
+    <text x="380" y="282" text-anchor="middle" class="sm inv">모형 위험 통제: 보간(Interpolation)과 외삽(Extrapolation)을 별도 규약으로 관리하고, 장기 선형 외삽의 발산 위험을 차단한다.</text>
+    
+</svg>
+<figcaption><strong>그림 6.4</strong> 관측 구간(1~5년) 밖 외삽 규약에 따른 7년 만기 Spot 및 할인계수 발산 위험. 7년 무이표채 1억 원 평가 시 규약만으로 최대 456.2만 원(6.42%)의 평가 차이가 발생한다.</figcaption>
+</figure>
+<h2><span class="sec-num">6.5</span>커브 형태와 음의 금리 · 음의 선도금리 해석</h2>
+<p>금리 커브는 거시경제, 통화정책, 수급에 따라 정상·평탄·역전·굴곡 및 음의 금리 형태를 보인다. 교육 참고자료 기준채(1억 원, 연 4%, 5년)를 다섯 가지 대표 커브에 적용한 결과는 다음과 같다.</p>
+<table class="compact-table">
+  <thead><tr><th>커브 형태</th><th>1~5년 Spot Rate(%)</th><th>1년 Forward 범위</th><th class="num">기준채 평가가격(원)</th><th>구조적 특징</th></tr></thead>
+  <tbody>
+    <tr><td><strong>정상 (Normal)</strong></td><td><code>3.0, 3.5, 4.0, 4.5, 5.0</code></td><td><code>+3.00% ~ +7.02%</code></td><td class="num"><code>96,014,490.07</code></td><td>장기 금리 &gt; 단기 금리 (<code>Fwd &gt; Spot &gt; Par</code>)</td></tr>
+    <tr><td><strong>평탄 (Flat)</strong></td><td><code>4.0, 4.0, 4.0, 4.0, 4.0</code></td><td>전 구간 <code>+4.00%</code></td><td class="num"><code>100,000,000.00</code></td><td><code>Spot = Forward = Par = YTM = 4.00%</code></td></tr>
+    <tr><td><strong>역전 (Inverted)</strong></td><td><code>5.0, 4.5, 4.0, 3.5, 3.0</code></td><td><code>+5.00% ~ +1.02%</code></td><td class="num"><code>104,225,511.54</code></td><td>단기 금리 &gt; 장기 금리 (<code>Fwd &lt; Spot &lt; Par</code>)</td></tr>
+    <tr><td><strong>굴곡 (Humped)</strong></td><td><code>3.0, 4.5, 5.25, 4.5, 3.5</code></td><td><code>+6.77% ~ −0.41%</code></td><td class="num"><code>101,896,656.06</code></td><td>비단조 형태 · <strong>양의 Spot에서도 음의 Forward</strong></td></tr>
+    <tr><td><strong>음의 금리 (Negative)</strong></td><td><code>−0.5, −0.3, −0.1, +0.1, +0.3</code></td><td><code>−0.50% ~ +1.10%</code></td><td class="num"><code>118,494,215.20</code></td><td><code>D(1)=1.0050 &gt; 1</code>, <code>D(2)=1.0060 &gt; D(1)</code></td></tr>
+  </tbody>
+</table>
+<div class="callout pro"><span class="callout-title">실무 검증 경계 · 음의 금리, 음의 선도금리, 그리고 무차익 조건</span><p>1. <strong>양(+)의 Spot에서도 음(−)의 Forward가 발생할 수 있다</strong>: 굴곡 커브는 1~5년 Spot이 모두 <code>+3.0%~+5.25%</code>이지만, 4년(<code>4.50%</code>)→5년(<code>3.50%</code>) 하락 폭이 커 <code>D(4) = 0.8385613436 &lt; D(5) = 0.8419731669</code>가 되며 4년→5년 선도금리가 <strong><code>−0.405218%</code></strong>로 음수가 된다. (1년 4.0% → 2년 1.5% 급락 시에도 <code>f(1,2) = −0.939904%</code>)</p><p>2. <strong><code>D(t) &gt; 1</code> 또는 만기별 DF 증가를 일괄 오류로 차단하지 않는다</strong>: 음의 금리 환경에서는 <code>D(1) = 1.005025 &gt; 1</code>, <code>D(2) = 1.006027 &gt; D(1)</code>이 정상적인 금융 현상이다.</p><p>3. <strong>4계층 커브 검증 구분 (<code>CH06-F04</code>)</strong>: <code>D(t) &gt; 0</code> 조건만으로 모든 무차익 조건이 자동 충족되지 않는 동시에, <strong>음의 Forward, 큰 Forward 변화 또는 보간 스파이크 자체가 무차익 위반을 자동으로 증명하는 것도 아니다</strong>(현금 보관·조달 비용, 마이너스 금리 환경, 유동성 수급에 따라 시장에서 실재할 수 있음). 따라서 금융 전산 커브 검증은 ① <strong>수학적 정의역</strong>(<code>D(t) &gt; 0</code>, <code>1 + sₜ &gt; 0</code>), ② <strong>시장상품 가격 정합성</strong>(Input Repricing), ③ <strong>금융적·경제적 제약</strong>(보관·조달 비용 기반 무차익 한계 검토), ④ <strong>데이터·보간 품질 경보</strong>(Forward Sanity 소프트 경보)의 4계층으로 엄격히 분리해야 한다.</p></div>
+<figure>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 325" width="760" height="325">
+
+<style>
+  text { font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #0F172A; }
+  .title { font-size: 13.5px; font-weight: 700; fill: #13294B; }
+  .sub { font-size: 10.5px; fill: #64748B; }
+  .lbl { font-size: 10.5px; font-weight: 600; fill: #13294B; }
+  .sm { font-size: 9.5px; fill: #334E68; }
+  .xs { font-size: 8.8px; fill: #64748B; }
+  .mono { font-family: 'DejaVu Sans Mono', Consolas, monospace; font-size: 9.5px; fill: #13294B; }
+  .inv { fill: #FFFFFF !important; }
+  .halo { paint-order: stroke; stroke: #FFFFFF; stroke-width: 3.5px; stroke-linejoin: round; }
+</style>
+
+<rect x="0" y="0" width="760" height="325" fill="#FFFFFF" rx="4"/>
+
+    <text x="20" y="24" class="title">금리 커브의 5가지 형태와 음의 금리 · 음의 선도금리 구조</text>
+    <text x="20" y="40" class="sub">좌: 만기별 Spot Rate 형태 및 기준채(4%, 5년) 평가가격 · 우: 양의 Spot에서 음의 Forward 및 DF &gt; 1 사례</text>
+
+    <rect x="20" y="48" width="416" height="220" fill="#F8FAFC" stroke="#CBD5E1" rx="4"/>
+    <line x1="60" y1="238.0" x2="418" y2="238.0" stroke="#E2E8F0" stroke-width="1"/><text x="53" y="241.5" text-anchor="end" class="xs">-1%</text><line x1="60" y1="212.3" x2="418" y2="212.3" stroke="#94A3B8" stroke-width="1.3"/><text x="53" y="215.8" text-anchor="end" class="xs">0%</text><line x1="60" y1="186.6" x2="418" y2="186.6" stroke="#E2E8F0" stroke-width="1"/><text x="53" y="190.1" text-anchor="end" class="xs">1%</text><line x1="60" y1="160.9" x2="418" y2="160.9" stroke="#E2E8F0" stroke-width="1"/><text x="53" y="164.4" text-anchor="end" class="xs">2%</text><line x1="60" y1="135.1" x2="418" y2="135.1" stroke="#E2E8F0" stroke-width="1"/><text x="53" y="138.6" text-anchor="end" class="xs">3%</text><line x1="60" y1="109.4" x2="418" y2="109.4" stroke="#E2E8F0" stroke-width="1"/><text x="53" y="112.9" text-anchor="end" class="xs">4%</text><line x1="60" y1="83.7" x2="418" y2="83.7" stroke="#E2E8F0" stroke-width="1"/><text x="53" y="87.2" text-anchor="end" class="xs">5%</text><line x1="60" y1="58.0" x2="418" y2="58.0" stroke="#E2E8F0" stroke-width="1"/><text x="53" y="61.5" text-anchor="end" class="xs">6%</text><text x="60.0" y="253" text-anchor="middle" class="xs">1년</text><text x="149.5" y="253" text-anchor="middle" class="xs">2년</text><text x="239.0" y="253" text-anchor="middle" class="xs">3년</text><text x="328.5" y="253" text-anchor="middle" class="xs">4년</text><text x="418.0" y="253" text-anchor="middle" class="xs">5년</text>
+    <line x1="60" y1="58" x2="60" y2="238" stroke="#334E68" stroke-width="1.2"/>
+    <line x1="60" y1="238" x2="418" y2="238" stroke="#334E68" stroke-width="1.2"/>
+    <polyline points="60.0,135.1 149.5,122.3 239.0,109.4 328.5,96.6 418.0,83.7" fill="none" stroke="#13294B" stroke-width="2.3"/><circle cx="60.0" cy="135.1" r="3" fill="#13294B"/><circle cx="149.5" cy="122.3" r="3" fill="#13294B"/><circle cx="239.0" cy="109.4" r="3" fill="#13294B"/><circle cx="328.5" cy="96.6" r="3" fill="#13294B"/><circle cx="418.0" cy="83.7" r="3" fill="#13294B"/><polyline points="60.0,83.7 149.5,96.6 239.0,109.4 328.5,122.3 418.0,135.1" fill="none" stroke="#B91C1C" stroke-width="2.1" stroke-dasharray="6,3"/><circle cx="60.0" cy="83.7" r="3" fill="#B91C1C"/><circle cx="149.5" cy="96.6" r="3" fill="#B91C1C"/><circle cx="239.0" cy="109.4" r="3" fill="#B91C1C"/><circle cx="328.5" cy="122.3" r="3" fill="#B91C1C"/><circle cx="418.0" cy="135.1" r="3" fill="#B91C1C"/><polyline points="60.0,109.4 149.5,109.4 239.0,109.4 328.5,109.4 418.0,109.4" fill="none" stroke="#64748B" stroke-width="1.6" stroke-dasharray="2,2"/><circle cx="60.0" cy="109.4" r="3" fill="#64748B"/><circle cx="149.5" cy="109.4" r="3" fill="#64748B"/><circle cx="239.0" cy="109.4" r="3" fill="#64748B"/><circle cx="328.5" cy="109.4" r="3" fill="#64748B"/><circle cx="418.0" cy="109.4" r="3" fill="#64748B"/><polyline points="60.0,135.1 149.5,96.6 239.0,77.3 328.5,96.6 418.0,122.3" fill="none" stroke="#B45309" stroke-width="2.3"/><circle cx="60.0" cy="135.1" r="3" fill="#B45309"/><circle cx="149.5" cy="96.6" r="3" fill="#B45309"/><circle cx="239.0" cy="77.3" r="3" fill="#B45309"/><circle cx="328.5" cy="96.6" r="3" fill="#B45309"/><circle cx="418.0" cy="122.3" r="3" fill="#B45309"/><polyline points="60.0,225.1 149.5,220.0 239.0,214.9 328.5,209.7 418.0,204.6" fill="none" stroke="#6D28D9" stroke-width="2.1" stroke-dasharray="4,2"/><circle cx="60.0" cy="225.1" r="3" fill="#6D28D9"/><circle cx="149.5" cy="220.0" r="3" fill="#6D28D9"/><circle cx="239.0" cy="214.9" r="3" fill="#6D28D9"/><circle cx="328.5" cy="209.7" r="3" fill="#6D28D9"/><circle cx="418.0" cy="204.6" r="3" fill="#6D28D9"/>
+    <!-- Compact legend top-right inside left panel or bottom -->
+    <text x="416.0" y="76.7" text-anchor="end" class="xs halo" style="fill:#13294B;font-weight:700;">정상</text>
+    <text x="239.0" y="69.3" text-anchor="middle" class="xs halo" style="fill:#B45309;font-weight:700;">굴곡(5.25%)</text>
+    <text x="64.0" y="76.7" class="xs halo" style="fill:#B91C1C;font-weight:700;">역전</text>
+    <text x="416.0" y="103.4" text-anchor="end" class="xs halo" style="fill:#64748B;">평탄 4%</text>
+    <text x="239.0" y="228.9" text-anchor="middle" class="xs halo" style="fill:#6D28D9;font-weight:700;">음의 Spot (-0.5%~+0.3%)</text>
+
+    <!-- Right top: Humped positive spot -> negative forward -->
+    <rect x="448" y="48" width="292" height="106" fill="#FFFBEB" stroke="#B45309" rx="4"/>
+    <text x="460" y="67" class="lbl" style="fill:#B45309;">사례 A: 양(+)의 Spot에서 음(-)의 Forward 발생</text>
+    <text x="460" y="84" class="xs">굴곡 커브: Spot(4년)=4.50% → Spot(5년)=3.50%</text>
+    <text x="460" y="100" class="mono">D(4) = 0.838561  &lt;  D(5) = 0.841973</text>
+    <text x="460" y="116" class="mono" style="fill:#B91C1C;font-weight:700;">f(4,5) = D(4)/D(5) - 1 = -0.4052%</text>
+    <text x="460" y="135" class="xs">→ 모든 Spot이 양수라도 장기 금리가 급락하면</text>
+    <text x="460" y="147" class="xs">   특정 구간의 내재 Forward는 음수가 될 수 있다.</text>
+
+    <!-- Right bottom: Negative spot -> DF > 1 -->
+    <rect x="448" y="162" width="292" height="106" fill="#F5F3FF" stroke="#6D28D9" rx="4"/>
+    <text x="460" y="181" class="lbl" style="fill:#6D28D9;">사례 B: 음(-)의 금리 환경에서 DF &gt; 1 및 DF 증가</text>
+    <text x="460" y="198" class="xs">음의 커브: s(1)=-0.5%, s(2)=-0.3%, s(3)=-0.1%</text>
+    <text x="460" y="214" class="mono">D(1) = 1.005025,  D(2) = 1.006027 (&gt; D(1))</text>
+    <text x="460" y="230" class="mono" style="fill:#6D28D9;font-weight:700;">기준채 PV = 118,494,215.20원</text>
+    <text x="460" y="248" class="xs">→ D(t) &gt; 0은 필수지만, D(t) &gt; 1 또는 만기별 DF 증가를</text>
+    <text x="460" y="260" class="xs">   일괄 전산 오류로 거부해서는 안 된다.</text>
+
+    <rect x="20" y="278" width="720" height="32" fill="#13294B" rx="4"/>
+    <text x="380" y="298" text-anchor="middle" class="sm inv">검증 원칙: DF 양수(D(t)&gt;0)만으로 모든 무차익 조건이 자동 보장되지는 않으며, 커브 형태·음의 금리·현금 보유 비용 정책을 함께 검토한다.</text>
+    
+</svg>
+<figcaption><strong>그림 6.5</strong> 금리 커브 5대 형태와 음의 금리·음의 선도금리 구조. 굴곡 커브의 양의 Spot에서 음의 Forward(−0.4052%)가, 음의 금리 환경에서 DF &gt; 1 및 DF 증가가 자연스럽게 나타난다.</figcaption>
+</figure>
+<h2><span class="sec-num">6.6</span>금융 전산 커브 데이터, 할인·전망 커브 분리 및 품질 검증</h2>
+<h3>할인 커브(Discount Curve)와 전망 커브(Projection Curve)의 분리</h3>
+<p>현대 금융 실무에서는 담보부 거래(CSA)와 무담보 은행 간 금리 사이의 스프레드(Basis)를 반영하여 두 커브의 역할을 명확히 분리한다(실무 보강 S03).</p>
+<ul><li><strong>할인 커브 (Discount Curve)</strong>: 확정되었거나 추정된 미래 현금흐름을 현재가치로 할인할 때 사용하는 커브(담보부 파생상품은 OIS 커브, 일반 채권은 통화·신용별 채권 할인 커브).</li><li><strong>전망 커브 (Projection / Forwarding Curve)</strong>: 변동금리채(FRN)나 이자율스왑(IRS)의 미확정 미래 변동 쿠폰을 선도금리로 추정할 때 사용하는 테너별 커브(예: 3M CD, 3M SOFR).</li></ul>
+<p>V01 기초 단계의 고정금리채는 미래 현금흐름이 확정되어 있으므로 단일 할인 커브만으로 평가가 완결되지만, 변동금리·스왑 상품으로 확장할 때는 <strong>“모든 상품에 하나의 무위험 커브를 적용하지 않는다”</strong>는 멀티 커브 원칙을 준수해야 한다(상세 멀티 커브 스왑 평가 및 키레이트 민감도는 V02/V03 범위).</p>
+<h3>전산 커브 스냅샷 데이터 모델과 4대 품질 검증 게이트</h3>
+<table class="compact-table">
+  <thead><tr><th>데이터 필드</th><th>예시 값</th><th>전산 관리 목적</th></tr></thead>
+  <tbody>
+    <tr><td><code>curve_id</code> / <code>valuation_date</code></td><td><code>KRW_GOV_SPOT</code> / <code>2027-01-15</code></td><td>통화·신용·기준일별 고유 스냅샷 식별</td></tr>
+    <tr><td><code>currency</code> / <code>compounding</code> / <code>day_count</code></td><td><code>KRW</code> / <code>ANNUAL_EFF</code> / <code>30E/360</code></td><td>할인계수·연분수 규약 고정</td></tr>
+    <tr><td><code>interp_method</code> / <code>extrap_method</code></td><td><code>LOG_DF_LINEAR</code> / <code>FLAT_SPOT</code></td><td>비정수 만기 및 초장기 재현성 보장</td></tr>
+    <tr><td><code>nodes</code> (<code>tenor</code>, <code>df</code>, <code>spot</code>)</td><td><code>[(1y, 0.9708737864, 0.03), …]</code></td><td>부트스트래핑 결과(내부 64비트/Decimal 유지)</td></tr>
+    <tr><td><code>repricing_max_err</code> / <code>extrap_flag</code></td><td><code>0.00</code> / <code>False</code></td><td>커브 승인 및 감사 추적 근거</td></tr>
+  </tbody>
+</table>
+<div class="callout pro"><span class="callout-title">금융 전산 4대 커브 검증 게이트</span><p>1. <strong>시장 입력 재현 (Input Repricing)</strong>: 구축된 커브로 입력 시장 상품을 재평가해 잔차가 허용오차 이내인지 검증.</p><p>2. <strong>정의역·양수성 점검</strong>: 모든 만기에서 <code>D(t) &gt; 0</code>, <code>1 + sₜ &gt; 0</code> 확인(음의 금리 <code>D(t) &gt; 1</code>은 정책 기반 경보 분리).</p><p>3. <strong>내재 선도금리 건전성 (Forward Sanity)</strong>: 0.25년 등 조밀 격자에서 선도금리 스파이크·오입력 진동 점검.</p><p>4. <strong>데이터 품질·외삽 추적 (실무 보강 S02)</strong>: 누락·정체 호가(Stale Quote) 대체 여부와 외삽 발생 플래그를 결과 레코드에 기록.</p></div>
+<figure>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 295" width="760" height="295">
+
+<style>
+  text { font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #0F172A; }
+  .title { font-size: 13.5px; font-weight: 700; fill: #13294B; }
+  .sub { font-size: 10.5px; fill: #64748B; }
+  .lbl { font-size: 10.5px; font-weight: 600; fill: #13294B; }
+  .sm { font-size: 9.5px; fill: #334E68; }
+  .xs { font-size: 8.8px; fill: #64748B; }
+  .mono { font-family: 'DejaVu Sans Mono', Consolas, monospace; font-size: 9.5px; fill: #13294B; }
+  .inv { fill: #FFFFFF !important; }
+  .halo { paint-order: stroke; stroke: #FFFFFF; stroke-width: 3.5px; stroke-linejoin: round; }
+</style>
+
+<rect x="0" y="0" width="760" height="295" fill="#FFFFFF" rx="4"/>
+
+    <text x="20" y="24" class="title">금융 전산 금리 커브 구축 파이프라인 및 할인 커브 · 전망 커브 분리 구조</text>
+    <text x="20" y="40" class="sub">시장 호가 정규화에서 부트스트래핑, 이중 커브(Multi-Curve) 적용, 시장 재현 검증까지의 참조 흐름</text>
+
+    <!-- Top Row: 4 stages -->
+    <rect x="20" y="58" width="160" height="82" fill="#F8FAFC" stroke="#13294B" stroke-width="1.4" rx="4"/>
+    <rect x="20" y="58" width="160" height="22" fill="#13294B" rx="4"/>
+    <text x="100" y="73" text-anchor="middle" class="xs inv" style="font-weight:700;">1. 시장 호가 &amp; 규약</text>
+    <text x="30" y="95" class="xs">· 예금·채권·FRA·Swap·OIS</text>
+    <text x="30" y="110" class="xs">· 통화·기준일·결제일·DC</text>
+    <text x="30" y="125" class="xs">· 정체/누락 호가 필터링</text>
+
+    <line x1="180" y1="99" x2="202" y2="99" stroke="#334E68" stroke-width="1.8"/>
+    <polygon points="204,99 197,95 197,103" fill="#334E68"/>
+
+    <rect x="206" y="58" width="166" height="82" fill="#F8FAFC" stroke="#0E7490" stroke-width="1.4" rx="4"/>
+    <rect x="206" y="58" width="166" height="22" fill="#0E7490" rx="4"/>
+    <text x="289" y="73" text-anchor="middle" class="xs inv" style="font-weight:700;">2. 부트스트래핑 &amp; 보정</text>
+    <text x="216" y="95" class="xs">· 단기→장기 순차 DF 추출</text>
+    <text x="216" y="110" class="xs">· 다중 미지수 수치 보정</text>
+    <text x="216" y="125" class="xs">· 보간/외삽 정책 바인딩</text>
+
+    <line x1="372" y1="99" x2="394" y2="99" stroke="#334E68" stroke-width="1.8"/>
+    <polygon points="396,99 389,95 389,103" fill="#334E68"/>
+
+    <!-- Split box: Discount vs Projection -->
+    <rect x="398" y="54" width="176" height="42" fill="#EFF6FF" stroke="#13294B" stroke-width="1.4" rx="4"/>
+    <text x="486" y="70" text-anchor="middle" class="xs" style="fill:#13294B;font-weight:700;">3A. 할인 커브 (Discount)</text>
+    <text x="486" y="85" text-anchor="middle" class="xs">OIS/담보 기준 현금흐름 할인</text>
+
+    <rect x="398" y="102" width="176" height="42" fill="#FFFBEB" stroke="#B45309" stroke-width="1.4" rx="4"/>
+    <text x="486" y="118" text-anchor="middle" class="xs" style="fill:#B45309;font-weight:700;">3B. 전망 커브 (Projection)</text>
+    <text x="486" y="133" text-anchor="middle" class="xs">미확정 변동 쿠폰 선도금리 추정</text>
+
+    <line x1="574" y1="99" x2="594" y2="99" stroke="#334E68" stroke-width="1.8"/>
+    <polygon points="596,99 589,95 589,103" fill="#334E68"/>
+
+    <rect x="598" y="58" width="142" height="82" fill="#F0FDF4" stroke="#15803D" stroke-width="1.4" rx="4"/>
+    <rect x="598" y="58" width="142" height="22" fill="#15803D" rx="4"/>
+    <text x="669" y="73" text-anchor="middle" class="xs inv" style="font-weight:700;">4. 커브 품질 검증 게이트</text>
+    <text x="606" y="95" class="xs">· 시장 호가 재현 잔차≈0</text>
+    <text x="606" y="110" class="xs">· D(t)&gt;0 · 스파이크 점검</text>
+    <text x="606" y="125" class="xs">· 버전·스냅샷 메타 보존</text>
+
+    <!-- Bottom Detail Box: Single vs Multi-Curve Comparison -->
+    <rect x="20" y="160" width="720" height="84" fill="#F8FAFC" stroke="#CBD5E1" rx="4"/>
+    <text x="34" y="180" class="lbl">단일 커브(Single-Curve)와 멀티 커브(Multi-Curve) 적용 경계 (V01 학습 범위 구분)</text>
+    <line x1="34" y1="188" x2="726" y2="188" stroke="#E2E8F0"/>
+    <text x="34" y="205" class="sm" style="fill:#13294B;font-weight:700;">· V01 기초(고정금리채):</text>
+    <text x="176" y="205" class="xs">확정 현금흐름이므로 동일 통화·신용 등급의 단일 할인 커브 D(t)만으로 평가 완결</text>
+    <text x="34" y="222" class="sm" style="fill:#B45309;font-weight:700;">· 멀티 커브(변동금리·스왑):</text>
+    <text x="176" y="222" class="xs">미확정 변동 쿠폰은 테너별 전망 커브(예: 3M CD/SOFR)로 추정하고, PV 할인은 OIS/담보 할인 커브로 분리</text>
+    <text x="34" y="238" class="xs" style="fill:#64748B;">※ 상세 멀티 커브 스왑 부트스트래핑·기초 스프레드(Basis)·담보 통화별 CSA 할인은 후속 전문 권(V02/V03)에서 다룬다.</text>
+
+    <rect x="20" y="254" width="720" height="28" fill="#13294B" rx="4"/>
+    <text x="380" y="272" text-anchor="middle" class="sm inv">운영 핵심: 모든 금융상품에 하나의 무위험 커브를 무차별 적용하지 않고, 통화·신용·담보·테너별로 승인된 커브 ID를 매핑한다.</text>
+    
+</svg>
+<figcaption><strong>그림 6.6</strong> 금융 전산 금리 커브 구축 파이프라인 및 할인 커브·전망 커브 분리 구조. 시장 호가 정규화에서 부트스트래핑, 이중 커브 매핑, 4대 검증 게이트까지의 참조 아키텍처.</figcaption>
+</figure>
+<h2><span class="sec-num">6.7</span>종합 계산 사례와 금융 전산 오류 진단</h2>
+<div class="example-box"><div class="example-header">종합 사례 6.3 · 교육 참고자료 기준 커브 전산 오류 4유형 정량 진단</div><div class="example-body"><p>기준채(1억 원, 연 4%, 5년 연 1회) 및 반기채(200만 원 × 10회)에서 실무 빈발 커브 오류 4종을 정량 비교한다.</p></div></div>
+<table class="compact-table">
+  <thead><tr><th>오류 코드</th><th>오류 유형</th><th class="num">정상 기준값(원)</th><th class="num">오류 적용 결과(원)</th><th class="num">오차(원)</th><th>원인 및 통제 대책</th></tr></thead>
+  <tbody>
+    <tr><td><code>CURVE-E01</code></td><td>Par Yield를 Spot Rate로 오인 적용</td><td class="num"><code>96,014,490.07</code></td><td class="num"><code>96,403,776.62</code></td><td class="num"><strong><code>+389,286.55</code></strong></td><td>Par(4.9026%)를 Spot(5.00%) 자리에 적재 → 커브 유형 코드 강제 검증</td></tr>
+    <tr><td><code>CURVE-E02</code></td><td>입력 Par 소수 4자리(% 기준) 반올림</td><td class="num"><code>96,014,490.07</code></td><td class="num"><code>96,014,598.37</code></td><td class="num"><strong><code>+108.30</code></strong></td><td>표시 호가를 엔진 입력으로 재사용 → 원천 정밀도 유지·Recovery 별도 검산</td></tr>
+    <tr><td><code>CURVE-E03</code></td><td>보간 규약 불일치 (Spot 선형 vs Log-DF)</td><td class="num"><code>96,228,168.14</code></td><td class="num"><code>96,236,618.77</code></td><td class="num"><strong><code>+8,450.63</code></strong></td><td>동일 노드에서 타 보간 적용 → 커브 메타데이터 <code>interp_method</code> 고정</td></tr>
+    <tr><td><code>CURVE-E04</code></td><td>단일 5년 Spot(5%)을 전 만기 일괄 적용</td><td class="num"><code>96,014,490.07</code></td><td class="num"><code>95,670,523.33</code></td><td class="num"><strong><code>−343,966.74</code></strong></td><td>1~4년 쿠폰에 만기 5년 금리 일괄 대입 → 현금흐름 만기별 <code>D(tᵢ)</code> 매핑</td></tr>
+  </tbody>
+</table>
+<h2><span class="sec-num">6.8</span>연습문제와 상세 해설</h2>
+<h3>연습문제</h3>
+<div class="exercise-item"><span class="ex-badge">개념 이해</span>우상향 정상 금리 커브에서 1년 이후 만기(<code>t ≥ 2</code>)에 대해 <code>Forward Rate &gt; Spot Rate &gt; Par Yield</code>가 성립하는 경제적·수학적 이유를 설명하라.</div>
+<div class="exercise-item"><span class="ex-badge">오개념 교정</span>교육 참고자료 기준 커브에서 4년→5년 내재 선도금리는 <code>7.024038%</code>이다. 이를 “시장이 4년 뒤 1년 금리가 반드시 7.02%가 될 것이라 확신한다”고 해석할 때의 오류를 지적하라.</div>
+<div class="exercise-item"><span class="ex-badge">기본 계산</span>연 유효복리 기준 2년 Spot <code>3.50%</code>, 3년 Spot <code>4.00%</code>일 때 <code>D(2)</code>, <code>D(3)</code>, 2년→3년 유효 선도금리 <code>f_eff(2, 3)</code>과 연속복리 선도금리 <code>f_cont(2, 3)</code>을 계산하라.</div>
+<div class="exercise-item"><span class="ex-badge">부트스트래핑</span>1년 가상 Par Bond의 Par Yield <code>3.00%</code>, 2년 Par Yield <code>3.49138003%</code>(액면·가격 100, 연 1회)로부터 순차 부트스트래핑으로 <code>D(1)</code>, <code>D(2)</code> 및 2년 Spot Rate <code>s₂</code>를 도출하라.</div>
+<div class="exercise-item"><span class="ex-badge">보간 비교</span><code>D(1) = 0.9708737864</code>(<code>s₁ = 3.0%</code>)과 <code>D(2) = 0.9335107004</code>(<code>s₂ = 3.5%</code>)에서 <code>t = 1.5년</code>의 할인계수 <code>D(1.5)</code>를 Spot 선형·DF 선형·Log-DF 선형으로 각각 구하고, Log-DF 선형이 실무에서 선호되는 이유를 설명하라.</div>
+<div class="exercise-item"><span class="ex-badge">음의 선도금리·검증</span>1년 Spot <code>4.0%</code>, 2년 Spot <code>1.5%</code>일 때 <code>D(1)</code>, <code>D(2)</code>, <code>f_eff(1, 2)</code>를 계산하고, 양의 Spot에서 음의 Forward가 발생하는 이유와 <code>D(t) &gt; 0</code>만으로 무차익이 완전 보장되지 않는 이유를 설명하라.</div>
+<div class="exercise-item"><span class="ex-badge">Par Yield vs YTM</span>교육 참고자료 기준 커브의 5년 Par Yield는 <code>4.90262450%</code>인데, 표면금리 4% 기준채의 Spot 평가액(<code>96,014,490.07원</code>) 역산 YTM은 <code>4.91847887%</code>로 더 높다. 같은 5년 만기인데 두 수익률이 다른 이유를 설명하라.</div>
+<div class="exercise-item"><span class="ex-badge">전산 오류 진단</span>커브 검증 배치에서 입력 Par Bond 5개의 재평가 잔차가 모두 <code>0.00원</code>으로 통과했는데도 기준채 평가액이 외부 검산 엔진과 <code>108.30원</code> 차이 났다. 핵심 원인과 방지 절차를 제시하라.</div>
+<h3>상세 해설</h3>
+<div class="solution-item"><strong>1.</strong> <strong>[1번 해설 — 정상 커브 대소 관계]</strong> <code>Spot Rate</code>는 <code>0</code>~<code>t</code>년 기하평균 금리이고 <code>Forward Rate</code>는 마지막 1년 구간 <code>[t−1, t]</code>의 한계 금리이다. 평균이 상승하려면 한계 금리가 평균보다 커야 하므로 <code>Forward &gt; Spot</code>이다. 반면 <code>Par Yield</code>는 앞선 저금리 구간(1~n−1년)의 쿠폰 현금흐름이 할인계수로 가중평균되어 반영되므로 만기 <code>n</code>년 단일 무이표 금리인 <code>Spot</code>보다 낮아 <code>Spot &gt; Par</code>가 성립한다.</div>
+<div class="solution-item"><strong>2.</strong> <strong>[2번 해설 — 선도금리 해석 경계]</strong> 내재 선도금리 <code>7.024038%</code>는 현재 커브와 할인 규약에서 역산된 손익분기 선도금리이며, 미래 기대 금리 외에 장기 채권 보유에 따른 <strong>기간 프리미엄(Term Premium)</strong>과 만기별 수급 요인이 함께 포함되어 있다. 따라서 미래 실제 금리의 확정 예측치로 해석해서는 안 된다.</div>
+<div class="solution-item"><strong>3.</strong> <strong>[3번 해설 — DF 및 선도금리 계산]</strong> <code>D(2) = 1.035<sup>-2</sup> = 0.9335107004</code>, <code>D(3) = 1.04<sup>-3</sup> = 0.8889963587</code>. 유효 선도금리 <code>f_eff(2, 3) = D(2)/D(3) − 1 = 0.0500725799</code>(<strong><code>5.007258%</code></strong>), 연속복리 선도금리 <code>f_cont(2, 3) = ln(D(2)/D(3)) = 0.0488592899</code>(<strong><code>4.885929%</code></strong>).</div>
+<div class="solution-item"><strong>4.</strong> <strong>[4번 해설 — 순차 부트스트래핑]</strong> 1단계 <code>D(1) = 100 / 103.00 = 0.9708737864</code>. 2단계 1년차 쿠폰 PV <code>3.49138003 × 0.9708737864 = 3.38968935</code>, <code>D(2) = (100 − 3.38968935) / 103.49138003 = 0.9335107004</code>. 따라서 <code>s₂ = (0.9335107004)<sup>-1/2</sup> − 1 = 0.03500000</code>(<strong><code>3.50%</code></strong>).</div>
+<div class="solution-item"><strong>5.</strong> <strong>[5번 해설 — 3대 보간 비교 (<code>w = 0.5</code>)]</strong> ① Spot 선형: <code>s(1.5) = 3.25%</code> → <code>D(1.5) = 1.0325<sup>-1.5</sup> = 0.9531580267</code>. ② DF 선형: <code>D(1.5) = 0.5×(0.9708737864 + 0.9335107004) = 0.9521922434</code>. ③ Log-DF 선형: <code>ln D(1.5) = −0.0491808278</code> → <code>D(1.5) = 0.9520089644</code>. Log-DF 선형은 항상 <code>D(t) &gt; 0</code>을 보장하며 구간 <code>[a, b]</code> 내부에서 내재 선도금리를 정확히 일정(<code>4.002427%</code>)하게 유지해 Spot 선형의 톱니 왜곡을 피할 수 있다.</div>
+<div class="solution-item"><strong>6.</strong> <strong>[6번 해설 — 양의 Spot에서 음의 Forward]</strong> <code>D(1) = 1.04<sup>-1</sup> = 0.9615384615</code>, <code>D(2) = 1.015<sup>-2</sup> = 0.9706617488</code>, <code>f_eff(1, 2) = D(1)/D(2) − 1 = −0.939904%</code>. 2년 누적 평균 금리(<code>1.5%</code>)가 1년 금리(<code>4.0%</code>)보다 크게 낮아 둘째 해에 원금이 축소되어야 총수익이 일치하기 때문이다. <code>D(t) &gt; 0</code>은 최소 양수성 조건일 뿐 큰 폭의 음의 선도금리나 보간 진동을 막지 못하므로 Forward 건전성과 보관·조달 비용 정책을 함께 검증해야 한다.</div>
+<div class="solution-item"><strong>7.</strong> <strong>[7번 해설 — Par Yield vs 일반 채권 YTM]</strong> Par Yield(<code>4.9026%</code>)는 표면금리 <code>4.9026%</code> 액면채의 YTM인 반면, 기준채는 표면금리가 <code>4.00%</code>로 더 낮아 앞선 저금리 구간(1~4년)의 쿠폰 비중이 작고 고금리(5.0%)가 적용되는 5년 만기 원금 비중이 더 크다. 따라서 현금흐름 가중평균 만기가 길어져 단일 역산 YTM이 <code>4.9185%</code>로 더 높게 산출된다.</div>
+<div class="solution-item"><strong>8.</strong> <strong>[8번 해설 — Input Repricing 통과와 108.30원 차이]</strong> 화면 표시용으로 소수 4자리(% 기준) 반올림된 Par Yield가 엔진에 입력되면, 반올림 입력 상품 자체의 재평가 잔차는 여전히 <code>0.00원</code>이지만 누적된 미세 DF 오차가 제3의 채권(기준채)에서 <code>108.30원</code> 차이를 만든다. 원천 호가의 전체 유효 자릿수를 유지하고 <strong>Input Repricing</strong>과 <strong>Curve Recovery(기준 노드·대표 채권 대사)</strong>를 분리 검증해야 한다.</div>
+</body>
+</html>

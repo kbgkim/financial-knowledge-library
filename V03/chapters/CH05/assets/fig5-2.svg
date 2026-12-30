@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 256" width="760" height="256" font-family="Noto Sans KR, Malgun Gothic, sans-serif">
+<rect width="760" height="256" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="380" y="28" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0F2B46">그림 5.2 · 파생상품 평가 모형 선택 맵 (좌표·부호·행사 조건 기준)</text>
+<rect x="24" y="68" width="169" height="122" rx="8" fill="#EFF6FF" stroke="#0F2B46" stroke-width="1.6"/>
+<rect x="24" y="68" width="169" height="8" rx="4" fill="#0F2B46"/>
+<text x="108.5" y="104" text-anchor="middle" font-size="11.2" font-weight="800" fill="#0F2B46">BSM (현물)</text>
+<text x="108.5" y="130" text-anchor="middle" font-size="9.8" font-weight="700" fill="#0F2B46">양의 현물 S, q</text>
+<text x="108.5" y="156" text-anchor="middle" font-size="9.4" fill="#475569">주식·지수 유럽형</text>
+<rect x="205" y="68" width="169" height="122" rx="8" fill="#F0FDFA" stroke="#0D7377" stroke-width="1.6"/>
+<rect x="205" y="68" width="169" height="8" rx="4" fill="#0D7377"/>
+<text x="289.5" y="104" text-anchor="middle" font-size="11.2" font-weight="800" fill="#0F2B46">Black-76 (선도)</text>
+<text x="289.5" y="130" text-anchor="middle" font-size="9.8" font-weight="700" fill="#0D7377">양의 선도 F, D</text>
+<text x="289.5" y="156" text-anchor="middle" font-size="9.4" fill="#475569">선물옵션·캡릿·스왑션</text>
+<rect x="386" y="68" width="169" height="122" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="1.6"/>
+<rect x="386" y="68" width="169" height="8" rx="4" fill="#B45309"/>
+<text x="470.5" y="104" text-anchor="middle" font-size="11.2" font-weight="800" fill="#0F2B46">Bachelier (정규)</text>
+<text x="470.5" y="130" text-anchor="middle" font-size="9.8" font-weight="700" fill="#B45309">음수 F 허용</text>
+<text x="470.5" y="156" text-anchor="middle" font-size="9.4" fill="#475569">저금리·음금리 금리옵션</text>
+<rect x="567" y="68" width="169" height="122" rx="8" fill="#F0FDF4" stroke="#15803D" stroke-width="1.6"/>
+<rect x="567" y="68" width="169" height="8" rx="4" fill="#15803D"/>
+<text x="651.5" y="104" text-anchor="middle" font-size="11.2" font-weight="800" fill="#0F2B46">Tree / PDE / MC</text>
+<text x="651.5" y="130" text-anchor="middle" font-size="9.8" font-weight="700" fill="#15803D">조기행사·경로의존</text>
+<text x="651.5" y="156" text-anchor="middle" font-size="9.4" fill="#475569">미국형·배리어·아시안</text>
+<text x="380" y="226" text-anchor="middle" font-size="9.6" fill="#475569">ATM(F=100, T=1, r=5%): Black σ_L=20% ↔ Bachelier σ_N=19.9667 (가격 7.5771 일치).</text>
+</svg>

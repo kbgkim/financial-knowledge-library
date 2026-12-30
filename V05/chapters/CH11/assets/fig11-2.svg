@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" width="720" height="260" role="img" aria-label="SBM 시나리오별 합계">
+  <title>SBM 시나리오별 합계</title>
+  <desc>SBM 시나리오별 합계</desc>
+  <defs>
+    <pattern id="hatchTeal" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#0E6B6E" stroke-width="1.4" stroke-opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchAmber" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B56A1C" stroke-width="1.4" stroke-opacity="0.5"/>
+    </pattern>
+    <pattern id="hatchRed" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#A62626" stroke-width="1.5" stroke-opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchNavy" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#162A45" stroke-width="1.3" stroke-opacity="0.35"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#162A45"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0E6B6E"/>
+    </marker>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13.5px; font-weight:700; fill:#162A45; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.8px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.3px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:9.1px; font-weight:700; fill:#162A45; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.8px; font-weight:600; fill:#162A45; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.6px; font-weight:700; fill:#FFFFFF !important; }
+      .halo { paint-order:stroke fill; stroke:#FFFFFF; stroke-width:3px; stroke-linejoin:round; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="720" height="260" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="22" y="26" class="t-title">그림 11.2 · Low / Medium / High 상관 시나리오별 Delta · Vega · 합계</text><text x="22" y="42" class="t-sub">WS_Delta=(150,−100), WS_Vega=(80,60), ρ_M=0.6 → Low 시나리오(257.51) 최대!</text><line x1="20" y1="50" x2="700" y2="50" stroke="#DCE4EC" stroke-width="1"/><line x1="64" y1="210.0" x2="674" y2="210.0" stroke="#DCE4EC" stroke-width="0.9"/><text x="56" y="213.0" text-anchor="end" class="t-val">0</text><line x1="64" y1="175.5" x2="674" y2="175.5" stroke="#DCE4EC" stroke-width="0.9"/><text x="56" y="178.5" text-anchor="end" class="t-val">75</text><line x1="64" y1="141.0" x2="674" y2="141.0" stroke="#DCE4EC" stroke-width="0.9"/><text x="56" y="144.0" text-anchor="end" class="t-val">150</text><line x1="64" y1="106.5" x2="674" y2="106.5" stroke="#DCE4EC" stroke-width="0.9"/><text x="56" y="109.5" text-anchor="end" class="t-val">225</text><line x1="64" y1="72.0" x2="674" y2="72.0" stroke="#DCE4EC" stroke-width="0.9"/><text x="56" y="75.0" text-anchor="end" class="t-val">300</text><rect x="128" y="146.59337574038497" width="92" height="63.40662425961503" fill="#162A45"/><rect x="128" y="91.54692263030714" width="92" height="55.046453110077834" fill="#0E6B6E"/><text x="174" y="182.2966878701925" text-anchor="middle" class="t-inv">Δ 137.84</text><text x="174" y="123.07014918534605" text-anchor="middle" class="t-inv">V 119.67</text><text x="174" y="85.54692263030714" text-anchor="middle" class="t-val halo">257.51 ★</text><text x="174" y="228" text-anchor="middle" class="t-lbl">Low (ρ=0.45)</text><rect x="332" y="154.60866493755543" width="92" height="55.39133506244457" fill="#162A45"/><rect x="332" y="96.86079917612666" width="92" height="57.74786576142877" fill="#0E6B6E"/><text x="378" y="186.30433246877772" text-anchor="middle" class="t-inv">Δ 120.42</text><text x="378" y="129.73473205684104" text-anchor="middle" class="t-inv">V 125.54</text><text x="378" y="90.86079917612666" text-anchor="middle" class="t-val halo">245.95</text><text x="378" y="228" text-anchor="middle" class="t-lbl">Medium (ρ=0.60)</text><rect x="536" y="164.0" width="92" height="46.0" fill="#162A45"/><rect x="536" y="103.6715655764216" width="92" height="60.3284344235784" fill="#0E6B6E"/><text x="582" y="191.0" text-anchor="middle" class="t-inv">Δ 100.00</text><text x="582" y="137.8357827882108" text-anchor="middle" class="t-inv">V 131.15</text><text x="582" y="97.6715655764216" text-anchor="middle" class="t-val halo">231.15</text><text x="582" y="228" text-anchor="middle" class="t-lbl">High (ρ=0.75)</text><text x="22" y="249" class="t-ax">반대 부호 Delta는 Low에서 최대(137.84), 같은 부호 Vega는 High에서 최대(131.15)</text>
+</svg>

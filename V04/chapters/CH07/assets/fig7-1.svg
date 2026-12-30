@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 215" width="680" height="215" role="img" aria-label="그림 7.1 MC 파이프라인">
+  <title>그림 7.1 MC 파이프라인</title>
+  <desc>그림 7.1 MC 파이프라인</desc>
+  <defs>
+    <pattern id="hatchTeal" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#0E6B6E" stroke-width="1.4" stroke-opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchAmber" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B56A1C" stroke-width="1.4" stroke-opacity="0.5"/>
+    </pattern>
+    <pattern id="hatchRed" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#A62626" stroke-width="1.5" stroke-opacity="0.45"/>
+    </pattern>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13.5px; font-weight:700; fill:#162A45; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:10px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:9.3px; font-weight:700; fill:#162A45; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:10px; font-weight:600; fill:#162A45; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.8px; font-weight:700; fill:#FFFFFF !important; }
+      .halo { paint-order:stroke fill; stroke:#FFFFFF; stroke-width:3px; stroke-linejoin:round; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="680" height="215" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="20" y="24" class="t-title">그림 7.1 · Monte Carlo 리스크 시뮬레이션 파이프라인 (P측도 생성 → Q측도 평가)</text>
+<text x="20" y="40" class="t-sub">외부 루프는 실제 확률측도(P) 시나리오를 생성하고, 내부 루프는 무차익 측도(Q) 가격을 계산함</text>
+<rect x="20" y="62" width="145" height="98" rx="6" fill="#FAFBFD" stroke="#162A45" stroke-width="1.6"/>
+<rect x="20" y="62" width="145" height="28" rx="5" fill="#162A45"/>
+<text x="92.5" y="80" text-anchor="middle" class="t-inv">1. 난수 & Seed</text>
+<text x="92.5" y="110" text-anchor="middle" class="t-lbl">z ~ N(0, I)</text>
+<text x="92.5" y="128" text-anchor="middle" class="t-lbl">PCG64 / seed 고정</text>
+<text x="92.5" y="146" text-anchor="middle" class="t-lbl">재현성 로그 저장</text>
+<line x1="168" y1="111.0" x2="179" y2="111.0" stroke="#475569" stroke-width="1.8"/>
+<polygon points="177,107.0 183,111.0 177,115.0" fill="#475569"/>
+<rect x="185" y="62" width="145" height="98" rx="6" fill="#FAFBFD" stroke="#0E6B6E" stroke-width="1.6"/>
+<rect x="185" y="62" width="145" height="28" rx="5" fill="#0E6B6E"/>
+<text x="257.5" y="80" text-anchor="middle" class="t-inv">2. P측도 충격 생성</text>
+<text x="257.5" y="110" text-anchor="middle" class="t-lbl">x = μ + Az</text>
+<text x="257.5" y="128" text-anchor="middle" class="t-lbl">행렬식: Z @ A.T</text>
+<text x="257.5" y="146" text-anchor="middle" class="t-lbl">(Σ = AAᵀ)</text>
+<line x1="333" y1="111.0" x2="344" y2="111.0" stroke="#475569" stroke-width="1.8"/>
+<polygon points="342,107.0 348,111.0 342,115.0" fill="#475569"/>
+<rect x="350" y="62" width="145" height="98" rx="6" fill="#FAFBFD" stroke="#B56A1C" stroke-width="1.6"/>
+<rect x="350" y="62" width="145" height="28" rx="5" fill="#B56A1C"/>
+<text x="422.5" y="80" text-anchor="middle" class="t-inv">3. Q측도 전체 재평가</text>
+<text x="422.5" y="110" text-anchor="middle" class="t-lbl">채권 할인 + BSM 콜</text>
+<text x="422.5" y="128" text-anchor="middle" class="t-lbl">동일 난수로 선형/이차</text>
+<text x="422.5" y="146" text-anchor="middle" class="t-lbl">동시 비교(CRN)</text>
+<line x1="498" y1="111.0" x2="509" y2="111.0" stroke="#475569" stroke-width="1.8"/>
+<polygon points="507,107.0 513,111.0 507,115.0" fill="#475569"/>
+<rect x="515" y="62" width="145" height="98" rx="6" fill="#FAFBFD" stroke="#A62626" stroke-width="1.6"/>
+<rect x="515" y="62" width="145" height="28" rx="5" fill="#A62626"/>
+<text x="587.5" y="80" text-anchor="middle" class="t-inv">4. 손실분포 & 집계</text>
+<text x="587.5" y="110" text-anchor="middle" class="t-lbl">L_j = V₀ − V(x_j)</text>
+<text x="587.5" y="128" text-anchor="middle" class="t-lbl">VaR / ES / 표준오차</text>
+<text x="587.5" y="146" text-anchor="middle" class="t-lbl">표본오차 vs 모형편향</text>
+<rect x="20" y="176" width="640" height="24" rx="4" fill="#E8EEF5" stroke="#CBD5E1"/>
+<text x="340" y="192" text-anchor="middle" class="t-ax">주의: 공분산 Σ를 Cholesky 분해했으면 σ를 다시 곱하지 말 것! · Antithetic은 꼬리 분산 감소를 보장하지 않음</text>
+</svg>

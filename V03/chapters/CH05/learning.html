@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>C03-L05 · Black–Scholes–Merton 모형 (V03 v0.2.2)</title>
+<style>
+:root{--navy:#0F2B46;--teal:#0D7377;--bg:#F8FAFC;--card:#FFF;--border:#CBD5E1;--text:#1E293B;--muted:#475569;--pos:#15803D;--neg:#B91C1C;}
+*{box-sizing:border-box} body{margin:0;font-family:'Noto Sans KR','Malgun Gothic',sans-serif;background:var(--bg);color:var(--text);line-height:1.65;}
+header{background:linear-gradient(135deg,#0F2B46,#1B3A5C);color:#fff;padding:18px 20px 14px;}
+.hdr-in{max-width:1040px;margin:0 auto;}
+.portal-back{display:inline-block;color:#E2E8F0;text-decoration:none;font-size:12.5px;font-weight:700;margin-bottom:6px;}
+.portal-back:hover{text-decoration:underline;color:#fff;}
+.badge{display:inline-block;font-size:11.5px;background:rgba(255,255,255,.15);padding:3px 9px;border-radius:999px;font-weight:700;margin-right:6px;}
+h1{margin:6px 0 4px;font-size:21px;} .sub{margin:0;color:#CBD5E1;font-size:13px;}
+.nav-bar{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20;}
+.nav-in{max-width:1040px;margin:0 auto;display:flex;gap:8px;padding:8px 16px;flex-wrap:wrap;align-items:center;}
+.track-btn{border:1px solid var(--border);background:#fff;padding:7px 14px;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer;color:var(--navy);}
+.track-btn.active{background:var(--navy);color:#fff;border-color:var(--navy);}
+.nav-links{margin-left:auto;display:flex;gap:10px;font-size:12.5px;}
+.nav-links a{color:var(--teal);text-decoration:none;font-weight:700;}
+main{max-width:1040px;margin:16px auto 40px;padding:0 16px;}
+.panel{display:none;} .panel.active{display:block;}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin-bottom:16px;box-shadow:0 2px 8px rgba(15,43,70,.04);}
+.card h2{margin:0 0 10px;font-size:17px;color:var(--navy);border-bottom:2px solid #E2E8F0;padding-bottom:6px;}
+.ld-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;}
+.ld-btn{border:1px solid var(--border);background:#F8FAFC;padding:5px 10px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;}
+.ld-btn.active{background:var(--teal);color:#fff;border-color:var(--teal);}
+.callout{background:#EFF6FF;border-left:4px solid var(--teal);padding:12px 14px;border-radius:0 8px 8px 0;font-size:13.5px;margin:10px 0;}
+.warn{background:#FEF2F2;border-left-color:var(--neg);}
+.lab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin:12px 0;}
+.fld label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:3px;}
+.fld input,.fld select{width:100%;padding:7px 9px;border:1px solid var(--border);border-radius:7px;font-size:13px;font-family:Consolas,monospace;}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0;}
+.kpi{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:10px 12px;}
+.k-lbl{font-size:11.5px;color:var(--muted);font-weight:700;} .k-val{font-size:16px;font-weight:700;color:var(--navy);font-family:Consolas,monospace;margin-top:3px;}
+.k-val.pos{color:var(--pos);} .k-val.neg{color:var(--neg);}
+.err-msg{color:var(--neg);font-size:12.5px;font-weight:700;min-height:18px;margin:4px 0;}
+.reset-btn{border:1px solid var(--border);background:#fff;color:var(--navy);padding:5px 11px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer;}
+.reset-btn:hover{background:#F1F5F9;}
+.q-item{border:1px solid #E2E8F0;border-radius:9px;padding:12px 14px;margin-bottom:10px;background:#F8FAFC;}
+.q-opt{display:block;width:100%;text-align:left;margin:5px 0;padding:8px 11px;border:1px solid var(--border);border-radius:7px;background:#fff;cursor:pointer;font-size:13px;}
+.q-opt.correct{background:#DCFCE7;border-color:#15803D;font-weight:700;}
+.q-opt.wrong{background:#FEE2E2;border-color:#B91C1C;}
+.q-fb{display:none;margin-top:6px;padding:8px 10px;border-radius:6px;font-size:12.5px;background:#EFF6FF;color:#0F2B46;}
+.q-fb.show{display:block;}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px;}
+th,td{border:1px solid #E2E8F0;padding:6px 8px;text-align:right;} th{background:#0F2B46;color:#fff;text-align:center;} td:first-child{text-align:left;font-weight:700;}
+.svg-box{background:#fff;border:1px solid #E2E8F0;border-radius:8px;padding:8px;margin-top:10px;overflow-x:auto;}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:16px;}
+@media(max-width:480px){h1{font-size:18px;} .nav-links{margin-left:0;width:100%;}}
+/* === V01-PARITY QUIZ RESTORATION (교재 편집 기준 Academy Baseline) === */
+.v01-quiz-head { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid #CBD5E1; }
+.v01-quiz-head progress { width:200px; height:14px; accent-color:#0D7377; }
+.v01-q-card { border:1px solid #CBD5E1; border-radius:10px; padding:13px 15px; margin:11px 0; background:#FAFBFD; }
+.v01-q-card legend { font-weight:700; color:#0F2B46; padding:0 4px; font-size:0.95rem; }
+.v01-q-opt { display:flex; align-items:flex-start; gap:8px; padding:7px 9px; margin:4px 0; border-radius:7px; cursor:pointer; font-size:0.9rem; border:1px solid transparent; }
+.v01-q-opt:hover { background:#EDF3F8; }
+.v01-q-opt:has(input:focus-visible) { outline:2px solid #0D7377; outline-offset:1px; background:#E0F2FE; }
+.v01-q-opt input[type="radio"] { margin-top:4px; accent-color:#0D7377; width:16px; height:16px; flex-shrink:0; cursor:pointer; }
+.v01-q-fb { margin-top:8px; padding:9px 12px; border-radius:8px; font-size:0.89rem; line-height:1.55; }
+.v01-q-fb.ok { background:#E6F4F4; border-left:3.5px solid #0D7377; color:#0B4D50; }
+.v01-q-fb.no { background:#FDECEC; border-left:3.5px solid #B91C1C; color:#7C1D1E; }
+.v01-q-btn { font:inherit; font-size:12.5px; font-weight:700; cursor:pointer; padding:6px 12px; border-radius:8px; border:1.5px solid #0F2B46; background:#fff; color:#0F2B46; }
+.v01-q-btn:hover, .v01-q-btn:focus-visible { background:#E6F4F4; border-color:#0D7377; color:#0D7377; outline:2px solid #0D7377; outline-offset:1px; }
+.v01-q-btn.accent { border-color:#B45309; color:#B45309; background:#FFFBEB; }
+.v01-quiz-jump { cursor:pointer; border:1.5px solid #0D7377; background:#E6F4F4; color:#0B4D50; border-radius:8px; font-weight:700; font-size:12.5px; padding:7px 12px; }
+.v01-quiz-jump:hover, .v01-quiz-jump:focus-visible { background:#0D7377; color:#fff; }
+@media (max-width:600px) { .v01-quiz-head progress { width:100%; } }
+
+@media (max-width:600px) { body,html,main,.wrap,.card,.panel { max-width:100%; overflow-x:hidden; } table { display:block; width:100%; overflow-x:auto; } }
+</style></head><body>
+<header><div class="hdr-in">
+  <a class="portal-back" href="../../academy/index.html">← C03 과정 홈</a><br>
+  <span class="badge">C03-L05</span><span class="badge">V03-CH05 v0.2.2</span>
+  <h1>제5장. Black–Scholes–Merton 모형</h1>
+  <p class="sub">자기금융 복제 V=ΔS+B · BSM PDE · 폐형식 해 · Black-76 & Bachelier</p>
+</div></header>
+<nav class="nav-bar"><div class="nav-in">
+  <button class="track-btn active" data-track="core">핵심 학습</button>
+  <button class="track-btn" data-track="lab">Financial Lab</button>
+  <button class="track-btn" data-track="ref">전문 참고</button>
+  <div class="nav-links"><a href="../CH04/learning.html">← 이전 장</a><a href="../CH06/learning.html">다음 장 →</a></div>
+</div></nav>
+<main>
+  <section id="track-core" class="panel active">
+    <div class="card">
+      <h2>수준별 핵심 요약 (L0–L3)</h2>
+      <div class="ld-row">
+        <button class="ld-btn active" data-l="L0">L0 입문</button>
+        <button class="ld-btn" data-l="L1">L1 기초</button>
+        <button class="ld-btn" data-l="L2">L2 실무</button>
+        <button class="ld-btn" data-l="L3">L3 심화</button>
+      </div>
+      <div class="callout" id="ldOut"></div>
+    </div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <h2 style="margin:0;border:none;padding:0;">핵심 개념 확인 퀴즈 (4문항)</h2>
+        <button class="reset-btn" id="quizReset">퀴즈 초기화</button>
+      </div>
+      <div id="quizWrap" style="margin-top:10px;"></div>
+    </div>
+  </section>
+  <section id="track-lab" class="panel">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <h2 style="margin:0;border:none;padding:0;">Financial Lab · BSM 폐형식 평가 · Put–Call Parity · 경계 처리</h2>
+        <button class="reset-btn" id="labReset">기준값 복원</button>
+      </div>
+      
+        <div class="lab-grid">
+          <div class="fld"><label for="c5S">현물 주가 S</label><input type="number" id="c5S" value="100" step="1" min="0.01" max="500"></div>
+          <div class="fld"><label for="c5K">행사가 K</label><input type="number" id="c5K" value="100" step="1" min="0.01" max="500"></div>
+          <div class="fld"><label for="c5T">만기 T (년)</label><input type="number" id="c5T" value="1" step="0.25" min="0" max="10"></div>
+          <div class="fld"><label for="c5R">금리 r (%)</label><input type="number" id="c5R" value="5" step="0.5" min="-5" max="25"></div>
+          <div class="fld"><label for="c5Q">배당률 q (%)</label><input type="number" id="c5Q" value="2" step="0.5" min="0" max="20"></div>
+          <div class="fld"><label for="c5V">변동성 σ (%)</label><input type="number" id="c5V" value="20" step="1" min="0" max="150"></div>
+        </div>
+        <div class="err-msg" id="labErr"></div>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="k-lbl">BSM 콜 / 풋 가격</div><div class="k-val" id="k1">—</div></div>
+          <div class="kpi"><div class="k-lbl">d₁ / d₂</div><div class="k-val" id="k2">—</div></div>
+          <div class="kpi"><div class="k-lbl">N(d₁) / N(d₂)</div><div class="k-val" id="k3">—</div></div>
+          <div class="kpi"><div class="k-lbl">Parity 잔차 |(C−P)−(A−B)|</div><div class="k-val" id="k4">—</div></div>
+        </div>
+        
+    </div>
+  </section>
+  <section id="track-ref" class="panel">
+    <div class="card">
+      <h2>핵심 산식 및 검증 규약 색인</h2>
+      <table><thead><tr><th>번호</th><th>명칭</th><th>산식 / 조건</th></tr></thead><tbody><tr><td>(5.1)</td><td>BSM PDE</td><td style="font-family:Consolas,monospace;text-align:left;">V_t + (r-q)SV_S + 0.5*sigma^2*S^2*V_SS - rV = 0</td></tr><tr><td>(5.2a/b)</td><td>BSM 폐형식</td><td style="font-family:Consolas,monospace;text-align:left;">C=A*N(d1)-B*N(d2), P=B*N(-d2)-A*N(-d1)</td></tr><tr><td>(5.3a/b)</td><td>Black-76 / Bachelier</td><td style="font-family:Consolas,monospace;text-align:left;">C_Black=D(FN(d1)-KN(d2)), C_Norm=D((F-K)N(a)+sig_N*sqrt(T)*phi(a))</td></tr></tbody></table>
+      <div class="callout" style="margin-top:12px;"><strong>원천 및 검증 한계:</strong> 교육 참고자료-deep (제작 시 참조한 검토 자료). 학습 효과 미검증, 학습자 평가 미실시, 정식 접근성 감사 미실시 (교육용 공개판).</div>
+    </div>
+  </section>
+</main>
+<footer>V03-CH05 Black–Scholes–Merton 모형 v0.2.2 (교재 편집 기준 · 오프라인 file:// 독립 실행)</footer>
+<script>
+(() => {
+  
+const N = x => {
+  const z = Math.abs(x);
+  if (z > 37) return x < 0 ? 0 : 1;
+  const e = Math.exp(-0.5 * z * z);
+  let c;
+  if (z < 7.07106781186547) {
+    const b = 0.03526249659989109 * z + 0.7003830644436881;
+    const n = ((((((b * z + 6.37396220353165) * z + 33.912866078383) * z + 112.0792914978709) * z + 221.2135961699311) * z + 220.2068679123761) * e);
+    const d = (((((((0.08838834764831844 * z + 1.755667163182642) * z + 16.06417757920695) * z + 86.78073220294608) * z + 296.5642487796737) * z + 637.3336333788311) * z + 793.8265125199484) * z + 440.4137358247522);
+    c = n / d;
+  } else {
+    c = e / (z + 1 / (z + 2 / (z + 3 / (z + 4 / (z + 0.65))))) / 2.506628274631001;
+  }
+  return x < 0 ? c : 1 - c;
+};
+const phi = x => Math.exp(-0.5 * x * x) / Math.sqrt(2 * Math.PI);
+const parseStrict = (id, min, max, label) => {
+  const raw = document.getElementById(id).value.trim();
+  if (raw === '') return { ok: false, msg: `입력 오류: ${label}은(는) 빈 값일 수 없습니다(자동 0 변환 금지).` };
+  const v = Number(raw);
+  if (!Number.isFinite(v)) return { ok: false, msg: `입력 오류: ${label}에 유한한 숫자를 입력하세요.` };
+  if (v < min || v > max) return { ok: false, msg: `입력 오류: ${label} 허용 범위(${min} ~ ${max})를 벗어났습니다.` };
+  return { ok: true, val: v };
+};
+const setInvalid = (ids, errId, msg) => {
+  document.getElementById(errId).textContent = msg;
+  ids.forEach(id => { const el = document.getElementById(id); if (el) { el.textContent = '— (입력 오류)'; el.className = 'k-val'; } });
+};
+const bsmAll = (S, K, T, r, q, v) => {
+  if (T <= 0) {
+    const c = Math.max(S - K, 0), p = Math.max(K - S, 0);
+    return { C: c, P: p, d1: NaN, d2: NaN, A: S, B: K, dc: S > K ? 1 : 0, dp: S < K ? -1 : 0, g: 0, vega: 0, tc: 0, tp: 0, rc: 0, rp: 0, vanna: 0, volga: 0 };
+  }
+  const A = S * Math.exp(-q * T), B = K * Math.exp(-r * T);
+  if (v <= 0) {
+    const c = Math.max(A - B, 0), p = Math.max(B - A, 0);
+    return { C: c, P: p, d1: A > B ? Infinity : -Infinity, d2: A > B ? Infinity : -Infinity, A, B, dc: A > B ? Math.exp(-q*T) : 0, dp: A < B ? -Math.exp(-q*T) : 0, g: 0, vega: 0, tc: 0, tp: 0, rc: A > B ? T*B : 0, rp: A < B ? -T*B : 0, vanna: 0, volga: 0 };
+  }
+  const sq = Math.sqrt(T);
+  const d1 = (Math.log(S / K) + (r - q + 0.5 * v * v) * T) / (v * sq);
+  const d2 = d1 - v * sq;
+  const eq = Math.exp(-q * T);
+  const C = A * N(d1) - B * N(d2);
+  const P = B * N(-d2) - A * N(-d1);
+  const dc = eq * N(d1), dp = eq * (N(d1) - 1);
+  const g = eq * phi(d1) / (S * v * sq);
+  const vega = A * phi(d1) * sq;
+  const tc = -A * phi(d1) * v / (2 * sq) - r * B * N(d2) + q * A * N(d1);
+  const tp = -A * phi(d1) * v / (2 * sq) + r * B * N(-d2) - q * A * N(-d1);
+  const rc = T * B * N(d2), rp = T * B * (N(d2) - 1);
+  const vanna = -eq * phi(d1) * d2 / v;
+  const volga = vega * d1 * d2 / v;
+  return { C, P, d1, d2, A, B, dc, dp, g, vega, tc, tp, rc, rp, vanna, volga };
+};
+
+  const openTrack = t => {
+    document.querySelectorAll('.track-btn').forEach(x => x.classList.toggle('active', x.dataset.track === t));
+    document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'track-' + t));
+  };
+  document.querySelectorAll('.track-btn').forEach(b => b.addEventListener('click', () => openTrack(b.dataset.track)));
+  const LD = {"L0": "연속시간에서 주가와 현금계정으로 옵션을 자기금융 복제하면 실제 기대수익률 μ가 사라지고 BSM 공식이 나옵니다.", "L1": "V = ΔS + B, dV = Δ(dS + qS dt) + rB dt를 Itô 보조정리와 비교해 Δ = V_S 및 BSM PDE를 도출합니다.", "L2": "N(d₂)는 위험중립 Q에서의 행사확률이고, N(d₁)은 배당 재투자 총수익 자산 N_t = e^(qt)S_t를 Numeraire로 쓰는 측도에서의 확률입니다.", "L3": "Black-76은 F>0, K>0 로그정규 모형이며, 음수 금리 시장에서는 덧셈형 Bachelier(정규) 모형을 선택합니다."};
+  const renderLD = k => { document.getElementById('ldOut').textContent = LD[k]; };
+  document.querySelectorAll('.ld-btn').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.ld-btn').forEach(x => x.classList.toggle('active', x === b));
+    renderLD(b.dataset.l);
+  }));
+  renderLD('L0');
+
+  const QS = [{"q": "1. BSM 자기금융 복제(V = ΔS + B)에서 dV의 정확한 표현은?", "opts": ["dV = Δ(dS + qS dt) + rB dt", "dV = d(V − ΔS)와 항상 같다", "dV = μV dt"], "ans": 0, "fb": ["정답: 현금계정 B가 Δ 재조정 비용을 충당하므로 dV = Δ(dS + qS dt) + rB dt가 성립합니다.", "오답: 변하는 Δ의 곱의 미분에는 S dΔ + d<Δ,S> 항이 있어 동일시할 수 없습니다.", "오답: 실제 기대수익률 μ는 복제 과정에서 소거됩니다."]}, {"q": "2. 교육 참고자료 기준 N(d₁)=0.5987과 N(d₂)=0.5199의 정확한 해석은?", "opts": ["N(d₁)이 위험중립 행사확률이다.", "N(d₂)가 위험중립 Q 행사확률, N(d₁)은 총수익 자산 N_t=e^(qt)S_t Numeraire 측도 확률이다.", "둘 다 항상 같다."], "ans": 1, "fb": ["오답: N(d₂)가 위험중립 측도 Q의 행사확률입니다.", "정답: N(d₂)=Q(S_T>K), N(d₁)=Q^N(S_T>K)입니다.", "오답: d₁ = d₂ + σ√T이므로 σ,T>0이면 N(d₁) > N(d₂)입니다."]}, {"q": "3. Black-76이 BSM 콜(9.227006)과 정확히 일치하려면 어떤 선도가격을 써야 하는가?", "opts": ["표시 반올림값 103.0455", "원시 선도가격 F_raw = 100·e^(0.03) = 103.0454533954", "현물가 100"], "ans": 1, "fb": ["오답: 반올림값 103.0455를 넣으면 +0.000027 오차가 생깁니다.", "정답: 원시 F_raw와 원시 D(1)을 써야 BSM과 정확히 일치합니다.", "오답: 선도가격 F = S·e^((r−q)T)를 사용해야 합니다."]}, {"q": "4. 음수 금리 옵션에 표준 Black-76 대신 Bachelier를 쓰는 정확한 이유는?", "opts": ["표준 Black-76은 F>0, K>0 로그정규 분포를 전제해 음수 영역을 표현할 수 없기 때문이다.", "Bachelier는 변동성이 0이기 때문이다.", "Black-76은 만기 1년만 지원하기 때문이다."], "ans": 0, "fb": ["정답: 로그정규 모형 정의역(F>0, K>0) 한계 때문에 덧셈형 Bachelier를 사용합니다.", "오답: Bachelier는 정규 변동성 σ_N을 사용합니다.", "오답: 만기 제약이 아니라 분포 정의역 차이입니다."]}];
+  const qWrap = document.getElementById('quizWrap');
+  const renderQuiz = () => {
+    qWrap.innerHTML = QS.map((item, qi) =>
+      `<div class="q-item"><div><strong>${item.q}</strong></div>` +
+      item.opts.map((opt, oi) => `<button class="q-opt" data-q="${qi}" data-o="${oi}">${opt}</button>`).join('') +
+      `<div class="q-fb" id="qfb-${qi}"></div></div>`
+    ).join('');
+    qWrap.querySelectorAll('.q-opt').forEach(btn => btn.addEventListener('click', () => {
+      const qi = +btn.dataset.q, oi = +btn.dataset.o, item = QS[qi];
+      qWrap.querySelectorAll(`.q-opt[data-q="${qi}"]`).forEach(s => s.classList.remove('correct','wrong'));
+      btn.classList.add(oi === item.ans ? 'correct' : 'wrong');
+      const fb = document.getElementById(`qfb-${qi}`);
+      fb.textContent = item.fb[oi]; fb.classList.add('show');
+    }));
+  };
+  document.getElementById('quizReset').addEventListener('click', renderQuiz);
+  renderQuiz();
+
+  
+        const kIds = ['k1','k2','k3','k4'];
+        const calc = () => {
+          const S = parseStrict('c5S', 0.01, 500, '현물 S'), K = parseStrict('c5K', 0.01, 500, '행사가 K');
+          const T = parseStrict('c5T', 0, 10, '만기 T'), r = parseStrict('c5R', -5, 25, '금리 r');
+          const q = parseStrict('c5Q', 0, 20, '배당률 q'), v = parseStrict('c5V', 0, 150, '변동성 σ');
+          for (const x of [S, K, T, r, q, v]) { if (!x.ok) { setInvalid(kIds, 'labErr', x.msg); return; } }
+          document.getElementById('labErr').textContent = '';
+          const b = bsmAll(S.val, K.val, T.val, r.val/100, q.val/100, v.val/100);
+          const resid = Math.abs((b.C - b.P) - (b.A - b.B));
+          document.getElementById('k1').textContent = `${b.C.toFixed(6)} / ${b.P.toFixed(6)}`;
+          document.getElementById('k2').textContent = Number.isFinite(b.d1) ? `${b.d1.toFixed(6)} / ${b.d2.toFixed(6)}` : '경계 (T=0 또는 σ=0)';
+          document.getElementById('k3').textContent = Number.isFinite(b.d1) ? `${N(b.d1).toFixed(6)} / ${N(b.d2).toFixed(6)}` : '결정론적 극한';
+          document.getElementById('k4').textContent = resid.toExponential(2);
+        };
+        ['c5S','c5K','c5T','c5R','c5Q','c5V'].forEach(id => document.getElementById(id).addEventListener('input', calc));
+        document.getElementById('labReset').addEventListener('click', () => {
+          document.getElementById('c5S').value=100; document.getElementById('c5K').value=100; document.getElementById('c5T').value=1;
+          document.getElementById('c5R').value=5; document.getElementById('c5Q').value=2; document.getElementById('c5V').value=20; calc();
+        });
+        calc();
+        
+
+  const syncHash = () => { if (location.hash === '#track-lab') openTrack('lab'); else if (location.hash === '#track-ref') openTrack('ref'); else openTrack('core'); };
+  window.addEventListener('hashchange', syncHash); syncHash();
+})();
+</script><script data-v01-quiz-restore="true">
+(() => {
+  const legacyBox = document.getElementById('quizContainer') || document.getElementById('quizBox') || document.getElementById('quizWrap');
+  if (!legacyBox) return;
+  const legacyCard = legacyBox.closest('.card') || legacyBox.parentElement;
+  if (!legacyCard) return;
+
+  // 1. Extract exact original questions, options, correct answers & per-option feedback without altering any financial text
+  const itemEls = Array.from(legacyBox.querySelectorAll('.quiz-item, .q-item'));
+  if (!itemEls.length) return;
+  const extracted = itemEls.map((el, qi) => {
+    const qTextEl = el.querySelector('strong') || el.querySelector('div');
+    const qText = qTextEl ? qTextEl.textContent.trim() : `문항 ${qi + 1}`;
+    const optBtns = Array.from(el.querySelectorAll('.q-opt'));
+    const opts = optBtns.map(b => b.textContent.trim());
+    const fbEl = el.querySelector('.q-fb');
+    let ans = 0;
+    const fbs = optBtns.map((b, oi) => {
+      b.click();
+      // Check if clicking marked button or item as correct; if V02-CH01 needs grade button, check after grade
+      const isOkBtn = b.classList.contains('correct') || el.classList.contains('correct');
+      let fbText = fbEl ? fbEl.textContent.trim() : '';
+      if (!isOkBtn && !b.classList.contains('wrong') && !el.classList.contains('wrong')) {
+        const gradeBtn = document.getElementById('btnGradeQuiz');
+        if (gradeBtn) {
+          gradeBtn.click();
+          fbText = fbEl ? fbEl.textContent.trim() : fbText;
+        }
+      }
+      if (b.classList.contains('correct') || el.classList.contains('correct') || /^(정답|정확합니다)/.test(fbText)) ans = oi;
+      return fbText;
+    });
+    return { q: qText, opts, ans, fb: fbs };
+  });
+
+  // Reset legacy quiz cleanly before hiding
+  const legacyReset = document.getElementById('btnResetQuiz') || document.getElementById('quizReset');
+  if (legacyReset) legacyReset.click();
+  legacyBox.style.display = 'none';
+  ['btnGradeQuiz', 'btnResetQuiz', 'quizReset', 'quizScore', 'quizSummary'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el && legacyCard.contains(el)) {
+      if (el.parentElement && el.parentElement.children.length <= 3 && !el.parentElement.classList.contains('card')) {
+        el.style.display = 'none';
+      } else {
+        el.style.display = 'none';
+      }
+    }
+  });
+
+  // 2. Mount V01-parity semantic quiz section inside legacyCard
+  legacyCard.id = 'sec-quiz';
+  const host = document.createElement('div');
+  host.id = 'v01-quiz-host';
+  host.innerHTML = `
+    <div class="v01-quiz-head">
+      <div>
+        <strong id="quiz-score" aria-live="polite">응답 0 / ${extracted.length} · 정답 0 / ${extracted.length}</strong>
+        <div style="font-size:12px;color:#475569;">라디오 보기 클릭 또는 키보드(Tab + ↑/↓) 선택 시 정답 여부와 오개념 교정 해설이 즉시 표시됩니다.</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <progress id="quiz-progress" max="${extracted.length}" value="0" aria-label="퀴즈 응답 진행률"></progress>
+        <button type="button" class="v01-q-btn accent" id="quiz-retry">오답만 다시 풀기</button>
+        <button type="button" class="v01-q-btn" id="quiz-reset">전체 초기화</button>
+      </div>
+    </div>
+    <div id="quiz-container"></div>
+  `;
+  legacyBox.insertAdjacentElement('afterend', host);
+
+  let answers = {};
+  const renderV01Quiz = () => {
+    const cont = document.getElementById('quiz-container');
+    cont.innerHTML = extracted.map((item, i) => `
+      <fieldset class="v01-q-card">
+        <legend>${item.q}</legend>
+        ${item.opts.map((opt, j) => `
+          <label class="v01-q-opt">
+            <input type="radio" name="v01_q${i}" value="${j}" ${answers[i] === j ? 'checked' : ''}>
+            <span>${opt}</span>
+          </label>
+        `).join('')}
+        <div id="v01-qfb-${i}" class="v01-q-fb" aria-live="polite" hidden></div>
+      </fieldset>
+    `).join('');
+    cont.querySelectorAll('input[type="radio"]').forEach(r => r.addEventListener('change', e => {
+      const qi = Number(e.target.name.replace('v01_q', ''));
+      answers[qi] = Number(e.target.value);
+      updateV01Quiz();
+    }));
+    updateV01Quiz();
+  };
+
+  const updateV01Quiz = () => {
+    let ansCount = 0, okCount = 0;
+    extracted.forEach((item, i) => {
+      const box = document.getElementById('v01-qfb-' + i);
+      const ch = answers[i];
+      if (ch === undefined) { box.hidden = true; box.textContent = ''; return; }
+      ansCount++;
+      const ok = ch === item.ans;
+      if (ok) okCount++;
+      box.hidden = false;
+      box.className = 'v01-q-fb ' + (ok ? 'ok' : 'no');
+      const rawFb = item.fb[ch] || '';
+      const prefix = ok ? '✓ 정답입니다. ' : '✕ 다시 생각해 보세요. ';
+      box.textContent = prefix + rawFb;
+    });
+    document.getElementById('quiz-progress').value = ansCount;
+    document.getElementById('quiz-score').textContent = `응답 ${ansCount} / ${extracted.length} · 정답 ${okCount} / ${extracted.length}`;
+  };
+
+  document.getElementById('quiz-retry').addEventListener('click', () => {
+    extracted.forEach((q, i) => { if (answers[i] !== q.ans) delete answers[i]; });
+    renderV01Quiz();
+  });
+  document.getElementById('quiz-reset').addEventListener('click', () => {
+    answers = {};
+    renderV01Quiz();
+  });
+  renderV01Quiz();
+
+  // 3. Add visible Quiz jump button in track navigation bar + #sec-quiz hash support
+  const navRow = document.querySelector('.track-row, .track-nav-inner, .nav-in');
+  const jumpToQuiz = () => {
+    const coreBtn = document.querySelector('.track-btn[data-track="core"]');
+    if (coreBtn) coreBtn.click();
+    const sec = document.getElementById('sec-quiz');
+    if (sec) sec.scrollIntoView({ behavior: 'auto', block: 'start' });
+  };
+  if (navRow && !document.getElementById('btnJumpQuiz')) {
+    const jb = document.createElement('button');
+    jb.type = 'button'; jb.id = 'btnJumpQuiz'; jb.className = 'v01-quiz-jump';
+    jb.textContent = `이해도 퀴즈 (${extracted.length}문항)`;
+    jb.addEventListener('click', jumpToQuiz);
+    const navLinks = navRow.querySelector('.nav-links');
+    if (navLinks) navRow.insertBefore(jb, navLinks); else navRow.appendChild(jb);
+  }
+  const checkQuizHash = () => { if (location.hash === '#sec-quiz') jumpToQuiz(); };
+  window.addEventListener('hashchange', checkQuizHash);
+  checkQuizHash();
+})();
+</script>
+</body></html>

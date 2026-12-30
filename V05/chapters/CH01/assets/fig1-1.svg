@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" width="720" height="260" role="img" aria-label="규제 체계 4자 비교">
+  <title>규제 체계 4자 비교</title>
+  <desc>규제 체계 4자 비교</desc>
+  <defs>
+    <pattern id="hatchTeal" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#0E6B6E" stroke-width="1.4" stroke-opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchAmber" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B56A1C" stroke-width="1.4" stroke-opacity="0.5"/>
+    </pattern>
+    <pattern id="hatchRed" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#A62626" stroke-width="1.5" stroke-opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchNavy" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#162A45" stroke-width="1.3" stroke-opacity="0.35"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#162A45"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0E6B6E"/>
+    </marker>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13.5px; font-weight:700; fill:#162A45; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.8px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.3px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:9.1px; font-weight:700; fill:#162A45; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.8px; font-weight:600; fill:#162A45; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.6px; font-weight:700; fill:#FFFFFF !important; }
+      .halo { paint-order:stroke fill; stroke:#FFFFFF; stroke-width:3px; stroke-linejoin:round; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="720" height="260" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="22" y="26" class="t-title">그림 1.1 · 국내 NCR · Basel III · FRTB · 내부 위험관리 체계 비교</text><text x="22" y="42" class="t-sub">동일 금융상품에서도 목적·관할·자본·위험 척도가 다르므로 금액의 직접 일치를 요구하지 않음</text><line x1="20" y1="50" x2="700" y2="50" stroke="#DCE4EC" stroke-width="1"/><rect x="24" y="68" width="156" height="158" rx="7" fill="#EEF2F7" stroke="#162A45" stroke-width="1.6"/><rect x="24" y="68" width="156" height="34" rx="7" fill="#162A45"/><text x="102.0" y="89" text-anchor="middle" class="t-inv">국내 NCR</text><text x="102.0" y="118" text-anchor="middle" class="t-ax">금융투자업자 (KR)</text><line x1="34" y1="126" x2="170" y2="126" stroke="#DCE4EC" stroke-width="1"/><text x="102.0" y="144" text-anchor="middle" class="t-lbl">자본: 영업용순자본 (NC)</text><text x="102.0" y="168" text-anchor="middle" class="t-ax">R = R_M + R_C + R_O</text><rect x="32" y="184" width="140" height="28" rx="4" fill="#FFFFFF" stroke="#162A45" stroke-width="1"/><text x="102.0" y="202" text-anchor="middle" class="t-val">NCR = 100(NC−R)/C_req</text><rect x="196" y="68" width="156" height="158" rx="7" fill="#EBF6F6" stroke="#0E6B6E" stroke-width="1.6"/><rect x="196" y="68" width="156" height="34" rx="7" fill="#0E6B6E"/><text x="274.0" y="89" text-anchor="middle" class="t-inv">Basel III</text><text x="274.0" y="118" text-anchor="middle" class="t-ax">은행 자본규제 (BCBS)</text><line x1="206" y1="126" x2="342" y2="126" stroke="#DCE4EC" stroke-width="1"/><text x="274.0" y="144" text-anchor="middle" class="t-lbl">자본: CET1 · AT1 · T2</text><text x="274.0" y="168" text-anchor="middle" class="t-ax">신용·시장·운영 RWA</text><rect x="204" y="184" width="140" height="28" rx="4" fill="#FFFFFF" stroke="#0E6B6E" stroke-width="1"/><text x="274.0" y="202" text-anchor="middle" class="t-val">CAR = 100·C / RWA</text><rect x="368" y="68" width="156" height="158" rx="7" fill="#FDF6EC" stroke="#B56A1C" stroke-width="1.6"/><rect x="368" y="68" width="156" height="34" rx="7" fill="#B56A1C"/><text x="446.0" y="89" text-anchor="middle" class="t-inv">FRTB</text><text x="446.0" y="118" text-anchor="middle" class="t-ax">은행 시장위험 (MAR)</text><line x1="378" y1="126" x2="514" y2="126" stroke="#DCE4EC" stroke-width="1"/><text x="446.0" y="144" text-anchor="middle" class="t-lbl">자본: Basel 적격자본 공통</text><text x="446.0" y="168" text-anchor="middle" class="t-ax">SA(SBM+DRC+RRAO)/IMA</text><rect x="376" y="184" width="140" height="28" rx="4" fill="#FFFFFF" stroke="#B56A1C" stroke-width="1"/><text x="446.0" y="202" text-anchor="middle" class="t-val">RWA_M = 12.5 · K_M</text><rect x="540" y="68" width="156" height="158" rx="7" fill="#F1F5F9" stroke="#475569" stroke-width="1.6"/><rect x="540" y="68" width="156" height="34" rx="7" fill="#475569"/><text x="618.0" y="89" text-anchor="middle" class="t-inv">내부 위험관리</text><text x="618.0" y="118" text-anchor="middle" class="t-ax">전 기관 내부 (V04)</text><line x1="550" y1="126" x2="686" y2="126" stroke="#DCE4EC" stroke-width="1"/><text x="618.0" y="144" text-anchor="middle" class="t-lbl">자본: 경제적 자본 (EC)</text><text x="618.0" y="168" text-anchor="middle" class="t-ax">VaR · ES · 민감도</text><rect x="548" y="184" width="140" height="28" rx="4" fill="#FFFFFF" stroke="#475569" stroke-width="1"/><text x="618.0" y="202" text-anchor="middle" class="t-val">한도 · RAROC (V06)</text><text x="22" y="249" class="t-ax">출처: 교육 참고자료 v1.1 M01 기반 자체 제작 도식 (국제 기준 효력일 ≠ 국가별 시행일)</text>
+</svg>

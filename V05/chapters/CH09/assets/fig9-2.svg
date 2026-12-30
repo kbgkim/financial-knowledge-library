@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" width="720" height="260" role="img" aria-label="Vega RW 곡선">
+  <title>Vega RW 곡선</title>
+  <desc>Vega RW 곡선</desc>
+  <defs>
+    <pattern id="hatchTeal" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#0E6B6E" stroke-width="1.4" stroke-opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchAmber" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B56A1C" stroke-width="1.4" stroke-opacity="0.5"/>
+    </pattern>
+    <pattern id="hatchRed" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#A62626" stroke-width="1.5" stroke-opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchNavy" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#162A45" stroke-width="1.3" stroke-opacity="0.35"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#162A45"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0E6B6E"/>
+    </marker>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13.5px; font-weight:700; fill:#162A45; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.8px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.3px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:9.1px; font-weight:700; fill:#162A45; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.8px; font-weight:600; fill:#162A45; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.6px; font-weight:700; fill:#FFFFFF !important; }
+      .halo { paint-order:stroke fill; stroke:#FFFFFF; stroke-width:3px; stroke-linejoin:round; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="720" height="260" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="22" y="26" class="t-title">그림 9.2 · 규제 Vega 위험값 곡선: min(0.55√(LH/10), 1)</text><text x="22" y="42" class="t-sub">LH=20일만 77.78%, 40/60/120일은 모두 상한 100%에 구속 (MAR21 Table 13)</text><line x1="20" y1="50" x2="700" y2="50" stroke="#DCE4EC" stroke-width="1"/><line x1="64" y1="210.0" x2="674" y2="210.0" stroke="#DCE4EC" stroke-width="0.9"/><text x="56" y="213.0" text-anchor="end" class="t-val">0%</text><line x1="64" y1="182.4" x2="674" y2="182.4" stroke="#DCE4EC" stroke-width="0.9"/><text x="56" y="185.4" text-anchor="end" class="t-val">25%</text><line x1="64" y1="154.8" x2="674" y2="154.8" stroke="#DCE4EC" stroke-width="0.9"/><text x="56" y="157.8" text-anchor="end" class="t-val">50%</text><line x1="64" y1="127.2" x2="674" y2="127.2" stroke="#DCE4EC" stroke-width="0.9"/><text x="56" y="130.2" text-anchor="end" class="t-val">75%</text><line x1="64" y1="99.6" x2="674" y2="99.6" stroke="#A62626" stroke-width="1.4" stroke-dasharray="5,3"/><text x="56" y="102.6" text-anchor="end" class="t-val">100%</text><line x1="64" y1="72.0" x2="674" y2="72.0" stroke="#DCE4EC" stroke-width="0.9"/><text x="56" y="75.0" text-anchor="end" class="t-val">125%</text><polyline points="64.00,210.00 68.69,190.80 73.38,182.85 78.08,176.74 82.77,171.60 87.46,167.06 92.15,162.97 96.85,159.20 101.54,155.69 106.23,152.40 110.92,149.28 115.62,146.32 120.31,143.48 125.00,140.77 129.69,138.16 134.38,135.63 139.08,133.19 143.77,130.83 148.46,128.54 153.15,126.30 157.85,124.13 162.54,122.01 167.23,119.94 171.92,117.91 176.62,115.93 181.31,113.99 186.00,112.09 190.69,110.23 195.38,108.40 200.08,106.60 204.77,104.83 209.46,103.09 214.15,101.38 218.85,99.70 223.54,99.60 228.23,99.60 232.92,99.60 237.62,99.60 242.31,99.60 247.00,99.60 251.69,99.60 256.38,99.60 261.08,99.60 265.77,99.60 270.46,99.60 275.15,99.60 279.85,99.60 284.54,99.60 289.23,99.60 293.92,99.60 298.62,99.60 303.31,99.60 308.00,99.60 312.69,99.60 317.38,99.60 322.08,99.60 326.77,99.60 331.46,99.60 336.15,99.60 340.85,99.60 345.54,99.60 350.23,99.60 354.92,99.60 359.62,99.60 364.31,99.60 369.00,99.60 373.69,99.60 378.38,99.60 383.08,99.60 387.77,99.60 392.46,99.60 397.15,99.60 401.85,99.60 406.54,99.60 411.23,99.60 415.92,99.60 420.62,99.60 425.31,99.60 430.00,99.60 434.69,99.60 439.38,99.60 444.08,99.60 448.77,99.60 453.46,99.60 458.15,99.60 462.85,99.60 467.54,99.60 472.23,99.60 476.92,99.60 481.62,99.60 486.31,99.60 491.00,99.60 495.69,99.60 500.38,99.60 505.08,99.60 509.77,99.60 514.46,99.60 519.15,99.60 523.85,99.60 528.54,99.60 533.23,99.60 537.92,99.60 542.62,99.60 547.31,99.60 552.00,99.60 556.69,99.60 561.38,99.60 566.08,99.60 570.77,99.60 575.46,99.60 580.15,99.60 584.85,99.60 589.54,99.60 594.23,99.60 598.92,99.60 603.62,99.60 608.31,99.60 613.00,99.60 617.69,99.60 622.38,99.60 627.08,99.60 631.77,99.60 636.46,99.60 641.15,99.60 645.85,99.60 650.54,99.60 655.23,99.60 659.92,99.60 664.62,99.60 669.31,99.60 674.00,99.60" fill="none" stroke="#0E6B6E" stroke-width="2.5"/><polyline points="64.00,210.00 68.69,190.80 73.38,182.85 78.08,176.74 82.77,171.60 87.46,167.06 92.15,162.97 96.85,159.20 101.54,155.69 106.23,152.40 110.92,149.28 115.62,146.32 120.31,143.48 125.00,140.77 129.69,138.16 134.38,135.63 139.08,133.19 143.77,130.83 148.46,128.54 153.15,126.30 157.85,124.13 162.54,122.01 167.23,119.94 171.92,117.91 176.62,115.93 181.31,113.99 186.00,112.09 190.69,110.23 195.38,108.40 200.08,106.60 204.77,104.83 209.46,103.09 214.15,101.38 218.85,99.70 223.54,98.04 228.23,96.40 232.92,94.79 237.62,93.20 242.31,91.63 247.00,90.09 251.69,88.56 256.38,87.05 261.08,85.56 265.77,84.09 270.46,82.63 275.15,81.19 279.85,79.77 284.54,78.36 289.23,76.97 293.92,75.59 298.62,74.23 303.31,72.87 308.00,72.00" fill="none" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,4"/><circle cx="157.84615384615387" cy="124.12895249270565" r="4.5" fill="#162A45" stroke="#FFFFFF" stroke-width="1.5"/><text x="157.84615384615387" y="140.12895249270565" text-anchor="middle" class="t-val halo">20일: 77.78%</text><circle cx="251.6923076923077" cy="99.6" r="4.5" fill="#162A45" stroke="#FFFFFF" stroke-width="1.5"/><text x="251.6923076923077" y="89.6" text-anchor="middle" class="t-val halo">FX 40일: 100%</text><circle cx="345.53846153846155" cy="99.6" r="4.5" fill="#162A45" stroke="#FFFFFF" stroke-width="1.5"/><text x="345.53846153846155" y="89.6" text-anchor="middle" class="t-val halo">GIRR 60일: 100%</text><circle cx="627.0769230769231" cy="99.6" r="4.5" fill="#162A45" stroke="#FFFFFF" stroke-width="1.5"/><text x="627.0769230769231" y="89.6" text-anchor="middle" class="t-val halo">CSR/Cmd 120일: 100%</text><text x="22" y="249" class="t-ax">주의: LH는 옵션 만기가 아니라 위험 클래스의 규제 유동성 기간</text>
+</svg>

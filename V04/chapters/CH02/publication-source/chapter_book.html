@@ -1,0 +1,988 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>CH02 분산·공분산·상관관계 (Variance, Covariance, and Correlation Estimation) — 금융 전문 교재</title>
+  <style>
+/* Editorial Design System v0.2 — Financial Professional Textbook (Financial Knowledge Library) */
+@page {
+  size: A4;
+  margin: 21mm 19mm 21mm 19mm;
+  @top-left {
+    content: "V01 금융상품 평가의 기초";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8pt;
+    color: #5A6B7B;
+    border-bottom: 0.5pt solid #CBD6E2;
+    padding-bottom: 4pt;
+    margin-bottom: 8pt;
+    vertical-align: bottom;
+  }
+  @top-right {
+    content: "제1장 · 금융의 시간가치 (Time Value of Money)";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8pt;
+    color: #5A6B7B;
+    border-bottom: 0.5pt solid #CBD6E2;
+    padding-bottom: 4pt;
+    margin-bottom: 8pt;
+    vertical-align: bottom;
+  }
+  @bottom-left {
+    content: "V01 CH01 주 제작 기준선 v0.2 (내부 검토용)";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 7.8pt;
+    color: #708090;
+    border-top: 0.5pt solid #DCE4EC;
+    padding-top: 5pt;
+    vertical-align: top;
+  }
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8.6pt;
+    font-weight: 700;
+    color: #162A45;
+    border-top: 0.5pt solid #DCE4EC;
+    padding-top: 5pt;
+    vertical-align: top;
+  }
+}
+
+@page :first {
+  margin: 17mm 19mm 19mm 19mm;
+  @top-left { content: none; border: none; }
+  @top-right { content: none; border: none; }
+  @bottom-left {
+    content: "Financial Knowledge Library · 교재 시리즈 금융상품 평가 및 리스크 지식 체계";
+    font-size: 7.8pt; color: #708090; border-top: 0.5pt solid #DCE4EC; padding-top: 5pt;
+  }
+  @bottom-right {
+    content: "1 / " counter(pages);
+    font-size: 8.6pt; font-weight: 700; color: #162A45; border-top: 0.5pt solid #DCE4EC; padding-top: 5pt;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  color: #182532;
+  background: #FFFFFF;
+  font-family: "Noto Serif KR", "Batang", serif;
+  font-size: 10.3pt;
+  line-height: 1.72;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ==================== CHAPTER OPENER ==================== */
+.chapter-opener {
+  page-break-after: always;
+}
+
+.series-bar {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 8.2pt;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  color: #0E6B6E;
+  text-transform: uppercase;
+  border-bottom: 1.5pt solid #162A45;
+  padding-bottom: 4pt;
+  margin-bottom: 10pt;
+  display: flex;
+  justify-content: space-between;
+}
+
+.opener-hero {
+  background: linear-gradient(135deg, #162A45 0%, #23436B 100%);
+  color: #FFFFFF;
+  padding: 17pt 21pt 15pt 21pt;
+  border-radius: 6pt;
+  margin-bottom: 11pt;
+}
+
+.opener-num {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 10.5pt;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #9ED8D6;
+  margin-bottom: 4pt;
+}
+
+.opener-title {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 24pt;
+  font-weight: 800;
+  line-height: 1.18;
+  margin: 0 0 4pt 0;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+
+.opener-en {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 11.5pt;
+  font-weight: 400;
+  color: #D2E1EE;
+  margin: 0 0 10pt 0;
+}
+
+.opener-meta {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.2pt;
+  color: #C7D8E8;
+  border-top: 0.6pt solid rgba(255,255,255,0.25);
+  padding-top: 7pt;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5pt;
+}
+
+.key-question {
+  background: #F4F7FA;
+  border-left: 3.5pt solid #0E6B6E;
+  padding: 9pt 13pt;
+  margin-bottom: 9.5pt;
+  border-radius: 0 4pt 4pt 0;
+}
+
+.key-question .kq-label {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  letter-spacing: 0.06em;
+  margin-bottom: 2.5pt;
+}
+
+.key-question p {
+  margin: 0;
+  font-size: 9.8pt;
+  font-weight: 600;
+  color: #162A45;
+  line-height: 1.54;
+  text-align: left;
+}
+
+.reader-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9pt;
+  margin-bottom: 9.5pt;
+}
+
+.reader-card {
+  border: 0.7pt solid #D4DEE8;
+  border-radius: 4pt;
+  padding: 7.5pt 10pt;
+  background: #FAFBFD;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.3pt;
+  line-height: 1.48;
+}
+
+.reader-card h4 {
+  margin: 0 0 3pt 0;
+  font-size: 8.7pt;
+  color: #162A45;
+  font-weight: 700;
+}
+
+.objectives-box {
+  border: 0.8pt solid #C8D6E3;
+  border-top: 2.5pt solid #162A45;
+  border-radius: 0 0 4pt 4pt;
+  padding: 8.5pt 12pt 8pt 12pt;
+  margin-bottom: 9.5pt;
+}
+
+.objectives-box h3 {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.6pt;
+  font-weight: 700;
+  color: #162A45;
+  margin: 0 0 5.5pt 0;
+}
+
+.objectives-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5pt 12pt;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.1pt;
+  line-height: 1.42;
+}
+
+.objectives-grid li {
+  padding-left: 15pt;
+  position: relative;
+}
+
+.objectives-grid li .obj-n {
+  position: absolute;
+  left: 0;
+  top: 0.5pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 7.8pt;
+}
+
+.toc-strip {
+  background: #F8FAFC;
+  border: 0.6pt solid #DCE4EC;
+  border-radius: 4pt;
+  padding: 7.5pt 10pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 7.9pt;
+  color: #3A5A78;
+  break-inside: avoid;
+}
+
+.toc-strip strong {
+  color: #162A45;
+  display: block;
+  margin-bottom: 3.5pt;
+  font-size: 8.3pt;
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2pt 9pt;
+}
+
+/* ==================== HEADINGS & BODY ==================== */
+h2 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 14.5pt;
+  font-weight: 800;
+  color: #162A45;
+  margin: 18pt 0 8.5pt 0;
+  padding-bottom: 4pt;
+  border-bottom: 1.5pt solid #162A45;
+  break-after: avoid;
+  page-break-after: avoid;
+  letter-spacing: -0.015em;
+}
+
+h2 .sec-num {
+  color: #0E6B6E;
+  margin-right: 5pt;
+}
+
+h3 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 11.3pt;
+  font-weight: 700;
+  color: #1E3A5F;
+  margin: 12pt 0 5pt 0;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+h4 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 10.2pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  margin: 9pt 0 4pt 0;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+p {
+  margin: 0 0 7pt 0;
+  orphans: 3;
+  widows: 3;
+  text-align: justify;
+}
+
+ul, ol {
+  margin: 3.5pt 0 8pt 0;
+  padding-left: 16pt;
+}
+
+li {
+  margin-bottom: 3.5pt;
+  orphans: 2;
+  widows: 2;
+}
+
+code {
+  font-family: "DejaVu Sans Mono", Consolas, monospace;
+  font-size: 8.8pt;
+  background: #F0F4F8;
+  color: #162A45;
+  padding: 0.8pt 3.2pt;
+  border-radius: 2.5pt;
+}
+
+/* ==================== EQUATIONS ==================== */
+.eq-group {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.eq-block {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #F6F9FC;
+  border: 0.7pt solid #D4E0EA;
+  border-left: 3pt solid #162A45;
+  border-radius: 0 4pt 4pt 0;
+  padding: 8.5pt 14pt;
+  margin: 8pt 0 9pt 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.eq-content {
+  flex: 1;
+  text-align: center;
+  font-size: 11.6pt;
+  color: #112233;
+}
+
+.eq-content math {
+  font-size: 12pt;
+}
+
+.eq-num {
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 8.8pt;
+  color: #5A6B7B;
+  margin-left: 12pt;
+  white-space: nowrap;
+}
+
+.eq-notes {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.8pt;
+  color: #36495B;
+  margin: -4pt 0 9pt 0;
+  padding: 5.5pt 10pt;
+  background: #FAFBFD;
+  border-left: 2.2pt solid #CBD6E2;
+  line-height: 1.56;
+  break-inside: avoid;
+}
+
+/* ==================== CALLOUTS & EXAMPLES ==================== */
+.callout {
+  border-radius: 4pt;
+  padding: 9pt 12pt;
+  margin: 9.5pt 0;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.1pt;
+  line-height: 1.62;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.callout p { text-align: left; margin-bottom: 4.5pt; }
+.callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+.callout ul { margin: 4pt 0; padding-left: 15pt; }
+
+.callout-title {
+  font-weight: 700;
+  font-size: 9.4pt;
+  margin-bottom: 4pt;
+  display: block;
+}
+
+.callout.core {
+  background: #EDF6F6;
+  border: 0.7pt solid #B5D9D9;
+  border-left: 3.2pt solid #0E6B6E;
+}
+.callout.core .callout-title { color: #0B5558; }
+
+.callout.warn {
+  background: #FDF5EC;
+  border: 0.7pt solid #E7C7A3;
+  border-left: 3.2pt solid #B56A1C;
+}
+.callout.warn .callout-title { color: #8F4F0F; }
+
+.callout.pro {
+  background: #F3F5F9;
+  border: 0.7pt solid #C5D2E0;
+  border-left: 3.2pt solid #162A45;
+}
+.callout.pro .callout-title { color: #162A45; }
+
+.example-box {
+  border: 0.8pt solid #B8D4D5;
+  border-radius: 5pt;
+  margin: 10pt 0;
+  overflow: hidden;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.1pt;
+  line-height: 1.62;
+}
+
+.example-header {
+  background: #0E6B6E;
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 9.5pt;
+  padding: 6pt 12pt;
+}
+
+.example-body {
+  padding: 9pt 12pt;
+  background: #F9FCFC;
+}
+
+.example-body p {
+  text-align: left;
+  margin-bottom: 5pt;
+}
+.example-body p:last-child { margin-bottom: 0; }
+
+/* ==================== TABLES (Natural Flow, Larger Text) ==================== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8.5pt 0 10pt 0;
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 8.8pt;
+  line-height: 1.48;
+  font-variant-numeric: tabular-nums;
+}
+
+thead {
+  display: table-header-group;
+}
+
+tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+table.compact-table {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+th {
+  background: #162A45;
+  color: #FFFFFF;
+  font-weight: 600;
+  padding: 5.5pt 7pt;
+  text-align: left;
+  border: 0.5pt solid #162A45;
+}
+
+th code {
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+}
+
+th.num, td.num {
+  text-align: right;
+  font-family: "DejaVu Sans Mono", "Noto Sans KR", monospace;
+  font-size: 8.4pt;
+}
+
+td {
+  padding: 5pt 7pt;
+  border-bottom: 0.5pt solid #D4DEE8;
+  vertical-align: top;
+}
+
+tbody tr:nth-child(even) {
+  background: #F7F9FB;
+}
+
+tr.total-row td {
+  background: #EBF2F7;
+  font-weight: 700;
+  border-top: 1pt solid #162A45;
+  border-bottom: 1.2pt solid #162A45;
+}
+
+tr.highlight-row td {
+  background: #EDF6F6;
+  font-weight: 600;
+}
+
+.table-note {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.2pt;
+  color: #506273;
+  margin: -6pt 0 9.5pt 0;
+  line-height: 1.48;
+  text-align: left;
+}
+
+/* ==================== FIGURES ==================== */
+figure {
+  margin: 10pt 0 11pt 0;
+  padding: 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  text-align: center;
+}
+
+figure svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+figcaption {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.4pt;
+  color: #46596C;
+  margin-top: 5pt;
+  text-align: left;
+  line-height: 1.48;
+}
+
+figcaption strong {
+  color: #162A45;
+}
+
+/* ==================== EXERCISES & SUMMARY ==================== */
+.exercise-item {
+  border-left: 2.3pt solid #3A5A78;
+  padding: 3.5pt 0 3.5pt 10pt;
+  margin-bottom: 7pt;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  font-size: 9.7pt;
+  line-height: 1.62;
+}
+
+.ex-badge {
+  display: inline-block;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 7.8pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  background: #E9F4F4;
+  border: 0.5pt solid #B5D9D9;
+  border-radius: 3pt;
+  padding: 0.5pt 5pt;
+  margin-right: 5pt;
+}
+
+.solution-item {
+  background: #F8FAFC;
+  border: 0.6pt solid #DCE4EC;
+  border-radius: 4pt;
+  padding: 6.5pt 10pt;
+  margin-bottom: 6pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.9pt;
+  line-height: 1.56;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.solution-item strong { color: #162A45; }
+
+.summary-box {
+  background: #162A45;
+  color: #FFFFFF;
+  border-radius: 5pt;
+  padding: 13pt 15pt;
+  margin: 11pt 0;
+  break-inside: avoid;
+}
+
+.summary-box h3 {
+  color: #9ED8D6;
+  margin: 0 0 7pt 0;
+  font-size: 10.8pt;
+}
+
+.summary-box ul {
+  margin: 0;
+  padding-left: 15pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9pt;
+  line-height: 1.62;
+  color: #EEF4F9;
+}
+
+.summary-box li strong { color: #FFFFFF; }
+.summary-box code { background: rgba(255, 255, 255, 0.16); color: #FFFFFF; }
+
+
+@page {
+  @top-left { content: "V04 포트폴리오 리스크 관리"; }
+  @top-right { content: "제2장 · 분산·공분산·상관관계 (Variance, Covariance, and Correlation Estimation)"; }
+  @bottom-left { content: "V04 CH02 제작본 v0.2 (전문 편집본)"; }
+}
+@page :first {
+  @bottom-left { content: "Financial Knowledge Library · V04 포트폴리오 리스크 관리"; }
+}
+/* V04 small polish for wide math / matrices / code tables */
+.eq-box math { font-size: 10.6pt; }
+mtable mtd { padding: 1.5pt 5pt; text-align: center; }
+th code, .summary-box code { color: #E2F1F1 !important; background: rgba(255,255,255,0.16) !important; }
+.svg-wrap svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+.eq-box { overflow-x: visible; }
+table { table-layout: auto; word-break: normal; }
+td { word-break: keep-all; }
+td.num { text-align: right; font-family: "DejaVu Sans Mono", Consolas, monospace; font-size: 8.3pt; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  </style>
+</head>
+<body>
+<!-- AUTO-GENERATED FROM chapter.md BY md_to_book.py — DO NOT EDIT MANUALLY -->
+<section class="chapter-opener">
+  <div class="series-bar">
+    <span>금융상품 평가와 리스크 관리 실무 시리즈 · VOLUME V04</span>
+    <span>V04 포트폴리오 리스크 관리</span>
+  </div>
+  <div class="opener-hero">
+    <div class="opener-num">CHAPTER 02</div>
+    <h1 class="opener-title">분산·공분산·상관관계</h1>
+    <p class="opener-en">Variance, Covariance, and Correlation Estimation</p>
+    <div class="opener-meta">
+      <span>도서: V04 포트폴리오 리스크 관리 — 공분산·위험요인 매핑에서 VaR·ES·배분·백테스팅과 통합 리스크까지</span>
+      <span>연계 Academy: C04-L02 (V04 연계 후보) · 판본 v0.2 · 기준일 2026-12-29</span>
+    </div>
+  </div>
+  <div class="key-question">
+    <div class="kq-label">핵심 질문 · OPENING QUESTION</div>
+    <p>“표본 공분산 행렬은 왜 쌍별 삭제나 소표본 환경에서 PSD 성질을 잃거나 특이행렬이 되어 Cholesky 분해가 실패하며, EWMA와 Shrinkage는 변동성 급변과 추정 위험을 어떻게 통제하는가?”</p>
+  </div>
+  <div class="reader-box">
+    <div class="reader-card">
+      <h4>주요 대상 독자</h4>
+      리스크 관리 실무자, 퀀트·금융 IT 개발자
+    </div>
+    <div class="reader-card">
+      <h4>선수 지식 및 범위</h4>
+      제1장 포트폴리오 분산 이차형식과 기초 행렬 연산(대칭성, 고유값, 역행렬)을 전제한다.
+    </div>
+  </div>
+  <div class="objectives-box">
+    <h3>이 장의 학습 목표 (Learning Objectives)</h3>
+    <ol class="objectives-grid">
+      <li><span class="obj-n">01</span>공분산과 상관계수의 정의, 행렬 분해 구조(<code>Σ = D R D</code>), 무상관과 독립의 차이, 자유도 보정(<code>n − 1</code> vs <code>n</code>) 및 결측치 처리 원칙을 설명한다.</li>
+      <li><span class="obj-n">02</span>PSD(양의 준정부호)와 PD(엄격한 양의 정부호)의 차이, 특이행렬 발생 원인, Cholesky 분해와 고유분해의 선택 기준을 진단한다.</li>
+      <li><span class="obj-n">03</span>RiskMetrics EWMA(<code>λ = 0.94</code>)의 PSD 보존 성질과 반감기(<code>ln(0.5)/ln(λ) ≈ 11.20일</code>)를 도출한다.</li>
+      <li><span class="obj-n">04</span>고정 대각 Shrinkage(<code>δ = 0.20</code>)의 조건수 개선 원리와 추정 위험을 이해하고 Ledoit–Wolf 최적 추정량과 구분한다.</li>
+      <li><span class="obj-n">05</span>교육 참고자료 공통 3요인 공분산 행렬과 합성 1,000일 표본·EWMA·Shrinkage 행렬 수치를 비교·검증한다.</li>
+    </ol>
+  </div>
+  <div class="toc-strip">
+    <strong>이 장의 구성 (Contents)</strong>
+    <div class="toc-grid">
+      <span>2.1 왜 공분산 행렬 추정이 VaR와 시뮬레이션의 심장인가?</span>
+      <span>2.2 정의, 행렬 구조(`Σ = D R D`), 추정량 및 무상관의 함정</span>
+      <span>2.3 PSD vs Positive Definite, 특이행렬 및 분해 방법</span>
+      <span>2.4 EWMA(시간가변 변동성)와 반감기</span>
+      <span>2.5 추정 위험(Estimation Risk), Shrinkage와 조건수 안정화</span>
+      <span>2.6 교육 참고자료 공통 3요인 공분산 행렬과 추정량 비교 검증</span>
+      <span>2.7 연습문제 및 해설</span>
+      <span>2.8 원천 및 검증 경계</span>
+    </div>
+  </div>
+</section>
+<h2><span class="sec-num">2.1</span>왜 공분산 행렬 추정이 VaR와 시뮬레이션의 심장인가?</h2>
+<p>모수적 VaR를 계산할 때도, Monte Carlo로 수십만 개의 상관 충격을 생성할 때도, 최소분산 최적화를 수행할 때도 가장 먼저 통과해야 하는 관문은 <strong>공분산 행렬 <code>Σ</code>가 수학적·통계적으로 유효한가</strong>이다. 금융 전산 현장의 야간 리스크 배치에서 가장 잦게 터지는 장애 메시지 역시 <code>Cholesky factorization failed: matrix is not positive definite</code>이다. 결측치를 임의로 쌍별 삭제(pairwise deletion)하거나, 휴장일 시계열을 <code>0</code>으로 메우거나, 위험요인 수 <code>d</code>보다 표본 수 <code>n</code>이 적은 데이터를 그대로 넣으면 어떤 포트폴리오 가중치 <code>a</code>에 대해 <code>aᵀΣa &lt; 0</code>(음의 분산!)이라는 수학적 모순이 발생한다.</p>
+<p>이 장은 공분산과 상관계수의 행렬 구조에서 출발해, <strong>PSD(양의 준정부호)와 PD(엄격한 양의 정부호)의 차이</strong>, <strong>특이행렬과 분해 방법(Cholesky vs 고유분해)</strong>, <strong>추정 위험(Estimation Risk)</strong>을 통제하는 EWMA·Shrinkage 기법, 그리고 <code>TA-06</code> 공통 3요인 공분산 행렬의 검증 및 전산 감사 절차까지 단계적으로 다룬다.</p>
+<h2><span class="sec-num">2.2</span>정의, 행렬 구조(<code>Σ = D R D</code>), 추정량 및 무상관의 함정</h2>
+<p>위험요인 충격 벡터 <code>X = (X_1, …, X_d)ᵀ</code>의 모분산·공분산 행렬 <code>Σ</code>와 상관행렬 <code>R</code>은 대각 표준편차 행렬 <code>D = diag(σ_1, …, σ_d)</code>를 통해 <strong><code>Σ = D R D</code></strong>로 분해된다. 이 구조는 변동성 크기(스케일, <code>D</code>)와 동조 방향(순수 상관, <code>R</code>)을 분리해 진단할 수 있게 해 준다.</p>
+<div class="eq-group"><div class="eq-block"><div class="eq-content"><math display="block"><mrow><msub><mo>Σ</mo><mi mathvariant="normal">ij</mi></msub><mo>=</mo><mi>E</mi><mo>[</mo><mrow><mo stretchy="false">(</mo><mrow><msub><mi>X</mi><mi>i</mi></msub><mo>−</mo><msub><mi>μ</mi><mi>i</mi></msub></mrow><mo stretchy="false">)</mo></mrow><mrow><mo stretchy="false">(</mo><mrow><msub><mi>X</mi><mi>j</mi></msub><mo>−</mo><msub><mi>μ</mi><mi>j</mi></msub></mrow><mo stretchy="false">)</mo></mrow><mo>]</mo><mo>,</mo><mspace width="1.0em"/><msub><mi>R</mi><mi mathvariant="normal">ij</mi></msub><mo>=</mo><mfrac><msub><mo>Σ</mo><mi mathvariant="normal">ij</mi></msub><mrow><msub><mi>σ</mi><mi>i</mi></msub><msub><mi>σ</mi><mi>j</mi></msub></mrow></mfrac><mo>,</mo><mspace width="1.0em"/><mover accent="true"><mo>Σ</mo><mo>^</mo></mover><mo>=</mo><mfrac><mrow><msubsup><mi>X</mi><mi>c</mi><mo>⊤</mo></msubsup><msub><mi>X</mi><mi>c</mi></msub></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></mfrac></mrow></math></div><div class="eq-num">(2.1)</div></div><div class="eq-notes">- <code>X_c</code>: <code>n × d</code> 중심화 데이터 행렬(각 열에서 표본평균 <code>x̄_j</code> 차감).<br>- <code>σ_i = √Σ_ii</code>: 표준편차. <strong><code>σ_i = 0</code> 또는 <code>σ_j = 0</code>이면 상관계수 <code>R<sub>ij</sub></code>는 분모 <code>0</code>으로 수학적 미정의 상태이다.</strong> 전산 엔진은 이를 임의의 <code>0</code>이나 <code>1</code>로 조용히 덮어쓰지 않고 오류·미정의 상태로 분리해야 한다.<br>- <strong>자유도 보정 (<code>n − 1</code> vs <code>n</code>)</strong>: iid 표본에서 표본평균 <code>x̄</code>를 추정하는 데 자유도 <code>1</code>을 소모하므로, <code>n − 1</code>로 나누어야 비편향 추정량(<code>E[Σ̂] = Σ</code>)이 된다. 평균이 <code>0</code>으로 알려진 단기 일별 수익률 모형(예: EWMA 외적 합)에서만 <code>n</code> 또는 지수가중 정규화를 사용한다.</div></div>
+<h3>핵심 구분: 독립이면 무상관이지만, 역은 거짓이다</h3>
+<p>적분 가능 조건에서 두 확률변수가 독립이면 <code>Cov(X, Y) = 0</code>이다. 하지만 <strong>역은 성립하지 않는다.</strong> 예를 들어 표준정규변수 <code>X ~ N(0, 1)</code>과 <code>Y = X²</code>은 <code>E[XY] = E[X³] = 0</code>이므로 선형 상관이 <code>0</code>이지만, <code>X</code>를 알면 <code>Y</code>가 <code>100%</code> 결정되는 완전한 비선형 종속 관계이다. 금융시장에서도 평상시 선형 상관계수 <code>R<sub>ij</sub></code>가 낮더라도 폭락장에서 동시에 급락하는 <strong>꼬리 의존성(Tail Dependence)</strong>은 선형 상관만으로 포착되지 않는다.</p>
+<h3>결측치·시차 정합화 실무 원칙</h3>
+<ol><li>수익률과 금리 변화의 관측 빈도(일별/주별) 및 시장 마감 시각(서울·런던·뉴욕 종가 시차)을 먼저 일치시킨다. 시차가 어긋난 두 시장의 일별 수익률은 실제 동시 상관을 과소추정하게 만든다.</li><li><strong>쌍별 삭제(pairwise deletion)</strong>는 각 <code>(i, j)</code> 원소가 서로 다른 날짜 표본 집합으로 계산되므로 전체 행렬의 대칭성은 유지되어도 <strong>PSD 성질이 붕괴</strong>될 수 있다.</li><li>휴장일 수익률을 무조건 <code>0</code>으로 채우면(zero-fill) 해당 자산의 분산은 과소추정되고 다른 자산과의 동시 상관은 왜곡된다.</li></ol>
+<h2><span class="sec-num">2.3</span>PSD vs Positive Definite, 특이행렬 및 분해 방법</h2>
+<p>임의의 가중치 벡터 <code>a ∈ ℝᵈ</code>에 대해 <code>aᵀΣa = Var(aᵀX)</code>는 선형결합의 분산이므로 절대로 음수가 될 수 없다. 실수 대칭행렬 <code>Σ</code>의 고유값을 <code>λ_1 ≥ λ_2 ≥ … ≥ λ_d</code>라 할 때, 행렬의 유효성은 세 가지 상태로 엄격히 구분된다.</p>
+<table class="compact-table">
+  <thead><tr><th>행렬 상태</th><th>수학적 정의 (<code>∀a ≠ 0</code>)</th><th>고유값 조건</th><th>Cholesky (<code>Σ = LLᵀ</code>)</th><th>고유분해 (<code>QΛ^{1/2}</code>)</th><th>실무 발생 사례 및 처리</th></tr></thead>
+  <tbody>
+    <tr><td><strong>PD (엄격 양의 정부호)</strong></td><td><code>aᵀΣa &gt; 0</code></td><td>모든 <code>λ_i &gt; 0</code></td><td><strong>가능 (유일)</strong></td><td>가능</td><td>정상적인 비종속 다요인 공분산</td></tr>
+    <tr><td><strong>PSD 특이행렬</strong></td><td><code>aᵀΣa ≥ 0</code> (일부 <code>= 0</code>)</td><td><code>λ_i ≥ 0</code>, 일부 <code>= 0</code></td><td><strong>불가 (피벗 <code>0</code>)</strong></td><td><strong>가능 (저차원)</strong></td><td><code>n ≤ d</code>, 중복 요인(<code>ρ=1</code>), 분산 <code>0</code> 자산</td></tr>
+    <tr><td><strong>비-PSD (유효하지 않음)</strong></td><td>일부 <code>aᵀΣa &lt; 0</code></td><td>최소 <code>λ_d &lt; 0</code></td><td><strong>불가 (피벗 <code>&lt; 0</code>)</strong></td><td>불가 (허수 발생)</td><td>쌍별 삭제, 수동 상관 입력 오류</td></tr>
+  </tbody>
+</table>
+<p>여기서 매우 중요한 실무 구분이 있다. <strong>유효한 특이 공분산 행렬(PSD이지만 PD가 아닌 행렬)</strong>은 수학적 오류가 아니다. 예를 들어 두 자산이 완전 양의 상관(<code>ρ = 1</code>)이거나 한 자산이 무위험 현금(<code>σ = 0</code>)이면 <code>Σ</code>는 여전히 유효한 공분산 행렬(PSD)이지만 계수(<code>rank</code>)가 부족해 <strong>Cholesky 분해의 대각 피벗이 <code>0</code>이 되어 실패</strong>한다. 또한 위험요인 수 <code>d</code>보다 표본 수 <code>n</code>이 적으면(<code>n ≤ d</code>) 중심화 표본 공분산의 계수는 최대 <code>n − 1</code>이므로 반드시 특이행렬이 되어 역행렬 <code>Σ⁻¹</code>이 존재하지 않는다.</p>
+<p>따라서 <strong>유효한 특이 PSD 행렬</strong>에서 상관 난수를 생성할 때는 Cholesky 대신 <strong>고유분해 <code>Σ = QΛQᵀ</code></strong>를 사용해 양의 고유값(<code>λ_i &gt; 0</code>) 방향만 취하는 저차원 인자 <code>B = Q_+ Λ_+^{1/2}</code>로 <code>x = B z</code>를 생성해야 한다. 반면 최소 고유값이 음수(<code>λ_d &lt; 0</code>)인 <strong>비-PSD 행렬</strong>은 원천 데이터·시차·쌍별 삭제 오류를 먼저 교정해야 하며, 불가피한 보정 시에는 최근접 PSD 투영(고유값 clipping)을 적용한다.</p>
+<div class="eq-group"><div class="eq-block"><div class="eq-content"><math display="block"><mrow><mo>Σ</mo><mo>=</mo><mi>Q</mi><mo>Λ</mo><msup><mi>Q</mi><mo>⊤</mo></msup><mo>,</mo><mspace width="1.8em"/><msub><mo>Σ</mo><mo>+</mo></msub><mo>=</mo><mi>Q</mi><mi mathvariant="normal">diag</mi><mrow><mo stretchy="false">(</mo><mrow><mi mathvariant="normal">max</mi><mrow><mo stretchy="false">(</mo><mrow><msub><mi>λ</mi><mi>i</mi></msub><mo>,</mo><mn>0</mn></mrow><mo stretchy="false">)</mo></mrow></mrow><mo stretchy="false">)</mo></mrow><msup><mi>Q</mi><mo>⊤</mo></msup></mrow></math></div><div class="eq-num">(2.2)</div></div><div class="eq-notes">- <code>Q</code>: 정규직교 고유벡터 행렬(<code>QᵀQ = I</code>).<br>- <code>λ_i</code>: 고유값(<code>Σ</code>의 각 직교 방향 분산). 단위가 다른 위험요인(<code>bp</code>, <code>%</code>, <code>vol pt</code>)을 섞은 공분산 행렬에서는 <code>λ_i</code>의 절대 크기를 직접 경제적 중요도로 해석하지 않으며, 단위 독립 비교에는 상관행렬 <code>R</code>의 고유값을 함께 점검한다.<br>- <strong>Cholesky 분해 점화식</strong>: <code>L_ii = √(Σ_ii − Σ_{k&lt;i} L_ik²)</code>, <code>L_ij = (Σ_ij − Σ_{k&lt;j} L_ik L_jk) / L_jj</code> (<code>i &gt; j</code>). 제곱근 내부(피벗)가 <code>0</code> 이하이면 즉시 중단하고 <code>PD</code> 위반으로 진단한다.</div></div>
+<div class="callout warn"><span class="callout-title"></span><p><strong>고유값 clipping과 임의 jitter의 위험</strong>: 음의 고유값을 <code>0</code>으로 자르면 대각 분산과 상관 구조가 미세하게 바뀐다. 상관 행렬 <code>R</code>을 보정했다면 <strong>대각 원소를 <code>1</code>로 재정규화</strong>(<code>D_new⁻¹ R_+ D_new⁻¹</code>)해야 한다. 또한 Cholesky만 통과시키기 위해 무조건 큰 jitter(<code>+0.01·I</code> 등)를 더하면 포트폴리오 위험 자체가 인위적으로 부풀려진다. 원 행렬, 수정량(Frobenius 노름 <code>‖Σ_+ − Σ‖_F</code>), 최소 고유값, 조건수(<code>λ_max / λ_min</code>), 수정 사유를 반드시 감사 로그에 남겨야 한다.</p></div>
+<figure>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 285" width="680" height="285" role="img" aria-label="그림 2.1 추정량별 대각 분산 비교">
+  <title>그림 2.1 추정량별 대각 분산 비교</title>
+  <desc>그림 2.1 추정량별 대각 분산 비교</desc>
+  <defs>
+    <pattern id="hatchTeal" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#0E6B6E" stroke-width="1.4" stroke-opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchAmber" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B56A1C" stroke-width="1.4" stroke-opacity="0.5"/>
+    </pattern>
+    <pattern id="hatchRed" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#A62626" stroke-width="1.5" stroke-opacity="0.45"/>
+    </pattern>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13.5px; font-weight:700; fill:#162A45; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:10px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:9.3px; font-weight:700; fill:#162A45; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:10px; font-weight:600; fill:#162A45; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.8px; font-weight:700; fill:#FFFFFF !important; }
+      .halo { paint-order:stroke fill; stroke:#FFFFFF; stroke-width:3px; stroke-linejoin:round; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="680" height="285" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="60" y="22" class="t-title">그림 2.1 · 기준 공분산 vs 합성 표본 vs EWMA 대각 분산 비교</text>
+<text x="60" y="37" class="t-sub">합성 1,000일 t-혁신(전반 650일 scale=1.25, 후반 350일 scale=0.75) · 주식·변동성은 시각 비교용 배율 표시</text>
+<line x1="60" y1="233.0" x2="654" y2="233.0" stroke="#DCE4EC" stroke-width="1"/>
+<text x="52" y="236.0" text-anchor="end" class="t-ax">0</text>
+<line x1="60" y1="194.5" x2="654" y2="194.5" stroke="#DCE4EC" stroke-width="1"/>
+<text x="52" y="197.5" text-anchor="end" class="t-ax">10</text>
+<line x1="60" y1="155.9" x2="654" y2="155.9" stroke="#DCE4EC" stroke-width="1"/>
+<text x="52" y="158.9" text-anchor="end" class="t-ax">20</text>
+<line x1="60" y1="117.4" x2="654" y2="117.4" stroke="#DCE4EC" stroke-width="1"/>
+<text x="52" y="120.4" text-anchor="end" class="t-ax">30</text>
+<line x1="60" y1="78.8" x2="654" y2="78.8" stroke="#DCE4EC" stroke-width="1"/>
+<text x="52" y="81.8" text-anchor="end" class="t-ax">40</text>
+<rect x="96.0" y="94.2" width="38" height="138.8" rx="2" fill="#162A45"/>
+<text x="115.0" y="89.2" text-anchor="middle" class="t-val halo">36.00</text>
+<rect x="140.0" y="73.2" width="38" height="159.8" rx="2" fill="#0E6B6E"/>
+<text x="159.0" y="68.2" text-anchor="middle" class="t-val halo">41.45</text>
+<rect x="184.0" y="106.4" width="38" height="126.6" rx="2" fill="#B56A1C"/>
+<text x="203.0" y="101.4" text-anchor="middle" class="t-val halo">32.85</text>
+<text x="159.0" y="251" text-anchor="middle" class="t-lbl">YTM (bp²)</text>
+<rect x="294.0" y="177.5" width="38" height="55.5" rx="2" fill="#162A45"/>
+<text x="313.0" y="172.5" text-anchor="middle" class="t-val halo">1.44</text>
+<rect x="338.0" y="159.4" width="38" height="73.6" rx="2" fill="#0E6B6E"/>
+<text x="357.0" y="154.4" text-anchor="middle" class="t-val halo">1.91</text>
+<rect x="382.0" y="202.2" width="38" height="30.8" rx="2" fill="#B56A1C"/>
+<text x="401.0" y="197.2" text-anchor="middle" class="t-val halo">0.80</text>
+<text x="357.0" y="251" text-anchor="middle" class="t-lbl">주식 log% (×10)</text>
+<rect x="492.0" y="183.7" width="38" height="49.3" rx="2" fill="#162A45"/>
+<text x="511.0" y="178.7" text-anchor="middle" class="t-val halo">0.64</text>
+<rect x="536.0" y="170.0" width="38" height="63.0" rx="2" fill="#0E6B6E"/>
+<text x="555.0" y="165.0" text-anchor="middle" class="t-val halo">0.82</text>
+<rect x="580.0" y="207.0" width="38" height="26.0" rx="2" fill="#B56A1C"/>
+<text x="599.0" y="202.0" text-anchor="middle" class="t-val halo">0.34</text>
+<text x="555.0" y="251" text-anchor="middle" class="t-lbl">변동성 pt² (×20)</text>
+<line x1="60" y1="233" x2="654" y2="233" stroke="#162A45" stroke-width="1.2"/>
+<rect x="70" y="263" width="11" height="11" rx="2" fill="#162A45"/>
+<text x="86" y="272" class="t-ax">기준 Σ</text>
+<rect x="215" y="263" width="11" height="11" rx="2" fill="#0E6B6E"/>
+<text x="231" y="272" class="t-ax">표본 (1,000일)</text>
+<rect x="360" y="263" width="11" height="11" rx="2" fill="#B56A1C"/>
+<text x="376" y="272" class="t-ax">EWMA (λ=0.94)</text>
+</svg>
+<figcaption>공분산 행렬의 3가지 추정량 비교 및 고유값 분포</figcaption>
+</figure>
+<h2><span class="sec-num">2.4</span>EWMA(시간가변 변동성)와 반감기</h2>
+<p>과거 1,000일을 동일한 가중치(<code>1/1000</code>)로 취급하는 단순 표본 공분산은 어제 금융위기가 터져도 오늘 추정치에 <code>0.1%</code>밖에 반영하지 못하며, 반대로 과거 위기일이 표본 창에서 빠져나가는 날 아무 일도 없는데 위험이 급락하는 <strong>유령 효과(Ghost Effect)</strong>를 일으킨다. <strong>EWMA(Exponentially Weighted Moving Average)</strong>는 평균 <code>0</code> 가정 아래 직전 충격의 외적 <code>x_t x_tᵀ</code>와 기존 추정치 <code>Σ_t</code>를 기하급수적으로 결합해 최근 국면 변화에 민감하게 반응한다.</p>
+<div class="eq-group"><div class="eq-block"><div class="eq-content"><math display="block"><mrow><msub><mo>Σ</mo><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>λ</mi><msub><mo>Σ</mo><mi>t</mi></msub><mo>+</mo><mrow><mo stretchy="false">(</mo><mrow><mn>1</mn><mo>−</mo><mi>λ</mi></mrow><mo stretchy="false">)</mo></mrow><msub><mi>x</mi><mi>t</mi></msub><msubsup><mi>x</mi><mi>t</mi><mo>⊤</mo></msubsup><mo>,</mo><mspace width="1.8em"/><msub><mi>h</mi><mrow><mn>1</mn><mo>/</mo><mn>2</mn></mrow></msub><mo>=</mo><mfrac><mrow><mi mathvariant="normal">ln</mi><mrow><mo stretchy="false">(</mo><mn>0.5</mn><mo stretchy="false">)</mo></mrow></mrow><mrow><mi mathvariant="normal">ln</mi><mi>λ</mi></mrow></mfrac></mrow></math></div><div class="eq-num">(2.3)</div></div><div class="eq-notes">- <code>λ ∈ (0, 1)</code>: 감쇠 계수(Decay factor). RiskMetrics 일별 예시 <code>λ = 0.94</code>는 널리 쓰이는 기준이지만 모든 시장·상품의 최적 상수는 아니다.<br>- <strong>PSD 보존 증명</strong>: 임의의 <code>a ∈ ℝᵈ</code>에 대해 <code>aᵀΣ_{t+1}a = λ(aᵀΣ_ta) + (1 − λ)(aᵀx_t)² ≥ 0</code>이므로, 초기 행렬 <code>Σ_0</code>가 PSD이고 모든 원소에 동일한 <code>λ</code>를 적용하면 <code>Σ_{t+1}</code>은 항상 PSD가 유지된다.<br>- <strong>반감기 유도</strong>: <code>k</code>일 전 충격의 가중치가 오늘의 절반이 되는 조건 <code>λ<sup>k</sup> = 0.5</code>에 자연로그를 취하면 <code>h_{1/2} = ln(0.5) / ln(λ)</code>이다. <code>λ = 0.94</code>일 때 <code>h_{1/2} = 11.2023거래일</code>, <code>λ = 0.97</code>일 때 <code>22.7566거래일</code>이다.</div></div>
+<figure>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 275" width="680" height="275" role="img" aria-label="그림 2.2 EWMA 가중치 감쇠 곡선">
+  <title>그림 2.2 EWMA 가중치 감쇠 곡선</title>
+  <desc>그림 2.2 EWMA 가중치 감쇠 곡선</desc>
+  <defs>
+    <pattern id="hatchTeal" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#0E6B6E" stroke-width="1.4" stroke-opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchAmber" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B56A1C" stroke-width="1.4" stroke-opacity="0.5"/>
+    </pattern>
+    <pattern id="hatchRed" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#A62626" stroke-width="1.5" stroke-opacity="0.45"/>
+    </pattern>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13.5px; font-weight:700; fill:#162A45; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:10px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:9.3px; font-weight:700; fill:#162A45; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:10px; font-weight:600; fill:#162A45; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.8px; font-weight:700; fill:#FFFFFF !important; }
+      .halo { paint-order:stroke fill; stroke:#FFFFFF; stroke-width:3px; stroke-linejoin:round; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="680" height="275" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="60" y="22" class="t-title">그림 2.2 · EWMA 감쇠 계수(λ)별 과거 관측 가중치 감쇠</text>
+<text x="60" y="37" class="t-sub">w_k = (1−λ)λᵏ · λ=0.94 반감기 11.20일, λ=0.97 반감기 22.76일, λ=0.90 반감기 6.58일</text>
+<line x1="60" y1="229.0" x2="540" y2="229.0" stroke="#DCE4EC"/>
+<text x="52" y="232.0" text-anchor="end" class="t-ax">0%</text>
+<line x1="60" y1="196.1" x2="540" y2="196.1" stroke="#DCE4EC"/>
+<text x="52" y="199.1" text-anchor="end" class="t-ax">2%</text>
+<line x1="60" y1="163.2" x2="540" y2="163.2" stroke="#DCE4EC"/>
+<text x="52" y="166.2" text-anchor="end" class="t-ax">4%</text>
+<line x1="60" y1="130.3" x2="540" y2="130.3" stroke="#DCE4EC"/>
+<text x="52" y="133.3" text-anchor="end" class="t-ax">6%</text>
+<line x1="60" y1="97.4" x2="540" y2="97.4" stroke="#DCE4EC"/>
+<text x="52" y="100.4" text-anchor="end" class="t-ax">8%</text>
+<line x1="60" y1="64.5" x2="540" y2="64.5" stroke="#DCE4EC"/>
+<text x="52" y="67.5" text-anchor="end" class="t-ax">10%</text>
+<text x="60.0" y="245" text-anchor="middle" class="t-ax">0일</text>
+<text x="140.0" y="245" text-anchor="middle" class="t-ax">10일</text>
+<text x="220.0" y="245" text-anchor="middle" class="t-ax">20일</text>
+<text x="300.0" y="245" text-anchor="middle" class="t-ax">30일</text>
+<text x="380.0" y="245" text-anchor="middle" class="t-ax">40일</text>
+<text x="460.0" y="245" text-anchor="middle" class="t-ax">50일</text>
+<text x="540.0" y="245" text-anchor="middle" class="t-ax">60일</text>
+<polyline points="60.0,64.5 68.0,80.9 76.0,95.7 84.0,109.0 92.0,121.0 100.0,131.8 108.0,141.6 116.0,150.3 124.0,158.2 132.0,165.3 140.0,171.6 148.0,177.4 156.0,182.5 164.0,187.2 172.0,191.4 180.0,195.1 188.0,198.5 196.0,201.6 204.0,204.3 212.0,206.8 220.0,209.0 228.0,211.0 236.0,212.8 244.0,214.4 252.0,215.9 260.0,217.2 268.0,218.4 276.0,219.4 284.0,220.4 292.0,221.2 300.0,222.0 308.0,222.7 316.0,223.4 324.0,223.9 332.0,224.4 340.0,224.9 348.0,225.3 356.0,225.7 364.0,226.0 372.0,226.3 380.0,226.6 388.0,226.8 396.0,227.0 404.0,227.2 412.0,227.4 420.0,227.6 428.0,227.7 436.0,227.8 444.0,228.0 452.0,228.1 460.0,228.2 468.0,228.2 476.0,228.3 484.0,228.4 492.0,228.4 500.0,228.5 508.0,228.5 516.0,228.6 524.0,228.6 532.0,228.7 540.0,228.7" fill="none" stroke="#A62626" stroke-width="2.4" stroke-dasharray="6,4"/>
+<polyline points="60.0,130.3 68.0,136.2 76.0,141.8 84.0,147.0 92.0,151.9 100.0,156.5 108.0,160.9 116.0,165.0 124.0,168.8 132.0,172.4 140.0,175.8 148.0,179.0 156.0,182.0 164.0,184.8 172.0,187.5 180.0,190.0 188.0,192.3 196.0,194.5 204.0,196.6 212.0,198.5 220.0,200.4 228.0,202.1 236.0,203.7 244.0,205.2 252.0,206.6 260.0,208.0 268.0,209.2 276.0,210.4 284.0,211.5 292.0,212.6 300.0,213.6 308.0,214.5 316.0,215.4 324.0,216.2 332.0,217.0 340.0,217.7 348.0,218.4 356.0,219.0 364.0,219.6 372.0,220.2 380.0,220.7 388.0,221.2 396.0,221.7 404.0,222.1 412.0,222.5 420.0,222.9 428.0,223.3 436.0,223.6 444.0,223.9 452.0,224.2 460.0,224.5 468.0,224.8 476.0,225.0 484.0,225.3 492.0,225.5 500.0,225.7 508.0,225.9 516.0,226.1 524.0,226.3 532.0,226.4 540.0,226.6" fill="none" stroke="#0E6B6E" stroke-width="2.4" />
+<polyline points="60.0,179.6 68.0,181.1 76.0,182.6 84.0,183.9 92.0,185.3 100.0,186.6 108.0,187.9 116.0,189.1 124.0,190.3 132.0,191.5 140.0,192.6 148.0,193.7 156.0,194.7 164.0,195.8 172.0,196.8 180.0,197.7 188.0,198.7 196.0,199.6 204.0,200.5 212.0,201.3 220.0,202.2 228.0,203.0 236.0,203.7 244.0,204.5 252.0,205.2 260.0,205.9 268.0,206.6 276.0,207.3 284.0,208.0 292.0,208.6 300.0,209.2 308.0,209.8 316.0,210.4 324.0,210.9 332.0,211.5 340.0,212.0 348.0,212.5 356.0,213.0 364.0,213.5 372.0,214.0 380.0,214.4 388.0,214.8 396.0,215.3 404.0,215.7 412.0,216.1 420.0,216.5 428.0,216.8 436.0,217.2 444.0,217.6 452.0,217.9 460.0,218.2 468.0,218.6 476.0,218.9 484.0,219.2 492.0,219.5 500.0,219.8 508.0,220.0 516.0,220.3 524.0,220.6 532.0,220.8 540.0,221.1" fill="none" stroke="#162A45" stroke-width="2.4" stroke-dasharray="2,2"/>
+<circle cx="149.6" cy="179.6" r="4.5" fill="#B56A1C" stroke="#fff" stroke-width="1.5"/>
+<text x="155.6" y="170.6" class="t-val halo" fill="#B56A1C">반감기 11.2일</text>
+<line x1="60" y1="48" x2="60" y2="229" stroke="#162A45" stroke-width="1.2"/>
+<line x1="60" y1="229" x2="540" y2="229" stroke="#162A45" stroke-width="1.2"/>
+<rect x="550" y="60" width="122" height="78" rx="5" fill="#FAFBFD" stroke="#CBD5E1"/>
+<line x1="558" y1="78" x2="578" y2="78" stroke="#A62626" stroke-width="2.2" stroke-dasharray="6,4"/>
+<text x="583" y="81" class="t-ax">λ=0.90 (6.6일)</text>
+<line x1="558" y1="100" x2="578" y2="100" stroke="#0E6B6E" stroke-width="2.2" />
+<text x="583" y="103" class="t-ax">λ=0.94 (11.2일)</text>
+<line x1="558" y1="122" x2="578" y2="122" stroke="#162A45" stroke-width="2.2" stroke-dasharray="2,2"/>
+<text x="583" y="125" class="t-ax">λ=0.97 (22.8일)</text>
+<text x="300.0" y="263" text-anchor="middle" class="t-lbl">과거 시차 k (거래일)</text>
+</svg>
+<figcaption>EWMA 감쇠 계수(λ)별 과거 가중치 감쇠 곡선과 반감기</figcaption>
+</figure>
+<div class="callout pro"><span class="callout-title"></span><p><strong>개별 <code>λ</code> 적용 시 PSD 붕괴 주의</strong>: 자산별 분산에 서로 다른 감쇠 계수 <code>λ_i</code>를 자유롭게 적용한 뒤 별도로 추정한 상관을 곱해 재결합하면 전체 행렬의 PSD가 보장되지 않는다. 또한 EWMA는 장기 평균회귀(Mean Reversion)가 없는 통합 GARCH(IGARCH) 특수형이므로, 다기간 변동성 예측에는 GARCH(1,1)나 다변량 DCC 모형 등 별도 구조가 필요하다.</p></div>
+<h2><span class="sec-num">2.5</span>추정 위험(Estimation Risk), Shrinkage와 조건수 안정화</h2>
+<p>소표본·고차원(<code>d/n</code> 비율이 큰) 환경에서 표본 공분산 <code>Σ̂</code>는 심각한 <strong>추정 위험(Estimation Risk)</strong>을 안고 있다. 특히 표본 고유값은 실제 모고유값보다 <strong>큰 값은 과대추정되고 작은 값은 과소추정되는 분산 왜곡(Eigenvalue Dispersion)</strong>을 보인다. 그 결과 조건수(<code>κ = λ_max / λ_min</code>)가 급등하고, 역행렬 <code>Σ̂⁻¹</code>에 의존하는 최소분산 최적화나 가중치 배분이 표본 잡음에 극도로 불안정해진다.</p>
+<p><strong>Shrinkage(수축 추정)</strong>는 잡음이 큰 표본 공분산 <code>Σ̂</code>와 구조화된 안정 목표 행렬 <code>F</code>(예: 비대각을 <code>0</code>으로 둔 대각 분산 행렬)를 볼록 결합해 추정 분산을 대폭 줄이는 기법이다.</p>
+<div class="eq-group"><div class="eq-block"><div class="eq-content"><math display="block"><mrow><msub><mover accent="true"><mo>Σ</mo><mo>^</mo></mover><mi>δ</mi></msub><mo>=</mo><mrow><mo stretchy="false">(</mo><mrow><mn>1</mn><mo>−</mo><mi>δ</mi></mrow><mo stretchy="false">)</mo></mrow><mover accent="true"><mo>Σ</mo><mo>^</mo></mover><mo>+</mo><mi>δ</mi><mi>F</mi><mo>,</mo><mspace width="1.8em"/><mn>0</mn><mo>≤</mo><mi>δ</mi><mo>≤</mo><mn>1</mn></mrow></math></div><div class="eq-num">(2.4)</div></div><div class="eq-notes">- <code>δ ∈ [0, 1]</code>: 수축 강도(Shrinkage intensity). <code>δ = 0</code>이면 순수 표본 공분산, <code>δ = 1</code>이면 목표 행렬 <code>F</code>가 된다.<br>- <strong>편향–분산 트레이드오프</strong>: <code>δ</code>가 커질수록 추정 잡음과 조건수는 줄어 PSD/PD 안정성이 높아지지만, 실제 존재하는 자산 간 상관 구조까지 지나치게 지워져 편향(Bias)이 커질 수 있다.<br>- <strong>방법론 표기 엄격성</strong>: <code>TA-06</code> 연구 코드의 <strong>고정 20% 대각 Shrinkage(<code>δ = 0.20</code>)</strong>는 구조적 원리를 보여 주는 교육용 예시이며, Ledoit–Wolf(2004)의 데이터 기반 최적 수축 강도 추정량과 동일하지 않다. 보고서와 전산 명세에서 둘을 혼동해 표기하지 않는다.</div></div>
+<h2><span class="sec-num">2.6</span>교육 참고자료 공통 3요인 공분산 행렬과 추정량 비교 검증</h2>
+<p><code>교육 참고자료 M11</code>의 1일 충격 좌표는 <code>x = (YTM bp, 주식 log %, vol pt)</code>이다. 기준 표준편차는 <code>(6.0, 1.2, 0.8)</code>이고 상관행렬 <code>R</code>과 공분산 행렬 <code>Σ = D R D</code>는 식 (2.5)와 같다.</p>
+<div class="eq-block"><div class="eq-content"><math display="block"><mrow><mi>R</mi><mo>=</mo><mrow><mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mrow><mo>−</mo><mn>0.25</mn></mrow></mtd><mtd><mn>0.15</mn></mtd></mtr><mtr><mtd><mrow><mo>−</mo><mn>0.25</mn></mrow></mtd><mtd><mn>1</mn></mtd><mtd><mrow><mo>−</mo><mn>0.55</mn></mrow></mtd></mtr><mtr><mtd><mn>0.15</mn></mtd><mtd><mrow><mo>−</mo><mn>0.55</mn></mrow></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo></mrow><mo>,</mo><mspace width="1.8em"/><mo>Σ</mo><mo>=</mo><mrow><mo>(</mo><mtable><mtr><mtd><mn>36.0</mn></mtd><mtd><mrow><mo>−</mo><mn>1.8</mn></mrow></mtd><mtd><mn>0.72</mn></mtd></mtr><mtr><mtd><mrow><mo>−</mo><mn>1.8</mn></mrow></mtd><mtd><mn>1.44</mn></mtd><mtd><mrow><mo>−</mo><mn>0.528</mn></mrow></mtd></mtr><mtr><mtd><mn>0.72</mn></mtd><mtd><mrow><mo>−</mo><mn>0.528</mn></mrow></mtd><mtd><mn>0.64</mn></mtd></mtr></mtable><mo>)</mo></mrow></mrow></math></div><div class="eq-num">(2.5)</div></div>
+<figure>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 286" width="680" height="286" role="img" aria-label="그림 2.3 상관행렬 및 Cholesky 인자">
+  <title>그림 2.3 상관행렬 및 Cholesky 인자</title>
+  <desc>그림 2.3 상관행렬 및 Cholesky 인자</desc>
+  <defs>
+    <pattern id="hatchTeal" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#0E6B6E" stroke-width="1.4" stroke-opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchAmber" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B56A1C" stroke-width="1.4" stroke-opacity="0.5"/>
+    </pattern>
+    <pattern id="hatchRed" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#A62626" stroke-width="1.5" stroke-opacity="0.45"/>
+    </pattern>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13.5px; font-weight:700; fill:#162A45; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:10px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:9.3px; font-weight:700; fill:#162A45; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:10px; font-weight:600; fill:#162A45; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.8px; font-weight:700; fill:#FFFFFF !important; }
+      .halo { paint-order:stroke fill; stroke:#FFFFFF; stroke-width:3px; stroke-linejoin:round; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="680" height="286" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="24" y="24" class="t-title">그림 2.3 · 교육 참고자료 3요인 상관행렬(R)과 Cholesky 하삼각 인자(L)</text>
+<text x="24" y="40" class="t-sub">최소 고유값 λ_min = 0.376847 &gt; 0 (엄격 양의 정부호 PD) · Cholesky 재구성 오차 ||LLᵀ − Σ|| &lt; 10⁻¹⁴</text>
+<text x="200.0" y="68" text-anchor="middle" class="t-lbl">상관행렬 R (무차원)</text>
+<text x="84" y="110" text-anchor="end" class="t-ax">YTM(bp)</text>
+<text x="128.0" y="244" text-anchor="middle" class="t-ax">YTM(bp)</text>
+<rect x="92" y="82" width="70" height="46" rx="3" fill="#162A45"/>
+<text x="127.0" y="110" text-anchor="middle" class="t-inv">+1.00</text>
+<rect x="164" y="82" width="70" height="46" rx="3" fill="#B56A1C"/>
+<text x="199.0" y="110" text-anchor="middle" class="t-inv">-0.25</text>
+<rect x="236" y="82" width="70" height="46" rx="3" fill="#3B8F91"/>
+<text x="271.0" y="110" text-anchor="middle" class="t-inv">+0.15</text>
+<text x="84" y="158" text-anchor="end" class="t-ax">주식(%)</text>
+<text x="200.0" y="244" text-anchor="middle" class="t-ax">주식(%)</text>
+<rect x="92" y="130" width="70" height="46" rx="3" fill="#B56A1C"/>
+<text x="127.0" y="158" text-anchor="middle" class="t-inv">-0.25</text>
+<rect x="164" y="130" width="70" height="46" rx="3" fill="#162A45"/>
+<text x="199.0" y="158" text-anchor="middle" class="t-inv">+1.00</text>
+<rect x="236" y="130" width="70" height="46" rx="3" fill="#A62626"/>
+<text x="271.0" y="158" text-anchor="middle" class="t-inv">-0.55</text>
+<text x="84" y="206" text-anchor="end" class="t-ax">Vol(pt)</text>
+<text x="272.0" y="244" text-anchor="middle" class="t-ax">Vol(pt)</text>
+<rect x="92" y="178" width="70" height="46" rx="3" fill="#3B8F91"/>
+<text x="127.0" y="206" text-anchor="middle" class="t-inv">+0.15</text>
+<rect x="164" y="178" width="70" height="46" rx="3" fill="#A62626"/>
+<text x="199.0" y="206" text-anchor="middle" class="t-inv">-0.55</text>
+<rect x="236" y="178" width="70" height="46" rx="3" fill="#162A45"/>
+<text x="271.0" y="206" text-anchor="middle" class="t-inv">+1.00</text>
+<text x="516.0" y="68" text-anchor="middle" class="t-lbl">Cholesky 인자 L (Σ = LLᵀ)</text>
+<text x="400" y="110" text-anchor="end" class="t-ax">YTM(bp)</text>
+<rect x="408" y="82" width="70" height="46" rx="3" fill="#E8EEF5" stroke="#0E6B6E"/>
+<text x="443.0" y="110" text-anchor="middle" class="t-val">6.0000</text>
+<rect x="480" y="82" width="70" height="46" rx="3" fill="#F8FAFC" stroke="#E2E8F0"/>
+<text x="515.0" y="110" text-anchor="middle" class="t-val">0.0000</text>
+<rect x="552" y="82" width="70" height="46" rx="3" fill="#F8FAFC" stroke="#E2E8F0"/>
+<text x="587.0" y="110" text-anchor="middle" class="t-val">0.0000</text>
+<text x="400" y="158" text-anchor="end" class="t-ax">주식(%)</text>
+<rect x="408" y="130" width="70" height="46" rx="3" fill="#E8EEF5" stroke="#0E6B6E"/>
+<text x="443.0" y="158" text-anchor="middle" class="t-val">-0.3000</text>
+<rect x="480" y="130" width="70" height="46" rx="3" fill="#E8EEF5" stroke="#0E6B6E"/>
+<text x="515.0" y="158" text-anchor="middle" class="t-val">1.1619</text>
+<rect x="552" y="130" width="70" height="46" rx="3" fill="#F8FAFC" stroke="#E2E8F0"/>
+<text x="587.0" y="158" text-anchor="middle" class="t-val">0.0000</text>
+<text x="400" y="206" text-anchor="end" class="t-ax">Vol(pt)</text>
+<rect x="408" y="178" width="70" height="46" rx="3" fill="#E8EEF5" stroke="#0E6B6E"/>
+<text x="443.0" y="206" text-anchor="middle" class="t-val">0.1200</text>
+<rect x="480" y="178" width="70" height="46" rx="3" fill="#E8EEF5" stroke="#0E6B6E"/>
+<text x="515.0" y="206" text-anchor="middle" class="t-val">-0.4234</text>
+<rect x="552" y="178" width="70" height="46" rx="3" fill="#E8EEF5" stroke="#0E6B6E"/>
+<text x="587.0" y="206" text-anchor="middle" class="t-val">0.6681</text>
+<text x="340" y="272" text-anchor="middle" class="t-ax">※ 공분산 대각: 36.00 (YTM), 1.44 (주식), 0.64 (Vol) · 비대각: −1.80, 0.72, −0.528</text>
+</svg>
+<figcaption>교육 참고자료 3요인 상관/공분산 히트맵 및 Cholesky 하삼각 인자</figcaption>
+</figure>
+<div class="example-box"><div class="example-header"></div><div class="example-body"><p><strong>예제 2.1 — 교육 참고자료 3요인 공분산 행렬의 PSD·Cholesky·고유값 단계별 검산</strong></p><p>- <strong>① 원소 계산 (<code>Σ = D R D</code>)</strong>:</p><p>  - 대각 원소: <code>6.0² = 36.00</code>, <code>1.2² = 1.44</code>, <code>0.8² = 0.64</code>.</p><p>  - 비대각 원소: <code>Σ_12 = −0.25×6×1.2 = −1.80</code>, <code>Σ_13 = 0.15×6×0.8 = 0.72</code>, <code>Σ_23 = −0.55×1.2×0.8 = −0.528</code>.</p><p>- <strong>② 고유값 검증 (Jacobi 순수 Python 검산)</strong>: <code>λ_1 = 36.109208</code>, <code>λ_2 = 1.593945</code>, <code>λ_3 = 0.376847</code> → <strong>최소 고유값 <code>0.376847 &gt; 0</code></strong>이므로 엄격한 양의 정부호(PD)이다.</p><p>- <strong>③ Cholesky 하삼각 인자 <code>L</code> 단계별 산출</strong>:</p><p>  - 1열: <code>L_11 = √36.0 = 6.000000</code>, <code>L_21 = −1.80 / 6.0 = −0.300000</code>, <code>L_31 = 0.72 / 6.0 = 0.120000</code></p><p>  - 2열: <code>L_22 = √(1.44 − (−0.3)²) = √1.35 = 1.161895</code>, <code>L_32 = (−0.528 − 0.12×(−0.3)) / 1.161895 = −0.423446</code></p><p>  - 3열: <code>L_33 = √(0.64 − 0.12² − (−0.423446)²) = √0.446293 = 0.668052</code></p><p>- <strong>④ 독립 검산</strong>: <code>LLᵀ − Σ</code>의 최대 절대 원소 오차 <code>&lt; 10⁻¹⁴</code>로 완전 일치한다.</p></div></div>
+<h3>합성 1,000일 표본·EWMA·Shrinkage 추정량 수치 비교 (<code>교육 참고자료-deep</code>, 교육용 합성 데이터)</h3>
+<table class="compact-table">
+  <thead><tr><th>행렬 원소</th><th class="num">기준 모수 <code>Σ</code></th><th class="num">표본 공분산 <code>Σ̂</code></th><th class="num">EWMA (<code>λ=0.94</code>)</th><th class="num">대각 Shrinkage (<code>δ=0.20</code>)</th><th>해석 포인트</th></tr></thead>
+  <tbody>
+    <tr><td><code>Σ_11</code> (YTM 분산, <code>bp²</code>)</td><td class="num"><code>36.0000</code></td><td class="num"><code>41.4523</code></td><td class="num"><code>32.8463</code></td><td class="num"><code>41.4523</code></td><td>후반 350일 저변동성으로 EWMA 하향</td></tr>
+    <tr><td><code>Σ_22</code> (주식 분산, <code>%²</code>)</td><td class="num"><code>1.4400</code></td><td class="num"><code>1.9103</code></td><td class="num"><code>0.7987</code></td><td class="num"><code>1.9103</code></td><td>표본은 과거 고변동성 국면 잔존</td></tr>
+    <tr><td><code>Σ_33</code> (Vol 분산, <code>pt²</code>)</td><td class="num"><code>0.6400</code></td><td class="num"><code>0.8175</code></td><td class="num"><code>0.3369</code></td><td class="num"><code>0.8175</code></td><td>EWMA가 최근 안정 국면 신속 반영</td></tr>
+    <tr><td><code>Σ_12</code> (YTM–주식 공분산)</td><td class="num"><code>−1.8000</code></td><td class="num"><code>−1.6073</code></td><td class="num"><code>−2.0396</code></td><td class="num"><code>−1.2859</code></td><td>Shrinkage로 비대각 <code>20%</code> 축소</td></tr>
+    <tr><td><code>Σ_23</code> (주식–Vol 공분산)</td><td class="num"><code>−0.5280</code></td><td class="num"><code>−0.7104</code></td><td class="num"><code>−0.1785</code></td><td class="num"><code>−0.5683</code></td><td><code>δ=0.20</code> 적용 시 대각은 무변경</td></tr>
+  </tbody>
+</table>
+<p><em>※ 데이터 경계</em>: 위 1,000일 시계열은 <code>TA-06</code> 시드(<code>20261228</code>)로 생성한 교육용 합성 t-혁신 데이터(후반 350일 변동성 스케일 <code>0.75</code> vs 전반부 고변동성 국면)이며 실제 시장 데이터가 아니다.</p>
+<h3>금융 IT 실전 장애 진단표</h3>
+<table class="compact-table">
+  <thead><tr><th>장애 유형</th><th>잘못된 구현 패턴</th><th>발생 영향</th><th>통제 기준</th></tr></thead>
+  <tbody>
+    <tr><td>쌍별 삭제</td><td>열별 결측 제외 후 상관 조합</td><td>비-PSD 행렬 → Cholesky 실패</td><td>공통 유효 날짜 교집합 또는 명시적 보간</td></tr>
+    <tr><td>분모 0 오류</td><td><code>σ_i = 0</code>일 때 <code>R<sub>ij</sub> = 0</code> 침묵 반환</td><td>무위험/정지 자산 상관 왜곡</td><td><code>σ_i ≤ eps</code> 시 미정의 경고·분리</td></tr>
+    <tr><td>대칭성 깨짐</td><td>반올림 후 상삼각·하삼각 불일치</td><td>고유값 복소수/분해 실패</td><td><code>0.5·(Σ + Σᵀ)</code> 강제 및 비대칭 잔차 로그</td></tr>
+    <tr><td>특이행렬 오판</td><td>유효 PSD 특이행렬을 데이터 오류로 폐기</td><td>중복 요인·무위험 자산 배치 중단</td><td>PD/특이 PSD/비-PSD 3분류 및 고유분해 분기</td></tr>
+    <tr><td>과도한 jitter</td><td>실패 시 무조건 <code>+0.05·I</code> 삽입</td><td>분산·VaR 인위적 과대 산정</td><td>고유값 clipping + 수정 노름 감사 기록</td></tr>
+    <tr><td>최적 수축 오표기</td><td>고정 <code>δ=0.20</code>을 Ledoit–Wolf로 표기</td><td>방법론 출처·재현성 오류</td><td>고정 예시 vs 최적 추정량 명확히 구분</td></tr>
+  </tbody>
+</table>
+<h2><span class="sec-num">2.7</span>연습문제 및 해설</h2>
+<p><strong>문제 1 (기본 계산)</strong> — EWMA 감쇠 계수 <code>λ = 0.94</code>와 <code>λ = 0.97</code>일 때 반감기를 각각 구하고, 급변 국면에서 어느 값이 더 민감하게 반응하는지 설명하라.</p>
+<ul><li><strong>해설</strong>: <code>λ = 0.94</code>: <code>ln(0.5)/ln(0.94) = 11.20거래일</code>. <code>λ = 0.97</code>: <code>ln(0.5)/ln(0.97) = 22.76거래일</code>. 직전 충격 가중치 <code>1 − λ</code>가 <code>0.06</code> vs <code>0.03</code>이므로 <code>λ = 0.94</code>가 최근 충격에 2배 더 민감하게 반응한다.</li></ul>
+<p><strong>문제 2 (개념·함정)</strong> — 세 자산 간 상관이 모두 <code>ρ = −0.80</code>인 <code>3×3</code> 상관행렬은 유효한가?</p>
+<ul><li><strong>해설</strong>: 아니오. 모든 원소가 <code>|ρ| ≤ 1</code>이더라도 <code>1ᵀR1 = 3 + 6(−0.8) = −1.8 &lt; 0</code>으로 음의 분산이 발생한다. <code>d × d</code> 균일 상관행렬이 PSD이려면 <code>ρ ≥ −1/(d − 1)</code>(여기서는 <code>−0.5</code>)이어야 한다.</li></ul>
+<p><strong>문제 3 (계산·Cholesky)</strong> — <code>TA-06</code> 3요인 공분산의 <code>Σ_22 = 1.44</code>, <code>L_21 = −0.3</code>일 때 <code>L_22</code>를 구하라.</p>
+<ul><li><strong>해설</strong>: <code>L_21² + L_22² = Σ_22</code>이므로 <code>L_22 = √(1.44 − (−0.3)²) = √1.35 = 1.161895</code>.</li></ul>
+<p><strong>문제 4 (실무·특이행렬)</strong> — 변수 <code>d = 120</code>개인 포트폴리오에 과거 <code>n = 100</code>일 데이터로 표본 공분산을 추정해 최소분산 최적화와 Cholesky 분해를 실행했더니 오류가 났다. 원인과 대안은?</p>
+<ul><li><strong>해설</strong>: 중심화 표본 공분산의 계수(<code>rank</code>)는 최대 <code>min(n − 1, d) = 99 &lt; 120</code>이므로 최소 <code>21</code>개의 고유값이 <code>0</code>인 <strong>특이 PSD 행렬</strong>이다. 역행렬이 존재하지 않고 Cholesky 피벗이 <code>0</code>이 된다. 시뮬레이션에는 고유분해 기반 저차원 분해를, 최적화에는 Shrinkage·요인모형(PCA)·추정창 확대를 적용해 정칙성을 확보해야 한다.</li></ul>
+<div class="summary-box"><h3></h3><ul><li><strong>제2장 요약</strong>: 공분산 행렬은 <strong>행렬 구조(<code>Σ = D R D</code>)·대칭성 확인 → PD / 특이 PSD / 비-PSD 3분류 → 시간가변 가중(EWMA) 또는 정칙화(Shrinkage) → Cholesky/고유분해 및 수정 노름 감사</strong>를 거쳐야 위험 엔진에 입력할 수 있다. 제3장에서는 각 상품의 민감도와 평가변수를 공통 위험요인 좌표로 매핑한다.</li></ul></div>
+<h2><span class="sec-num">2.8</span>원천 및 검증 경계</h2>
+<ul><li><strong>주 원천</strong>: <code>교육 참고자료-deep/M02-covariance-correlation.md</code> (<code>v1.0-deep</code>, <code>제작 시 참조한 검토 자료</code>, SHA-256 <code>dedc9e5f...</code>).</li><li><strong>외부 참고</strong>: R1 RiskMetrics Technical Document (1996, <code>λ = 0.94</code> 예시), R2 Ledoit &amp; Wolf (2004, 서지·초록 확인). 본 사례의 <code>δ = 0.20</code> 대각 shrinkage는 최적 추정량이 아니다.</li><li><strong>한계</strong>: 합성 1,000일 t-혁신 데이터 사용, 실제 시장 시계열·위기 상관 regime 변화는 범위 외이다.</li></ul>
+</body>
+</html>

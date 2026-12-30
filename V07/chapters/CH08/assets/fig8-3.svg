@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 265" width="760" height="265" role="img" aria-label="변동 분모 NCR 브리지">
+  <title>변동 분모 NCR 브리지</title>
+  <desc>변동 분모 NCR 브리지</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111D2E"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4E89"/>
+    </marker>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13px; font-weight:700; fill:#111D2E; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:8.8px; font-weight:700; fill:#111D2E; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; font-weight:600; fill:#111D2E; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.1px; font-weight:700; fill:#FFFFFF !important; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="760" height="265" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="22" y="25" class="t-title">그림 8.3 · 변동 분모 NCR 대사 브리지 (200.00% → 172.00%, 총 −28.00%p)</text><text x="22" y="40" class="t-sub">NC: 420→410억 · R: 180→195억 · 필요유지자기자본 C_req: 120→125억</text><line x1="20" y1="48" x2="740" y2="48" stroke="#DCE4EC" stroke-width="1"/><rect x="83.6" y="98.0" width="84" height="112.0" fill="#111D2E" rx="3"/><text x="125.6" y="93.0" text-anchor="middle" class="t-val">200.00%</text><text x="125.6" y="226" text-anchor="middle" class="t-lbl">기초</text><rect x="210.8" y="98.0" width="84" height="23.3" fill="#B45309" rx="3"/><text x="252.8" y="93.0" text-anchor="middle" class="t-val">-8.33%p</text><text x="252.8" y="226" text-anchor="middle" class="t-lbl">ΔNC</text><rect x="338.0" y="121.3" width="84" height="35.0" fill="#B91C1C" rx="3"/><text x="380.0" y="116.3" text-anchor="middle" class="t-val">-12.50%p</text><text x="380.0" y="226" text-anchor="middle" class="t-lbl">−ΔR</text><rect x="465.2" y="156.3" width="84" height="20.1" fill="#3730A3" rx="3"/><text x="507.2" y="151.3" text-anchor="middle" class="t-val">-7.17%p</text><text x="507.2" y="226" text-anchor="middle" class="t-lbl">ΔC_req</text><rect x="592.4" y="176.4" width="84" height="33.6" fill="#0D7377" rx="3"/><text x="634.4" y="171.4" text-anchor="middle" class="t-val">172.00%</text><text x="634.4" y="226" text-anchor="middle" class="t-lbl">기말</text><text x="22" y="255" class="t-ax">출처: v07_data.py (S06) · 분자 선행: −8.3333 − 12.5000 − 7.1667 = −28.0000%p ✓</text>
+</svg>

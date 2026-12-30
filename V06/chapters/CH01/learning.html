@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none';">
+<title>Financial Knowledge Academy · V06-CH01 금융기관의 자본 개념 (v0.2.1)</title>
+<style>
+  :root { --navy:#13294B; --teal:#0F766E; --amber:#B45309; --bg:#F5F7FA; --card:#FFFFFF; --line:#CBD5E1; --text:#1E293B; --muted:#475569; --green:#15803D; --red:#B91C1C; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { font-family:"Noto Sans KR","Malgun Gothic",-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.62; max-width:100%; overflow-x:hidden; }
+  .skip-link { position:absolute; left:-9999px; top:0; background:#F59E0B; color:#111827; padding:8px 14px; font-weight:800; z-index:999; }
+  .skip-link:focus { left:8px; top:8px; }
+  header { background:linear-gradient(135deg,#13294B 0%,#0F5A5F 100%); color:#fff; padding:18px 20px 14px; }
+  .wrap { max-width:1080px; margin:0 auto; }
+  .badges { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:8px; }
+  .badge { font-size:11px; font-weight:700; padding:2px 9px; border-radius:999px; background:rgba(255,255,255,0.16); border:1px solid rgba(255,255,255,0.28); }
+  .portal-back { display:inline-block; text-decoration:none; font-size:11px; font-weight:700; color:#fff; background:rgba(255,255,255,0.22); border:1px solid rgba(255,255,255,0.45); padding:2px 10px; border-radius:999px; }
+  h1 { font-size:22px; line-height:1.28; margin-bottom:4px; }
+  .subtitle { font-size:13px; color:#E2E8F0; }
+  .prog-row { margin-top:10px; display:flex; align-items:center; gap:10px; font-size:11.5px; background:rgba(0,0,0,0.22); padding:6px 10px; border-radius:8px; flex-wrap:wrap; }
+  .prog-bar { flex:1; min-width:120px; height:8px; background:rgba(255,255,255,0.24); border-radius:999px; overflow:hidden; }
+  .prog-fill { height:100%; width:15%; background:#F59E0B; transition:width .25s ease; }
+  nav.tracks { background:#fff; border-bottom:1px solid var(--line); padding:9px 20px; position:sticky; top:0; z-index:20; }
+  .track-row { display:flex; flex-wrap:wrap; gap:7px; align-items:center; }
+  .flow-steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:8px; padding:0; list-style:none; margin:8px 0 14px; }
+  .flow-steps li { background:#f1f6f8; border:1px solid #d4e0e7; padding:8px 10px; border-radius:7px; overflow-wrap:anywhere; }
+  .flow-n { display:inline-block; color:#0b565c; font-weight:750; margin-inline-end:7px; }
+  .intuit-box { background:#ecf8f5; border-inline-start:4px solid #0f766e; border-radius:6px; padding:12px 14px; }
+  .intuit-title { color:#124a4c; font-weight:750; }
+  .intuit-ex { margin-bottom:0; }
+  .track-btn, .ld-btn, .preset-btn, .reset-btn, .v01-quiz-jump, .nav-pill { cursor:pointer; border:1px solid var(--line); background:#fff; color:var(--navy); border-radius:8px; font-weight:700; font-size:12px; padding:6px 12px; text-decoration:none; display:inline-flex; align-items:center; gap:4px; }
+  .track-btn.active { background:var(--navy); color:#fff; border-color:var(--navy); }
+  .ld-btn.active, .preset-btn.active { background:var(--teal); color:#fff; border-color:var(--teal); }
+  .v01-quiz-jump { border:1.5px solid var(--teal); background:#E6F4F4; color:#0B4D50; }
+  .v01-quiz-jump:hover, .v01-quiz-jump:focus-visible { background:var(--teal); color:#fff; }
+  .nav-links { display:flex; gap:6px; margin-left:auto; flex-wrap:wrap; }
+  .nav-pill { background:#F8FAFC; font-size:11.5px; padding:5px 10px; }
+  button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline:3px solid #D97706; outline-offset:2px; }
+  main { padding:18px 20px 44px; }
+  .panel { display:none; }
+  .panel.active { display:block; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin-bottom:14px; }
+  .card h2 { font-size:16.5px; color:var(--navy); margin-bottom:8px; }
+  .card h3 { font-size:14px; color:var(--navy); margin:10px 0 6px; }
+  .card p { font-size:13.5px; margin-bottom:6px; }
+  .card ul, .card ol { padding-left:20px; font-size:13.5px; }
+  .card li { margin-bottom:4px; }
+  .callout { background:#F0F9F9; border-left:4px solid var(--teal); padding:10px 13px; border-radius:6px; font-size:13px; margin:9px 0; }
+  .callout.warn { background:#FFFBEB; border-left-color:var(--amber); }
+  .scope-meta { background:#F1F5F9; border:1px solid #CBD5E1; border-left:4px solid var(--navy); padding:8px 12px; border-radius:6px; font-size:12px; margin:8px 0; color:#334155; }
+  details.vp2-spec { background:#F8FAFC; border:1px solid #94A3B8; border-left:4px solid var(--navy); border-radius:7px; margin:8px 0 12px; font-size:12px; }
+  details.vp2-spec summary { cursor:pointer; padding:7px 11px; font-weight:800; color:var(--navy); }
+  .spec-tbl { width:100%; border-collapse:collapse; font-size:11.8px; }
+  .spec-tbl th { width:126px; background:#E2E8F0; color:#13294B; text-align:left; padding:5px 9px; border-top:1px solid #CBD5E1; }
+  .spec-tbl td { text-align:left; padding:5px 9px; border-top:1px solid #CBD5E1; background:#fff !important; color:#334155; }
+  .ld-controls { display:flex; flex-wrap:wrap; gap:10px; margin:8px 0 12px; align-items:center; background:#F8FAFC; padding:10px; border-radius:8px; border:1px solid #E2E8F0; }
+  .ld-group { display:flex; gap:5px; flex-wrap:wrap; align-items:center; }
+  .ld-label { font-size:11.5px; font-weight:800; color:var(--muted); margin-right:2px; }
+  .ld-btn { padding:4px 9px; font-size:11.5px; border-radius:999px; }
+  .concept-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:10px; }
+  .concept-card { background:#FAFBFD; border:1px solid #CBD5E1; border-top:3.5px solid var(--teal); border-radius:9px; padding:12px 13px; font-size:12.8px; }
+  .concept-id { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:10.5px; font-weight:700; color:var(--teal); }
+  .concept-title { font-size:14px; font-weight:800; color:var(--navy); margin:2px 0 6px; }
+  .concept-depth { margin-top:7px; padding-top:7px; border-top:1px dashed #CBD5E1; color:#334155; font-size:12.2px; }
+  .formula-bar { background:#F4F7FA; border:1px solid #CBD5E1; border-left:4px solid var(--navy); padding:10px 14px; border-radius:7px; font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:12.4px; margin:10px 0; overflow-x:auto; white-space:pre-wrap; word-break:break-word; }
+  .ctrl-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(195px,1fr)); gap:9px; margin:10px 0; }
+  .ctrl-box { background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:8px 10px; font-size:12.2px; }
+  .ctrl-box label { display:flex; justify-content:space-between; font-weight:700; color:var(--navy); margin-bottom:4px; gap:6px; align-items:center; }
+  .ctrl-box input[type="number"], .ctrl-box input[type="text"], .ctrl-box select { width:100%; padding:5px 7px; border:1px solid #94A3B8; border-radius:6px; font-size:12.3px; font-family:"DejaVu Sans Mono",Consolas,monospace; background:#fff; }
+  .ctrl-box input[type="checkbox"] { width:16px; height:16px; accent-color:var(--teal); }
+  .preset-row { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0; align-items:center; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:8px; margin:10px 0; }
+  .kpi { background:#F8FAFC; border:1px solid var(--line); border-radius:8px; padding:9px 11px; }
+  .k-lbl { font-size:10.9px; color:var(--muted); font-weight:700; }
+  .k-val { font-size:14.8px; font-weight:800; color:var(--navy); font-variant-numeric:tabular-nums; margin-top:2px; word-break:break-word; }
+  .k-val.pos { color:var(--green); } .k-val.neg { color:var(--red); } .k-val.warn { color:var(--amber); }
+  .k-sub { font-size:10.6px; color:#64748B; margin-top:1px; }
+  .st-badge { display:inline-block; font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:9.8px; font-weight:700; padding:1px 5px; border-radius:4px; margin-left:4px; }
+  .st-ok { background:#DCFCE7; color:#166534; } .st-warn { background:#FEF3C7; color:#92400E; } .st-err { background:#FEE2E2; color:#991B1B; }
+  .err-banner { background:#FEF2F2; border:1.5px solid #B91C1C; color:#7F1D1D; padding:9px 12px; border-radius:8px; font-size:12.4px; font-weight:700; margin:8px 0; }
+  .err-banner[hidden] { display:none; }
+  .svg-box { margin-top:10px; background:#fff; border:1px solid #CBD5E1; border-radius:8px; padding:8px; overflow-x:auto; }
+  .svg-box svg { width:100%; max-width:760px; height:auto; display:block; margin:0 auto; }
+  .interp-box { margin-top:10px; background:#F0F9F9; border-left:4px solid var(--teal); padding:10px 13px; border-radius:6px; font-size:12.6px; }
+  .tbl-wrap { width:100%; overflow-x:auto; margin-top:8px; }
+  table { width:100%; border-collapse:collapse; font-size:12px; }
+  th, td { border-bottom:1px solid #E2E8F0; padding:6px 8px; text-align:right; font-variant-numeric:tabular-nums; }
+  th { background:var(--navy); color:#fff; font-weight:700; }
+  th:first-child, td:first-child { text-align:left; }
+  tr:nth-child(even) td { background:#F8FAFC; }
+  .mono { font-family:"DejaVu Sans Mono",Consolas,monospace; }
+  .tag-synth { display:inline-block; background:#FFFBEB; color:#92400E; border:1px solid #F59E0B; font-size:10.5px; font-weight:700; padding:1px 7px; border-radius:999px; }
+  .tag-vp { display:inline-block; background:#E0E7FF; color:#312E81; border:1px solid #818CF8; font-size:10.5px; font-weight:700; padding:1px 7px; border-radius:999px; }
+  .v01-quiz-head { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid #CBD5E1; }
+  .v01-quiz-head progress { width:190px; height:14px; accent-color:#0F766E; }
+  .v01-q-card { border:1px solid #CBD5E1; border-radius:10px; padding:13px 15px; margin:11px 0; background:#FAFBFD; }
+  .v01-q-card legend { font-weight:700; color:#13294B; padding:0 4px; font-size:0.93rem; }
+  .v01-q-opt { display:flex; align-items:flex-start; gap:8px; padding:7px 9px; margin:4px 0; border-radius:7px; cursor:pointer; font-size:0.88rem; border:1px solid transparent; }
+  .v01-q-opt:hover { background:#EDF3F8; }
+  .v01-q-opt:has(input:focus-visible) { outline:2px solid #0F766E; outline-offset:1px; background:#E0F2FE; }
+  .v01-q-opt input[type="radio"] { margin-top:3px; accent-color:#0F766E; width:16px; height:16px; flex-shrink:0; cursor:pointer; }
+  .v01-q-fb { margin-top:8px; padding:9px 12px; border-radius:8px; font-size:0.86rem; line-height:1.55; }
+  .v01-q-fb.ok { background:#E6F4F4; border-left:3.5px solid #0F766E; color:#0B4D50; }
+  .v01-q-fb.no { background:#FDECEC; border-left:3.5px solid #B91C1C; color:#7C1D1E; }
+  .v01-q-btn { font:inherit; font-size:12px; font-weight:700; cursor:pointer; padding:6px 12px; border-radius:8px; border:1.5px solid #13294B; background:#fff; color:#13294B; }
+  .v01-q-btn:hover, .v01-q-btn:focus-visible { background:#E6F4F4; border-color:#0F766E; color:#0F766E; }
+  .v01-q-btn.accent { border-color:#B45309; color:#B45309; background:#FFFBEB; }
+  details.ref-acc { border:1px solid #CBD5E1; border-radius:8px; margin-bottom:9px; background:#FAFBFD; }
+  details.ref-acc summary { padding:10px 13px; font-weight:700; font-size:13.5px; color:var(--navy); cursor:pointer; }
+  details.ref-acc .ref-body { padding:4px 14px 12px; font-size:12.8px; border-top:1px solid #E2E8F0; }
+  .card code, .spec-tbl code, .vp2-spec code, .ref-body code { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:0.88em; background:#EEF2F6; color:#0F172A; padding:0.5px 4px; border-radius:3px; }
+  footer { text-align:center; font-size:11px; color:var(--muted); padding:14px 16px; border-top:1px solid var(--line); background:#fff; }
+  @media (max-width:600px) {
+    header { padding:14px 12px 12px; }
+    nav.tracks { padding:8px 10px; }
+    main { padding:12px 10px 36px; }
+    .card { padding:12px 12px; }
+    h1 { font-size:18px; }
+    .nav-links { margin-left:0; width:100%; }
+    .v01-quiz-head progress { width:100%; }
+    .ctrl-grid, .kpi-grid, .concept-grid { grid-template-columns:1fr; }
+    .track-btn, .v01-quiz-jump { font-size:11.5px; padding:5px 9px; }
+    .spec-tbl th { width:96px; }
+    pre, code { overflow-wrap:anywhere; word-break:break-word; }
+  }
+  
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
+<noscript><div style="background:#FEF2F2;color:#7F1D1D;padding:12px;font-weight:700;">이 학습 페이지는 오프라인 JavaScript 실행을 필요로 합니다.</div></noscript>
+<header>
+  <div class="wrap">
+    <div class="badges">
+      <a class="portal-back" href="../../academy/index.html">← C06 과정 홈</a>
+      <span class="badge">Financial Knowledge Academy · V06-CH01 (C06-L01 후보)</span>
+      <span class="badge">v0.2.1 · 교재 편집 기준</span>
+      <span class="badge">Academy VP1 · Lab VP2</span>
+      <span class="badge">교육용 합성 사례 · 오프라인 file://</span>
+    </div>
+    <h1>V06 제1장. 금융기관의 자본 개념</h1>
+    <p class="subtitle">회계자본·규제자본·경제적자본·배분자본·유동성 구분 및 자본변동 브리지</p>
+    <div class="prog-row">
+      <strong>학습 진행률</strong>
+      <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+      <span id="progText">트랙 1/3 · 퀴즈 0/4</span>
+    </div>
+  </div>
+</header>
+<nav class="tracks" aria-label="학습 트랙 탐색">
+  <div class="wrap track-row" role="tablist">
+    <button type="button" class="track-btn active" role="tab" data-track="core" aria-selected="true" aria-controls="track-core">1. 핵심 학습 (Core)</button>
+    <button type="button" class="track-btn" role="tab" data-track="lab" aria-selected="false" aria-controls="track-lab">2. Financial Lab (VP2)</button>
+    <button type="button" class="track-btn" role="tab" data-track="ref" aria-selected="false" aria-controls="track-ref">3. 전문 참고 (Reference)</button>
+    <button type="button" id="btnJumpQuiz" class="v01-quiz-jump">이해도 퀴즈 (4문항)</button>
+    <div class="nav-links"><a class="nav-pill" href="../CH02/learning.html">다음 장 →</a></div>
+  </div>
+</nav>
+<main id="main-content" class="wrap">
+  <section id="track-core" class="panel active" role="tabpanel">
+    <div class="card">
+      <h2>핵심 질문 &amp; 학습 목표 <span class="tag-synth">권장 8~12분</span> <span class="tag-vp">VP1</span></h2>
+      <div class="callout"><strong>핵심 질문</strong>: 자산이 1,290억 원인 증권사의 자기자본이 490억 원뿐일 때, '자본이 충분하다'는 판단은 현금·손익·위험액과 어떻게 분리해 내려야 하는가?</div>
+      <div class="scope-meta">원천: 교육 참고자료 v1.0-detailed M01 · VP1(교재·Academy) / VP2(Lab) · 교육용 합성 사례(회계 분개·법정 서식 확정 아님)</div>
+      <ul><li>자본 관련 8대 개념(납입·회계·가용·규제·소요·경제적·배분·유동성)의 역할과 혼동 위험을 구분한다.</li><li>재무상태표 항등식과 자본변동 브리지(<code>NI·OCI·OT·OEA</code>)에서 차입·배당·증자·평가손실의 효과를 계산한다.</li><li><code>E = 0</code>(<code>UNDEFINED</code>)과 <code>E < 0</code>(<code>NEGATIVE_CAPITAL_EXCEPTION</code>)을 구분해 원본 음수를 보존한다.</li></ul>
+    </div>
+    <div class="card" id="sec-intuition">
+      <h2>학습 흐름과 직관 먼저 보기</h2>
+      <ol class="flow-steps"><li><span class="flow-n">1</span>질문: 자본·현금·손익·위험액은 무엇이 다른가</li><li><span class="flow-n">2</span>직관: 방패(자본)와 지갑(유동성)</li><li><span class="flow-n">3</span>산식: E = A − L와 자본변동 브리지</li><li><span class="flow-n">4</span>사례: 차입·평가손실·배당·증자 5단계</li><li><span class="flow-n">5</span>확인: 퀴즈 → Lab에서 충격 실험</li></ol>
+      <div class="intuit-box"><div class="intuit-title">직관 · 자본은 &#x27;방패&#x27;, 유동성은 &#x27;지갑&#x27;</div><p>자본은 손실이 났을 때 채권자 대신 먼저 손실을 떠안는 방패입니다. 반면 결제일에 돈을 낼 수 있는지는 지갑(유동성)의 문제입니다. 100억 원을 빌리면 지갑은 두꺼워지지만 방패는 그대로이고, 오히려 자산 대비 자산/자본 배율이 높아집니다.</p>
+      <p class="intuit-ex"><strong>숫자로 확인</strong> · 기초 A=1,200·L=700·E=500에서 차입 100억 → A=1,300·L=800·E=500. 레버리지 2.40× → 2.60×. 부채가 고정된 채 자산이 5% 하락하면 자본은 5%×2.4 = 12% 감소합니다.</p></div>
+    </div>
+    <div class="card">
+      <h2>핵심 자본·위험·손익 개념 4선 (교재 편집 기준 L0~L3 × D1~D3 적응형)</h2>
+      <p style="font-size:12.5px;color:var(--muted);">학습 수준(L)과 설명 깊이(D)를 독립적으로 조합해 보세요. 수준을 바꿔도 4개 핵심 개념 식별자(ID)와 제목은 고정됩니다.</p>
+      <div class="ld-controls">
+        <div class="ld-group" role="group" aria-label="학습 수준 선택">
+          <span class="ld-label">수준(L)</span>
+          <button type="button" class="ld-btn" data-level="L0">L0 직관</button>
+          <button type="button" class="ld-btn active" data-level="L1">L1 개념</button>
+          <button type="button" class="ld-btn" data-level="L2">L2 실무·산식</button>
+          <button type="button" class="ld-btn" data-level="L3">L3 검증·심화</button>
+        </div>
+        <div class="ld-group" role="group" aria-label="설명 깊이 선택">
+          <span class="ld-label">깊이(D)</span>
+          <button type="button" class="ld-btn" data-depth="D1">D1 핵심</button>
+          <button type="button" class="ld-btn active" data-depth="D2">D2 원리+수치</button>
+          <button type="button" class="ld-btn" data-depth="D3">D3 경계+한계</button>
+        </div>
+      </div>
+      <div id="conceptGrid" class="concept-grid" aria-live="polite"></div>
+    </div>
+    <div class="card">
+      <h2>핵심 산식 및 성립 조건·단위·부호</h2>
+      <div class="formula-bar">E = A − L     |     E₁ = E₀ + NI + OCI + OT + OEA     |     λ = A / E  (E &gt; 0)
+[예외] E = 0 → UNDEFINED · E &lt; 0 → NEGATIVE_CAPITAL_EXCEPTION (기준일 레버리지)
+ROE = 기간 NI / 기간 평균 Ē · 평균 Ē = 0 → UNDEFINED · 자본잠식 보고 제한은 별도 정책</div>
+    </div>
+    <div class="card" id="sec-quiz">
+      <h2>이해도 확인 퀴즈 (오개념 교정형)</h2>
+      <div class="v01-quiz-head">
+        <div>
+          <strong id="quiz-score" aria-live="polite">응답 0 / 4 · 정답 0 / 4</strong>
+          <div style="font-size:11.8px;color:#475569;">라디오 보기 클릭 또는 키보드(Tab + ↑/↓) 선택 시 정답 여부와 오개념 교정 해설이 즉시 표시됩니다.</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <progress id="quiz-progress" max="4" value="0" aria-label="퀴즈 응답 진행률"></progress>
+          <button type="button" class="v01-q-btn accent" id="quiz-retry">오답만 다시 풀기</button>
+          <button type="button" class="v01-q-btn" id="quiz-reset">전체 초기화</button>
+        </div>
+      </div>
+      <div id="quiz-container"></div>
+    </div>
+    <div class="card">
+      <h2>핵심 요약 및 다음 단계</h2>
+      <p>자본은 공급(가용)·수요(소요·EC)·관리(배분)·유동성과 시간 축(Stock/Flow/미래 측정)을 분리해야 정확히 관리됩니다. 다음 장에서 NCR·Basel III·EC 세 체계를 나란히 비교합니다.</p>
+      <div class="preset-row" style="margin-top:8px;">
+        <button type="button" class="preset-btn" id="btnGoLab">Financial Lab 열기 →</button>
+        <button type="button" class="preset-btn" id="btnGoRef">전문 참고 열기 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="track-lab" class="panel" role="tabpanel">
+    <div class="card">
+      <h2>Financial Lab · 대차대조표 · 레버리지 충격 · 자본변동 브리지 <span class="tag-synth">합성 사례 · 운영 금지</span> <span class="tag-vp">VP2</span></h2>
+      <p style="font-size:12.8px;color:var(--muted);">자산·부채·충격률과 브리지 항목을 조절해 레버리지 증폭, 자본잠식 예외, 수신잔액 불일치를 실험하세요.</p>
+      <details class="vp2-spec" open>
+  <summary>VP2 교육용 계산 명세 5대 항목 (교재 편집 기준 · CREATE 확정)</summary>
+  <table class="spec-tbl">
+    <tbody>
+      <tr><th>1. 교육 목적</th><td>재무상태표 항등식, 차입·배당·증자·평가손실의 레버리지 증폭 효과 및 자본변동 브리지 불일치(원인 추적)를 직접 실험한다.</td></tr>
+      <tr><th>2. 금융 정의역</th><td>A, L ∈ ℝ (E = A − L 보존), 자산 충격 s ∈ [−99%, +100%], 정상 레버리지 해석 E > 0.</td></tr>
+      <tr><th>3. 지원 입력 범위</th><td>A ∈ [0, 10⁶]억원, L ∈ [0, 10⁶]억원, NI/OCI/OT/OEA ∈ [−10⁶, 10⁶]억원, 충격 [−99, +100]%. 범위 밖 OUT_OF_RANGE 안전 거부.</td></tr>
+      <tr><th>4. 계산 정확도</th><td>V06Rat 정확 유리수(BigInt) 기반 E·브리지 산출, 레버리지·비율 소수 4자리 표시(원시값 유지).</td></tr>
+      <tr><th>5. 결과 상태·격리</th><td>OK / DOMAIN_VIOLATION / OUT_OF_RANGE / UNDEFINED(E=0) / NEGATIVE_CAPITAL_EXCEPTION(E<0). 수신잔액 오류 시에도 대차대조표·레버리지 독립 유지.</td></tr>
+    </tbody>
+  </table>
+</details>
+      
+<div class="preset-row">
+  <button type="button" class="preset-btn active" data-p1="base">① 기초 (A=1200, L=700)</button>
+  <button type="button" class="preset-btn" data-p1="borrow">③ 차입 +100억</button>
+  <button type="button" class="preset-btn" data-p1="shock">자산 −5% 충격</button>
+  <button type="button" class="preset-btn" data-p1="zero">E=0 (UNDEFINED)</button>
+  <button type="button" class="preset-btn" data-p1="neg">자본잠식 (E=−50)</button>
+  <button type="button" class="reset-btn" id="l1Reset">초기화</button>
+</div>
+<div class="ctrl-grid">
+  <div class="ctrl-box"><label for="l1A">자산 A (억원)</label><input id="l1A" type="text" value="1200"></div>
+  <div class="ctrl-box"><label for="l1L">부채 L (억원)</label><input id="l1L" type="text" value="700"></div>
+  <div class="ctrl-box"><label for="l1Shk">자산 충격 (%) [−99~100]</label><input id="l1Shk" type="text" value="0"></div>
+  <div class="ctrl-box"><label for="l1NI">당기순손익 NI (억원)</label><input id="l1NI" type="text" value="32"></div>
+  <div class="ctrl-box"><label for="l1OCI">기타포괄손익 OCI</label><input id="l1OCI" type="text" value="-7"></div>
+  <div class="ctrl-box"><label for="l1OT">순주주거래 OT (증자+/배당−)</label><input id="l1OT" type="text" value="-5"></div>
+  <div class="ctrl-box"><label for="l1OEA">기타 직접조정 OEA</label><input id="l1OEA" type="text" value="-2"></div>
+  <div class="ctrl-box"><label for="l1Rep">수신 기말잔액 (대사용)</label><input id="l1Rep" type="text" value="520"></div>
+</div>
+<div id="l1Err" class="err-banner" role="alert" hidden></div>
+<div id="l1Kpis" class="kpi-grid"></div>
+<div id="l1Svg" class="svg-box"></div>
+<div id="l1Interp" class="interp-box"></div>
+
+    </div>
+  </section>
+
+  <section id="track-ref" class="panel" role="tabpanel">
+    <div class="card">
+      <h2>전문 참고 · 성립 조건·구분 기준·한계·출처</h2>
+      <details class="ref-acc" open><summary>1. 원천 추적 및 판본 정보</summary><div class="ref-body">주 원천: <code>제작 시 참조한 검토 자료</code> (SHA-256 <code>995b3f6bf1be9621...</code>, <code>교육 참고자료-final</code> CH01 대응 모듈) · 제작 기준: <code>교재 편집 기준</code> (Academy <code>VP1</code> / Financial Lab <code>VP2</code>; <code>VP3</code> 미적용).</div></details>
+<details class="ref-acc" ><summary>2. 수치 표현 · 정밀도 · 지원 범위 원칙</summary><div class="ref-body">경계 판정(분모 0, 임계값, Fréchet 경계, 이산 분위수, 입력 상·하한)은 <code>V06Rat</code> 정확 유리수(<code>BigInt</code>)로 수행하며, 지원 범위를 벗어난 입력은 <code>OUT_OF_RANGE</code>로 안전하게 거부합니다(임의 절삭·허위 <code>OK</code> 금지). 표시 반올림값은 후속 계산 입력으로 재사용하지 않습니다.</div></details>
+<details class="ref-acc" ><summary>3. 미검증 한계 및 권리 경계</summary><div class="ref-body">모든 사례는 교육용 합성 데이터이며 비공개 자료를 사용하지 않았습니다. 국내 최신 NCR 적용판·완충자본·Output Floor·K-IFRS 1109·CRE35·FRTB PLA 국내 이행 여부 및 S04 운영 해석은 <code>NOT_VERIFIED</code>입니다. <code>학습 효과 미검증</code>, <code>정식 접근성 감사 미실시</code>.</div></details>
+    </div>
+    <div class="card">
+      <h3>교재 편집 기준 적용 프로필 및 검증 경계</h3>
+      <div class="tbl-wrap"><table><tbody><tr><th>Knowledge Type</th><td>금융 개념 · 산식 · 대사 절차 (교육용)</td></tr><tr><th>Explanation Format</th><td>핵심 질문 → L×D 개념 → 산식 → 퀴즈 → VP2 Financial Lab → 전문 참고</td></tr><tr><th>Language Profile</th><td>한국어 중심, 최초 등장 핵심 용어 한영 병기</td></tr><tr><th>Explanation Depth</th><td>D1(핵심) / D2(원리+수치) / D3(경계+한계) — L과 독립 결합</td></tr><tr><th>Learning Level</th><td>L0(직관) / L1(개념) / L2(실무·산식) / L3(검증·심화)</td></tr><tr><th>Presentation</th><td>오프라인 단일 HTML (Strict CSP, 외부 요청 0, 390px 모바일 대응)</td></tr><tr><th>Verification</th><td>VP1(교재·Academy 본문·퀴즈) / VP2(Financial Lab) · VP3 미적용</td></tr></tbody></table></div>
+    </div>
+  </section>
+</main>
+<footer>
+  Financial Knowledge Library · V06 금융기관의 자본·위험·손익 CH01 (C06-L01 후보) v0.2.1 · 교재 편집 기준 (VP1/VP2) · 오프라인 단독 실행 · 교육용 공개판 · 객관적 학습 효과 NOT_VERIFIED
+</footer>
+<script>
+(function(){
+  const CONCEPTS = [{"id": "CAP-SUPPLY-DEMAND", "title": "가용자본(공급) vs 소요자본(수요)", "levels": {"L0": "가용자본은 쓸 수 있는 방패의 크기, 소요자본은 예상치 못한 충격에 대비해 필요한 방패 크기입니다.", "L1": "자본관리는 손실흡수 재원(공급: 회계·규제 가용자본)과 위험 부담 필요액(수요: 소요 규제자본·EC)을 분리하는 데서 출발합니다.", "L2": "동일한 법인·기준일·통화에서 NCR <code>NC</code> vs <code>R</code>, Basel <code>TC</code> vs <code>RWA</code>, 내부 가용재원 vs <code>EC</code>를 짝지어 적정성을 판정합니다.", "L3": "후순위채처럼 규제 자본으로 인정되더라도 회계 자기자본으로 자동 재분류되지 않으며, 장부자본과 시가총액도 별개입니다."}, "depths": {"D1": "핵심: 공급(가용)과 수요(위험·요구)를 섞지 않습니다.", "D2": "예: NCR 가용자본 420억 원 vs 총위험액 180억 원.", "D3": "주의: 서로 다른 정의·법인(예: NCR vs EC)을 직접 차감하면 오류가 됩니다."}}, {"id": "CAP-BS-BRIDGE", "title": "재무상태표 항등식과 자본변동 브리지", "levels": {"L0": "자기자본은 가진 것(자산)에서 갚을 것(부채)을 뺀 나머지이며, 돈 빌리기(차입)만으로는 늘지 않습니다.", "L1": "<code>E = A − L</code>, <code>E₁ = E₀ + NI + OCI + OT + OEA</code>로 기초와 기말 자본을 연결합니다.", "L2": "사례 A에서 차입 100억은 자산(1,160→1,260)과 부채(700→800)를 함께 늘려 자본 460억은 불변, <code>A/E</code>만 상승합니다.", "L3": "총포괄손익(<code>TCI = NI + OCI</code>) 중복 가산 및 배당채무 선인식 후 지급 시 이중 차감을 전산에서 차단합니다."}, "depths": {"D1": "기초+손익+OCI+주주거래+기타조정 = 기말.", "D2": "사례 B: 500+32−7+10−15−2 = 518억 (수신 520억 차이 +2억 원인 추적).", "D3": "미설명 차이 2억을 기타조정(OEA)에 임의 삽입해 맞추는 것은 금지됩니다."}}, {"id": "CAP-LEVERAGE", "title": "회계 레버리지와 손실 증폭", "levels": {"L0": "빚이 많을수록 자산이 조금만 떨어져도 내 돈(자기자본)은 훨씬 큰 비율로 줄어듭니다.", "L1": "회계 레버리지는 기준일 A/E, 자기자본비율은 E/A입니다. ROE는 같은 기간 NI를 기간 평균자본 Ē로 나눕니다.", "L2": "기초 <code>A=1,200, E=500 (λ=2.4×)</code>에서 부채 고정·자산 −5%(−60억) 시 자본은 −12%(440억) 감소합니다.", "L3": "회계 <code>E/A</code>의 역수를 Basel 레버리지비율(Tier 1/규제 총익스포저)로 전용할 수 없으며 <code>E≤0</code>은 예외 처리합니다."}, "depths": {"D1": "부채 고정 시 자본 하락률 ≈ 자산 하락률 × <code>A/E</code>.", "D2": "사례 A 차입 직후 <code>A/E = 1,260/460 = 2.7391×</code>.", "D3": "레버리지 분모는 기준일 E, ROE 분모는 기간 평균 Ē입니다. 해당 분모가 0일 때만 산술적으로 UNDEFINED입니다. 음의 평균자본 또는 기말 자본잠식에 대한 성과 보고 정책은 별도로 적용합니다."}}, {"id": "CAP-TIME-AXIS", "title": "자본(Stock)·손익(Flow)·위험액·유동성", "levels": {"L0": "자본은 오늘 기준 잔액, 손익은 일정 기간의 변화, 유동성은 당장 낼 수 있는 현금 능력입니다.", "L1": "자본(Stock)·손익(Flow)·위험액(미래 시나리오 측정치)·유동성(현금/담보 조달)은 네 가지 다른 축입니다.", "L2": "평가손실은 즉시 현금 유출 없이 자본을 줄이고, 헤지 거래는 위험을 낮추면서 마진콜로 유동성 부담을 늘릴 수 있습니다.", "L3": "1일 ES 100만 원을 실제 확정 손실 100만 원이나 연간 필요자본 100만 원으로 자동 환산하는 것은 오류입니다."}, "depths": {"D1": "기준일 잔액 vs 기간 흐름 vs 미래 측정치.", "D2": "평가손실 40억: 자산·자본 −40억, 현금 즉시 불변 가능.", "D3": "자본 충분 ≠ 결제 가능; 유동성 비율(LCR 등)은 별도 관리."}}];
+  const QUIZ = [{"q": "부채 고정 하에 자산 1,200억 원·부채 700억 원·자기자본 500억 원인 증권사가 현금 100억 원을 차입했다. 자기자본과 회계 레버리지(A/E)는?", "opts": ["자본 600억 원, 레버리지 2.17×", "자본 500억 원, 레버리지 2.60×", "자본 500억 원, 레버리지 2.40×", "자본 400억 원, 레버리지 3.25×"], "ans": 1, "fb": ["차입은 부채도 100억 원 함께 증가시키므로 자기자본은 늘지 않습니다.", "정확합니다! A=1,300, L=800, E=500 불변이며 레버리지만 1,300/500 = 2.60×로 상승합니다.", "자산이 1,300으로 늘었으므로 A/E는 2.40×보다 커집니다.", "차입 자체가 즉시 자본을 감소시키지는 않습니다."]}, {"q": "사례 B에서 기초 E₀=500, NI=+32, OCI=−7, TCI=+25, 증자=+10, 배당=−15, OEA=−2일 때 기말 자본은?", "opts": ["518억 원", "543억 원", "520억 원", "532억 원"], "ans": 0, "fb": ["정확합니다! TCI = NI + OCI = 25이므로 500 + 25 − 5 − 2 = 518억 원입니다.", "NI+OCI와 TCI를 중복 가산(+25)한 전형적 오류입니다.", "520억 원은 회계 수신 가상 잔액이며, 차이 +2억 원은 원천 추적이 필요합니다.", "OCI(−7)와 배당·증자 부호를 다시 확인하세요."]}, {"q": "완전자본잠식으로 자산 600억 원, 부채 650억 원일 때 올바른 전산 처리는?", "opts": ["자본을 0으로 절삭하고 레버리지를 0으로 표시한다.", "레버리지를 −12.0×('매우 안정')로 표시한다.", "자본 −50억 원 원본을 보존하고 NEGATIVE_CAPITAL_EXCEPTION 상태로 분리한다.", "레버리지를 999.9×로 임의 대체한다."], "ans": 2, "fb": ["0 절삭은 자본잠식 손실을 숨깁니다.", "음의 레버리지는 정상 해석 지표가 아닙니다.", "정확합니다! 음수 원본 보존과 예외 상태 분리가 교재 편집 기준 원칙입니다.", "임의 상한 치환은 사실을 왜곡합니다."]}, {"q": "다음 중 옳은 설명은?", "opts": ["1일 ES 100만 원은 연간 필요자본 100만 원과 같다.", "회계 E/A의 역수는 Basel III 레버리지비율과 동일하다.", "후순위채가 규제자본으로 인정되면 회계 자기자본으로 자동 재분류된다.", "자본(Stock), 손익(Flow), 위험액(미래 측정), 유동성은 별도 개념으로 관리한다."], "ans": 3, "fb": ["보유기간과 성격이 완전히 다릅니다.", "Basel 레버리지비율은 Tier 1 / 규제 총익스포저입니다.", "회계 분류는 계약 조건과 회계기준을 따르며 자동 재분류되지 않습니다.", "정확합니다! 네 축을 분리해야 지급능력과 성과가 왜곡되지 않습니다."]}];
+  let curLevel = 'L1', curDepth = 'D2', visitedTracks = new Set(['core']), answers = {};
+
+  const trackBtns = document.querySelectorAll('.track-btn');
+  const panels = {
+    core: document.getElementById('track-core'),
+    lab: document.getElementById('track-lab'),
+    ref: document.getElementById('track-ref')
+  };
+
+  function updateOverallProgress(){
+    const ansCnt = Object.keys(answers).length;
+    const pct = Math.min(100, Math.round((visitedTracks.size / 3) * 45 + (ansCnt / Math.max(1, QUIZ.length)) * 55));
+    document.getElementById('progFill').style.width = pct + '%';
+    document.getElementById('progText').textContent = `트랙 ${visitedTracks.size}/3 · 퀴즈 ${ansCnt}/${QUIZ.length} (${pct}%)`;
+  }
+
+  function activateTrack(t, updateHash){
+    if(!panels[t]) return;
+    visitedTracks.add(t);
+    trackBtns.forEach(b => {
+      const on = b.dataset.track === t;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    Object.entries(panels).forEach(([k, el]) => el.classList.toggle('active', k === t));
+    if(updateHash) history.replaceState(null, '', '#track-' + t);
+    updateOverallProgress();
+  }
+  trackBtns.forEach(b => b.addEventListener('click', () => activateTrack(b.dataset.track, true)));
+  document.getElementById('btnGoLab').addEventListener('click', () => { activateTrack('lab', true); window.scrollTo({top:0}); });
+  document.getElementById('btnGoRef').addEventListener('click', () => { activateTrack('ref', true); window.scrollTo({top:0}); });
+
+  function renderConcepts(){
+    const grid = document.getElementById('conceptGrid');
+    grid.innerHTML = CONCEPTS.map(c => `
+      <article class="concept-card" data-cid="${c.id}">
+        <div class="concept-id">${c.id} · ${curLevel} × ${curDepth}</div>
+        <div class="concept-title">${c.title}</div>
+        <div>${c.levels[curLevel]}</div>
+        <div class="concept-depth"><strong>[${curDepth}]</strong> ${c.depths[curDepth]}</div>
+      </article>
+    `).join('');
+  }
+  document.querySelectorAll('.ld-btn[data-level]').forEach(b => b.addEventListener('click', () => {
+    curLevel = b.dataset.level;
+    document.querySelectorAll('.ld-btn[data-level]').forEach(x => x.classList.toggle('active', x === b));
+    renderConcepts();
+  }));
+  document.querySelectorAll('.ld-btn[data-depth]').forEach(b => b.addEventListener('click', () => {
+    curDepth = b.dataset.depth;
+    document.querySelectorAll('.ld-btn[data-depth]').forEach(x => x.classList.toggle('active', x === b));
+    renderConcepts();
+  }));
+  renderConcepts();
+
+  function renderQuiz(){
+    const cont = document.getElementById('quiz-container');
+    cont.innerHTML = QUIZ.map((item, i) => `
+      <fieldset class="v01-q-card">
+        <legend>Q${i+1}. ${item.q}</legend>
+        ${item.opts.map((opt, j) => `
+          <label class="v01-q-opt">
+            <input type="radio" name="v01_q${i}" value="${j}" ${answers[i] === j ? 'checked' : ''}>
+            <span>${opt}</span>
+          </label>
+        `).join('')}
+        <div id="v01-qfb-${i}" class="v01-q-fb" aria-live="polite" hidden></div>
+      </fieldset>
+    `).join('');
+    cont.querySelectorAll('input[type="radio"]').forEach(r => r.addEventListener('change', e => {
+      const qi = Number(e.target.name.replace('v01_q', ''));
+      answers[qi] = Number(e.target.value);
+      updateQuiz();
+    }));
+    updateQuiz();
+  }
+  function updateQuiz(){
+    let ansCnt = 0, okCnt = 0;
+    QUIZ.forEach((item, i) => {
+      const box = document.getElementById('v01-qfb-' + i);
+      const ch = answers[i];
+      if(ch === undefined){ box.hidden = true; box.textContent = ''; return; }
+      ansCnt++;
+      const ok = ch === item.ans;
+      if(ok) okCnt++;
+      box.hidden = false;
+      box.className = 'v01-q-fb ' + (ok ? 'ok' : 'no');
+      box.textContent = (ok ? '✓ 정답입니다. ' : '✕ 다시 생각해 보세요. ') + (item.fb[ch] || '');
+    });
+    document.getElementById('quiz-progress').value = ansCnt;
+    document.getElementById('quiz-score').textContent = `응답 ${ansCnt} / ${QUIZ.length} · 정답 ${okCnt} / ${QUIZ.length}`;
+    updateOverallProgress();
+  }
+  document.getElementById('quiz-retry').addEventListener('click', () => {
+    QUIZ.forEach((q, i) => { if(answers[i] !== q.ans) delete answers[i]; });
+    renderQuiz();
+  });
+  document.getElementById('quiz-reset').addEventListener('click', () => {
+    answers = {};
+    renderQuiz();
+  });
+  renderQuiz();
+
+  function jumpToQuiz(){
+    activateTrack('core', false);
+    const sec = document.getElementById('sec-quiz');
+    if(sec) sec.scrollIntoView({behavior:'auto', block:'start'});
+  }
+  document.getElementById('btnJumpQuiz').addEventListener('click', jumpToQuiz);
+
+  function applyHash(){
+    const h = location.hash;
+    if(h === '#track-lab') activateTrack('lab', false);
+    else if(h === '#track-ref') activateTrack('ref', false);
+    else if(h === '#sec-quiz') jumpToQuiz();
+    else activateTrack('core', false);
+  }
+  window.addEventListener('hashchange', applyHash);
+  applyHash();
+})();
+</script>
+<script>
+
+// === V06 VP2 Strict Decimal Parsing & Exact Rational Helpers (교재 편집 기준) ===
+const V06Rat = (function(){
+  function absB(a){ return a < 0n ? -a : a; }
+  function gcd(a, b){ a = absB(a); b = absB(b); while(b !== 0n){ const t = a % b; a = b; b = t; } return a === 0n ? 1n : a; }
+  function norm(n, d){
+    if(d === 0n) return null;
+    if(d < 0n){ n = -n; d = -d; }
+    if(n === 0n) return { n: 0n, d: 1n };
+    const g = gcd(n, d);
+    return { n: n / g, d: d / g };
+  }
+  function parse(str){
+    const s = String(str ?? '').trim();
+    const m = /^([+-]?)(?:(\d+)(?:\.(\d*))?|\.(\d+))(?:[eE]([+-]?\d+))?$/.exec(s);
+    if(!m) return null;
+    const neg = m[1] === '-';
+    const intP = m[2] || '0';
+    const fracP = m[3] || m[4] || '';
+    const exp = m[5] ? parseInt(m[5], 10) : 0;
+    if(!Number.isFinite(exp) || Math.abs(exp) > 30) return null; // VP2 educational guard
+    if(fracP.length > 18 || intP.length > 24) return null;
+    const digits = (intP + fracP).replace(/^0+/, '') || '0';
+    if(digits === '0') return { n: 0n, d: 1n };
+    const netExp = exp - fracP.length;
+    let num = BigInt(digits), den = 1n;
+    if(netExp >= 0) num *= (10n ** BigInt(netExp));
+    else den = 10n ** BigInt(-netExp);
+    if(neg) num = -num;
+    return norm(num, den);
+  }
+  function add(a, b){ return norm(a.n * b.d + b.n * a.d, a.d * b.d); }
+  function sub(a, b){ return norm(a.n * b.d - b.n * a.d, a.d * b.d); }
+  function mul(a, b){ return norm(a.n * b.n, a.d * b.d); }
+  function div(a, b){ return b.n === 0n ? null : norm(a.n * b.d, a.d * b.n); }
+  function cmp(a, b){ const l = a.n * b.d, r = b.n * a.d; return l < r ? -1 : (l > r ? 1 : 0); }
+  function toFixed(r, dec){
+    if(!r) return '—';
+    const neg = r.n < 0n;
+    const an = absB(r.n);
+    const scale = 10n ** BigInt(dec);
+    const q = (an * scale) / r.d;
+    const rem = (an * scale) % r.d;
+    const rounded = (rem * 2n >= r.d) ? q + 1n : q; // half-up
+    const str = rounded.toString().padStart(dec + 1, '0');
+    const ip = dec === 0 ? str : str.slice(0, -dec);
+    const fp = dec === 0 ? '' : '.' + str.slice(-dec);
+    return (neg && rounded !== 0n ? '−' : '') + ip.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + fp;
+  }
+  function toNum(r){ return r ? Number(r.n) / Number(r.d) : NaN; }
+  return { parse, add, sub, mul, div, cmp, norm, toFixed, toNum };
+})();
+
+function parseStrictFinite(raw){
+  const s = String(raw ?? '').trim();
+  if(!/^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(s)) return { ok: false, state: 'DOMAIN_VIOLATION', val: NaN, msg: '유효한 십진수 형식이 아닙니다.' };
+  const v = Number(s);
+  if(!Number.isFinite(v)) return { ok: false, state: 'OUT_OF_RANGE', val: NaN, msg: '지원 범위를 벗어난 극단 수치입니다.' };
+  return { ok: true, state: 'OK', val: v, raw: s };
+}
+function checkRange(raw, lo, hi, label, unit){
+  const p = parseStrictFinite(raw);
+  if(!p.ok) return { ok: false, state: p.state, val: NaN, msg: `${label}: ${p.msg}` };
+  // Use exact BigInt comparison when possible to avoid rounding bypass on boundaries
+  const r = V06Rat.parse(p.raw);
+  if(!r) return { ok: false, state: 'OUT_OF_RANGE', val: NaN, msg: `${label}: 지원 입력 정밀도/지수 범위(${lo}~${hi}${unit||''}) 초과` };
+  const rLo = V06Rat.parse(String(lo)), rHi = V06Rat.parse(String(hi));
+  if(V06Rat.cmp(r, rLo) < 0 || V06Rat.cmp(r, rHi) > 0){
+    return { ok: false, state: 'OUT_OF_RANGE', val: NaN, msg: `${label}: 지원 범위 [${lo}, ${hi}]${unit||''} 초과 (OUT_OF_RANGE)` };
+  }
+  return { ok: true, state: 'OK', val: p.val, rat: r, raw: p.raw };
+}
+function isValidIsoDate(str){
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(str ?? '').trim());
+  if(!m) return false;
+  const y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+  if(y < 1990 || y > 2100 || mo < 1 || mo > 12 || d < 1 || d > 31) return false;
+  const dt = new Date(Date.UTC(y, mo - 1, d));
+  return dt.getUTCFullYear() === y && (dt.getUTCMonth() + 1) === mo && dt.getUTCDate() === d;
+}
+function fmt(v, d){
+  if(v === null || v === undefined || !Number.isFinite(v)) return '—';
+  const s = Math.abs(v) < 0.5 * Math.pow(10, -(d + 1)) ? 0 : v;
+  const sign = s < 0 ? '−' : '';
+  return sign + Math.abs(s).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+}
+function stBadge(code){
+  if(!code) return '';
+  const cls = code === 'OK' ? 'st-ok' : (code.includes('EXCEPTION') || code === 'PRECISION_LIMIT' ? 'st-warn' : 'st-err');
+  return `<span class="st-badge ${cls}">${code}</span>`;
+}
+function normCdf(x){
+  // High-accuracy erfc rational approximation (Cody / W. J. Cody 1969, max abs err ~1e-15)
+  const z = -x / Math.SQRT2;
+  const t = Math.abs(z);
+  let p;
+  if (t < 0.46875) {
+    const y = t * t;
+    const a = [3.16112374387056560e00, 1.13864154151050156e02, 3.77485237685302021e02, 3.20937758913846947e03, 1.85777706184603153e-1];
+    const b = [2.36012909523441209e01, 2.44024637934444173e02, 1.28261652607737228e03, 2.84423683343917062e03];
+    const num = ((((a[4]*y + a[0])*y + a[1])*y + a[2])*y + a[3]) * t;
+    const den = (((y + b[0])*y + b[1])*y + b[2])*y + b[3];
+    const erf = z < 0 ? -num/den : num/den;
+    p = 1.0 - erf;
+  } else if (t <= 4.0) {
+    const c = [5.64188496988670089e-1, 8.88314979438837594e00, 6.61191906371416295e01, 2.98635138197400131e02, 8.81952221241769090e02, 1.71204761263407058e03, 2.05107837782607147e03, 1.23033935479799725e03, 2.15311535474403846e-8];
+    const d = [1.57449261107098347e01, 1.17693950891312499e02, 5.37181101862009858e02, 1.62138957456669019e03, 3.29079923573345963e03, 4.36261909014324716e03, 3.43936767414372164e03, 1.23033935480374942e03];
+    let xnum = c[8] * t, xden = t;
+    for (let i = 0; i < 7; i++) { xnum = (xnum + c[i]) * t; xden = (xden + d[i]) * t; }
+    let res = (xnum + c[7]) / (xden + d[7]);
+    const ysq = Math.trunc(t * 16.0) / 16.0;
+    const del = (t - ysq) * (t + ysq);
+    res = Math.exp(-ysq * ysq) * Math.exp(-del) * res;
+    p = z < 0 ? 2.0 - res : res;
+  } else {
+    const p2 = [3.05326634961232344e-1, 3.60344899949804439e-1, 1.25781726111229246e-1, 1.60837851487422766e-2, 6.58749161529837803e-4, 1.63153871373020978e-2];
+    const q2 = [2.56852019228982242e00, 1.87295284992346047e00, 5.27905102951428412e-1, 6.05183413124413191e-2, 2.33520497626869185e-3];
+    const y = 1.0 / (t * t);
+    let xnum = p2[5] * y, xden = y;
+    for (let i = 0; i < 4; i++) { xnum = (xnum + p2[i]) * y; xden = (xden + q2[i]) * y; }
+    let res = y * (xnum + p2[4]) / (xden + q2[4]);
+    res = (1.0 / Math.sqrt(Math.PI) - res) / t;
+    const ysq = Math.trunc(t * 16.0) / 16.0;
+    const del = (t - ysq) * (t + ysq);
+    res = Math.exp(-ysq * ysq) * Math.exp(-del) * res;
+    p = z < 0 ? 2.0 - res : res;
+  }
+  return 0.5 * p;
+}
+function normPdf(x){ return Math.exp(-0.5 * x * x) / Math.sqrt(2 * Math.PI); }
+function normInv(p){
+  // Acklam rational approximation (relative error < 1.15e-9 on (0,1))
+  if(!(p > 0 && p < 1)) return NaN;
+  const a = [-3.969683028665376e1, 2.209460984245205e2, -2.759285104469687e2, 1.383577518672690e2, -3.066479806614716e1, 2.506628277459239];
+  const b = [-5.447609879822406e1, 1.615858368580409e2, -1.556989798598866e2, 6.680131188771972e1, -1.328068155288572e1];
+  const c = [-7.784894002430293e-3, -3.223964580411365e-1, -2.400758277161838, -2.549732539343734, 4.374664141464968, 2.938163982698783];
+  const d = [7.784695709041462e-3, 3.224671290700398e-1, 2.445134137142996, 3.754408661907416];
+  const pl = 0.02425, ph = 1 - pl;
+  if(p < pl){
+    const q = Math.sqrt(-2 * Math.log(p));
+    return (((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5]) / ((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);
+  }
+  if(p <= ph){
+    const q = p - 0.5, r = q * q;
+    return (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q / (((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1);
+  }
+  const q = Math.sqrt(-2 * Math.log(1 - p));
+  return -(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5]) / ((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);
+}
+function bsmCall(S, K, T, r, q, v){
+  if(T <= 0) return Math.max(S - K, 0);
+  if(v <= 0) return Math.max(S * Math.exp(-q * T) - K * Math.exp(-r * T), 0);
+  const sq = Math.sqrt(T);
+  const d1 = (Math.log(S / K) + (r - q + 0.5 * v * v) * T) / (v * sq);
+  const d2 = d1 - v * sq;
+  return S * Math.exp(-q * T) * normCdf(d1) - K * Math.exp(-r * T) * normCdf(d2);
+}
+function clearEl(id){ const e = document.getElementById(id); if(e) e.innerHTML = ''; }
+function showErr(id, msgs){
+  const e = document.getElementById(id); if(!e) return;
+  if(!msgs || msgs.length === 0){ e.hidden = true; e.textContent = ''; return; }
+  e.hidden = false; e.textContent = '⚠ 입력/범위 검증: ' + msgs.join(' | ');
+}
+
+// === CHAPTER-SPECIFIC VP2 FINANCIAL LAB ===
+
+(function(){
+  const ids = ['l1A','l1L','l1Shk','l1NI','l1OCI','l1OT','l1OEA','l1Rep'];
+  function run(){
+    const errs = [];
+    const A = checkRange(document.getElementById('l1A').value, 0, 1000000, '자산 A', '억');
+    const L = checkRange(document.getElementById('l1L').value, 0, 1000000, '부채 L', '억');
+    const shk = checkRange(document.getElementById('l1Shk').value, -99, 100, '자산 충격', '%');
+    const ni = checkRange(document.getElementById('l1NI').value, -1000000, 1000000, 'NI', '억');
+    const oci = checkRange(document.getElementById('l1OCI').value, -1000000, 1000000, 'OCI', '억');
+    const ot = checkRange(document.getElementById('l1OT').value, -1000000, 1000000, 'OT', '억');
+    const oea = checkRange(document.getElementById('l1OEA').value, -1000000, 1000000, 'OEA', '억');
+    const rep = checkRange(document.getElementById('l1Rep').value, -1000000, 1000000, '수신 기말잔액', '억');
+    [A,L,shk,ni,oci,ot,oea,rep].forEach(x => { if(!x.ok) errs.push(x.msg); });
+    showErr('l1Err', errs);
+
+    const kpis = [];
+    let bsValid = A.ok && L.ok && shk.ok;
+    let E0 = null, A1 = null, E1 = null, bsState = 'DOMAIN_VIOLATION';
+    if(bsValid){
+      E0 = V06Rat.sub(A.rat, L.rat);
+      const factor = V06Rat.add(V06Rat.parse('1'), V06Rat.div(shk.rat, V06Rat.parse('100')));
+      A1 = V06Rat.mul(A.rat, factor);
+      E1 = V06Rat.sub(A1, L.rat);
+      const e1Num = V06Rat.toNum(E1), a1Num = V06Rat.toNum(A1);
+      if(E1.n === 0n){
+        bsState = 'UNDEFINED';
+        kpis.push({l:'충격 후 자기자본 E₁', v:'0.00억', s:'A₁='+fmt(a1Num,2), st:'OK'});
+        kpis.push({l:'회계 레버리지 A₁/E₁', v:'— (분모 0)', s:'∞ 치환 금지', st:'UNDEFINED'});
+      } else if(E1.n < 0n){
+        bsState = 'NEGATIVE_CAPITAL_EXCEPTION';
+        kpis.push({l:'충격 후 자기자본 E₁', v:V06Rat.toFixed(E1,2)+'억', s:'음수 원본 보존', st:'NEGATIVE_CAPITAL_EXCEPTION', cls:'neg'});
+        kpis.push({l:'회계 레버리지 A₁/E₁', v:'산출 제한', s:'자본잠식 예외', st:'NEGATIVE_CAPITAL_EXCEPTION', cls:'warn'});
+      } else {
+        bsState = 'OK';
+        const lev = V06Rat.div(A1, E1);
+        const er = V06Rat.mul(V06Rat.div(E1, A1), V06Rat.parse('100'));
+        const levN = V06Rat.toNum(lev);
+        kpis.push({l:'충격 후 자기자본 E₁', v:V06Rat.toFixed(E1,2)+'억', s:`기초 E₀=${V06Rat.toFixed(E0,2)}억`, st:'OK', cls: e1Num < V06Rat.toNum(E0) ? 'neg':'pos'});
+        kpis.push({l:'회계 레버리지 A₁/E₁', v:Number.isFinite(levN)?V06Rat.toFixed(lev,4)+'×':'—', s: a1Num>0?`자기자본비율 ${V06Rat.toFixed(er,2)}%`:'A₁=0', st: Number.isFinite(levN)?'OK':'NUMERICAL_FAILURE'});
+      }
+      if(E0.n > 0n){
+        const chg = V06Rat.mul(V06Rat.div(V06Rat.sub(E1, E0), E0), V06Rat.parse('100'));
+        kpis.push({l:'자본 변화율 (ΔE/E₀)', v:V06Rat.toFixed(chg,2)+'%', s:`자산 충격 ${shk.val}%`, st:'OK'});
+      }
+    } else {
+      kpis.push({l:'대차대조표 / 레버리지', v:'무효화', s:'자산·부채·충격 입력 오류', st:(A.ok?(L.ok?shk.state:L.state):A.state), cls:'neg'});
+    }
+
+    // Independent bridge calculation (always computed if E0, ni, oci, ot, oea valid)
+    const brOk = A.ok && L.ok && ni.ok && oci.ok && ot.ok && oea.ok;
+    if(brOk){
+      const eOpen = V06Rat.sub(A.rat, L.rat);
+      const eClose = V06Rat.add(V06Rat.add(V06Rat.add(V06Rat.add(eOpen, ni.rat), oci.rat), ot.rat), oea.rat);
+      kpis.push({l:'브리지 산출 기말자본', v:V06Rat.toFixed(eClose,2)+'억', s:`TCI=${V06Rat.toFixed(V06Rat.add(ni.rat,oci.rat),2)}억`, st:'OK'});
+      if(rep.ok){
+        const diff = V06Rat.sub(rep.rat, eClose);
+        const match = diff.n === 0n;
+        kpis.push({l:'수신잔액 대사 차이', v:(diff.n>0n?'+':'')+V06Rat.toFixed(diff,2)+'억', s:match?'완전 일치':'임의 OEA 보정 금지', st:match?'OK':'DOMAIN_VIOLATION', cls:match?'pos':'warn'});
+      } else {
+        kpis.push({l:'수신잔액 대사 차이', v:'무효화', s:'수신잔액 입력 오류', st:rep.state, cls:'neg'});
+      }
+    } else {
+      kpis.push({l:'자본변동 브리지', v:'무효화', s:'브리지 입력 오류', st:'DOMAIN_VIOLATION', cls:'neg'});
+    }
+
+    document.getElementById('l1Kpis').innerHTML = kpis.map(k =>
+      `<div class="kpi"><div class="k-lbl">${k.l}${stBadge(k.st)}</div><div class="k-val ${k.cls||''}">${k.v}</div><div class="k-sub">${k.s}</div></div>`
+    ).join('');
+
+    const svgEl = document.getElementById('l1Svg');
+    if(!bsValid){ svgEl.innerHTML = ''; document.getElementById('l1Interp').textContent = '유효하지 않은 자산·부채·충격 입력으로 시각화를 제거했습니다. 입력을 수정하거나 초기화하세요.'; return; }
+    const a1n = V06Rat.toNum(A1), ln = V06Rat.toNum(L.rat), e1n = V06Rat.toNum(E1);
+    const maxV = Math.max(a1n, ln, Math.abs(e1n), 1);
+    if(!Number.isFinite(maxV)){ svgEl.innerHTML = ''; return; }
+    const bars = [['자산 A₁', a1n, '#13294B'], ['부채 L', ln, '#64748B'], ['자기자본 E₁', e1n, e1n<0?'#B91C1C':'#0F766E']];
+    let s = `<svg viewBox="0 0 640 165" role="img" aria-label="충격 후 자산 부채 자본 막대"><text x="16" y="22" font-size="12.5" font-weight="700" fill="#13294B">충격 후 재무상태표 비교 (단위: 억원)</text>`;
+    bars.forEach(([nm, val, col], i) => {
+      const yy = 44 + i * 38;
+      const w = Math.max(Math.abs(val) / maxV * 360, 2);
+      s += `<text x="16" y="${yy+17}" font-size="11.5" font-weight="700" fill="#13294B">${nm}</text>`;
+      s += `<rect x="120" y="${yy}" width="${w.toFixed(1)}" height="24" fill="${col}" rx="3"/>`;
+      s += `<text x="${(128+w).toFixed(1)}" y="${yy+17}" font-size="11" font-family="Consolas,monospace" font-weight="700" fill="${val<0?'#B91C1C':'#13294B'}">${fmt(val,2)}억</text>`;
+    });
+    s += `</svg>`;
+    svgEl.innerHTML = s;
+    document.getElementById('l1Interp').textContent =
+      bsState === 'NEGATIVE_CAPITAL_EXCEPTION' ? '자본잠식(E₁ < 0) 상태입니다. 원본 음수를 0으로 절삭하지 않고 예외로 분리하며, 회계 레버리지 해석을 중단합니다.'
+      : bsState === 'UNDEFINED' ? '자기자본이 정확히 0이므로 A/E 레버리지는 수학적으로 미정의(UNDEFINED)입니다.'
+      : `자산 충격 ${shk.val}% 반영 후 자기자본은 ${fmt(e1n,2)}억 원입니다. 회계 레버리지는 Basel 레버리지비율(Tier 1/규제 총익스포저)과 다릅니다.`;
+  }
+  const presets = {
+    base: ['1200','700','0','32','-7','-5','-2','520'],
+    borrow: ['1260','800','0','32','-7','-5','-2','520'],
+    shock: ['1200','700','-5','32','-7','-5','-2','518'],
+    zero: ['700','700','0','0','0','0','0','0'],
+    neg: ['600','650','0','0','0','0','0','-50'],
+  };
+  document.querySelectorAll('[data-p1]').forEach(b => b.addEventListener('click', () => {
+    const vals = presets[b.dataset.p1];
+    ids.forEach((id, i) => document.getElementById(id).value = vals[i]);
+    run();
+  }));
+  document.getElementById('l1Reset').addEventListener('click', () => {
+    presets.base.forEach((v, i) => document.getElementById(ids[i]).value = v); run();
+  });
+  ids.forEach(id => document.getElementById(id).addEventListener('input', run));
+  run();
+})();
+
+</script>
+</body>
+</html>

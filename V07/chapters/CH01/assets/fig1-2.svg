@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" width="760" height="260" role="img" aria-label="V01-V07 시리즈 연결 지도">
+  <title>V01-V07 시리즈 연결 지도</title>
+  <desc>V01-V07 시리즈 연결 지도</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111D2E"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4E89"/>
+    </marker>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13px; font-weight:700; fill:#111D2E; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:8.8px; font-weight:700; fill:#111D2E; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; font-weight:600; fill:#111D2E; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.1px; font-weight:700; fill:#FFFFFF !important; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="760" height="260" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="22" y="25" class="t-title">그림 1.2 · V01~V07 시리즈 지식 연결 지도 (이론 → 실무 시스템 통합)</text><text x="22" y="40" class="t-sub">58개 핵심 연구 모듈 + 교육 참고자료 통합 8모듈 + 실무 보강 S01~S06 (총 72모듈 원천)</text><line x1="20" y1="48" x2="740" y2="48" stroke="#DCE4EC" stroke-width="1"/><rect x="24" y="76" width="108" height="72" rx="6" fill="#1D4E89"/><text x="78" y="106" text-anchor="middle" class="t-inv" style="font-size:12px;">V01·V02</text><text x="78" y="128" text-anchor="middle" class="t-inv" style="font-size:8.6px;">채권·금리·민감도</text><line x1="132" y1="112" x2="145" y2="112" stroke="#111D2E" stroke-width="1.3" marker-end="url(#arr)"/><rect x="145" y="76" width="108" height="72" rx="6" fill="#3730A3"/><text x="199" y="106" text-anchor="middle" class="t-inv" style="font-size:12px;">V03</text><text x="199" y="128" text-anchor="middle" class="t-inv" style="font-size:8.6px;">파생·Greeks·IV</text><line x1="253" y1="112" x2="266" y2="112" stroke="#111D2E" stroke-width="1.3" marker-end="url(#arr)"/><rect x="266" y="76" width="108" height="72" rx="6" fill="#0D7377"/><text x="320" y="106" text-anchor="middle" class="t-inv" style="font-size:12px;">V04</text><text x="320" y="128" text-anchor="middle" class="t-inv" style="font-size:8.6px;">VaR/ES·백테스트</text><line x1="374" y1="112" x2="387" y2="112" stroke="#111D2E" stroke-width="1.3" marker-end="url(#arr)"/><rect x="387" y="76" width="108" height="72" rx="6" fill="#B45309"/><text x="441" y="106" text-anchor="middle" class="t-inv" style="font-size:12px;">V05</text><text x="441" y="128" text-anchor="middle" class="t-inv" style="font-size:8.6px;">NCR·Basel·FRTB</text><line x1="495" y1="112" x2="508" y2="112" stroke="#111D2E" stroke-width="1.3" marker-end="url(#arr)"/><rect x="508" y="76" width="108" height="72" rx="6" fill="#15803D"/><text x="562" y="106" text-anchor="middle" class="t-inv" style="font-size:12px;">V06</text><text x="562" y="128" text-anchor="middle" class="t-inv" style="font-size:8.6px;">자본·배분·손익</text><line x1="616" y1="112" x2="629" y2="112" stroke="#111D2E" stroke-width="1.3" marker-end="url(#arr)"/><rect x="629" y="76" width="108" height="72" rx="6" fill="#111D2E"/><text x="683" y="106" text-anchor="middle" class="t-inv" style="font-size:12px;">V07</text><text x="683" y="128" text-anchor="middle" class="t-inv" style="font-size:8.6px;">일정·커브·CVA·대사</text><rect x="24" y="172" width="712" height="52" rx="6" fill="#F8FAFC" stroke="#111D2E" stroke-width="1.2"/><text x="380.0" y="193.0" text-anchor="middle" class="t-lbl">공통 논리 데이터 계약 (교육 참고자료 M04)</text><text x="380.0" y="209.0" text-anchor="middle" class="t-ax">legal_entity · as_of_date · currency · market_snapshot · unit/sign · model_version · rule_version · status</text><text x="22" y="250" class="t-ax">출처: 교육 참고자료 M01/M03/M04 · 교재 편집 기준</text>
+</svg>

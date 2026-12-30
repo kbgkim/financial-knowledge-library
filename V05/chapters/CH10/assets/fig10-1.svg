@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 265" width="720" height="265" role="img" aria-label="콜옵션 곡선과 Delta 직선">
+  <title>콜옵션 곡선과 Delta 직선</title>
+  <desc>콜옵션 곡선과 Delta 직선</desc>
+  <defs>
+    <pattern id="hatchTeal" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#0E6B6E" stroke-width="1.4" stroke-opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchAmber" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B56A1C" stroke-width="1.4" stroke-opacity="0.5"/>
+    </pattern>
+    <pattern id="hatchRed" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#A62626" stroke-width="1.5" stroke-opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchNavy" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#162A45" stroke-width="1.3" stroke-opacity="0.35"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#162A45"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0E6B6E"/>
+    </marker>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13.5px; font-weight:700; fill:#162A45; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.8px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.3px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:9.1px; font-weight:700; fill:#162A45; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.8px; font-weight:600; fill:#162A45; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.6px; font-weight:700; fill:#FFFFFF !important; }
+      .halo { paint-order:stroke fill; stroke:#FFFFFF; stroke-width:3px; stroke-linejoin:round; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="720" height="265" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="22" y="26" class="t-title">그림 10.1 · BSM 콜옵션 전체 재평가 곡선 vs Delta 선형 손익 (±20% 충격)</text><text x="22" y="42" class="t-sub">S=K=100, T=1, r=5%, q=2%, σ=20% · 곡선과 직선의 간격이 Curvature 비선형 손익</text><line x1="20" y1="50" x2="700" y2="50" stroke="#DCE4EC" stroke-width="1"/><line x1="64" y1="188.0" x2="674" y2="188.0" stroke="#DCE4EC" stroke-width="0.9"/><text x="56" y="191.0" text-anchor="end" class="t-val">0</text><line x1="64" y1="148.0" x2="674" y2="148.0" stroke="#DCE4EC" stroke-width="0.9"/><text x="56" y="151.0" text-anchor="end" class="t-val">10</text><line x1="64" y1="108.0" x2="674" y2="108.0" stroke="#DCE4EC" stroke-width="0.9"/><text x="56" y="111.0" text-anchor="end" class="t-val">20</text><line x1="64" y1="68.0" x2="674" y2="68.0" stroke="#DCE4EC" stroke-width="0.9"/><text x="56" y="71.0" text-anchor="end" class="t-val">30</text><line x1="64" y1="188.0" x2="674" y2="188.0" stroke="#475569" stroke-width="1"/><polyline points="64.00,186.62 74.17,186.35 84.33,186.05 94.50,185.71 104.67,185.32 114.83,184.89 125.00,184.40 135.17,183.86 145.33,183.26 155.50,182.60 165.67,181.88 175.83,181.08 186.00,180.22 196.17,179.29 206.33,178.28 216.50,177.19 226.67,176.03 236.83,174.79 247.00,173.46 257.17,172.05 267.33,170.56 277.50,168.99 287.67,167.33 297.83,165.58 308.00,163.76 318.17,161.85 328.33,159.86 338.50,157.79 348.67,155.63 358.83,153.40 369.00,151.09 379.17,148.71 389.33,146.25 399.50,143.72 409.67,141.12 419.83,138.45 430.00,135.71 440.17,132.91 450.33,130.05 460.50,127.13 470.67,124.15 480.83,121.12 491.00,118.04 501.17,114.91 511.33,111.73 521.50,108.50 531.67,105.23 541.83,101.92 552.00,98.57 562.17,95.18 572.33,91.76 582.50,88.30 592.67,84.81 602.83,81.30 613.00,77.75 623.17,74.18 633.33,70.58 643.50,66.97 653.67,63.32 663.83,59.66 674.00,55.98" fill="none" stroke="#162A45" stroke-width="2.4"/><polyline points="64.00,221.51 74.17,219.17 84.33,216.82 94.50,214.47 104.67,212.12 114.83,209.78 125.00,207.43 135.17,205.08 145.33,202.73 155.50,200.39 165.67,198.04 175.83,195.69 186.00,193.35 196.17,191.00 206.33,188.65 216.50,186.30 226.67,183.96 236.83,181.61 247.00,179.26 257.17,176.91 267.33,174.57 277.50,172.22 287.67,169.87 297.83,167.52 308.00,165.18 318.17,162.83 328.33,160.48 338.50,158.13 348.67,155.79 358.83,153.44 369.00,151.09 379.17,148.74 389.33,146.40 399.50,144.05 409.67,141.70 419.83,139.35 430.00,137.01 440.17,134.66 450.33,132.31 460.50,129.97 470.67,127.62 480.83,125.27 491.00,122.92 501.17,120.58 511.33,118.23 521.50,115.88 531.67,113.53 541.83,111.19 552.00,108.84 562.17,106.49 572.33,104.14 582.50,101.80 592.67,99.45 602.83,97.10 613.00,94.75 623.17,92.41 633.33,90.06 643.50,87.71 653.67,85.36 663.83,83.02 674.00,80.67" fill="none" stroke="#B56A1C" stroke-width="1.8" stroke-dasharray="6,4"/><circle cx="165.66666666666666" cy="181.87697551266413" r="4.5" fill="#0E6B6E" stroke="#FFFFFF" stroke-width="1.5"/><text x="165.66666666666666" y="171.87697551266413" text-anchor="middle" class="t-val halo">S=80 (+4.04)</text><circle cx="369.0" cy="151.09197796738385" r="4.5" fill="#0E6B6E" stroke="#FFFFFF" stroke-width="1.5"/><text x="369.0" y="141.09197796738385" text-anchor="middle" class="t-val halo">기준 9.23</text><circle cx="572.3333333333334" cy="91.75542544167666" r="4.5" fill="#0E6B6E" stroke="#FFFFFF" stroke-width="1.5"/><text x="572.3333333333334" y="81.75542544167666" text-anchor="middle" class="t-val halo">S=120 (+3.10)</text><text x="22" y="254" class="t-ax">실선 = BSM Full Revaluation | 점선 = Delta 선형 근사 (정오표 F01: 하향 추가 비선형 손익 +4.040774)</text>
+</svg>

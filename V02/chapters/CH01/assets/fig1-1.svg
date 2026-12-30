@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300">
+
+<style>
+  text { font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #0F172A; }
+  .title { font-size: 13.5px; font-weight: 700; fill: #13294B; }
+  .sub { font-size: 10.2px; fill: #64748B; }
+  .lbl { font-size: 10.5px; font-weight: 600; fill: #13294B; }
+  .sm { font-size: 9.5px; fill: #334E68; }
+  .xs { font-size: 8.6px; fill: #64748B; }
+  .mono { font-family: 'DejaVu Sans Mono', Consolas, monospace; font-size: 9.2px; fill: #13294B; }
+  .inv { fill: #FFFFFF !important; }
+  .halo { paint-order: stroke; stroke: #FFFFFF; stroke-width: 3.5px; stroke-linejoin: round; }
+</style>
+
+<rect x="0" y="0" width="760" height="300" fill="#FFFFFF" rx="4"/>
+
+    <text x="20" y="24" class="title">약정 현금흐름은 그대로인데 금리 +100bp 상승 시 왜 409.5만 원 손실이 발생하는가?</text>
+    <text x="20" y="40" class="sub">교육 참고자료 기준채(액면 1억 · 4% · 5년): 지급액(총 1억 2,000만)은 고정, 할인율(5% → 6%) 상승이 미래 현금흐름의 현재가치를 축소</text>
+
+    <rect x="20" y="48" width="452" height="204" fill="#F8FAFC" stroke="#CBD5E1" rx="4"/>
+    <line x1="56" y1="62" x2="56" y2="224" stroke="#334E68" stroke-width="1.2"/>
+    <line x1="56" y1="224" x2="460" y2="224" stroke="#334E68" stroke-width="1.2"/>
+    <text x="50" y="79.7" text-anchor="end" class="xs">1억</text>
+    <text x="50" y="153.4" text-anchor="end" class="xs">5천만</text>
+    <text x="50" y="227.0" text-anchor="end" class="xs">0</text>
+    <rect x="74" y="218.1" width="18" height="5.9" fill="#E2E8F0" stroke="#CBD5E1" rx="2"/><rect x="94" y="218.4" width="18" height="5.6" fill="#13294B" rx="2"/><rect x="114" y="218.4" width="18" height="5.6" fill="#B91C1C" rx="2"/><text x="103" y="238" text-anchor="middle" class="xs">1년</text><text x="103" y="212.1" text-anchor="middle" class="xs" style="fill:#B91C1C;font-weight:700;">-4만</text><rect x="150" y="218.1" width="18" height="5.9" fill="#E2E8F0" stroke="#CBD5E1" rx="2"/><rect x="170" y="218.7" width="18" height="5.3" fill="#13294B" rx="2"/><rect x="190" y="218.8" width="18" height="5.2" fill="#B91C1C" rx="2"/><text x="179" y="238" text-anchor="middle" class="xs">2년</text><text x="179" y="212.1" text-anchor="middle" class="xs" style="fill:#B91C1C;font-weight:700;">-7만</text><rect x="226" y="218.1" width="18" height="5.9" fill="#E2E8F0" stroke="#CBD5E1" rx="2"/><rect x="246" y="218.9" width="18" height="5.1" fill="#13294B" rx="2"/><rect x="266" y="219.1" width="18" height="4.9" fill="#B91C1C" rx="2"/><text x="255" y="238" text-anchor="middle" class="xs">3년</text><text x="255" y="212.1" text-anchor="middle" class="xs" style="fill:#B91C1C;font-weight:700;">-10만</text><rect x="302" y="218.1" width="18" height="5.9" fill="#E2E8F0" stroke="#CBD5E1" rx="2"/><rect x="322" y="219.2" width="18" height="4.8" fill="#13294B" rx="2"/><rect x="342" y="219.3" width="18" height="4.7" fill="#B91C1C" rx="2"/><text x="331" y="238" text-anchor="middle" class="xs">4년</text><text x="331" y="212.1" text-anchor="middle" class="xs" style="fill:#B91C1C;font-weight:700;">-12만</text><rect x="378" y="70.8" width="18" height="153.2" fill="#E2E8F0" stroke="#CBD5E1" rx="2"/><rect x="398" y="104.0" width="18" height="120.0" fill="#13294B" rx="2"/><rect x="418" y="109.5" width="18" height="114.5" fill="#B91C1C" rx="2"/><text x="407" y="238" text-anchor="middle" class="xs">5년</text><text x="407" y="64.8" text-anchor="middle" class="xs" style="fill:#B91C1C;font-weight:700;">-377만</text>
+    <rect x="66" y="56" width="12" height="9" fill="#E2E8F0" stroke="#CBD5E1"/>
+    <text x="82" y="64" class="xs">약정 CF(불변)</text>
+    <rect x="160" y="56" width="12" height="9" fill="#13294B"/>
+    <text x="176" y="64" class="xs">PV (YTM 5%)</text>
+    <rect x="250" y="56" width="12" height="9" fill="#B91C1C"/>
+    <text x="266" y="64" class="xs">PV (YTM 6%)</text>
+
+    <!-- Right summary card -->
+    <rect x="484" y="48" width="256" height="204" fill="#F8FAFC" stroke="#CBD5E1" rx="4"/>
+    <text x="612" y="68" text-anchor="middle" class="lbl">기준채 +100bp 완전 재평가 요약</text>
+    <line x1="496" y1="76" x2="728" y2="76" stroke="#CBD5E1"/>
+    <text x="500" y="98" class="xs">기준 가격 (YTM 5.00%)</text>
+    <text x="724" y="98" text-anchor="end" class="mono" style="font-weight:700;">95,670,523.33원</text>
+    <text x="500" y="118" class="xs">충격 후 가격 (YTM 6.00%)</text>
+    <text x="724" y="118" text-anchor="end" class="mono" style="fill:#B91C1C;font-weight:700;">91,575,272.43원</text>
+    <line x1="496" y1="128" x2="728" y2="128" stroke="#CBD5E1" stroke-dasharray="3,2"/>
+    <text x="500" y="148" class="sm" style="font-weight:700;fill:#B91C1C;">완전 재평가 손익 (ΔP)</text>
+    <text x="724" y="148" text-anchor="end" class="mono" style="fill:#B91C1C;font-weight:700;">-4,095,250.90원</text>
+    <text x="500" y="168" class="xs">5년 원금(1억) 손실 기여</text>
+    <text x="724" y="168" text-anchor="end" class="mono">-3,626,799.36원</text>
+    <rect x="496" y="182" width="232" height="58" fill="#FEF2F2" stroke="#FECACA" rx="3"/>
+    <text x="506" y="198" class="xs" style="fill:#B91C1C;font-weight:700;">핵심 직관 (약정 현금흐름 고정채):</text>
+    <text x="506" y="213" class="xs">· 쿠폰·원금 지급액(1억 2,000만)은 변함 없음</text>
+    <text x="506" y="227" class="xs">· 먼 만기(5년)일수록 할인율 변화 충격이 큼</text>
+
+    <rect x="20" y="262" width="720" height="26" fill="#13294B" rx="4"/>
+    <text x="380" y="279" text-anchor="middle" class="sm inv">평가손실 −4,095,250.90원은 현금 부도가 아니라, 시장 할인율이 5%→6%로 오르며 미래 지급액의 현재가치가 재평가된 결과다.</text>
+    
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 252" width="760" height="252" font-family="Noto Sans KR, Malgun Gothic, sans-serif">
+<rect width="760" height="252" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="380" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="#0F2B46">그림 4.1 · V02 핵심 3부작 연결: 시점 → 상대 민감도 → 금액 위험 → 헤지</text>
+<text x="380" y="48" text-anchor="middle" font-size="10.8" fill="#475569">교육 참고자료 기준채 (P₀ = 95,670,523.33원 · YTM 5% · 유효 연 좌표 · 1bp = 0.0001)</text>
+<rect x="36" y="84" width="150" height="88" rx="10" fill="#0F2B46"/>
+<text x="111.0" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#E2E8F0">CH02 · D_Mac</text>
+<text x="111.0" y="136" text-anchor="middle" font-size="13.5" font-weight="800" fill="#FFFFFF">4.6203년</text>
+<text x="111.0" y="156" text-anchor="middle" font-size="9.8" fill="#FDE68A">PV 가중평균 시점</text>
+<line x1="190" y1="128" x2="216" y2="128" stroke="#0F2B46" stroke-width="2.5"/>
+<polygon points="220,128 212,122 212,134" fill="#0F2B46"/>
+<rect x="224" y="84" width="150" height="88" rx="10" fill="#0D7377"/>
+<text x="299.0" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#E2E8F0">CH03 · D_mod</text>
+<text x="299.0" y="136" text-anchor="middle" font-size="13.5" font-weight="800" fill="#FFFFFF">4.4003</text>
+<text x="299.0" y="156" text-anchor="middle" font-size="9.8" fill="#FDE68A">상대 가격 민감도</text>
+<line x1="378" y1="128" x2="404" y2="128" stroke="#0F2B46" stroke-width="2.5"/>
+<polygon points="408,128 400,122 400,134" fill="#0F2B46"/>
+<rect x="412" y="84" width="158" height="88" rx="10" fill="#B45309"/>
+<text x="491.0" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#E2E8F0">CH04 · DV01</text>
+<text x="491.0" y="136" text-anchor="middle" font-size="13.5" font-weight="800" fill="#FFFFFF">42,097.97원/bp</text>
+<text x="491.0" y="156" text-anchor="middle" font-size="9.8" fill="#FDE68A">P × D_mod × 0.0001</text>
+<line x1="574" y1="128" x2="598" y2="128" stroke="#0F2B46" stroke-width="2.5"/>
+<polygon points="602,128 594,122 594,134" fill="#0F2B46"/>
+<rect x="606" y="84" width="122" height="88" rx="10" fill="#15803D"/>
+<text x="667.0" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#E2E8F0">집계 · 헤지</text>
+<text x="667.0" y="136" text-anchor="middle" font-size="13.5" font-weight="800" fill="#FFFFFF">q* = −s_T / s_H</text>
+<text x="667.0" y="156" text-anchor="middle" font-size="9.8" fill="#FDE68A">잔여 DV01 ≈ 0</text>
+<rect x="78" y="196" width="604" height="38" rx="8" fill="#F1F5F9" stroke="#CBD5E1"/>
+<text x="380" y="219" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0F2B46">부호 규약: Long 채권 양수 DV01 (+42,097.97원/bp)  vs  부호 있는 +1bp 1차 손익 (−42,097.97원)</text>
+</svg>

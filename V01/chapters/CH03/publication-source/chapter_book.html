@@ -1,0 +1,1180 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>CH03 현재가치와 할인계수 (Present Value and Discount Factors) — 금융 전문 교재</title>
+  <style>
+/* Editorial Design System v0.2 — Financial Professional Textbook (Financial Knowledge Library) */
+@page {
+  size: A4;
+  margin: 21mm 19mm 21mm 19mm;
+  @top-left {
+    content: "V01 금융상품 평가의 기초";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8pt;
+    color: #5A6B7B;
+    border-bottom: 0.5pt solid #CBD6E2;
+    padding-bottom: 4pt;
+    margin-bottom: 8pt;
+    vertical-align: bottom;
+  }
+  @top-right {
+    content: "제1장 · 금융의 시간가치 (Time Value of Money)";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8pt;
+    color: #5A6B7B;
+    border-bottom: 0.5pt solid #CBD6E2;
+    padding-bottom: 4pt;
+    margin-bottom: 8pt;
+    vertical-align: bottom;
+  }
+  @bottom-left {
+    content: "V01 CH01 주 제작 기준선 v0.2 (내부 검토용)";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 7.8pt;
+    color: #708090;
+    border-top: 0.5pt solid #DCE4EC;
+    padding-top: 5pt;
+    vertical-align: top;
+  }
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8.6pt;
+    font-weight: 700;
+    color: #162A45;
+    border-top: 0.5pt solid #DCE4EC;
+    padding-top: 5pt;
+    vertical-align: top;
+  }
+}
+
+@page :first {
+  margin: 17mm 19mm 19mm 19mm;
+  @top-left { content: none; border: none; }
+  @top-right { content: none; border: none; }
+  @bottom-left {
+    content: "Financial Knowledge Library · 교재 시리즈 금융상품 평가 및 리스크 지식 체계";
+    font-size: 7.8pt; color: #708090; border-top: 0.5pt solid #DCE4EC; padding-top: 5pt;
+  }
+  @bottom-right {
+    content: "1 / " counter(pages);
+    font-size: 8.6pt; font-weight: 700; color: #162A45; border-top: 0.5pt solid #DCE4EC; padding-top: 5pt;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  color: #182532;
+  background: #FFFFFF;
+  font-family: "Noto Serif KR", "Batang", serif;
+  font-size: 10.3pt;
+  line-height: 1.72;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ==================== CHAPTER OPENER ==================== */
+.chapter-opener {
+  page-break-after: always;
+}
+
+.series-bar {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 8.2pt;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  color: #0E6B6E;
+  text-transform: uppercase;
+  border-bottom: 1.5pt solid #162A45;
+  padding-bottom: 4pt;
+  margin-bottom: 10pt;
+  display: flex;
+  justify-content: space-between;
+}
+
+.opener-hero {
+  background: linear-gradient(135deg, #162A45 0%, #23436B 100%);
+  color: #FFFFFF;
+  padding: 17pt 21pt 15pt 21pt;
+  border-radius: 6pt;
+  margin-bottom: 11pt;
+}
+
+.opener-num {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 10.5pt;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #9ED8D6;
+  margin-bottom: 4pt;
+}
+
+.opener-title {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 24pt;
+  font-weight: 800;
+  line-height: 1.18;
+  margin: 0 0 4pt 0;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+
+.opener-en {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 11.5pt;
+  font-weight: 400;
+  color: #D2E1EE;
+  margin: 0 0 10pt 0;
+}
+
+.opener-meta {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.2pt;
+  color: #C7D8E8;
+  border-top: 0.6pt solid rgba(255,255,255,0.25);
+  padding-top: 7pt;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5pt;
+}
+
+.key-question {
+  background: #F4F7FA;
+  border-left: 3.5pt solid #0E6B6E;
+  padding: 9pt 13pt;
+  margin-bottom: 9.5pt;
+  border-radius: 0 4pt 4pt 0;
+}
+
+.key-question .kq-label {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  letter-spacing: 0.06em;
+  margin-bottom: 2.5pt;
+}
+
+.key-question p {
+  margin: 0;
+  font-size: 9.8pt;
+  font-weight: 600;
+  color: #162A45;
+  line-height: 1.54;
+  text-align: left;
+}
+
+.reader-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9pt;
+  margin-bottom: 9.5pt;
+}
+
+.reader-card {
+  border: 0.7pt solid #D4DEE8;
+  border-radius: 4pt;
+  padding: 7.5pt 10pt;
+  background: #FAFBFD;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.3pt;
+  line-height: 1.48;
+}
+
+.reader-card h4 {
+  margin: 0 0 3pt 0;
+  font-size: 8.7pt;
+  color: #162A45;
+  font-weight: 700;
+}
+
+.objectives-box {
+  border: 0.8pt solid #C8D6E3;
+  border-top: 2.5pt solid #162A45;
+  border-radius: 0 0 4pt 4pt;
+  padding: 8.5pt 12pt 8pt 12pt;
+  margin-bottom: 9.5pt;
+}
+
+.objectives-box h3 {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.6pt;
+  font-weight: 700;
+  color: #162A45;
+  margin: 0 0 5.5pt 0;
+}
+
+.objectives-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5pt 12pt;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.1pt;
+  line-height: 1.42;
+}
+
+.objectives-grid li {
+  padding-left: 15pt;
+  position: relative;
+}
+
+.objectives-grid li .obj-n {
+  position: absolute;
+  left: 0;
+  top: 0.5pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 7.8pt;
+}
+
+.toc-strip {
+  background: #F8FAFC;
+  border: 0.6pt solid #DCE4EC;
+  border-radius: 4pt;
+  padding: 7.5pt 10pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 7.9pt;
+  color: #3A5A78;
+  break-inside: avoid;
+}
+
+.toc-strip strong {
+  color: #162A45;
+  display: block;
+  margin-bottom: 3.5pt;
+  font-size: 8.3pt;
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2pt 9pt;
+}
+
+/* ==================== HEADINGS & BODY ==================== */
+h2 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 14.5pt;
+  font-weight: 800;
+  color: #162A45;
+  margin: 18pt 0 8.5pt 0;
+  padding-bottom: 4pt;
+  border-bottom: 1.5pt solid #162A45;
+  break-after: avoid;
+  page-break-after: avoid;
+  letter-spacing: -0.015em;
+}
+
+h2 .sec-num {
+  color: #0E6B6E;
+  margin-right: 5pt;
+}
+
+h3 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 11.3pt;
+  font-weight: 700;
+  color: #1E3A5F;
+  margin: 12pt 0 5pt 0;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+h4 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 10.2pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  margin: 9pt 0 4pt 0;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+p {
+  margin: 0 0 7pt 0;
+  orphans: 3;
+  widows: 3;
+  text-align: justify;
+}
+
+ul, ol {
+  margin: 3.5pt 0 8pt 0;
+  padding-left: 16pt;
+}
+
+li {
+  margin-bottom: 3.5pt;
+  orphans: 2;
+  widows: 2;
+}
+
+code {
+  font-family: "DejaVu Sans Mono", Consolas, monospace;
+  font-size: 8.8pt;
+  background: #F0F4F8;
+  color: #162A45;
+  padding: 0.8pt 3.2pt;
+  border-radius: 2.5pt;
+}
+
+/* ==================== EQUATIONS ==================== */
+.eq-group {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.eq-block {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #F6F9FC;
+  border: 0.7pt solid #D4E0EA;
+  border-left: 3pt solid #162A45;
+  border-radius: 0 4pt 4pt 0;
+  padding: 8.5pt 14pt;
+  margin: 8pt 0 9pt 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.eq-content {
+  flex: 1;
+  text-align: center;
+  font-size: 11.6pt;
+  color: #112233;
+}
+
+.eq-content math {
+  font-size: 12pt;
+}
+
+.eq-num {
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 8.8pt;
+  color: #5A6B7B;
+  margin-left: 12pt;
+  white-space: nowrap;
+}
+
+.eq-notes {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.8pt;
+  color: #36495B;
+  margin: -4pt 0 9pt 0;
+  padding: 5.5pt 10pt;
+  background: #FAFBFD;
+  border-left: 2.2pt solid #CBD6E2;
+  line-height: 1.56;
+  break-inside: avoid;
+}
+
+/* ==================== CALLOUTS & EXAMPLES ==================== */
+.callout {
+  border-radius: 4pt;
+  padding: 9pt 12pt;
+  margin: 9.5pt 0;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.1pt;
+  line-height: 1.62;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.callout p { text-align: left; margin-bottom: 4.5pt; }
+.callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+.callout ul { margin: 4pt 0; padding-left: 15pt; }
+
+.callout-title {
+  font-weight: 700;
+  font-size: 9.4pt;
+  margin-bottom: 4pt;
+  display: block;
+}
+
+.callout.core {
+  background: #EDF6F6;
+  border: 0.7pt solid #B5D9D9;
+  border-left: 3.2pt solid #0E6B6E;
+}
+.callout.core .callout-title { color: #0B5558; }
+
+.callout.warn {
+  background: #FDF5EC;
+  border: 0.7pt solid #E7C7A3;
+  border-left: 3.2pt solid #B56A1C;
+}
+.callout.warn .callout-title { color: #8F4F0F; }
+
+.callout.pro {
+  background: #F3F5F9;
+  border: 0.7pt solid #C5D2E0;
+  border-left: 3.2pt solid #162A45;
+}
+.callout.pro .callout-title { color: #162A45; }
+
+.example-box {
+  border: 0.8pt solid #B8D4D5;
+  border-radius: 5pt;
+  margin: 10pt 0;
+  overflow: hidden;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.1pt;
+  line-height: 1.62;
+}
+
+.example-header {
+  background: #0E6B6E;
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 9.5pt;
+  padding: 6pt 12pt;
+}
+
+.example-body {
+  padding: 9pt 12pt;
+  background: #F9FCFC;
+}
+
+.example-body p {
+  text-align: left;
+  margin-bottom: 5pt;
+}
+.example-body p:last-child { margin-bottom: 0; }
+
+/* ==================== TABLES (Natural Flow, Larger Text) ==================== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8.5pt 0 10pt 0;
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 8.8pt;
+  line-height: 1.48;
+  font-variant-numeric: tabular-nums;
+}
+
+thead {
+  display: table-header-group;
+}
+
+tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+table.compact-table {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+th {
+  background: #162A45;
+  color: #FFFFFF;
+  font-weight: 600;
+  padding: 5.5pt 7pt;
+  text-align: left;
+  border: 0.5pt solid #162A45;
+}
+
+th code {
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+}
+
+th.num, td.num {
+  text-align: right;
+  font-family: "DejaVu Sans Mono", "Noto Sans KR", monospace;
+  font-size: 8.4pt;
+}
+
+td {
+  padding: 5pt 7pt;
+  border-bottom: 0.5pt solid #D4DEE8;
+  vertical-align: top;
+}
+
+tbody tr:nth-child(even) {
+  background: #F7F9FB;
+}
+
+tr.total-row td {
+  background: #EBF2F7;
+  font-weight: 700;
+  border-top: 1pt solid #162A45;
+  border-bottom: 1.2pt solid #162A45;
+}
+
+tr.highlight-row td {
+  background: #EDF6F6;
+  font-weight: 600;
+}
+
+.table-note {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.2pt;
+  color: #506273;
+  margin: -6pt 0 9.5pt 0;
+  line-height: 1.48;
+  text-align: left;
+}
+
+/* ==================== FIGURES ==================== */
+figure {
+  margin: 10pt 0 11pt 0;
+  padding: 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  text-align: center;
+}
+
+figure svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+figcaption {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.4pt;
+  color: #46596C;
+  margin-top: 5pt;
+  text-align: left;
+  line-height: 1.48;
+}
+
+figcaption strong {
+  color: #162A45;
+}
+
+/* ==================== EXERCISES & SUMMARY ==================== */
+.exercise-item {
+  border-left: 2.3pt solid #3A5A78;
+  padding: 3.5pt 0 3.5pt 10pt;
+  margin-bottom: 7pt;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  font-size: 9.7pt;
+  line-height: 1.62;
+}
+
+.ex-badge {
+  display: inline-block;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 7.8pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  background: #E9F4F4;
+  border: 0.5pt solid #B5D9D9;
+  border-radius: 3pt;
+  padding: 0.5pt 5pt;
+  margin-right: 5pt;
+}
+
+.solution-item {
+  background: #F8FAFC;
+  border: 0.6pt solid #DCE4EC;
+  border-radius: 4pt;
+  padding: 6.5pt 10pt;
+  margin-bottom: 6pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.9pt;
+  line-height: 1.56;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.solution-item strong { color: #162A45; }
+
+.summary-box {
+  background: #162A45;
+  color: #FFFFFF;
+  border-radius: 5pt;
+  padding: 13pt 15pt;
+  margin: 11pt 0;
+  break-inside: avoid;
+}
+
+.summary-box h3 {
+  color: #9ED8D6;
+  margin: 0 0 7pt 0;
+  font-size: 10.8pt;
+}
+
+.summary-box ul {
+  margin: 0;
+  padding-left: 15pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9pt;
+  line-height: 1.62;
+  color: #EEF4F9;
+}
+
+.summary-box li strong { color: #FFFFFF; }
+.summary-box code { background: rgba(255, 255, 255, 0.16); color: #FFFFFF; }
+
+
+@page {
+  @top-left { content: "V01 금융상품 평가의 기초"; }
+  @top-right { content: "제3장 · 현재가치와 할인계수 (Present Value and Discount Factors)"; }
+  @bottom-left { content: "V01 CH03 제작본 v0.2 (내부 검토용)"; }
+}
+
+  </style>
+</head>
+<body>
+<!-- AUTO-GENERATED FROM chapter.md BY md_to_book.py — DO NOT EDIT MANUALLY -->
+<section class="chapter-opener">
+  <div class="series-bar">
+    <span>금융상품 평가와 리스크 관리 실무 시리즈 · VOLUME V01</span>
+    <span>V01 금융상품 평가의 기초</span>
+  </div>
+  <div class="opener-hero">
+    <div class="opener-num">CHAPTER 03</div>
+    <h1 class="opener-title">현재가치와 할인계수</h1>
+    <p class="opener-en">Present Value and Discount Factors</p>
+    <div class="opener-meta">
+      <span>도서: V01 금융상품 평가의 기초 — 현재가치에서 채권 평가와 금리 커브까지</span>
+      <span>연계 Academy: C01-L02 · 판본 v0.2 · 기준일 2026-12-28</span>
+    </div>
+  </div>
+  <div class="key-question">
+    <div class="kq-label">핵심 질문 · OPENING QUESTION</div>
+    <p>“금융상품 평가 엔진은 왜 제각각 다른 이자율 표현(단리·연복리·반기복리·연속복리)을 직접 현금흐름에 넣지 않고, 먼저 무차원 가격 승수인 할인계수(Discount Factor)로 통일해 현재가치를 합산할까?”</p>
+  </div>
+  <div class="reader-box">
+    <div class="reader-card">
+      <h4>주요 대상 독자</h4>
+      증권회사 및 금융기관 IT 개발·운영 담당자, 채권·파생상품 평가 및 리스크 관리 실무자, 금융 공학·전산 평가 체계를 학습하는 개발자와 입문자
+    </div>
+    <div class="reader-card">
+      <h4>선수 지식 및 범위</h4>
+      V01 제1장(금융의 시간가치)의 복리·할인 직관과 제2장(채권의 구조와 현금흐름)의 확정 현금흐름 일정 생성을 전제한다. 이 장은 할인계수(DF)를 금융상품 평가의 공통 계산 요소로 체계화하며, 상세 채권 가격 분석(제4장) 및 커브 부트스트래핑·보간(제6장)과 역할을 구분한다.
+    </div>
+  </div>
+  <div class="objectives-box">
+    <h3>이 장의 학습 목표 (Learning Objectives)</h3>
+    <ol class="objectives-grid">
+      <li><span class="obj-n">01</span>현재가치(PV)와 할인계수(DF)의 경제적 의미(미래 1원의 오늘 가격)와 무차원 성격을 설명한다.</li>
+      <li><span class="obj-n">02</span>동일 규약에서 증가계수(AF)와 할인계수(DF)의 역수 관계(DF × AF = 1)를 검증한다.</li>
+      <li><span class="obj-n">03</span>단리·연복리·연 m회 명목복리·연속복리 할인계수 산식과 각각의 정의역을 구분 적용한다.</li>
+      <li><span class="obj-n">04</span>서로 다른 복리 표현을 동일 유효 연율(EAR)로 환산해 할인계수 일치를 확인한다.</li>
+      <li><span class="obj-n">05</span>양·0·음의 금리에서 할인계수(DF &lt; 1, DF = 1, DF &gt; 1)와 구간 Forward 부호의 관계를 해석한다.</li>
+      <li><span class="obj-n">06</span>실제 달력 날짜와 Day Count(30E/360·ACT/360·ACT/365F)에 따른 할인 기간(t) 차이를 계산한다.</li>
+      <li><span class="obj-n">07</span>단일 할인율과 만기별 Spot Rate 할인계수의 차이를 교육 참고자료 기준채 현재가치 합산으로 대조한다.</li>
+      <li><span class="obj-n">08</span>동일 일관 할인 체계 내 조건부 할인계수의 곱셈 관계 D(0,t₂) = D(0,t₁)·D(0;t₁,t₂)와 적용 경계를 설명한다.</li>
+      <li><span class="obj-n">09</span>Spot Rate와 할인계수 간 양방향 변환, 금융 전산 할인계수 계층 데이터·정밀도·대사 오류를 진단한다.</li>
+    </ol>
+  </div>
+  <div class="toc-strip">
+    <strong>이 장의 구성 (Contents)</strong>
+    <div class="toc-grid">
+      <span>3.1 현재가치와 할인계수의 경제적 의미</span>
+      <span>3.2 할인 규약: 단리·주기별 복리·연속복리와 정의역</span>
+      <span>3.3 금리 표현 환산과 동일 유효 연율(EAR) 불변성</span>
+      <span>3.4 양·0·음의 금리와 할인계수의 단조성 주의</span>
+      <span>3.5 할인 기간, 연분수 및 실제 날짜 규약</span>
+      <span>3.6 단일 금리 할인, 기간별 Spot 할인계수와 복수 현금흐름 합산</span>
+      <span>3.7 할인계수의 곱셈 관계, 조건부 할인계수와 Spot ↔ DF 변환</span>
+      <span>3.8 금융 전산 할인계수 데이터, 정밀도·예외 처리 및 대사</span>
+      <span>3.9 종합 계산 사례</span>
+      <span>3.10 연습문제와 상세 해설</span>
+    </div>
+  </div>
+</section>
+<h2><span class="sec-num">3.1</span>현재가치와 할인계수의 경제적 의미</h2>
+<p>제1장에서 시간가치의 직관을 익히고 제2장에서 채권 계약의 현금흐름 일정(<code>CFᵢ</code>)을 생성했다면, 이제 서로 다른 미래 시점에 발생하는 현금흐름을 <strong>평가 기준일(<code>t = 0</code>)의 공통 가치 단위로 환산하는 핵심 도구</strong>가 필요하다. 그것이 바로 <strong>할인계수(Discount Factor, DF)</strong>다.</p>
+<p>경제적으로 <code>DF(0, t)</code>는 <strong>“미래 시점 <code>t</code>에 확정적으로 지급되는 1원을 오늘(<code>t = 0</code>) 시장에서 거래하는 가격(무이표채 1원의 현재가치)”</strong>을 뜻한다. 따라서 미래 지급액 <code>FV</code>의 현재가치 <code>PV</code>는 단순히 <code>DF(0, t)</code>를 곱해 산출한다.</p>
+<div class="eq-group"><div class="eq-block"><div class="eq-content"><math display="block"><mrow><mi mathvariant="normal">PV</mi><mo>=</mo><mi mathvariant="normal">FV</mi><mo>·</mo><mi mathvariant="normal">DF</mi><mrow><mo stretchy="false">(</mo><mrow><mn>0</mn><mo>,</mo><mi>t</mi></mrow><mo stretchy="false">)</mo></mrow><mo>,</mo><mspace width="1.8em"/><mi mathvariant="normal">FV</mi><mo>=</mo><mi mathvariant="normal">PV</mi><mo>·</mo><mi mathvariant="normal">AF</mi><mrow><mo stretchy="false">(</mo><mrow><mn>0</mn><mo>,</mo><mi>t</mi></mrow><mo stretchy="false">)</mo></mrow><mo>,</mo><mspace width="1.8em"/><mi mathvariant="normal">DF</mi><mrow><mo stretchy="false">(</mo><mrow><mn>0</mn><mo>,</mo><mi>t</mi></mrow><mo stretchy="false">)</mo></mrow><mo>·</mo><mi mathvariant="normal">AF</mi><mrow><mo stretchy="false">(</mo><mrow><mn>0</mn><mo>,</mo><mi>t</mi></mrow><mo stretchy="false">)</mo></mrow><mo>=</mo><mn>1</mn></mrow></math></div><div class="eq-num">(3.1)</div></div><div class="eq-notes"><strong>무차원 가격 승수와 메타데이터</strong>: 할인계수 <code>DF(0, t)</code>와 증가계수 <code>AF(0, t)</code> 자체는 화폐 단위가 없는 <strong>무차원(dimensionless)</strong> 비율이지만, 반드시 <strong>평가 기준일(<code>0</code>), 지급 시점(<code>t</code>), 통화, 금리·복리 규약, 일수 계산 규약</strong>을 함께 품고 있다. 또한 <code>DF × AF = 1</code> 역수 관계는 두 계수가 <strong>완전히 동일한 금리·기간·복리 규약</strong>에서 산출되었을 때만 성립한다.</div></div>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 266" width="760" height="266" role="img" aria-labelledby="t d">
+  <title id="t">할인계수와 증가계수의 역수 관계</title>
+  <desc id="d">PV와 FV를 잇는 DF와 AF의 역수 관계 및 양·0·음 금리별 할인계수 3영역</desc>
+  <defs>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#162A45"/></marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0E6B6E"/></marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#A65E14"/></marker>
+  </defs>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", sans-serif; fill: #1D2B3A; }
+    .mono { font-family: "DejaVu Sans Mono", "Cascadia Mono", Consolas, monospace; }
+    .title { font-size: 13.5px; font-weight: 700; fill: #162A45; }
+    .sub { font-size: 10.5px; fill: #556575; }
+    .label { font-size: 11px; font-weight: 600; }
+    .small { font-size: 10px; fill: #556575; }
+    .axis { font-size: 10.5px; fill: #556575; }
+    .inv { fill: #FFFFFF !important; }
+    .c-teal { fill: #0E6B6E !important; }
+    .c-amber { fill: #A65E14 !important; }
+    .c-crimson { fill: #9E2A2B !important; }
+    .c-slate { fill: #3A5A78 !important; }
+    .c-navy { fill: #162A45 !important; }
+    .halo { paint-order: stroke; stroke: #FAFBFD; stroke-width: 4.5px; stroke-linejoin: round; }
+  </style>
+  <rect x="0.5" y="0.5" width="759" height="265" rx="6" fill="#FAFBFD" stroke="#DCE4EC"/>
+  <text x="24" y="27" class="title">그림 3.1 할인계수(DF)와 증가계수(AF)의 역수 관계 및 금리 부호별 3영역</text>
+  <text x="24" y="44" class="sub">동일 규약에서 DF × AF = 1 이 성립하며, 할인계수는 미래 1원의 현재가치(무차원 가격 승수)를 뜻한다</text>
+  <rect x="44" y="66" width="170" height="74" rx="6" fill="#E9F4F4" stroke="#0E6B6E" stroke-width="1.5"/>
+  <text x="129" y="92" text-anchor="middle" class="label c-teal">현재가치 PV (t = 0)</text>
+  <text x="129" y="113" text-anchor="middle" class="small mono c-navy" font-weight="700">78,352,616.65원</text>
+  <text x="129" y="129" text-anchor="middle" class="small">미래 1억의 오늘 가치</text>
+  <rect x="546" y="66" width="170" height="74" rx="6" fill="#EDF2F7" stroke="#162A45" stroke-width="1.5"/>
+  <text x="631" y="92" text-anchor="middle" class="label c-navy">미래 지급액 FV (t = 5)</text>
+  <text x="631" y="113" text-anchor="middle" class="small mono c-navy" font-weight="700">100,000,000.00원</text>
+  <text x="631" y="129" text-anchor="middle" class="small">5년 만기 확정 지급</text>
+  <path d="M 218 86 Q 380 62 542 86" fill="none" stroke="#162A45" stroke-width="1.8" marker-end="url(#arr-navy)"/>
+  <text x="380" y="65" text-anchor="middle" class="small mono halo c-navy" font-weight="700">× AF(0,5) = 1.05⁵ = 1.27628156</text>
+  <path d="M 542 120 Q 380 144 218 120" fill="none" stroke="#0E6B6E" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+  <text x="380" y="154" text-anchor="middle" class="small mono halo c-teal" font-weight="700">× DF(0,5) = 1.05⁻⁵ = 0.78352617  (DF × AF = 1)</text>
+  <rect x="24" y="168" width="226" height="78" rx="6" fill="#E9F4F4" stroke="#0E6B6E" stroke-width="1.3"/>
+  <rect x="24" y="168" width="226" height="24" rx="6" fill="#0E6B6E"/>
+  <text x="137.0" y="184" text-anchor="middle" class="small inv" font-weight="700">양의 금리 (r > 0)</text>
+  <text x="34" y="212" class="small mono" style="fill:#0E6B6E;font-weight:700">예: +5%, 5년 → DF = 0.7835</text>
+  <text x="34" y="232" class="small">0 < DF < 1 (미래 1원 < 오늘 1원)</text>
+  <rect x="267" y="168" width="226" height="78" rx="6" fill="#EEF3F7" stroke="#3A5A78" stroke-width="1.3"/>
+  <rect x="267" y="168" width="226" height="24" rx="6" fill="#3A5A78"/>
+  <text x="380.0" y="184" text-anchor="middle" class="small inv" font-weight="700">영 금리 (r = 0)</text>
+  <text x="277" y="212" class="small mono" style="fill:#3A5A78;font-weight:700">예: 0%, 5년 → DF = 1.0000</text>
+  <text x="277" y="232" class="small">DF = 1 (시간가치 할인 없음)</text>
+  <rect x="510" y="168" width="226" height="78" rx="6" fill="#FCECEC" stroke="#9E2A2B" stroke-width="1.3"/>
+  <rect x="510" y="168" width="226" height="24" rx="6" fill="#9E2A2B"/>
+  <text x="623.0" y="184" text-anchor="middle" class="small inv" font-weight="700">음의 금리 (−1 < r < 0)</text>
+  <text x="520" y="212" class="small mono" style="fill:#9E2A2B;font-weight:700">예: −2%, 5년 → DF = 1.1063</text>
+  <text x="520" y="232" class="small">DF > 1 (미래 1원 > 오늘 1원 가능)</text>
+</svg>
+<figcaption><strong>그림 3.1</strong> 할인계수(DF)와 증가계수(AF)의 역수 관계 및 금리 부호별 3영역. 동일 규약에서 DF × AF = 1이 성립하며, 음의 금리에서는 DF &gt; 1도 가능하다.</figcaption>
+</figure>
+<h2><span class="sec-num">3.2</span>할인 규약: 단리·주기별 복리·연속복리와 정의역</h2>
+<p>시장에서는 상품과 만기에 따라 네 가지 대표적인 할인 규약을 사용한다. 동일한 숫자 <code>5%</code>라도 규약에 따라 <code>DF(0, t)</code> 산식과 정의역이 달라진다.</p>
+<div class="eq-block"><div class="eq-content"><math display="block"><mrow><msub><mi mathvariant="normal">DF</mi><mtext>simple</mtext></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><mi>r</mi><mi>t</mi></mrow></mfrac><mo>,</mo><mspace width="1.0em"/><msub><mi mathvariant="normal">DF</mi><mtext>annual</mtext></msub><mo>=</mo><msup><mrow><mo stretchy="false">(</mo><mrow><mn>1</mn><mo>+</mo><mi>r</mi></mrow><mo stretchy="false">)</mo></mrow><mrow><mo>−</mo><mi>t</mi></mrow></msup><mo>,</mo><mspace width="1.0em"/><msub><mi mathvariant="normal">DF</mi><mi>m</mi></msub><mo>=</mo><msup><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><mfrac><msub><mi>j</mi><mi>m</mi></msub><mi>m</mi></mfrac></mrow><mo>)</mo></mrow><mrow><mo>−</mo><mi mathvariant="normal">mt</mi></mrow></msup><mo>,</mo><mspace width="1.0em"/><msub><mi mathvariant="normal">DF</mi><mtext>cont</mtext></msub><mo>=</mo><msup><mi>e</mi><mrow><mo>−</mo><msub><mi>r</mi><mi>c</mi></msub><mi>t</mi></mrow></msup></mrow></math></div><div class="eq-num">(3.2)</div></div>
+<h3>동일 표시 숫자 <code>5%</code>, 만기 <code>5년</code>에서의 규약별 DF 비교 (<code>교육 참고자료 M03</code> 기준)</h3>
+<table class="compact-table">
+  <thead><tr><th>할인 규약</th><th>적용 산식 (<code>t = 5</code>)</th><th class="num"><code>DF(0, 5)</code> (소수 10자리)</th><th class="num">1억 원 현재가치 (원)</th><th>정의역 조건</th></tr></thead>
+  <tbody>
+    <tr><td><strong>단리 (Simple)</strong></td><td><code>1 / (1 + 0.05 × 5)</code></td><td class="num"><strong><code>0.8000000000</code></strong></td><td class="num"><code>80,000,000.00</code></td><td><code>1 + r·t &gt; 0</code></td></tr>
+    <tr><td><strong>연복리 (Annual)</strong></td><td><code>(1 + 0.05)<sup>-5</sup></code></td><td class="num"><strong><code>0.7835261665</code></strong></td><td class="num"><code>78,352,616.65</code></td><td><code>1 + r &gt; 0</code></td></tr>
+    <tr><td><strong>반기 명목복리 (<code>m = 2</code>)</strong></td><td><code>(1 + 0.05/2)<sup>-10</sup></code></td><td class="num"><strong><code>0.7811984017</code></strong></td><td class="num"><code>78,119,840.17</code></td><td><code>1 + j₂/2 &gt; 0</code></td></tr>
+    <tr><td><strong>월 명목복리 (<code>m = 12</code>)</strong></td><td><code>(1 + 0.05/12)<sup>-60</sup></code></td><td class="num"><code>0.7792053903</code></td><td class="num"><code>77,920,539.03</code></td><td><code>1 + j₁₂/12 &gt; 0</code></td></tr>
+    <tr><td><strong>연속복리 (Continuous)</strong></td><td><code>exp(-0.05 × 5)</code></td><td class="num"><strong><code>0.7788007831</code></strong></td><td class="num"><code>77,880,078.31</code></td><td><code>r<sub>c</sub> ∈ ℝ</code> (항상 <code>DF &gt; 0</code>)</td></tr>
+  </tbody>
+</table>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 316" width="760" height="316" role="img" aria-labelledby="t d">
+  <title id="t">할인 규약별 DF 곡선 비교</title>
+  <desc id="d">단리, 연복리, 연속복리 5% 및 음의 금리 -2%의 0~10년 할인계수 곡선</desc>
+  <defs>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#162A45"/></marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0E6B6E"/></marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#A65E14"/></marker>
+  </defs>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", sans-serif; fill: #1D2B3A; }
+    .mono { font-family: "DejaVu Sans Mono", "Cascadia Mono", Consolas, monospace; }
+    .title { font-size: 13.5px; font-weight: 700; fill: #162A45; }
+    .sub { font-size: 10.5px; fill: #556575; }
+    .label { font-size: 11px; font-weight: 600; }
+    .small { font-size: 10px; fill: #556575; }
+    .axis { font-size: 10.5px; fill: #556575; }
+    .inv { fill: #FFFFFF !important; }
+    .c-teal { fill: #0E6B6E !important; }
+    .c-amber { fill: #A65E14 !important; }
+    .c-crimson { fill: #9E2A2B !important; }
+    .c-slate { fill: #3A5A78 !important; }
+    .c-navy { fill: #162A45 !important; }
+    .halo { paint-order: stroke; stroke: #FAFBFD; stroke-width: 4.5px; stroke-linejoin: round; }
+  </style>
+  <rect x="0.5" y="0.5" width="759" height="315" rx="6" fill="#FAFBFD" stroke="#DCE4EC"/>
+  <text x="24" y="27" class="title">그림 3.2 할인 규약별 할인계수(DF) 궤적 비교 (표시 5% 4대 규약 및 음의 금리 −2%)</text>
+  <text x="24" y="44" class="sub">동일한 숫자 5%라도 복리 빈도가 높아질수록 DF가 더 작아지며, 음의 금리(−2%)에서는 DF > 1로 상승한다</text>
+  <line x1="72" y1="247.9" x2="720" y2="247.9" stroke="#DCE4EC"/>
+  <text x="64" y="251.9" text-anchor="end" class="axis mono">0.6</text>
+  <line x1="72" y1="219.6" x2="720" y2="219.6" stroke="#DCE4EC"/>
+  <text x="64" y="223.6" text-anchor="end" class="axis mono">0.7</text>
+  <line x1="72" y1="191.3" x2="720" y2="191.3" stroke="#DCE4EC"/>
+  <text x="64" y="195.3" text-anchor="end" class="axis mono">0.8</text>
+  <line x1="72" y1="163.0" x2="720" y2="163.0" stroke="#DCE4EC"/>
+  <text x="64" y="167.0" text-anchor="end" class="axis mono">0.9</text>
+  <line x1="72" y1="134.7" x2="720" y2="134.7" stroke="#3A5A78" stroke-dasharray="4 3"/>
+  <text x="64" y="138.7" text-anchor="end" class="axis mono">1.0</text>
+  <line x1="72" y1="106.4" x2="720" y2="106.4" stroke="#DCE4EC"/>
+  <text x="64" y="110.4" text-anchor="end" class="axis mono">1.1</text>
+  <line x1="72" y1="78.1" x2="720" y2="78.1" stroke="#DCE4EC"/>
+  <text x="64" y="82.1" text-anchor="end" class="axis mono">1.2</text>
+  <line x1="72.0" y1="64" x2="72.0" y2="262" stroke="#DCE4EC"/>
+  <text x="72.0" y="278" text-anchor="middle" class="axis">0년</text>
+  <line x1="201.6" y1="64" x2="201.6" y2="262" stroke="#DCE4EC"/>
+  <text x="201.6" y="278" text-anchor="middle" class="axis">2년</text>
+  <line x1="331.2" y1="64" x2="331.2" y2="262" stroke="#DCE4EC"/>
+  <text x="331.2" y="278" text-anchor="middle" class="axis">4년</text>
+  <line x1="460.8" y1="64" x2="460.8" y2="262" stroke="#DCE4EC"/>
+  <text x="460.8" y="278" text-anchor="middle" class="axis">6년</text>
+  <line x1="590.4" y1="64" x2="590.4" y2="262" stroke="#DCE4EC"/>
+  <text x="590.4" y="278" text-anchor="middle" class="axis">8년</text>
+  <line x1="720.0" y1="64" x2="720.0" y2="262" stroke="#DCE4EC"/>
+  <text x="720.0" y="278" text-anchor="middle" class="axis">10년</text>
+  <line x1="72" y1="262" x2="720" y2="262" stroke="#162A45"/><line x1="72" y1="64" x2="72" y2="262" stroke="#162A45"/>
+  <polyline points="72.0,134.7 104.4,131.8 136.8,128.9 169.2,126.0 201.6,123.1 234.0,120.1 266.4,117.0 298.8,114.0 331.2,110.9 363.6,107.8 396.0,104.6 428.4,101.5 460.8,98.3 493.2,95.0 525.6,91.7 558.0,88.4 590.4,85.1 622.8,81.7 655.2,78.3 687.6,74.9 720.0,71.4" fill="none" stroke="#9E2A2B" stroke-width="2.4"/>
+  <polyline points="72.0,134.7 104.4,141.6 136.8,148.2 169.2,154.4 201.6,160.4 234.0,166.1 266.4,171.6 298.8,176.8 331.2,181.9 363.6,186.7 396.0,191.3 428.4,195.7 460.8,200.0 493.2,204.1 525.6,208.0 558.0,211.9 590.4,215.5 622.8,219.1 655.2,222.5 687.6,225.8 720.0,229.0" fill="none" stroke="#3A5A78" stroke-width="2.4" stroke-dasharray="6 3"/>
+  <polyline points="72.0,134.7 104.4,141.5 136.8,148.2 169.2,154.7 201.6,161.0 234.0,167.2 266.4,173.2 298.8,179.1 331.2,184.9 363.6,190.5 396.0,195.9 428.4,201.3 460.8,206.5 493.2,211.6 525.6,216.6 558.0,221.4 590.4,226.1 622.8,230.7 655.2,235.2 687.6,239.6 720.0,243.9" fill="none" stroke="#162A45" stroke-width="2.4"/>
+  <polyline points="72.0,134.7 104.4,141.7 136.8,148.5 169.2,155.2 201.6,161.6 234.0,168.0 266.4,174.1 298.8,180.1 331.2,186.0 363.6,191.7 396.0,197.3 428.4,202.7 460.8,208.0 493.2,213.2 525.6,218.2 558.0,223.2 590.4,228.0 622.8,232.6 655.2,237.2 687.6,241.7 720.0,246.0" fill="none" stroke="#0E6B6E" stroke-width="2.4" stroke-dasharray="2 2"/>
+  <line x1="396.0" y1="64" x2="396.0" y2="262" stroke="#A65E14" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <circle cx="396.0" cy="104.6" r="3.6" fill="#9E2A2B" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="404.0" y="94.6" class="small mono halo" style="fill:#9E2A2B;font-weight:700">t=5 (−2%): 1.1063</text>
+  <circle cx="396.0" cy="191.3" r="3.6" fill="#3A5A78" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="404.0" y="177.3" class="small mono halo" style="fill:#3A5A78;font-weight:700">t=5 단리 5%: 0.8000</text>
+  <circle cx="396.0" cy="195.9" r="3.6" fill="#162A45" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="404.0" y="200.9" class="small mono halo" style="fill:#162A45;font-weight:700">t=5 연복리 5%: 0.7835</text>
+  <circle cx="396.0" cy="197.3" r="3.6" fill="#0E6B6E" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="404.0" y="219.3" class="small mono halo" style="fill:#0E6B6E;font-weight:700">t=5 연속 5%: 0.7788</text>
+  <text x="72" y="299" class="small">※ 반기 명목복리 5%(DF₅ = 0.7812)는 연복리(0.7835)와 연속복리(0.7788) 사이에 위치 · 동일 유효 연율(5%)로 환산하면 모두 0.7835로 일치</text>
+</svg>
+<figcaption><strong>그림 3.2</strong> 할인 규약별 할인계수(DF) 궤적 비교. 동일한 표시 숫자 5%라도 복리 빈도가 높아질수록 DF가 더 작아지며, 음의 연복리 −2%에서는 DF &gt; 1로 상승한다.</figcaption>
+</figure>
+<h2><span class="sec-num">3.3</span>금리 표현 환산과 동일 유효 연율(EAR) 불변성</h2>
+<p>표시 숫자가 <code>5%</code>로 같아도 규약이 다르면 경제적 금리가 다르기 때문에 위 표의 <code>DF(0, 5)</code>는 <code>0.8000</code>부터 <code>0.7788</code>까지 크게 달라진다. 반대로 <strong>서로 다른 복리 표현을 동일한 유효 연율 <code>R</code>로 환산</strong>하면(식 3.3) 어떤 규약으로 계산하든 <strong>할인계수는 소수 끝자리까지 완전히 일치</strong>한다.</p>
+<div class="eq-block"><div class="eq-content"><math display="block"><mrow><mn>1</mn><mo>+</mo><mi>R</mi><mo>=</mo><msup><mrow><mo stretchy="false">(</mo><mrow><mn>1</mn><mo>+</mo><msub><mi>q</mi><mi>m</mi></msub></mrow><mo stretchy="false">)</mo></mrow><mi>m</mi></msup><mo>=</mo><msup><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><mfrac><msub><mi>j</mi><mi>m</mi></msub><mi>m</mi></mfrac></mrow><mo>)</mo></mrow><mi>m</mi></msup><mo>=</mo><msup><mi>e</mi><msub><mi>r</mi><mi>c</mi></msub></msup><mo>,</mo><mspace width="1.8em"/><msub><mi>r</mi><mi>c</mi></msub><mo>=</mo><mi mathvariant="normal">ln</mi><mrow><mo stretchy="false">(</mo><mrow><mn>1</mn><mo>+</mo><mi>R</mi></mrow><mo stretchy="false">)</mo></mrow></mrow></math></div><div class="eq-num">(3.3)</div></div>
+<table class="compact-table">
+  <thead><tr><th>유효 연율 <code>R = 5%</code>와 동등한 표현</th><th class="num">환산 금리 값</th><th class="num">5년 할인계수 <code>DF(0, 5)</code></th></tr></thead>
+  <tbody>
+    <tr><td>연 유효금리 <code>R</code></td><td class="num"><code>5.00000000%</code></td><td class="num"><code>0.7835261665</code></td></tr>
+    <tr><td>반기 유효 기간율 <code>q₂</code> / 반기 명목 연율 <code>j₂</code></td><td class="num"><code>2.46950766%</code> / <code>4.93901532%</code></td><td class="num"><code>0.7835261665</code></td></tr>
+    <tr><td>월 명목 연율 <code>j₁₂</code></td><td class="num"><code>4.88894854%</code></td><td class="num"><code>0.7835261665</code></td></tr>
+    <tr><td>연속복리 연율 <code>r<sub>c</sub> = ln(1.05)</code></td><td class="num"><code>4.87901642%</code></td><td class="num"><code>0.7835261665</code></td></tr>
+  </tbody>
+</table>
+<div class="callout core"><span class="callout-title">핵심 정리 · 왜 평가 엔진은 할인계수(DF)를 공통 언어로 쓰는가?</span><p>시장 호가는 단기 머니마켓(단리), 채권(반기·연복리), 이론·파생 모형(연속복리)처럼 금리 표현이 제각각이다. 그러나 모든 커브를 <strong>할인계수 <code>DF(0, t)</code></strong>로 통일하면 상품 평가 모듈은 금리 규약 차이를 신경 쓰지 않고 오직 <code>P = Σ CFᵢ · DF(0, tᵢ)</code> 하나만 실행할 수 있다.</p></div>
+<h2><span class="sec-num">3.4</span>양·0·음의 금리와 할인계수의 단조성 주의</h2>
+<p>금리의 부호에 따라 할인계수는 세 구간으로 나뉜다(<code>t &gt; 0</code> 기준):</p>
+<ul><li><strong>양의 금리 (<code>r &gt; 0</code>)</strong>: <code>0 &lt; DF(0, t) &lt; 1</code>. 미래의 돈이 오늘의 돈보다 덜 가치 있다.</li><li><strong>영 금리 (<code>r = 0</code>)</strong>: <code>DF(0, t) = 1</code>. 시간 경과에 따른 할인이 없다.</li><li><strong>음의 금리 (<code>−1 &lt; r &lt; 0</code>)</strong>: <strong><code>DF(0, t) &gt; 1</code></strong>이 성립한다. 예를 들어 <code>교육 참고자료 M03</code> 기준 사례인 <strong>음의 연복리 <code>−2%</code>, 만기 <code>5년</code></strong>에서 <code>DF(0, 5) = (1 − 0.02)<sup>-5</sup> = 0.98<sup>-5</sup> =</code> <strong><code>1.1062916171</code></strong>이다. 즉 5년 뒤 <code>1억 원</code>을 확정 수취하는 권리의 오늘 가치는 <code>1억 1,062만 9,161.71원</code>이 된다.</li></ul>
+<div class="callout warn"><span class="callout-title">실무 주의 · “양의 Spot 금리면 DF가 항상 만기에 따라 감소한다”는 오개념</span><p>모든 만기의 Spot 금리 <code>sₜ</code>가 양수(<code>&gt; 0</code>)라도, 장기 Spot 금리가 단기보다 가파르게 하락해 <strong>특정 구간의 내재 선도금리(Forward Rate) <code>f(0; t₁, t₂)</code>가 음수</strong>가 되면 <code>D(0, t₂) &gt; D(0, t₁)</code>처럼 할인계수가 일시적으로 증가할 수 있다. 따라서 DF의 만기별 감소 여부는 Spot 금리의 부호가 아니라 <strong>구간 Forward의 부호</strong>에 의해 결정된다.</p></div>
+<h2><span class="sec-num">3.5</span>할인 기간, 연분수 및 실제 날짜 규약</h2>
+<p>실무에서는 만기 <code>t</code>가 항상 정수(<code>1, 2, …, 5년</code>)가 아니다. 평가 기준일 <code>D₀</code>에서 미래 현금흐름 지급일 <code>Dᵢ</code>까지의 <strong>할인 기간 <code>tᵢ</code></strong> 역시 실제 달력 날짜와 계약·커브의 <strong>일수 계산 규약(Day Count)</strong>에 따라 달라진다.</p>
+<p>제2장·제4장과 동일한 반년 구간 <strong><code>2027-01-15 → 2027-07-15</code></strong> (실제 경과 <code>181일</code> vs <code>30E/360</code> <code>180일</code>)에 연 유효금리 <code>5%</code>를 적용하면 할인 기간과 할인계수가 다음과 같이 분기한다.</p>
+<table class="compact-table">
+  <thead><tr><th>할인 일수 규약</th><th class="num">산정 일수 / 분모</th><th class="num">할인 기간 <code>t</code> (년)</th><th class="num"><code>DF(0, t)</code> (연 5%)</th><th class="num">미래 1억 원 현재가치 (원)</th></tr></thead>
+  <tbody>
+    <tr><td><strong><code>30E/360</code></strong></td><td class="num"><code>180 / 360</code></td><td class="num"><code>0.50000000</code></td><td class="num"><code>0.9759000729</code></td><td class="num"><code>97,590,007.29</code></td></tr>
+    <tr><td><strong><code>ACT/360</code></strong></td><td class="num"><code>181 / 360</code></td><td class="num"><code>0.50277778</code></td><td class="num"><code>0.9757678199</code></td><td class="num"><code>97,576,781.99</code></td></tr>
+    <tr><td><strong><code>ACT/365F</code></strong></td><td class="num"><code>181 / 365</code></td><td class="num"><code>0.49589041</code></td><td class="num"><code>0.9760957679</code></td><td class="num"><code>97,609,576.79</code></td></tr>
+  </tbody>
+</table>
+<p><code>30E/360</code>과 <code>ACT/365F</code> 간 1억 원당 현재가치 차이는 <strong><code>+19,569.50원</code></strong>, <code>ACT/360</code>과는 <strong><code>−13,225.30원</code></strong>이다. 전산 시스템에서는 <strong>쿠폰 발생 연분수(<code>accrual_day_count</code>)</strong>와 <strong>커브 할인 연분수(<code>discount_day_count</code>)</strong>를 별도로 관리해야 한다.</p>
+<h2><span class="sec-num">3.6</span>단일 금리 할인, 기간별 Spot 할인계수와 복수 현금흐름 합산</h2>
+<p>확정된 복수 현금흐름 <code>CF₁, …, CFₙ</code>이 시점 <code>t₁, …, tₙ</code>에 지급될 때, 전체 금융상품의 현재가치 <code>P</code>는 각 현금흐름에 해당 시점의 할인계수를 곱해 선형 합산한 식 (3.4)로 정의된다.</p>
+<div class="eq-block"><div class="eq-content"><math display="block"><mrow><mi>P</mi><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi mathvariant="normal">CF</mi><mi>i</mi></msub><mo>·</mo><mi>D</mi><mrow><mo stretchy="false">(</mo><mrow><mn>0</mn><mo>,</mo><msub><mi>t</mi><mi>i</mi></msub></mrow><mo stretchy="false">)</mo></mrow></mrow></math></div><div class="eq-num">(3.4)</div></div>
+<h3>교육 참고자료 기준채: 단일 유효 연 <code>5%</code> DF vs 상승 Spot 커브(<code>3 / 3.5 / 4 / 4.5 / 5%</code>) DF</h3>
+<table class="compact-table">
+  <thead><tr><th class="num">연도 <code>tᵢ</code></th><th class="num">명목 <code>CFᵢ</code> (원)</th><th class="num">단일 5% <code>DF</code></th><th class="num">단일 5% <code>PVᵢ</code> (원)</th><th class="num">Spot 금리 <code>sᵢ</code></th><th class="num">Spot <code>DF</code></th><th class="num">Spot <code>PVᵢ</code> (원)</th></tr></thead>
+  <tbody>
+    <tr><td class="num">1</td><td class="num">4,000,000</td><td class="num"><code>0.9523809524</code></td><td class="num">3,809,523.81</td><td class="num"><code>3.0%</code></td><td class="num"><code>0.9708737864</code></td><td class="num">3,883,495.15</td></tr>
+    <tr><td class="num">2</td><td class="num">4,000,000</td><td class="num"><code>0.9070294785</code></td><td class="num">3,628,117.91</td><td class="num"><code>3.5%</code></td><td class="num"><code>0.9335107004</code></td><td class="num">3,734,042.80</td></tr>
+    <tr><td class="num">3</td><td class="num">4,000,000</td><td class="num"><code>0.8638375985</code></td><td class="num">3,455,350.39</td><td class="num"><code>4.0%</code></td><td class="num"><code>0.8889963587</code></td><td class="num">3,555,985.43</td></tr>
+    <tr><td class="num">4</td><td class="num">4,000,000</td><td class="num"><code>0.8227024748</code></td><td class="num">3,290,809.90</td><td class="num"><code>4.5%</code></td><td class="num"><code>0.8385613436</code></td><td class="num">3,354,245.37</td></tr>
+    <tr><td class="num">5</td><td class="num">104,000,000</td><td class="num"><code>0.7835261665</code></td><td class="num">81,486,721.31</td><td class="num"><code>5.0%</code></td><td class="num"><code>0.7835261665</code></td><td class="num">81,486,721.31</td></tr>
+    <tr class="total-row"><td class="num"><strong>합계</strong></td><td class="num"><strong>120,000,000</strong></td><td class="num">—</td><td class="num"><strong><code>95,670,523.33</code></strong></td><td class="num">—</td><td class="num">—</td><td class="num"><strong><code>96,014,490.07</code></strong></td></tr>
+  </tbody>
+</table>
+<p class="table-note">※ 단일 5% 사례의 정확분수는 <code>390,728,080,000,000 / 4,084,101</code>이며, 5개 표시 행의 소수 2자리 단순합(<code>95,670,523.32원</code>)과 내부 원시 합계 표시값(<code>95,670,523.33원</code>) 사이에 <code>0.01원</code>의 정상 반올림 잔차가 발생한다. Spot 커브 평가 합계는 단일 5% 대비 <strong><code>+343,966.74원</code></strong> 높다.</p>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 296" width="760" height="296" role="img" aria-labelledby="t d">
+  <title id="t">단일 5% vs Spot 3~5% DF 비교</title>
+  <desc id="d">만기 1~5년 단일 금리 5% DF와 상승 Spot 커브 DF 비교 및 양방향 변환식</desc>
+  <defs>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#162A45"/></marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0E6B6E"/></marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#A65E14"/></marker>
+  </defs>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", sans-serif; fill: #1D2B3A; }
+    .mono { font-family: "DejaVu Sans Mono", "Cascadia Mono", Consolas, monospace; }
+    .title { font-size: 13.5px; font-weight: 700; fill: #162A45; }
+    .sub { font-size: 10.5px; fill: #556575; }
+    .label { font-size: 11px; font-weight: 600; }
+    .small { font-size: 10px; fill: #556575; }
+    .axis { font-size: 10.5px; fill: #556575; }
+    .inv { fill: #FFFFFF !important; }
+    .c-teal { fill: #0E6B6E !important; }
+    .c-amber { fill: #A65E14 !important; }
+    .c-crimson { fill: #9E2A2B !important; }
+    .c-slate { fill: #3A5A78 !important; }
+    .c-navy { fill: #162A45 !important; }
+    .halo { paint-order: stroke; stroke: #FAFBFD; stroke-width: 4.5px; stroke-linejoin: round; }
+  </style>
+  <rect x="0.5" y="0.5" width="759" height="295" rx="6" fill="#FAFBFD" stroke="#DCE4EC"/>
+  <text x="24" y="27" class="title">그림 3.3 단일 금리 5% DF vs 상승 Spot 커브(3~5%) DF 비교 및 양방향 변환</text>
+  <text x="24" y="44" class="sub">1~4년 만기에서는 상승 Spot 커브의 DF가 단일 5% DF보다 크며, 5년 만기에서는 두 DF가 0.7835261665로 정확히 일치한다</text>
+  <line x1="76" y1="227.6" x2="722" y2="227.6" stroke="#DCE4EC"/>
+  <text x="68" y="231.6" text-anchor="end" class="axis mono">0.75</text>
+  <line x1="76" y1="195.7" x2="722" y2="195.7" stroke="#DCE4EC"/>
+  <text x="68" y="199.7" text-anchor="end" class="axis mono">0.80</text>
+  <line x1="76" y1="163.8" x2="722" y2="163.8" stroke="#DCE4EC"/>
+  <text x="68" y="167.8" text-anchor="end" class="axis mono">0.85</text>
+  <line x1="76" y1="131.8" x2="722" y2="131.8" stroke="#DCE4EC"/>
+  <text x="68" y="135.8" text-anchor="end" class="axis mono">0.90</text>
+  <line x1="76" y1="99.9" x2="722" y2="99.9" stroke="#DCE4EC"/>
+  <text x="68" y="103.9" text-anchor="end" class="axis mono">0.95</text>
+  <line x1="76" y1="68.0" x2="722" y2="68.0" stroke="#DCE4EC"/>
+  <text x="68" y="72.0" text-anchor="end" class="axis mono">1.00</text>
+  <line x1="76" y1="234" x2="722" y2="234" stroke="#162A45"/><line x1="76" y1="68" x2="76" y2="234" stroke="#162A45"/>
+  <rect x="99.6" y="98.4" width="38" height="135.6" rx="3" fill="#3A5A78"/>
+  <rect x="143.6" y="86.6" width="38" height="147.4" rx="3" fill="#0E6B6E"/>
+  <text x="118.6" y="93.4" text-anchor="middle" class="small mono c-slate" style="font-size:9px;font-weight:700">0.9524</text>
+  <text x="162.6" y="81.6" text-anchor="middle" class="small mono c-teal" style="font-size:9px;font-weight:700">0.9709</text>
+  <text x="140.6" y="250" text-anchor="middle" class="axis">1년 (Spot 3.0%)</text>
+  <rect x="228.8" y="127.4" width="38" height="106.6" rx="3" fill="#3A5A78"/>
+  <rect x="272.8" y="110.5" width="38" height="123.5" rx="3" fill="#0E6B6E"/>
+  <text x="247.8" y="122.4" text-anchor="middle" class="small mono c-slate" style="font-size:9px;font-weight:700">0.9070</text>
+  <text x="291.8" y="105.5" text-anchor="middle" class="small mono c-teal" style="font-size:9px;font-weight:700">0.9335</text>
+  <text x="269.8" y="250" text-anchor="middle" class="axis">2년 (Spot 3.5%)</text>
+  <rect x="358.0" y="154.9" width="38" height="79.1" rx="3" fill="#3A5A78"/>
+  <rect x="402.0" y="138.9" width="38" height="95.1" rx="3" fill="#0E6B6E"/>
+  <text x="377.0" y="149.9" text-anchor="middle" class="small mono c-slate" style="font-size:9px;font-weight:700">0.8638</text>
+  <text x="421.0" y="133.9" text-anchor="middle" class="small mono c-teal" style="font-size:9px;font-weight:700">0.8890</text>
+  <text x="399.0" y="250" text-anchor="middle" class="axis">3년 (Spot 4.0%)</text>
+  <rect x="487.2" y="181.2" width="38" height="52.8" rx="3" fill="#3A5A78"/>
+  <rect x="531.2" y="171.1" width="38" height="62.9" rx="3" fill="#0E6B6E"/>
+  <text x="506.2" y="176.2" text-anchor="middle" class="small mono c-slate" style="font-size:9px;font-weight:700">0.8227</text>
+  <text x="550.2" y="166.1" text-anchor="middle" class="small mono c-teal" style="font-size:9px;font-weight:700">0.8386</text>
+  <text x="528.2" y="250" text-anchor="middle" class="axis">4년 (Spot 4.5%)</text>
+  <rect x="616.4" y="206.2" width="38" height="27.8" rx="3" fill="#3A5A78"/>
+  <rect x="660.4" y="206.2" width="38" height="27.8" rx="3" fill="#0E6B6E"/>
+  <text x="635.4" y="201.2" text-anchor="middle" class="small mono c-slate" style="font-size:9px;font-weight:700">0.7835</text>
+  <text x="679.4" y="201.2" text-anchor="middle" class="small mono c-teal" style="font-size:9px;font-weight:700">0.7835</text>
+  <text x="657.4" y="250" text-anchor="middle" class="axis">5년 (Spot 5.0%)</text>
+  <rect x="24" y="260" width="712" height="24" rx="4" fill="#EDF2F7" stroke="#162A45"/>
+  <text x="380" y="276" text-anchor="middle" class="small mono c-navy" font-weight="700">양방향 변환: DF(0,t) = (1+sₜ)⁻ᵗ  ↔  sₜ = DF(0,t)⁻¹/ᵗ − 1   |   연속복리: DF = exp(−r_c·t)  ↔  r_c = −ln(DF)/t</text>
+</svg>
+<figcaption><strong>그림 3.3</strong> 단일 금리 5% DF vs 상승 Spot 커브(3~5%) DF 비교 및 양방향 변환. 1~4년 만기에서는 Spot DF가 단일 5% DF보다 크며, 5년 만기에서는 0.7835261665로 일치한다.</figcaption>
+</figure>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" width="760" height="290" role="img" aria-labelledby="t d">
+  <title id="t">복수 현금흐름 현재가치 합산</title>
+  <desc id="d">교육 참고자료 기준채 1~5년 명목 현금흐름과 5% 할인계수 적용 현재가치 합산</desc>
+  <defs>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#162A45"/></marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0E6B6E"/></marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#A65E14"/></marker>
+  </defs>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", sans-serif; fill: #1D2B3A; }
+    .mono { font-family: "DejaVu Sans Mono", "Cascadia Mono", Consolas, monospace; }
+    .title { font-size: 13.5px; font-weight: 700; fill: #162A45; }
+    .sub { font-size: 10.5px; fill: #556575; }
+    .label { font-size: 11px; font-weight: 600; }
+    .small { font-size: 10px; fill: #556575; }
+    .axis { font-size: 10.5px; fill: #556575; }
+    .inv { fill: #FFFFFF !important; }
+    .c-teal { fill: #0E6B6E !important; }
+    .c-amber { fill: #A65E14 !important; }
+    .c-crimson { fill: #9E2A2B !important; }
+    .c-slate { fill: #3A5A78 !important; }
+    .c-navy { fill: #162A45 !important; }
+    .halo { paint-order: stroke; stroke: #FAFBFD; stroke-width: 4.5px; stroke-linejoin: round; }
+  </style>
+  <rect x="0.5" y="0.5" width="759" height="289" rx="6" fill="#FAFBFD" stroke="#DCE4EC"/>
+  <text x="24" y="27" class="title">그림 3.5 복수 현금흐름의 현재가치 합산: P = Σ CFᵢ × DF(0, tᵢ) (교육 참고자료 기준채, 5%)</text>
+  <text x="24" y="44" class="sub">각 지급일의 명목 현금흐름(CFᵢ)에 해당 만기 DF를 곱해 현재가치(PVᵢ)를 구한 뒤 모두 합산해 공정가치를 얻는다</text>
+  <line x1="74" y1="226.0" x2="722" y2="226.0" stroke="#DCE4EC"/>
+  <text x="66" y="230.0" text-anchor="end" class="axis mono">0</text>
+  <line x1="74" y1="190.1" x2="722" y2="190.1" stroke="#DCE4EC"/>
+  <text x="66" y="194.1" text-anchor="end" class="axis mono">25</text>
+  <line x1="74" y1="154.2" x2="722" y2="154.2" stroke="#DCE4EC"/>
+  <text x="66" y="158.2" text-anchor="end" class="axis mono">50</text>
+  <line x1="74" y1="118.3" x2="722" y2="118.3" stroke="#DCE4EC"/>
+  <text x="66" y="122.3" text-anchor="end" class="axis mono">75</text>
+  <line x1="74" y1="82.4" x2="722" y2="82.4" stroke="#DCE4EC"/>
+  <text x="66" y="86.4" text-anchor="end" class="axis mono">100</text>
+  <text x="66" y="61" text-anchor="end" class="small">(백만원)</text>
+  <line x1="74" y1="226" x2="722" y2="226" stroke="#162A45"/><line x1="74" y1="68" x2="74" y2="226" stroke="#162A45"/>
+  <rect x="100.8" y="220.3" width="36" height="5.7" rx="2" fill="#9AB0C4"/>
+  <rect x="140.8" y="220.5" width="36" height="5.5" rx="2" fill="#0E6B6E"/>
+  <text x="118.8" y="216.3" text-anchor="middle" class="small mono" style="font-size:9px">4M</text>
+  <text x="158.8" y="216.5" text-anchor="middle" class="small mono c-teal" style="font-size:9px;font-weight:700">3.81M</text>
+  <text x="138.8" y="242" text-anchor="middle" class="axis">1년 (DF 0.9524)</text>
+  <rect x="230.4" y="220.3" width="36" height="5.7" rx="2" fill="#9AB0C4"/>
+  <rect x="270.4" y="220.8" width="36" height="5.2" rx="2" fill="#0E6B6E"/>
+  <text x="248.4" y="216.3" text-anchor="middle" class="small mono" style="font-size:9px">4M</text>
+  <text x="288.4" y="216.8" text-anchor="middle" class="small mono c-teal" style="font-size:9px;font-weight:700">3.63M</text>
+  <text x="268.4" y="242" text-anchor="middle" class="axis">2년 (DF 0.9070)</text>
+  <rect x="360.0" y="220.3" width="36" height="5.7" rx="2" fill="#9AB0C4"/>
+  <rect x="400.0" y="221.0" width="36" height="5.0" rx="2" fill="#0E6B6E"/>
+  <text x="378.0" y="216.3" text-anchor="middle" class="small mono" style="font-size:9px">4M</text>
+  <text x="418.0" y="217.0" text-anchor="middle" class="small mono c-teal" style="font-size:9px;font-weight:700">3.46M</text>
+  <text x="398.0" y="242" text-anchor="middle" class="axis">3년 (DF 0.8638)</text>
+  <rect x="489.6" y="220.3" width="36" height="5.7" rx="2" fill="#9AB0C4"/>
+  <rect x="529.6" y="221.3" width="36" height="4.7" rx="2" fill="#0E6B6E"/>
+  <text x="507.6" y="216.3" text-anchor="middle" class="small mono" style="font-size:9px">4M</text>
+  <text x="547.6" y="217.3" text-anchor="middle" class="small mono c-teal" style="font-size:9px;font-weight:700">3.29M</text>
+  <text x="527.6" y="242" text-anchor="middle" class="axis">4년 (DF 0.8227)</text>
+  <rect x="619.2" y="76.6" width="36" height="149.4" rx="2" fill="#9AB0C4"/>
+  <rect x="659.2" y="109.0" width="36" height="117.0" rx="2" fill="#162A45"/>
+  <text x="637.2" y="72.6" text-anchor="middle" class="small mono" style="font-size:9px">104M</text>
+  <text x="677.2" y="105.0" text-anchor="middle" class="small mono c-teal" style="font-size:9px;font-weight:700">81.49M</text>
+  <text x="657.2" y="242" text-anchor="middle" class="axis">5년 (DF 0.7835)</text>
+  <rect x="24" y="254" width="712" height="24" rx="4" fill="#E9F4F4" stroke="#0E6B6E"/>
+  <text x="380" y="270" text-anchor="middle" class="small mono c-teal" font-weight="700">명목 합계 1억 2,000만 원  →  단일 5% PV 95,670,523.33원 (잔차 0.01원)  |  Spot 3~5% 96,014,490.07원</text>
+</svg>
+<figcaption><strong>그림 3.5</strong> 복수 현금흐름의 현재가치 합산. 각 지급일의 명목 현금흐름에 해당 만기 DF를 곱해 현재가치를 구한 뒤 선형 합산한다.</figcaption>
+</figure>
+<h2><span class="sec-num">3.7</span>할인계수의 곱셈 관계, 조건부 할인계수와 Spot ↔ DF 변환</h2>
+<h3>1) 동일 일관 할인 체계 내 조건부 할인계수</h3>
+<p><strong>동일한 하나의 무차익 할인 커브</strong> 내부에서 <code>0 &lt; t₁ &lt; t₂</code>일 때, 시점 <code>t₂</code>의 1원을 오늘(<code>0</code>)로 바로 할인한 계수 <code>D(0, t₂)</code>는 먼저 <code>t₂</code>에서 <code>t₁</code>로 할인하는 <strong>조건부(선도) 할인계수 <code>D(0; t₁, t₂)</code></strong>와 <code>t₁</code>에서 <code>0</code>으로 할인하는 <code>D(0, t₁)</code>의 곱과 같다(식 3.5).</p>
+<div class="eq-block"><div class="eq-content"><math display="block"><mrow><mi>D</mi><mrow><mo stretchy="false">(</mo><mrow><mn>0</mn><mo>,</mo><msub><mi>t</mi><mn>2</mn></msub></mrow><mo stretchy="false">)</mo></mrow><mo>=</mo><mi>D</mi><mrow><mo stretchy="false">(</mo><mrow><mn>0</mn><mo>,</mo><msub><mi>t</mi><mn>1</mn></msub></mrow><mo stretchy="false">)</mo></mrow><mo>·</mo><mi>D</mi><mrow><mo stretchy="false">(</mo><mrow><mn>0</mn><mo>;</mo><msub><mi>t</mi><mn>1</mn></msub><mo>,</mo><msub><mi>t</mi><mn>2</mn></msub></mrow><mo stretchy="false">)</mo></mrow><mo>,</mo><mspace width="1.8em"/><mi>D</mi><mrow><mo stretchy="false">(</mo><mrow><mn>0</mn><mo>;</mo><msub><mi>t</mi><mn>1</mn></msub><mo>,</mo><msub><mi>t</mi><mn>2</mn></msub></mrow><mo stretchy="false">)</mo></mrow><mo>=</mo><mfrac><mrow><mi>D</mi><mrow><mo stretchy="false">(</mo><mrow><mn>0</mn><mo>,</mo><msub><mi>t</mi><mn>2</mn></msub></mrow><mo stretchy="false">)</mo></mrow></mrow><mrow><mi>D</mi><mrow><mo stretchy="false">(</mo><mrow><mn>0</mn><mo>,</mo><msub><mi>t</mi><mn>1</mn></msub></mrow><mo stretchy="false">)</mo></mrow></mrow></mfrac></mrow></math></div><div class="eq-num">(3.5)</div></div>
+<div class="example-box"><div class="example-header">예제 3.1 · 교육 참고자료 Spot 커브의 구간별 조건부 할인계수 및 내재 1년 Forward 도출</div><div class="example-body"><p>- <code>t = 1년 → 2년</code>: <code>D(0; 1, 2) = 0.9335107004 / 0.9708737864 =</code> <strong><code>0.9615160214</code></strong> → 내재 연 선도금리 <code>f(0; 1, 2) = 1 / 0.9615160214 − 1 =</code> <strong><code>4.002427%</code></strong></p><p>- <code>t = 2년 → 3년</code>: <code>D(0; 2, 3) = 0.8889963587 / 0.9335107004 =</code> <strong><code>0.9523151243</code></strong> → <code>f(0; 2, 3) =</code> <strong><code>5.007258%</code></strong></p><p>- <code>t = 3년 → 4년</code>: <code>D(0; 3, 4) = 0.8385613436 / 0.8889963587 =</code> <strong><code>0.9432674672</code></strong> → <code>f(0; 3, 4) =</code> <strong><code>6.014469%</code></strong></p><p>- <code>t = 4년 → 5년</code>: <code>D(0; 4, 5) = 0.7835261665 / 0.8385613436 =</code> <strong><code>0.9343695276</code></strong> → <code>f(0; 4, 5) =</code> <strong><code>7.024038%</code></strong></p><p>- <strong>검산</strong>: <code>D(0,1) × D(0;1,2) × D(0;2,3) × D(0;3,4) × D(0;4,5) = 0.7835261665 = D(0,5)</code> (정확 일치).</p></div></div>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 266" width="760" height="266" role="img" aria-labelledby="t d">
+  <title id="t">조건부 할인계수의 곱셈 관계</title>
+  <desc id="d">동일 일관 커브 내 D(0,2) = D(0,1) x D(0;1,2) 관계와 이종 커브 곱셈 금지 주의</desc>
+  <defs>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#162A45"/></marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0E6B6E"/></marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#A65E14"/></marker>
+  </defs>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", sans-serif; fill: #1D2B3A; }
+    .mono { font-family: "DejaVu Sans Mono", "Cascadia Mono", Consolas, monospace; }
+    .title { font-size: 13.5px; font-weight: 700; fill: #162A45; }
+    .sub { font-size: 10.5px; fill: #556575; }
+    .label { font-size: 11px; font-weight: 600; }
+    .small { font-size: 10px; fill: #556575; }
+    .axis { font-size: 10.5px; fill: #556575; }
+    .inv { fill: #FFFFFF !important; }
+    .c-teal { fill: #0E6B6E !important; }
+    .c-amber { fill: #A65E14 !important; }
+    .c-crimson { fill: #9E2A2B !important; }
+    .c-slate { fill: #3A5A78 !important; }
+    .c-navy { fill: #162A45 !important; }
+    .halo { paint-order: stroke; stroke: #FAFBFD; stroke-width: 4.5px; stroke-linejoin: round; }
+  </style>
+  <rect x="0.5" y="0.5" width="759" height="265" rx="6" fill="#FAFBFD" stroke="#DCE4EC"/>
+  <text x="24" y="27" class="title">그림 3.4 동일 일관 커브 내 조건부 할인계수의 곱셈 관계: D(0, 2) = D(0, 1) × D(0; 1, 2)</text>
+  <text x="24" y="44" class="sub">교육 참고자료 Spot 커브(1년 3%, 2년 3.5%) 기준 · 이 항등식은 동일한 무차익 커브 체계 내부에서만 성립한다</text>
+  <line x1="70" y1="128" x2="690" y2="128" stroke="#162A45" stroke-width="2"/>
+  <circle cx="90" cy="128" r="6" fill="#162A45" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="90" y="150" text-anchor="middle" class="label c-navy">t = 0</text>
+  <text x="90" y="165" text-anchor="middle" class="small">평가 기준일</text>
+  <circle cx="380" cy="128" r="6" fill="#162A45" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="380" y="150" text-anchor="middle" class="label c-navy">t = 1년</text>
+  <text x="380" y="165" text-anchor="middle" class="small">1년 Spot 3.0%</text>
+  <circle cx="670" cy="128" r="6" fill="#162A45" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="670" y="150" text-anchor="middle" class="label c-navy">t = 2년</text>
+  <text x="670" y="165" text-anchor="middle" class="small">2년 Spot 3.5%</text>
+  <path d="M 670 120 Q 380 28 90 120" fill="none" stroke="#162A45" stroke-width="2.2" marker-end="url(#arr-navy)"/>
+  <text x="380" y="64" text-anchor="middle" class="small mono halo c-navy" font-weight="700">직접 할인: D(0, 2) = 1.035⁻² = 0.9335107004</text>
+  <path d="M 666 124 Q 525 104 386 124" fill="none" stroke="#A65E14" stroke-width="2" marker-end="url(#arr-amber)"/>
+  <text x="525" y="106" text-anchor="middle" class="small mono halo c-amber" font-weight="700">D(0; 1, 2) = 0.9615160214</text>
+  <text x="525" y="121" text-anchor="middle" class="small halo">(내재 1→2년 Forward 4.0024%)</text>
+  <path d="M 374 124 Q 235 104 94 124" fill="none" stroke="#0E6B6E" stroke-width="2" marker-end="url(#arr-teal)"/>
+  <text x="235" y="108" text-anchor="middle" class="small mono halo c-teal" font-weight="700">D(0, 1) = 0.9708737864</text>
+  <rect x="24" y="184" width="712" height="66" rx="5" fill="#FCECEC" stroke="#9E2A2B" stroke-width="1.2"/>
+  <text x="38" y="204" class="label c-crimson">적용 조건 및 과도 일반화 금지 원칙</text>
+  <text x="38" y="223" class="small">• 성립 조건: D(0,1)·D(0;1,2) = 0.9708737864 × 0.9615160214 = 0.9335107004 = D(0,2)는 동일 할인 커브 내부에서만 성립한다.</text>
+  <text x="38" y="240" class="small">• 금지 사항: 서로 다른 신용등급·통화·담보(OIS vs 회사채) 커브의 DF를 임의로 곱할 수 없으며, Forward가 음수면 D(0;t₁,t₂) &gt; 1도 가능하다.</text>
+</svg>
+<figcaption><strong>그림 3.4</strong> 동일 일관 커브 내 조건부 할인계수의 곱셈 관계. 이 항등식은 동일한 무차익 커브 내부에서만 성립하며, 이종 커브 간 임의 곱셈은 금지된다.</figcaption>
+</figure>
+<div class="callout warn"><span class="callout-title">적용 범위 제한 · 이종 커브 곱셈 금지 및 내재 선도계수 vs 미래 실제 할인계수 구분</span><p>1. <strong>이종 커브 곱셈 금지</strong>: 식 (3.5)는 <strong>동일한 통화·신용등급·담보 조건을 가진 하나의 일관된 커브</strong> 안에서만 성립한다. 예컨대 무위험 국채 <code>D_rf(0, 1)</code>과 회사채 조건부 계수를 임의로 곱하거나, 담보 할인 커브(OIS)와 변동금리 전망 커브(<code>P_proj</code>, 실무 보강 <code>S03</code>)의 계수를 뒤섞어 곱해서는 안 된다.</p><p>2. <strong>현재 내재 선도계수 vs 미래 실제 관측 할인계수 구분</strong>: <code>D(0; t₁, t₂) = D(0, t₂) / D(0, t₁)</code>은 <strong>현재 시점(<code>t = 0</code>)의 커브에 내재된 선도(조건부) 할인계수</strong>이다. 반면 미래 시점 <code>t₁</code>에 실제로 도달했을 때 시장에서 관측되는 현물 할인계수 <code>D_realized(t₁, t₂)</code>는 <code>[0, t₁]</code> 동안의 금리 변동에 따라 달라지므로, 두 계수를 동일한 확정 예측값으로 혼동해서는 안 된다. 커브 부트스트래핑과 보간 상세는 제6장(기간구조와 금리 커브)에서 다룬다.</p></div>
+<h3>2) Spot Rate와 할인계수 간 양방향 변환</h3>
+<p>주어진 할인계수 <code>DF(0, t) &gt; 0</code> (<code>t &gt; 0</code>)에서 연복리 Spot 금리 <code>sₜ</code> 또는 연속복리 Spot 금리 <code>r<sub>c</sub>(t)</code>를 역산하는 식은 식 (3.6)과 (3.7)이다.</p>
+<div class="eq-block"><div class="eq-content"><math display="block"><mrow><msub><mi>s</mi><mi>t</mi></msub><mo>=</mo><mi mathvariant="normal">DF</mi><msup><mrow><mo stretchy="false">(</mo><mrow><mn>0</mn><mo>,</mo><mi>t</mi></mrow><mo stretchy="false">)</mo></mrow><mrow><mo>−</mo><mn>1</mn><mo>/</mo><mi>t</mi></mrow></msup><mo>−</mo><mn>1</mn></mrow></math></div><div class="eq-num">(3.6)</div></div>
+<div class="eq-block"><div class="eq-content"><math display="block"><mrow><msub><mi>r</mi><mi>c</mi></msub><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><mo>=</mo><mo>−</mo><mfrac><mrow><mi mathvariant="normal">ln</mi><mrow><mo stretchy="false">(</mo><mrow><mi mathvariant="normal">DF</mi><mrow><mo stretchy="false">(</mo><mrow><mn>0</mn><mo>,</mo><mi>t</mi></mrow><mo stretchy="false">)</mo></mrow></mrow><mo stretchy="false">)</mo></mrow></mrow><mi>t</mi></mfrac></mrow></math></div><div class="eq-num">(3.7)</div></div>
+<h2><span class="sec-num">3.8</span>금융 전산 할인계수 데이터, 정밀도·예외 처리 및 대사</h2>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 276" width="760" height="276" role="img" aria-labelledby="t d">
+  <title id="t">금융 전산 할인계수 계층 및 4대 오류</title>
+  <desc id="d">할인계수 전산 4대 오류 차단 및 5대 대사 원칙</desc>
+  <defs>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#162A45"/></marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0E6B6E"/></marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#A65E14"/></marker>
+  </defs>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", sans-serif; fill: #1D2B3A; }
+    .mono { font-family: "DejaVu Sans Mono", "Cascadia Mono", Consolas, monospace; }
+    .title { font-size: 13.5px; font-weight: 700; fill: #162A45; }
+    .sub { font-size: 10.5px; fill: #556575; }
+    .label { font-size: 11px; font-weight: 600; }
+    .small { font-size: 10px; fill: #556575; }
+    .axis { font-size: 10.5px; fill: #556575; }
+    .inv { fill: #FFFFFF !important; }
+    .c-teal { fill: #0E6B6E !important; }
+    .c-amber { fill: #A65E14 !important; }
+    .c-crimson { fill: #9E2A2B !important; }
+    .c-slate { fill: #3A5A78 !important; }
+    .c-navy { fill: #162A45 !important; }
+    .halo { paint-order: stroke; stroke: #FAFBFD; stroke-width: 4.5px; stroke-linejoin: round; }
+  </style>
+  <rect x="0.5" y="0.5" width="759" height="275" rx="6" fill="#FAFBFD" stroke="#DCE4EC"/>
+  <text x="24" y="27" class="title">그림 3.6 금융 전산 할인계수(DF) 계층 아키텍처 및 4대 계산 오류 통제</text>
+  <text x="24" y="44" class="sub">커브 공급 계층과 상품 현금흐름 계층을 분리하고 규약·정의역·날짜·반올림 대사를 강제한다</text>
+  <rect x="24" y="62" width="166" height="112" rx="5" fill="#FCECEC" stroke="#9E2A2B" stroke-width="1.3"/>
+  <rect x="24" y="62" width="166" height="24" rx="5" fill="#9E2A2B"/>
+  <text x="107.0" y="78" text-anchor="middle" class="small inv" font-weight="700">오류 1 · 규약 미명시</text>
+  <text x="33" y="105" class="small">표시 5%에 단리·연복리·</text>
+  <text x="33" y="126" class="small">연속복리 혼용 적용</text>
+  <text x="33" y="147" class="small">→ DF₅ 0.8000 vs 0.7788</text>
+  <rect x="206" y="62" width="166" height="112" rx="5" fill="#FDF3E7" stroke="#A65E14" stroke-width="1.3"/>
+  <rect x="206" y="62" width="166" height="24" rx="5" fill="#A65E14"/>
+  <text x="289.0" y="78" text-anchor="middle" class="small inv" font-weight="700">오류 2 · 이종 커브 곱셈</text>
+  <text x="215" y="105" class="small">무위험 D(0,1)에 회사채</text>
+  <text x="215" y="126" class="small">조건부 DF 임의 곱셈</text>
+  <text x="215" y="147" class="small">→ 커브 ID 단일성 검증</text>
+  <rect x="388" y="62" width="166" height="112" rx="5" fill="#E9F4F4" stroke="#0E6B6E" stroke-width="1.3"/>
+  <rect x="388" y="62" width="166" height="24" rx="5" fill="#0E6B6E"/>
+  <text x="471.0" y="78" text-anchor="middle" class="small inv" font-weight="700">오류 3 · 날짜/정의역</text>
+  <text x="397" y="105" class="small">181 vs 180일 혼용 또는</text>
+  <text x="397" y="126" class="small">음금리(−2%) 일괄 차단</text>
+  <text x="397" y="147" class="small">→ 실제 날짜·1+r>0 검증</text>
+  <rect x="570" y="62" width="166" height="112" rx="5" fill="#EDF2F7" stroke="#162A45" stroke-width="1.3"/>
+  <rect x="570" y="62" width="166" height="24" rx="5" fill="#162A45"/>
+  <text x="653.0" y="78" text-anchor="middle" class="small inv" font-weight="700">오류 4 · 중간 반올림</text>
+  <text x="579" y="105" class="small">DF 4자리 절삭 후 합산</text>
+  <text x="579" y="126" class="small">→ 1억당 수천 원 왜곡</text>
+  <text x="579" y="147" class="small">→ 원시 binary64/Decimal</text>
+  <rect x="24" y="190" width="712" height="72" rx="5" fill="#FFFFFF" stroke="#162A45" stroke-width="1.2"/>
+  <text x="38" y="210" class="label c-navy">필수 전산 할인계수(DF) 대사 항등식 및 메타데이터 원칙</text>
+  <text x="38" y="232" class="small mono c-teal" font-weight="700">① DF(0, 0) = 1, DF(0, t) &gt; 0   ② 동일 규약 DF × AF = 1   ③ Spot ↔ DF 왕복 오차 ≤ 1e-12</text>
+  <text x="38" y="251" class="small mono c-teal" font-weight="700">④ 동일 커브 D(0, t₂) = D(0, t₁)·D(0; t₁, t₂)   ⑤ 메타 필수: curve_id, val_date, compounding, day_count</text>
+</svg>
+<figcaption><strong>그림 3.6</strong> 금융 전산 할인계수 계층 아키텍처 및 4대 계산 오류 통제. 규약 미명시, 이종 커브 곱셈, 날짜/정의역 오류, 중간 반올림을 구조적으로 차단한다.</figcaption>
+</figure>
+<h3>1) 할인계수 데이터 모델 및 다중 커브 경계 (<code>S03</code> 연결)</h3>
+<ul><li><strong>필수 커브 메타데이터</strong>: <code>(curve_id, valuation_date, currency, curve_role[DISCOUNT | PROJECTION], compounding, day_count, interp_method, calendar_version)</code>.</li><li><strong>할인 커브 vs 전망 커브 (<code>S03</code> 실무 원칙)</strong>: 현대 금리 파생·변동금리채 평가에서는 미래 변동 쿠폰을 추정하는 <strong>전망 커브(Projection Curve, <code>P_proj</code>)</strong>와 현금흐름을 현재가치로 할인하는 <strong>할인 커브(Discount Curve, <code>DF<sub>disc</sub></code>)</strong>를 독립된 <code>curve_id</code>로 관리한다.</li><li><strong>기존 자산 참조 경계 (<code>교육 참고자료 M03</code>)</strong>: 일반 금융 산식 <code>P = Σ CFᵢ · D(0, tᵢ)</code>와 특정 기관·상품별 할인 규약(예: 특정 <code>ACT/365</code> 보간이나 구조화 채권 전용 식)은 반드시 분리한다.</li></ul>
+<h3>2) 계산 정밀도, 오차 지표 및 대사 5원칙</h3>
+<ul><li><strong>중간 반올림 금지</strong>: <code>DF(0, 5) = 0.7835261665</code>를 소수 4자리 <code>0.7835</code>로 중간 절삭해 1억 원에 곱하면 <code>78,350,000원</code>이 되어 <strong><code>−2,616.65원</code>의 심각한 오차</strong>가 발생한다. 내부 <code>DF</code>는 <code>binary64</code> 또는 고자리 <code>Decimal</code> 원시 정밀도를 유지한다.</li><li><strong>절대오차 vs 상대오차</strong>: 무차원 <code>DF</code>와 <code>Spot</code> 왕복 변환은 절대오차 <code>1e-12</code> 이하, 금액 합산은 상대오차 및 통화별 결제·대사 허용차(KRW <code>0.01원</code> 등)로 분리 통제한다.</li><li><strong>변수별 정의역 검증</strong>: <code>DF &gt; 0</code>, <code>t ≥ 0</code> (<code>DF(0, 0) = 1</code>), 단리 <code>1 + r·t &gt; 0</code>, 복리 <code>1 + r &gt; 0</code>을 검증하되 음의 금리(<code>−2%</code>)와 분수 기간(<code>0.49589년</code>)을 정상 입력으로 허용한다.</li></ul>
+<h2><span class="sec-num">3.9</span>종합 계산 사례</h2>
+<div class="example-box"><div class="example-header">사례 3.1 · 동일 1억 원(만기 5년)의 규약·금리 부호·날짜별 종합 비교</div><div class="example-body"><p><strong>① 규약 비교 (<code>5%</code>, <code>5년</code>)</strong>: 단리 <code>80,000,000.00원</code>(<code>DF 0.8000</code>) &gt; 연복리 <code>78,352,616.65원</code>(<code>DF 0.7835261665</code>) &gt; 반기 명목 <code>78,119,840.17원</code>(<code>DF 0.7811984017</code>) &gt; 연속복리 <code>77,880,078.31원</code>(<code>DF 0.7788007831</code>). 단리와 연속복리 간 차이는 <strong><code>2,119,921.69원</code></strong>에 달한다.</p><p><strong>② 음의 금리 (<code>−2%</code>, <code>5년</code>, 연복리)</strong>: <code>DF(0, 5) = 1.1062916171</code> → 1억 원의 현재가치는 <strong><code>110,629,161.71원</code></strong>(<code>DF &gt; 1</code>).</p><p><strong>③ 실제 날짜 반년 (<code>2027-01-15 → 2027-07-15</code>, 연 5%)</strong>: <code>30E/360</code>(<code>180/360</code>) <code>97,590,007.29원</code> vs <code>ACT/360</code>(<code>181/360</code>) <code>97,576,781.99원</code> vs <code>ACT/365F</code>(<code>181/365</code>) <code>97,609,576.79원</code>.</p><p><strong>④ 중간 반올림 오류 진단</strong>: <code>DF(0, 5)</code>를 <code>0.7835</code>로 절삭 적용 시 기준채 원금 PV에서 <code>−2,616.65원</code>, 전체 기준채 평가에서 <code>−3,191.50원</code> 수준으로 오차가 누적된다.</p></div></div>
+<h2><span class="sec-num">3.10</span>연습문제와 상세 해설</h2>
+<h3>연습문제</h3>
+<div class="exercise-item"><span class="ex-badge">개념 1</span>할인계수 <code>DF(0, t)</code>의 경제적 의미를 설명하고, <code>DF × AF = 1</code>이 성립하기 위한 필수 전제 조건을 말하라.</div>
+<div class="exercise-item"><span class="ex-badge">규약 비교 2</span>표시 금리 <code>5%</code>, 만기 <code>5년</code>의 할인계수를 단리, 연복리, 반기 명목복리, 연속복리로 각각 구하고, 왜 서로 다른 값이 나오는지 설명하라.</div>
+<div class="exercise-item"><span class="ex-badge">등가 환산 3</span>유효 연율 <code>5%</code>와 경제적으로 동일한 <strong>연속복리 연율 <code>r<sub>c</sub></code></strong>와 <strong>반기 명목 연율 <code>j₂</code></strong>를 구하고, 두 금리로 계산한 5년 <code>DF</code>가 연복리 <code>5%</code>와 일치함을 확인하라.</div>
+<div class="exercise-item"><span class="ex-badge">음의 금리 4</span>연복리 <code>−2%</code>, 만기 <code>5년</code>의 할인계수 <code>DF(0, 5)</code>와 미래 <code>100,000,000원</code>의 현재가치를 구하라. 또한 양의 Spot 금리만으로 <code>DF</code>의 만기별 감소를 단정할 수 없는 이유를 설명하라.</div>
+<div class="exercise-item"><span class="ex-badge">실제 날짜 5</span><code>2027-01-15</code> 평가 기준일에서 <code>2027-07-15</code>(실제 <code>181일</code>, <code>30E/360</code> <code>180일</code>) 지급되는 <code>1억 원</code>을 연 유효금리 <code>5%</code>로 할인할 때 <code>30E/360</code>과 <code>ACT/365F</code>의 <code>DF</code>와 현재가치 차이를 구하라.</div>
+<div class="exercise-item"><span class="ex-badge">조건부 DF 6</span>교육 참고자료 Spot 커브(<code>D(0, 1) = 0.9708737864</code>, <code>D(0, 2) = 0.9335107004</code>)에서 조건부 할인계수 <code>D(0; 1, 2)</code>와 내재 1년 선도금리 <code>f(0; 1, 2)</code>를 구하고, 이 곱셈 관계를 서로 다른 두 커브에 적용하면 안 되는 이유를 설명하라.</div>
+<div class="exercise-item"><span class="ex-badge">양방향 변환 7</span>어떤 무위험 커브에서 5년 할인계수가 <code>DF(0, 5) = 0.7835261665</code>로 주어졌을 때, 연복리 Spot 금리 <code>s₅</code>와 연속복리 Spot 금리 <code>r<sub>c</sub>(5)</code>를 각각 역산하라.</div>
+<div class="exercise-item"><span class="ex-badge">전산 오류 8</span>평가 엔진이 커브 테이블에서 <code>DF</code>를 소수 4자리(<code>0.7835</code>)로 반올림해 읽어오고, 음의 금리 입력을 일괄 오류 처리하도록 구현되어 있다. 두 구현의 실무 결함을 정량 수치와 함께 지적하라.</div>
+<h3>상세 해설</h3>
+<div class="solution-item"><strong>1.</strong> <code>DF(0, t)</code>는 미래 시점 <code>t</code>의 확정 1원에 대한 오늘(<code>t = 0</code>)의 무차원 가격이다. <code>DF × AF = 1</code>은 두 계수가 동일한 기준일·지급일·금리·복리·일수 규약으로 계산된 경우에만 성립한다.</div>
+<div class="solution-item"><strong>2.</strong> 단리 <code>0.8000000000</code>, 연복리 <code>0.7835261665</code>, 반기 명목복리 <code>0.7811984017</code>, 연속복리 <code>0.7788007831</code>. 동일한 숫자 <code>5%</code>라도 복리 빈도가 높을수록 실질 유효 연율이 커져(5.0000% → 5.0625% → 5.1271%) 더 강하게 할인되기 때문이다.</div>
+<div class="solution-item"><strong>3.</strong> <code>r<sub>c</sub> = ln(1.05) = 4.87901642%</code>, <code>j₂ = 2 × (√1.05 − 1) = 4.93901532%</code>. <code>exp(-0.0487901642 × 5) = (1 + 0.0246950766)<sup>-10</sup> = 0.7835261665</code>로 연복리 <code>5%</code>와 소수 10자리 이상 정확히 일치한다.</div>
+<div class="solution-item"><strong>4.</strong> <code>DF(0, 5) = (1 − 0.02)<sup>-5</sup> = 1.1062916171</code>, <code>PV = 110,629,161.71원</code>. 모든 Spot 금리가 양수라도 장기 Spot이 급락해 구간 Forward가 음수면 <code>D(0; t₁, t₂) &gt; 1</code>이 되어 <code>D(0, t₂) &gt; D(0, t₁)</code>이 발생할 수 있다.</div>
+<div class="solution-item"><strong>5.</strong> <code>30E/360</code> (<code>t = 180/360 = 0.5</code>): <code>DF = 0.9759000729</code>, <code>PV = 97,590,007.29원</code>. <code>ACT/365F</code> (<code>t = 181/365 ≈ 0.49589041</code>): <code>DF = 0.9760957679</code>, <code>PV = 97,609,576.79원</code> (<code>+19,569.50원</code> 차이).</div>
+<div class="solution-item"><strong>6.</strong> <code>D(0; 1, 2) = 0.9335107004 / 0.9708737864 = 0.9615160214</code>, <code>f(0; 1, 2) = 1 / 0.9615160214 − 1 = 4.002427%</code>. 서로 다른 신용·담보·통화 커브는 무차익 조건을 공유하지 않으므로 조건부 곱셈을 임의 적용할 수 없다.</div>
+<div class="solution-item"><strong>7.</strong> <code>s₅ = 0.7835261665<sup>-1/5</sup> − 1 = 5.00000000%</code>, <code>r<sub>c</sub>(5) = -ln(0.7835261665) / 5 = 4.87901642%</code>.</div>
+<div class="solution-item"><strong>8.</strong> <code>DF</code>를 4자리(<code>0.7835</code>)로 절삭하면 1억 원당 <code>−2,616.65원</code>의 반올림 오차가 발생하며, 음의 금리 일괄 차단은 유럽·일본 등 음금리 시장(<code>r &gt; −1</code>, 예: <code>−2% → DF 1.1063</code>) 평가를 불가능하게 만든다.</div>
+<div class="summary-box"><h3>제3장 핵심 요약 및 다음 학습 안내</h3><ul><li><strong>할인계수(DF)의 역할</strong>: 미래 1원의 오늘 가격(무차원)으로, 다양한 금리 표현(단리·복리·연속복리)을 단일 평가식 <code>P = Σ CFᵢ · DF(0, tᵢ)</code>로 통합하는 공통 계산 요소다.</li><li><strong>규약·날짜·일관성 통제</strong>: 동일 유효 연율 환산 시 DF 불변, 음의 금리 <code>DF &gt; 1</code> 허용, 실제 날짜 기반 할인 기간 산출, 동일 일관 커브 내부에서만 <code>D(0, t₂) = D(0, t₁)·D(0; t₁, t₂)</code> 적용.</li><li><strong>다음 학습 연결</strong>: 이 장의 할인계수를 채권의 Clean/Dirty Price와 유형별 평가에 본격 적용하는 <strong>제4장. 채권 평가</strong>(<code>CH04 v0.2</code>), 가격에서 단일 수익률을 역산하는 <strong>제5장. 채권 가격과 수익률</strong>(<code>CH05 v0.1</code>), 커브 부트스트래핑을 다루는 <strong>제6장</strong>으로 이어진다.</li></ul></div>
+<div class="callout pro"><span class="callout-title">원천 추적 · 교재 편집 기준 적용 프로필 · 출판 권리 고지</span><p><strong>원천</strong>: <code>제작 시 참조한 검토 자료</code>(SHA-256 일치 검증) <code>M03</code>(<code>RECONSTRUCTED</code>, 중심 — 전 수치 독립 재검산 완료)·<code>M01</code>·<code>M02</code>·<code>M04</code>·<code>M06</code>·<code>M07</code>, 실무 보강 <code>S01</code>·<code>S03</code>, <code>TA-10</code> 출판 기획, <code>CH01 v0.2</code>·<code>CH02 v0.1</code>·<code>CH04 v0.2</code> 기준선.</p><p><strong>교재 편집 기준 속성</strong>: Knowledge Type <code>concept/formula/process/implementation</code> · Format <code>guided-learning + technical-reference</code> · Language <code>publication-ko</code> · Depth <code>D1–D3</code> · Level <code>L0–L3</code> · Presentation <code>Single-Source Markdown → PDF/SVG</code> · Verification <code>V1–V3 검증 / V4 설계 검토(객관적 학습 효과 NOT_VERIFIED)</code>.</p><p><strong>권리</strong>: 서술, SVG 도식 6종, 계산 사례 및 연습문제는 연구 원천에 기반해 자체 작성·재계산했으며 비공개 자료를 포함하지 않는다. 본 판본은 내부 제작본(<code>v0.1</code>)이며 외부 공개·출판 승인은 별도 절차 대상이다.</p></div>
+</body>
+</html>

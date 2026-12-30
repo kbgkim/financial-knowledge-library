@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 272" width="760" height="272" role="img" aria-labelledby="t d">
+  <title id="t">채권 계약 구조와 평가 입력 분리</title>
+  <desc id="d">발행자, 투자자, 채권 계약서와 현금흐름 생성 및 평가 입력의 책임 분리 구조</desc>
+  <defs>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#162A45"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0E6B6E"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#A65E14"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: "Noto Sans KR", "Malgun Gothic", sans-serif; fill: #1D2B3A; }
+    .mono { font-family: "DejaVu Sans Mono", "Cascadia Mono", Consolas, monospace; }
+    .title { font-size: 13.5px; font-weight: 700; fill: #162A45; }
+    .sub { font-size: 10.5px; fill: #556575; }
+    .label { font-size: 11px; font-weight: 600; }
+    .small { font-size: 10px; fill: #556575; }
+    .axis { font-size: 10.5px; fill: #556575; }
+    .inv { fill: #FFFFFF !important; }
+    .c-teal { fill: #0E6B6E !important; }
+    .c-amber { fill: #A65E14 !important; }
+    .c-crimson { fill: #9E2A2B !important; }
+    .c-slate { fill: #3A5A78 !important; }
+    .c-navy { fill: #162A45 !important; }
+  </style>
+  <rect x="0.5" y="0.5" width="759" height="271" rx="6" fill="#FAFBFD" stroke="#DCE4EC"/>
+  <text x="24" y="27" class="title">그림 2.1 채권의 경제적 계약 구조와 평가 입력과의 분리</text>
+  <text x="24" y="44" class="sub">발행자는 원금·이자 지급 의무를 부담하고, 투자자는 발행가격을 납입해 미래 현금흐름 수취 권리를 취득한다</text>
+  <rect x="24" y="68" width="176" height="132" rx="6" fill="#EDF2F7" stroke="#162A45" stroke-width="1.5"/>
+  <rect x="24" y="68" width="176" height="26" rx="6" fill="#162A45"/>
+  <text x="112" y="85" text-anchor="middle" class="small inv" font-weight="700">발행자 (Issuer · 차입자)</text>
+  <text x="34" y="114" class="small">• 국채(정부) / 회사채(기업)</text>
+  <text x="34" y="135" class="small">• 조달 자금(발행가) 수취</text>
+  <text x="34" y="156" class="small">• 약정 쿠폰·원금 지급 의무</text>
+  <text x="34" y="177" class="small">• 채무불이행 시 신용위험</text>
+  <rect x="560" y="68" width="176" height="132" rx="6" fill="#E9F4F4" stroke="#0E6B6E" stroke-width="1.5"/>
+  <rect x="560" y="68" width="176" height="26" rx="6" fill="#0E6B6E"/>
+  <text x="648" y="85" text-anchor="middle" class="small inv" font-weight="700">투자자 (Investor · 채권자)</text>
+  <text x="570" y="114" class="small">• 발행/유통시장 매입 대금(−)</text>
+  <text x="570" y="135" class="small">• 정기 쿠폰 수취 권리(+)</text>
+  <text x="570" y="156" class="small">• 만기/분할 원금 상환(+)</text>
+  <text x="570" y="177" class="small">• 시장 매매로 중도 회수 가능</text>
+  <rect x="248" y="68" width="264" height="132" rx="6" fill="#FFFFFF" stroke="#A65E14" stroke-width="1.5"/>
+  <rect x="248" y="68" width="264" height="26" rx="6" fill="#A65E14"/>
+  <text x="380" y="85" text-anchor="middle" class="small inv" font-weight="700">채권 계약서 (Term Sheet · 현금흐름 원천)</text>
+  <text x="260" y="114" class="small">액면(F) 1억 원 · 표면금리(c) 연 4% · 만기 5년</text>
+  <text x="260" y="135" class="small">지급 주기(연 1회) · 상환 방식(일시/분할)</text>
+  <text x="260" y="156" class="small">일수 규약(30E/360) · 달력·영업일 조정(BDC)</text>
+  <text x="260" y="177" class="small">→ 시장 금리와 무관하게 CFᵢ 일정 확정</text>
+  <line x1="200" y1="112" x2="244" y2="112" stroke="#162A45" stroke-width="1.6" marker-end="url(#arr-navy)"/>
+  <line x1="512" y1="112" x2="556" y2="112" stroke="#0E6B6E" stroke-width="1.6" marker-end="url(#arr-teal)"/>
+  <line x1="560" y1="162" x2="516" y2="162" stroke="#A65E14" stroke-width="1.6" marker-end="url(#arr-amber)"/>
+  <line x1="248" y1="162" x2="204" y2="162" stroke="#A65E14" stroke-width="1.6" marker-end="url(#arr-amber)"/>
+  <text x="224" y="105" text-anchor="middle" class="small c-navy" font-weight="700">지급</text>
+  <text x="534" y="105" text-anchor="middle" class="small c-teal" font-weight="700">CF(+)</text>
+  <text x="534" y="178" text-anchor="middle" class="small c-amber" font-weight="700">매입(−)</text>
+  <text x="224" y="178" text-anchor="middle" class="small c-amber" font-weight="700">조달</text>
+  <rect x="24" y="218" width="712" height="38" rx="5" fill="#FFFFFF" stroke="#162A45" stroke-width="1.1"/>
+  <text x="380" y="234" text-anchor="middle" class="small c-navy" font-weight="700">핵심 설계 원칙: 제2장(계약 현금흐름 생성)과 제3~4장(시장 할인율·가격 평가)의 책임 분리</text>
+  <text x="380" y="249" text-anchor="middle" class="small">발행가격(최초 납입가) ≠ 액면금액(계산 기준 원금) ≠ 평가가격(기준일 현재가치) — 전산 스키마에서 세 필드를 반드시 분리 저장</text>
+</svg>

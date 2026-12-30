@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 268" width="760" height="268" font-family="Noto Sans KR, Malgun Gothic, sans-serif">
+<rect width="760" height="268" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="380" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#0F2B46">그림 1.4 · 금융 전산 파생상품 평가 및 위험 처리 파이프라인</text>
+<text x="380" y="46" text-anchor="middle" font-size="10" fill="#475569">교육 참고자료 M01 §6 구현·검증 절차: 계약 조건과 시장 입력을 분리하고 단계별 결과를 대사·보관한다.</text>
+<rect x="24" y="82" width="128" height="92" rx="8" fill="#0F2B46"/>
+<text x="88" y="108" text-anchor="middle" font-size="10.8" font-weight="700" fill="#FFFFFF">1. 계약 데이터</text>
+<line x1="42" y1="120" x2="134" y2="120" stroke="rgba(255,255,255,0.45)" stroke-width="1"/>
+<text x="88" y="140" text-anchor="middle" font-size="9.2" fill="#FFFFFF">통화·지급일·K</text>
+<text x="88" y="156" text-anchor="middle" font-size="9.2" fill="#FFFFFF">Fixing·담보 규약</text>
+<line x1="155" y1="128" x2="167" y2="128" stroke="#0F2B46" stroke-width="2"/>
+<polygon points="167,123 173,128 167,133" fill="#0F2B46"/>
+<rect x="170" y="82" width="128" height="92" rx="8" fill="#0D7377"/>
+<text x="234" y="108" text-anchor="middle" font-size="10.8" font-weight="700" fill="#FFFFFF">2. 일정 & 현금흐름</text>
+<line x1="188" y1="120" x2="280" y2="120" stroke="rgba(255,255,255,0.45)" stroke-width="1"/>
+<text x="234" y="140" text-anchor="middle" font-size="9.2" fill="#FFFFFF">달력·Day Count</text>
+<text x="234" y="156" text-anchor="middle" font-size="9.2" fill="#FFFFFF">기확정 vs 예상 구분</text>
+<line x1="301" y1="128" x2="313" y2="128" stroke="#0F2B46" stroke-width="2"/>
+<polygon points="313,123 319,128 313,133" fill="#0F2B46"/>
+<rect x="316" y="82" width="128" height="92" rx="8" fill="#0369A1"/>
+<text x="380" y="108" text-anchor="middle" font-size="10.8" font-weight="700" fill="#FFFFFF">3. 시장 커브 보정</text>
+<line x1="334" y1="120" x2="426" y2="120" stroke="rgba(255,255,255,0.45)" stroke-width="1"/>
+<text x="380" y="140" text-anchor="middle" font-size="9.2" fill="#FFFFFF">Discount Curve</text>
+<text x="380" y="156" text-anchor="middle" font-size="9.2" fill="#FFFFFF">Projection Curve</text>
+<line x1="447" y1="128" x2="459" y2="128" stroke="#0F2B46" stroke-width="2"/>
+<polygon points="459,123 465,128 459,133" fill="#0F2B46"/>
+<rect x="462" y="82" width="128" height="92" rx="8" fill="#B45309"/>
+<text x="526" y="108" text-anchor="middle" font-size="10.8" font-weight="700" fill="#FFFFFF">4. 평가 (PV)</text>
+<line x1="480" y1="120" x2="572" y2="120" stroke="rgba(255,255,255,0.45)" stroke-width="1"/>
+<text x="526" y="140" text-anchor="middle" font-size="9.2" fill="#FFFFFF">선도·스왑·옵션</text>
+<text x="526" y="156" text-anchor="middle" font-size="9.2" fill="#FFFFFF">Clean PV 산출</text>
+<line x1="593" y1="128" x2="605" y2="128" stroke="#0F2B46" stroke-width="2"/>
+<polygon points="605,123 611,128 605,133" fill="#0F2B46"/>
+<rect x="608" y="82" width="128" height="92" rx="8" fill="#15803D"/>
+<text x="672" y="108" text-anchor="middle" font-size="10.8" font-weight="700" fill="#FFFFFF">5. 민감도 & 검증</text>
+<line x1="626" y1="120" x2="718" y2="120" stroke="rgba(255,255,255,0.45)" stroke-width="1"/>
+<text x="672" y="140" text-anchor="middle" font-size="9.2" fill="#FFFFFF">K 고정 bump</text>
+<text x="672" y="156" text-anchor="middle" font-size="9.2" fill="#FFFFFF">Par=0 · 상쇄 대사</text>
+<rect x="24" y="196" width="712" height="34" rx="6" fill="#F1F5F9" stroke="#CBD5E1"/>
+<text x="380" y="217" text-anchor="middle" font-size="9.6" font-weight="600" fill="#0F2B46">별도 관리 항목(단순 합산 금지): 거래상대방 신용위험(CVA/DVA) · 담보/조달(FVA/MVA) · 유동성 · 모델 위험 · 노드 vs 호가 민감도</text>
+<text x="380" y="250" text-anchor="middle" font-size="9.5" fill="#475569">검증 기준: 신규 Par 계약 PV=0 · 동일 현금흐름 반대 포지션 상쇄 · 콜−풋 가격차 = 선도 가치 · K 고정 시장 bump</text>
+</svg>

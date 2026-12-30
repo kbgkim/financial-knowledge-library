@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 235" width="760" height="235" role="img" aria-label="백테스트 및 운영 승인 분리">
+  <title>백테스트 및 운영 승인 분리</title>
+  <desc>백테스트 및 운영 승인 분리</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111D2E"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4E89"/>
+    </marker>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13px; font-weight:700; fill:#111D2E; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:8.8px; font-weight:700; fill:#111D2E; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; font-weight:600; fill:#111D2E; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.1px; font-weight:700; fill:#FFFFFF !important; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="760" height="235" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="22" y="25" class="t-title">그림 3.3 · 백테스트(250일 중 8회 초과)와 통계 비기각 vs 운영 허가의 구분</text><text x="22" y="40" class="t-sub">초과율 3.2% 단일 수치로 모형 적합성을 단정하지 않고 군집·ES·포지션 일치 여부를 분리 검토</text><line x1="20" y1="48" x2="740" y2="48" stroke="#DCE4EC" stroke-width="1"/><rect x="24" y="68" width="168" height="108" rx="6" fill="#F8FAFC" stroke="#1D4E89" stroke-width="1.4"/><rect x="24" y="68" width="168" height="27" rx="5" fill="#1D4E89"/><text x="108.0" y="86" text-anchor="middle" class="t-inv">초과 횟수</text><text x="108" y="130" text-anchor="middle" class="t-val">8 / 250일 (3.20%)</text><rect x="206" y="68" width="168" height="108" rx="6" fill="#F8FAFC" stroke="#0D7377" stroke-width="1.4"/><rect x="206" y="68" width="168" height="27" rx="5" fill="#0D7377"/><text x="290.0" y="86" text-anchor="middle" class="t-inv">군집 검정</text><text x="290" y="130" text-anchor="middle" class="t-val">LR_ind 독립성 분리</text><rect x="388" y="68" width="168" height="108" rx="6" fill="#F8FAFC" stroke="#3730A3" stroke-width="1.4"/><rect x="388" y="68" width="168" height="27" rx="5" fill="#3730A3"/><text x="472.0" y="86" text-anchor="middle" class="t-inv">ES 꼬리 검증</text><text x="472" y="130" text-anchor="middle" class="t-val">크기·공동 검정 별도</text><rect x="570" y="68" width="168" height="108" rx="6" fill="#F8FAFC" stroke="#B45309" stroke-width="1.4"/><rect x="570" y="68" width="168" height="27" rx="5" fill="#B45309"/><text x="654.0" y="86" text-anchor="middle" class="t-inv">운영 승인</text><text x="654" y="130" text-anchor="middle" class="t-val">통계 비기각 ≠ 허가</text><text x="22" y="225" class="t-ax">출처: practical-supplement S02 · 교육 참고자료 M10 연계 · 일별 보고서에는 요청/성공/실패 시나리오 수 병기 필수</text>
+</svg>

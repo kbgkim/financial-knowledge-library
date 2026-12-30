@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 268" width="760" height="268" font-family="Noto Sans KR, Malgun Gothic, sans-serif">
+<rect width="760" height="268" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="380" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#0F2B46">그림 1.2 · 기존 Long 선도계약(K=100) 현재가치 V vs 만기 손익(S_T − K)</text>
+<text x="380" y="46" text-anchor="middle" font-size="10" fill="#475569">교육 참고자료 공통 기준: T=1년, r=5%, q=2% (연속복리) · S=100에서 F=103.05, V_long=+2.90</text>
+<line x1="90" y1="136" x2="660" y2="136" stroke="#64748B" stroke-width="1.2"/>
+<line x1="90" y1="68" x2="90" y2="204" stroke="#94A3B8" stroke-width="1.1"/>
+<polyline points="90.0,192.6 185.0,173.7 280.0,154.9 375.0,136.0 404.0,130.2 470.0,117.1 565.0,98.3 660.0,79.4" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="5 4"/>
+<polyline points="90.0,186.0 185.0,167.5 280.0,149.0 375.0,130.5 404.0,124.9 470.0,112.1 565.0,93.6 660.0,75.1" fill="none" stroke="#0D7377" stroke-width="2.8"/>
+<line x1="375.0" y1="68" x2="375.0" y2="204" stroke="#B45309" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="375.0" cy="130.5" r="4.8" fill="#B45309"/>
+<rect x="385.0" y="102.5" width="180" height="34" rx="5" fill="#FFFBEB" stroke="#B45309" stroke-width="1"/>
+<text x="393.0" y="117.5" font-size="9.2" font-weight="700" fill="#B45309">S=100 기준점 (K=100 고정)</text>
+<text x="393.0" y="129.5" font-size="9" fill="#0F2B46">F=103.05 · V_long=+2.8969</text>
+<text x="80" y="73" text-anchor="end" font-size="9.2" fill="#475569">+35</text>
+<text x="80" y="139" text-anchor="end" font-size="9.2" fill="#0F2B46">0</text>
+<text x="80" y="206" text-anchor="end" font-size="9.2" fill="#475569">−35</text>
+<text x="90.0" y="221" text-anchor="middle" font-size="9.5" fill="#0F2B46">70</text>
+<text x="185.0" y="221" text-anchor="middle" font-size="9.5" fill="#0F2B46">80</text>
+<text x="280.0" y="221" text-anchor="middle" font-size="9.5" fill="#0F2B46">90</text>
+<text x="375.0" y="221" text-anchor="middle" font-size="9.5" fill="#0F2B46">100</text>
+<text x="470.0" y="221" text-anchor="middle" font-size="9.5" fill="#0F2B46">110</text>
+<text x="565.0" y="221" text-anchor="middle" font-size="9.5" fill="#0F2B46">120</text>
+<text x="660.0" y="221" text-anchor="middle" font-size="9.5" fill="#0F2B46">130</text>
+<rect x="108" y="68" width="212" height="38" rx="5" fill="#F1F5F9"/>
+<line x1="118" y1="81" x2="142" y2="81" stroke="#0D7377" stroke-width="2.6"/><text x="148" y="84.5" font-size="9.3" fill="#0F2B46">현재가치 V_long = D(T)(F − K)</text>
+<line x1="118" y1="96" x2="142" y2="96" stroke="#475569" stroke-width="2" stroke-dasharray="5 4"/><text x="148" y="99.5" font-size="9.3" fill="#0F2B46">만기 손익 = S_T − K (K=100)</text>
+<text x="380" y="248" text-anchor="middle" font-size="9.6" fill="#475569">체결 후 K는 고정되고 S·r·q 변화로 F와 V가 움직인다. 신규 공정 선도(K=F)로 K를 함께 바꾸면 위험이 누락된다.</text>
+</svg>

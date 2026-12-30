@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 215" width="720" height="215" role="img" aria-label="DRC 산정 파이프라인">
+  <title>DRC 산정 파이프라인</title>
+  <desc>DRC 산정 파이프라인</desc>
+  <defs>
+    <pattern id="hatchTeal" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#0E6B6E" stroke-width="1.4" stroke-opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchAmber" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B56A1C" stroke-width="1.4" stroke-opacity="0.5"/>
+    </pattern>
+    <pattern id="hatchRed" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#A62626" stroke-width="1.5" stroke-opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchNavy" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#162A45" stroke-width="1.3" stroke-opacity="0.35"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#162A45"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0E6B6E"/>
+    </marker>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13.5px; font-weight:700; fill:#162A45; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.8px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.3px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:9.1px; font-weight:700; fill:#162A45; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.8px; font-weight:600; fill:#162A45; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.6px; font-weight:700; fill:#FFFFFF !important; }
+      .halo { paint-order:stroke fill; stroke:#FFFFFF; stroke-width:3px; stroke-linejoin:round; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="720" height="215" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="22" y="26" class="t-title">그림 12.1 · 비유동화 DRC 산정 파이프라인 (JTD → 만기가중 → HBR → DRC)</text><text x="22" y="42" class="t-sub">부도 시 손실 = Long, 이득 = Short · HBR 분모는 위험가중치 적용 전 JTD</text><line x1="20" y1="50" x2="700" y2="50" stroke="#DCE4EC" stroke-width="1"/><rect x="22" y="78" width="100" height="74" rx="6" fill="#FFFFFF" stroke="#0E6B6E" stroke-width="1.6"/><text x="72.0" y="110.0" text-anchor="middle" class="t-lbl">1. JTD 산출</text><text x="72.0" y="126.0" text-anchor="middle" class="t-ax">max(LGD·N+PnL,0)</text><rect x="22" y="78" width="100" height="9" rx="2" fill="#0E6B6E"/><line x1="124" y1="115" x2="135" y2="115" stroke="#162A45" stroke-width="1.4" marker-end="url(#arr)"/><rect x="137" y="78" width="100" height="74" rx="6" fill="#FFFFFF" stroke="#162A45" stroke-width="1.6"/><text x="187.0" y="110.0" text-anchor="middle" class="t-lbl">2. 만기 가중</text><text x="187.0" y="126.0" text-anchor="middle" class="t-ax">3M 하한 ~ 1Y 상한</text><rect x="137" y="78" width="100" height="9" rx="2" fill="#162A45"/><line x1="239" y1="115" x2="250" y2="115" stroke="#162A45" stroke-width="1.4" marker-end="url(#arr)"/><rect x="252" y="78" width="100" height="74" rx="6" fill="#FFFFFF" stroke="#162A45" stroke-width="1.6"/><text x="302.0" y="110.0" text-anchor="middle" class="t-lbl">3. 동일 채무자</text><text x="302.0" y="126.0" text-anchor="middle" class="t-ax">적격 상계</text><rect x="252" y="78" width="100" height="9" rx="2" fill="#162A45"/><line x1="354" y1="115" x2="365" y2="115" stroke="#162A45" stroke-width="1.4" marker-end="url(#arr)"/><rect x="367" y="78" width="100" height="74" rx="6" fill="#FFFFFF" stroke="#B56A1C" stroke-width="1.6"/><text x="417.0" y="110.0" text-anchor="middle" class="t-lbl">4. HBR 계산</text><text x="417.0" y="126.0" text-anchor="middle" class="t-ax">L_b/(L_b+S_b) 무가중</text><rect x="367" y="78" width="100" height="9" rx="2" fill="#B56A1C"/><line x1="469" y1="115" x2="480" y2="115" stroke="#162A45" stroke-width="1.4" marker-end="url(#arr)"/><rect x="482" y="78" width="100" height="74" rx="6" fill="#FFFFFF" stroke="#162A45" stroke-width="1.6"/><text x="532.0" y="110.0" text-anchor="middle" class="t-lbl">5. RW 적용</text><text x="532.0" y="126.0" text-anchor="middle" class="t-ax">BBB 6%, A 3%</text><rect x="482" y="78" width="100" height="9" rx="2" fill="#162A45"/><line x1="584" y1="115" x2="595" y2="115" stroke="#162A45" stroke-width="1.4" marker-end="url(#arr)"/><rect x="597" y="78" width="100" height="74" rx="6" fill="#FFFFFF" stroke="#162A45" stroke-width="1.6"/><text x="647.0" y="110.0" text-anchor="middle" class="t-lbl">6. Bucket DRC</text><text x="647.0" y="126.0" text-anchor="middle" class="t-ax">max(0, L_w−HBR·S_w)</text><rect x="597" y="78" width="100" height="9" rx="2" fill="#162A45"/><text x="22" y="204" class="t-ax">유동화 non-CTP/CTP는 별도 규칙 (LGD 중복 곱셈 금지, 비유동화 HBR 공용 금지)</text>
+</svg>

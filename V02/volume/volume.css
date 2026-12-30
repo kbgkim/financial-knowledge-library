@@ -1,0 +1,320 @@
+/* V01 Integrated Volume Editorial Stylesheet (Extends book.css) */
+@page {
+  size: A4;
+  margin: 21mm 19mm 21mm 19mm;
+  @top-left {
+    content: "V02 채권 평가와 금리 위험";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8pt;
+    color: #5A6B7B;
+    border-bottom: 0.5pt solid #CBD6E2;
+    padding-bottom: 4pt;
+    margin-bottom: 8pt;
+    vertical-align: bottom;
+  }
+  @top-right {
+    content: "듀레이션·DV01·볼록성에서 커브 민감도와 종합 실무까지";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8pt;
+    color: #5A6B7B;
+    border-bottom: 0.5pt solid #CBD6E2;
+    padding-bottom: 4pt;
+    margin-bottom: 8pt;
+    vertical-align: bottom;
+  }
+  @bottom-left {
+    content: "V02 통합 제작본 v0.3.1 (교육용 공개판)";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 7.6pt;
+    color: #708090;
+    border-top: 0.5pt solid #DCE4EC;
+    padding-top: 5pt;
+    vertical-align: top;
+  }
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8.5pt;
+    font-weight: 700;
+    color: #162A45;
+    border-top: 0.5pt solid #DCE4EC;
+    padding-top: 5pt;
+    vertical-align: top;
+  }
+}
+
+@page cover {
+  margin: 0;
+  @top-left { content: none; border: none; }
+  @top-right { content: none; border: none; }
+  @bottom-left { content: none; border: none; }
+  @bottom-right { content: none; border: none; }
+}
+
+@page :first {
+  margin: 0;
+  @top-left { content: none; border: none; }
+  @top-right { content: none; border: none; }
+  @bottom-left { content: none; border: none; }
+  @bottom-right { content: none; border: none; }
+}
+
+/* ==================== VOLUME COVER PAGE ==================== */
+.vol-cover {
+  page: cover;
+  page-break-after: always;
+  width: 100%;
+  min-height: 100vh;
+  height: 100vh;
+  background: linear-gradient(155deg, #0F223D 0%, #162A45 48%, #1B3B5A 100%);
+  color: #FFFFFF;
+  padding: 26mm 24mm 22mm 24mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+}
+
+svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.vol-cover-top {
+  border-top: 3pt solid #2AA198;
+  padding-top: 10pt;
+}
+
+.vol-series-tag {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 10pt;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #8FD3D0;
+  text-transform: uppercase;
+  margin-bottom: 6pt;
+}
+
+.vol-num-badge {
+  display: inline-block;
+  background: rgba(42, 161, 152, 0.22);
+  border: 1pt solid #66C2BD;
+  color: #E6F7F6;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.5pt;
+  font-weight: 700;
+  padding: 3.5pt 11pt;
+  border-radius: 3pt;
+  letter-spacing: 0.08em;
+}
+
+.vol-cover-mid {
+  margin-top: 18mm;
+}
+
+.vol-main-title {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 34pt;
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: #FFFFFF;
+  margin: 0 0 10pt 0;
+}
+
+.vol-sub-title {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 16pt;
+  font-weight: 500;
+  color: #D2E5F3;
+  margin: 0 0 12pt 0;
+  line-height: 1.45;
+}
+
+.vol-en-title {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 10.5pt;
+  color: #9BB8D3;
+  border-left: 2.5pt solid #D97706;
+  padding-left: 10pt;
+  margin: 0 0 22pt 0;
+  line-height: 1.5;
+}
+
+.vol-cover-scope {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8pt;
+  background: rgba(255, 255, 255, 0.07);
+  border: 0.7pt solid rgba(255, 255, 255, 0.18);
+  border-radius: 5pt;
+  padding: 12pt 14pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.6pt;
+  color: #E2EDF7;
+}
+
+.vol-cover-scope div strong {
+  display: block;
+  color: #8FD3D0;
+  font-size: 8pt;
+  margin-bottom: 2pt;
+}
+
+.vol-cover-bot {
+  border-top: 0.8pt solid rgba(255, 255, 255, 0.25);
+  padding-top: 10pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.4pt;
+  color: #B8CEE2;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+/* ==================== FRONTMATTER & BACKMATTER ==================== */
+.vol-section {
+  page-break-before: always;
+}
+
+.vol-sec-header {
+  border-bottom: 2pt solid #162A45;
+  padding-bottom: 6pt;
+  margin-bottom: 14pt;
+}
+
+.vol-sec-kicker {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.2pt;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #0E6B6E;
+  text-transform: uppercase;
+  margin-bottom: 2pt;
+}
+
+.vol-sec-title {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 19pt;
+  font-weight: 800;
+  color: #162A45;
+  margin: 0;
+}
+
+.colophon-box {
+  background: #F8FAFC;
+  border: 0.8pt solid #CBD5E1;
+  border-left: 3.5pt solid #162A45;
+  padding: 12pt 14pt;
+  border-radius: 0 4pt 4pt 0;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9pt;
+  line-height: 1.65;
+  margin: 12pt 0;
+}
+
+.vol-toc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.4pt;
+  margin: 4pt 0;
+  break-inside: auto;
+  page-break-inside: auto;
+}
+
+.vol-toc-table td {
+  padding: 2.8pt 6pt;
+  border-bottom: 0.4pt dotted #CBD5E1;
+  vertical-align: top;
+}
+
+.vol-toc-table tr.toc-ch td {
+  font-weight: 800;
+  color: #162A45;
+  background: #F1F5F9;
+  border-bottom: 0.8pt solid #94A3B8;
+  padding-top: 4.5pt;
+  padding-bottom: 4.5pt;
+}
+
+.vol-toc-table tr.toc-sec td:first-child {
+  padding-left: 16pt;
+  color: #334155;
+  font-size: 8pt;
+}
+
+table.long-index-table {
+  width: 100%;
+  border-collapse: collapse;
+  break-inside: auto !important;
+  page-break-inside: auto !important;
+  font-size: 8.2pt;
+}
+
+table.long-index-table tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.vol-toc-table td.toc-pg {
+  text-align: right;
+  font-family: "DejaVu Sans Mono", monospace;
+  font-weight: 700;
+  color: #0E6B6E;
+  width: 44pt;
+  white-space: nowrap;
+}
+
+.vol-toc-table a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.chapter-wrapper {
+  page-break-before: always;
+}
+
+/* Prevent figure/table splits and keep compact tables tidy */
+figure {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.appendix-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8pt;
+  margin: 8pt 0;
+}
+
+.vol-card {
+  background: #F8FAFC;
+  border: 0.7pt solid #CBD5E1;
+  border-radius: 4pt;
+  padding: 8pt 10pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.5pt;
+  line-height: 1.5;
+  break-inside: avoid;
+}
+
+.vol-card h4 {
+  margin: 0 0 3pt 0;
+  color: #162A45;
+  font-size: 9.2pt;
+}
+
+.vol-cover, .front-page, .toc-page-sec { break-after: page; page-break-after: always; }
+.chapter-opener { break-before: page; page-break-before: always; }
+.vol-cover { width: 100%; box-sizing: border-box; }
+
+
+.chapter-opener { background: linear-gradient(135deg, #0F2B46 0%, #164E63 100%); color: #fff; padding: 26px 30px; border-radius: 10px; margin-bottom: 18px; }
+.chapter-opener .op-kicker { color: #FDE68A; font-size: 9pt; font-weight: 700; letter-spacing: .08em; }
+.chapter-opener .op-title { color: #fff; font-size: 20pt; margin: 6px 0 4px; }
+.chapter-opener .op-en { color: #CBD5E1; font-size: 10.5pt; margin-bottom: 10px; }
+.chapter-opener .op-desc { color: #E2E8F0; font-size: 9.8pt; }
+
+.chapter-opener { break-after: auto !important; page-break-after: auto !important; }
+

@@ -1,0 +1,959 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>CH01 포트폴리오 위험관리의 기초 (Foundations of Portfolio Risk Management) — 금융 전문 교재</title>
+  <style>
+/* Editorial Design System v0.2 — Financial Professional Textbook (Financial Knowledge Library) */
+@page {
+  size: A4;
+  margin: 21mm 19mm 21mm 19mm;
+  @top-left {
+    content: "V01 금융상품 평가의 기초";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8pt;
+    color: #5A6B7B;
+    border-bottom: 0.5pt solid #CBD6E2;
+    padding-bottom: 4pt;
+    margin-bottom: 8pt;
+    vertical-align: bottom;
+  }
+  @top-right {
+    content: "제1장 · 금융의 시간가치 (Time Value of Money)";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8pt;
+    color: #5A6B7B;
+    border-bottom: 0.5pt solid #CBD6E2;
+    padding-bottom: 4pt;
+    margin-bottom: 8pt;
+    vertical-align: bottom;
+  }
+  @bottom-left {
+    content: "V01 CH01 주 제작 기준선 v0.2 (내부 검토용)";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 7.8pt;
+    color: #708090;
+    border-top: 0.5pt solid #DCE4EC;
+    padding-top: 5pt;
+    vertical-align: top;
+  }
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8.6pt;
+    font-weight: 700;
+    color: #162A45;
+    border-top: 0.5pt solid #DCE4EC;
+    padding-top: 5pt;
+    vertical-align: top;
+  }
+}
+
+@page :first {
+  margin: 17mm 19mm 19mm 19mm;
+  @top-left { content: none; border: none; }
+  @top-right { content: none; border: none; }
+  @bottom-left {
+    content: "Financial Knowledge Library · 교재 시리즈 금융상품 평가 및 리스크 지식 체계";
+    font-size: 7.8pt; color: #708090; border-top: 0.5pt solid #DCE4EC; padding-top: 5pt;
+  }
+  @bottom-right {
+    content: "1 / " counter(pages);
+    font-size: 8.6pt; font-weight: 700; color: #162A45; border-top: 0.5pt solid #DCE4EC; padding-top: 5pt;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  color: #182532;
+  background: #FFFFFF;
+  font-family: "Noto Serif KR", "Batang", serif;
+  font-size: 10.3pt;
+  line-height: 1.72;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ==================== CHAPTER OPENER ==================== */
+.chapter-opener {
+  page-break-after: always;
+}
+
+.series-bar {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 8.2pt;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  color: #0E6B6E;
+  text-transform: uppercase;
+  border-bottom: 1.5pt solid #162A45;
+  padding-bottom: 4pt;
+  margin-bottom: 10pt;
+  display: flex;
+  justify-content: space-between;
+}
+
+.opener-hero {
+  background: linear-gradient(135deg, #162A45 0%, #23436B 100%);
+  color: #FFFFFF;
+  padding: 17pt 21pt 15pt 21pt;
+  border-radius: 6pt;
+  margin-bottom: 11pt;
+}
+
+.opener-num {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 10.5pt;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #9ED8D6;
+  margin-bottom: 4pt;
+}
+
+.opener-title {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 24pt;
+  font-weight: 800;
+  line-height: 1.18;
+  margin: 0 0 4pt 0;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+
+.opener-en {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 11.5pt;
+  font-weight: 400;
+  color: #D2E1EE;
+  margin: 0 0 10pt 0;
+}
+
+.opener-meta {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.2pt;
+  color: #C7D8E8;
+  border-top: 0.6pt solid rgba(255,255,255,0.25);
+  padding-top: 7pt;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5pt;
+}
+
+.key-question {
+  background: #F4F7FA;
+  border-left: 3.5pt solid #0E6B6E;
+  padding: 9pt 13pt;
+  margin-bottom: 9.5pt;
+  border-radius: 0 4pt 4pt 0;
+}
+
+.key-question .kq-label {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  letter-spacing: 0.06em;
+  margin-bottom: 2.5pt;
+}
+
+.key-question p {
+  margin: 0;
+  font-size: 9.8pt;
+  font-weight: 600;
+  color: #162A45;
+  line-height: 1.54;
+  text-align: left;
+}
+
+.reader-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9pt;
+  margin-bottom: 9.5pt;
+}
+
+.reader-card {
+  border: 0.7pt solid #D4DEE8;
+  border-radius: 4pt;
+  padding: 7.5pt 10pt;
+  background: #FAFBFD;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.3pt;
+  line-height: 1.48;
+}
+
+.reader-card h4 {
+  margin: 0 0 3pt 0;
+  font-size: 8.7pt;
+  color: #162A45;
+  font-weight: 700;
+}
+
+.objectives-box {
+  border: 0.8pt solid #C8D6E3;
+  border-top: 2.5pt solid #162A45;
+  border-radius: 0 0 4pt 4pt;
+  padding: 8.5pt 12pt 8pt 12pt;
+  margin-bottom: 9.5pt;
+}
+
+.objectives-box h3 {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.6pt;
+  font-weight: 700;
+  color: #162A45;
+  margin: 0 0 5.5pt 0;
+}
+
+.objectives-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5pt 12pt;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.1pt;
+  line-height: 1.42;
+}
+
+.objectives-grid li {
+  padding-left: 15pt;
+  position: relative;
+}
+
+.objectives-grid li .obj-n {
+  position: absolute;
+  left: 0;
+  top: 0.5pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 7.8pt;
+}
+
+.toc-strip {
+  background: #F8FAFC;
+  border: 0.6pt solid #DCE4EC;
+  border-radius: 4pt;
+  padding: 7.5pt 10pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 7.9pt;
+  color: #3A5A78;
+  break-inside: avoid;
+}
+
+.toc-strip strong {
+  color: #162A45;
+  display: block;
+  margin-bottom: 3.5pt;
+  font-size: 8.3pt;
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2pt 9pt;
+}
+
+/* ==================== HEADINGS & BODY ==================== */
+h2 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 14.5pt;
+  font-weight: 800;
+  color: #162A45;
+  margin: 18pt 0 8.5pt 0;
+  padding-bottom: 4pt;
+  border-bottom: 1.5pt solid #162A45;
+  break-after: avoid;
+  page-break-after: avoid;
+  letter-spacing: -0.015em;
+}
+
+h2 .sec-num {
+  color: #0E6B6E;
+  margin-right: 5pt;
+}
+
+h3 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 11.3pt;
+  font-weight: 700;
+  color: #1E3A5F;
+  margin: 12pt 0 5pt 0;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+h4 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 10.2pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  margin: 9pt 0 4pt 0;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+p {
+  margin: 0 0 7pt 0;
+  orphans: 3;
+  widows: 3;
+  text-align: justify;
+}
+
+ul, ol {
+  margin: 3.5pt 0 8pt 0;
+  padding-left: 16pt;
+}
+
+li {
+  margin-bottom: 3.5pt;
+  orphans: 2;
+  widows: 2;
+}
+
+code {
+  font-family: "DejaVu Sans Mono", Consolas, monospace;
+  font-size: 8.8pt;
+  background: #F0F4F8;
+  color: #162A45;
+  padding: 0.8pt 3.2pt;
+  border-radius: 2.5pt;
+}
+
+/* ==================== EQUATIONS ==================== */
+.eq-group {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.eq-block {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #F6F9FC;
+  border: 0.7pt solid #D4E0EA;
+  border-left: 3pt solid #162A45;
+  border-radius: 0 4pt 4pt 0;
+  padding: 8.5pt 14pt;
+  margin: 8pt 0 9pt 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.eq-content {
+  flex: 1;
+  text-align: center;
+  font-size: 11.6pt;
+  color: #112233;
+}
+
+.eq-content math {
+  font-size: 12pt;
+}
+
+.eq-num {
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 8.8pt;
+  color: #5A6B7B;
+  margin-left: 12pt;
+  white-space: nowrap;
+}
+
+.eq-notes {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.8pt;
+  color: #36495B;
+  margin: -4pt 0 9pt 0;
+  padding: 5.5pt 10pt;
+  background: #FAFBFD;
+  border-left: 2.2pt solid #CBD6E2;
+  line-height: 1.56;
+  break-inside: avoid;
+}
+
+/* ==================== CALLOUTS & EXAMPLES ==================== */
+.callout {
+  border-radius: 4pt;
+  padding: 9pt 12pt;
+  margin: 9.5pt 0;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.1pt;
+  line-height: 1.62;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.callout p { text-align: left; margin-bottom: 4.5pt; }
+.callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+.callout ul { margin: 4pt 0; padding-left: 15pt; }
+
+.callout-title {
+  font-weight: 700;
+  font-size: 9.4pt;
+  margin-bottom: 4pt;
+  display: block;
+}
+
+.callout.core {
+  background: #EDF6F6;
+  border: 0.7pt solid #B5D9D9;
+  border-left: 3.2pt solid #0E6B6E;
+}
+.callout.core .callout-title { color: #0B5558; }
+
+.callout.warn {
+  background: #FDF5EC;
+  border: 0.7pt solid #E7C7A3;
+  border-left: 3.2pt solid #B56A1C;
+}
+.callout.warn .callout-title { color: #8F4F0F; }
+
+.callout.pro {
+  background: #F3F5F9;
+  border: 0.7pt solid #C5D2E0;
+  border-left: 3.2pt solid #162A45;
+}
+.callout.pro .callout-title { color: #162A45; }
+
+.example-box {
+  border: 0.8pt solid #B8D4D5;
+  border-radius: 5pt;
+  margin: 10pt 0;
+  overflow: hidden;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.1pt;
+  line-height: 1.62;
+}
+
+.example-header {
+  background: #0E6B6E;
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 9.5pt;
+  padding: 6pt 12pt;
+}
+
+.example-body {
+  padding: 9pt 12pt;
+  background: #F9FCFC;
+}
+
+.example-body p {
+  text-align: left;
+  margin-bottom: 5pt;
+}
+.example-body p:last-child { margin-bottom: 0; }
+
+/* ==================== TABLES (Natural Flow, Larger Text) ==================== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8.5pt 0 10pt 0;
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 8.8pt;
+  line-height: 1.48;
+  font-variant-numeric: tabular-nums;
+}
+
+thead {
+  display: table-header-group;
+}
+
+tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+table.compact-table {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+th {
+  background: #162A45;
+  color: #FFFFFF;
+  font-weight: 600;
+  padding: 5.5pt 7pt;
+  text-align: left;
+  border: 0.5pt solid #162A45;
+}
+
+th code {
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+}
+
+th.num, td.num {
+  text-align: right;
+  font-family: "DejaVu Sans Mono", "Noto Sans KR", monospace;
+  font-size: 8.4pt;
+}
+
+td {
+  padding: 5pt 7pt;
+  border-bottom: 0.5pt solid #D4DEE8;
+  vertical-align: top;
+}
+
+tbody tr:nth-child(even) {
+  background: #F7F9FB;
+}
+
+tr.total-row td {
+  background: #EBF2F7;
+  font-weight: 700;
+  border-top: 1pt solid #162A45;
+  border-bottom: 1.2pt solid #162A45;
+}
+
+tr.highlight-row td {
+  background: #EDF6F6;
+  font-weight: 600;
+}
+
+.table-note {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.2pt;
+  color: #506273;
+  margin: -6pt 0 9.5pt 0;
+  line-height: 1.48;
+  text-align: left;
+}
+
+/* ==================== FIGURES ==================== */
+figure {
+  margin: 10pt 0 11pt 0;
+  padding: 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  text-align: center;
+}
+
+figure svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+figcaption {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.4pt;
+  color: #46596C;
+  margin-top: 5pt;
+  text-align: left;
+  line-height: 1.48;
+}
+
+figcaption strong {
+  color: #162A45;
+}
+
+/* ==================== EXERCISES & SUMMARY ==================== */
+.exercise-item {
+  border-left: 2.3pt solid #3A5A78;
+  padding: 3.5pt 0 3.5pt 10pt;
+  margin-bottom: 7pt;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  font-size: 9.7pt;
+  line-height: 1.62;
+}
+
+.ex-badge {
+  display: inline-block;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 7.8pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  background: #E9F4F4;
+  border: 0.5pt solid #B5D9D9;
+  border-radius: 3pt;
+  padding: 0.5pt 5pt;
+  margin-right: 5pt;
+}
+
+.solution-item {
+  background: #F8FAFC;
+  border: 0.6pt solid #DCE4EC;
+  border-radius: 4pt;
+  padding: 6.5pt 10pt;
+  margin-bottom: 6pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.9pt;
+  line-height: 1.56;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.solution-item strong { color: #162A45; }
+
+.summary-box {
+  background: #162A45;
+  color: #FFFFFF;
+  border-radius: 5pt;
+  padding: 13pt 15pt;
+  margin: 11pt 0;
+  break-inside: avoid;
+}
+
+.summary-box h3 {
+  color: #9ED8D6;
+  margin: 0 0 7pt 0;
+  font-size: 10.8pt;
+}
+
+.summary-box ul {
+  margin: 0;
+  padding-left: 15pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9pt;
+  line-height: 1.62;
+  color: #EEF4F9;
+}
+
+.summary-box li strong { color: #FFFFFF; }
+.summary-box code { background: rgba(255, 255, 255, 0.16); color: #FFFFFF; }
+
+
+@page {
+  @top-left { content: "V04 포트폴리오 리스크 관리"; }
+  @top-right { content: "제1장 · 포트폴리오 위험관리의 기초 (Foundations of Portfolio Risk Management)"; }
+  @bottom-left { content: "V04 CH01 제작본 v0.2.1 (전문 편집본)"; }
+}
+@page :first {
+  @bottom-left { content: "Financial Knowledge Library · V04 포트폴리오 리스크 관리"; }
+}
+/* V04 small polish for wide math / matrices / code tables */
+.eq-box math { font-size: 10.6pt; }
+mtable mtd { padding: 1.5pt 5pt; text-align: center; }
+th code, .summary-box code { color: #E2F1F1 !important; background: rgba(255,255,255,0.16) !important; }
+.svg-wrap svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+.eq-box { overflow-x: visible; }
+table { table-layout: auto; word-break: normal; }
+td { word-break: keep-all; }
+td.num { text-align: right; font-family: "DejaVu Sans Mono", Consolas, monospace; font-size: 8.3pt; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  </style>
+</head>
+<body>
+<!-- AUTO-GENERATED FROM chapter.md BY md_to_book.py — DO NOT EDIT MANUALLY -->
+<section class="chapter-opener">
+  <div class="series-bar">
+    <span>금융상품 평가와 리스크 관리 실무 시리즈 · VOLUME V04</span>
+    <span>V04 포트폴리오 리스크 관리</span>
+  </div>
+  <div class="opener-hero">
+    <div class="opener-num">CHAPTER 01</div>
+    <h1 class="opener-title">포트폴리오 위험관리의 기초</h1>
+    <p class="opener-en">Foundations of Portfolio Risk Management</p>
+    <div class="opener-meta">
+      <span>도서: V04 포트폴리오 리스크 관리 — 공분산·위험요인 매핑에서 VaR·ES·배분·백테스팅과 통합 리스크까지</span>
+      <span>연계 Academy: C04-L01 (V04 연계 후보) · 판본 v0.2.1 · 기준일 2026-12-29</span>
+    </div>
+  </div>
+  <div class="key-question">
+    <div class="kq-label">핵심 질문 · OPENING QUESTION</div>
+    <p>“개별 상품의 평가와 민감도를 단순히 더하는 대신 왜 포트폴리오 손실 분포와 공분산 구조로 위험을 통합 측정해야 하며, 교육 참고자료 공통 포트폴리오와 가상·실제 손익 규약이 금융 리스크 시스템 설계를 어떻게 결정하는가?”</p>
+  </div>
+  <div class="reader-box">
+    <div class="reader-card">
+      <h4>주요 대상 독자</h4>
+      금융기관 리스크 관리 실무자, 금융 IT 개발·운영 담당자, V01~V03의 평가·민감도 개념을 마친 학습자
+    </div>
+    <div class="reader-card">
+      <h4>선수 지식 및 범위</h4>
+      V01 현재가치·현금흐름, V02 DV01/Convexity, V03 옵션 Greeks 기초와 기본 선형대수(벡터 내적, 이차형식)를 전제한다.
+    </div>
+  </div>
+  <div class="objectives-box">
+    <h3>이 장의 학습 목표 (Learning Objectives)</h3>
+    <ol class="objectives-grid">
+      <li><span class="obj-n">01</span>개별 상품 평가(V01~V03)와 포트폴리오 위험 측정(V04)의 구조적 연결 및 4대 금융위험 유형의 경계를 설명한다.</li>
+      <li><span class="obj-n">02</span>교육 참고자료 공통 포트폴리오(채권·주식·옵션 3종)의 평가 구조와 업무적 의미를 파악한다.</li>
+      <li><span class="obj-n">03</span>보유 수량을 고정한 가상 손익(Hypothetical P&amp;L)과 실제 손익(Actual P&amp;L), 그리고 손실 양수 부호 규약(<code>L = −PnL</code>)을 정확히 정의한다.</li>
+      <li><span class="obj-n">04</span>선형 포트폴리오의 기대수익과 분산 이차형식(<code>wᵀΣw</code>)을 도출하고 상관관계(<code>ρ ∈ {1, 0, −1}</code>)에 따른 분산투자 효과와 한계를 수치로 검증한다.</li>
+      <li><span class="obj-n">05</span>완전투자 최소분산 포트폴리오의 라그랑주 해(<code>w*</code>)를 단계별로 유도하고 추정 오차 민감도, Gross/Net 노출 및 집중도 관리 지표를 구분한다.</li>
+      <li><span class="obj-n">06</span>민감도·VaR·ES·스트레스 손실 4계층의 역할 차이를 파악하고 상품별 VaR 단순 합산이 왜 위험 측정 오류가 되는지 설명한다.</li>
+    </ol>
+  </div>
+  <div class="toc-strip">
+    <strong>이 장의 구성 (Contents)</strong>
+    <div class="toc-grid">
+      <span>1.1 포트폴리오 평가에서 위험 측정으로: 왜 개별 합산은 틀리는가?</span>
+      <span>1.2 교육 참고자료 공통 포트폴리오의 구성과 업무적 의미</span>
+      <span>1.3 가상 손익(Hypothetical P&amp;L), 실제 손익 및 손실 부호 규약</span>
+      <span>1.4 표준 기호 및 단위 요약표</span>
+      <span>1.5 분산투자의 수학적 원리</span>
+      <span>1.6 최소분산 최적화와 집중도 관리</span>
+      <span>1.7 위험 측정의 4계층 구조와 전산 집계 파이프라인</span>
+      <span>1.8 연습문제 및 해설</span>
+      <span>1.9 원천 및 검증 경계</span>
+    </div>
+  </div>
+</section>
+<h2><span class="sec-num">1.1</span>포트폴리오 평가에서 위험 측정으로: 왜 개별 합산은 틀리는가?</h2>
+<h3>실무 시나리오에서 출발하기</h3>
+<p>증권사 리스크 관리팀의 신규 담당자 김 대리는 일별 마감 배치가 끝난 뒤 채권 데스크와 주식·옵션 데스크가 각각 제출한 일일 위험 보고서를 책상 위에서 더해 보았다. 5년 고정금리채 1단위(평가액 <code>95,670,523.33원</code>)의 1일 단독 97.5% Delta-Normal VaR는 약 <code>495,063원</code>이고, 주식 200,000주와 유럽형 콜옵션 10,000개(합계 평가액 <code>20,092,270.06원</code>)의 1일 단독 97.5% Delta-Normal VaR는 약 <code>480,951원</code>이다. 두 데스크의 위험액을 단순 합산하면 <strong><code>976,014원</code></strong>에 육박한다. 그런데 전사 통합 리스크 시스템이 산출한 전체 포트폴리오의 97.5% Delta-Normal VaR는 <strong><code>771,603.37원</code></strong>에 불과했다. 김 대리는 단순 합계보다 <code>20만 원</code> 이상 줄어든 수치를 보고 배치 프로그램에 일부 거래가 누락되었는지 의심했다.</p>
+<p>그러나 이 차이는 전산 누락이 아니라 <strong>포트폴리오 위험관리의 본질</strong>을 보여 주는 정상 결과다. 개별 상품의 가격 변동성은 서로 독립적이거나 항상 같은 방향으로만 움직이지 않는다. 금리가 급등해 채권 가격이 하락하는 날 주가가 반대로 움직이거나 변동성이 완화되면, 포트폴리오 전체 손실은 각 자산의 최악 손실을 단순 합산한 값보다 작아진다. 반대로 금융위기처럼 평소 낮았던 상관관계가 급등하는 국면에서는 분산 효과가 순식간에 사라지며, 옵션처럼 비선형 손익 구조를 가진 상품이 섞이면 선형 민감도 합산만으로는 실제 손실을 가늠하기 어렵다.</p>
+<h3>V01~V03 개별 평가와 V04 포트폴리오 위험 측정의 구조적 연결</h3>
+<p>본 시리즈의 선행 권들은 개별 금융상품의 공정가치와 국소 민감도를 정확히 산출하는 데 초점을 맞추었다. <strong>V01</strong>은 현금흐름 할인과 채권 평가, <strong>V02</strong>는 금리 커브와 채권 민감도(DV01·Convexity), <strong>V03</strong>은 파생상품 복제와 옵션 평가·Greeks(Delta·Gamma·Vega·Vanna·Volga)를 다루었다. 그렇다면 V04는 왜 별도의 체계를 필요로 하는가?</p>
+<p>평가(Valuation)가 <strong>“주어진 현재 시장 상태 <code>x</code>에서 상품 <code>i</code>의 가격 <code>v_i(x, t)</code>가 얼마인가”</strong>라는 결정론적 질문에 답한다면, 포트폴리오 위험 측정(Portfolio Risk Measurement)은 <strong>“미래의 불확실한 시장 충격 <code>x&#x27; = x + Δx</code>가 공동 확률분포를 따라 발생할 때, 모든 보유 포지션을 합친 전체 손실 <code>L</code>의 분포가 어떤 모양을 띠는가”</strong>라는 확률론적 질문에 답한다. 즉, V04는 V01~V03의 개별 평가 함수와 민감도를 <strong>공통 위험요인 좌표(CH03)</strong>와 <strong>공동 분포·공분산 구조(CH02)</strong> 위에서 통합 집계하고, <strong>분위수·꼬리평균(CH04~CH08)</strong>으로 요약한 뒤 <strong>원인별 배분(CH09)</strong>과 <strong>사후 검증(CH10)</strong>까지 연결하는 전사 위험 측정 파이프라인이다.</p>
+<h3>4대 금융위험 유형과 본 권의 분석 경계</h3>
+<p>금융기관이 직면하는 손실은 생성 메커니즘과 관리 수단이 서로 다르므로, 리스크 관리 체계는 이를 네 가지 축으로 엄격히 분리한다.</p>
+<table class="compact-table">
+  <thead><tr><th>위험 유형</th><th>손실 생성 메커니즘</th><th>대표 측정 지표</th><th>V04 포함 여부 및 경계</th></tr></thead>
+  <tbody>
+    <tr><td><strong>시장위험 (Market Risk)</strong></td><td>금리·주가·환율·변동성 등 시장가격 요인 변동</td><td>민감도, VaR, ES, 스트레스 손실</td><td><strong>핵심 범위</strong> (전 11개 장)</td></tr>
+    <tr><td><strong>신용위험 (Credit Risk)</strong></td><td>거래상대방 부도, 신용스프레드 확대, 등급 하락</td><td>PD, LGD, EAD, CVA</td><td>범위 외 (V05/V07 연계)</td></tr>
+    <tr><td><strong>유동성위험 (Liquidity Risk)</strong></td><td>시장 거래량 부족, 청산 비용 확대, 자금조달 제약</td><td>Bid-Ask 스프레드, LVaR, LCR</td><td>범위 외 (보유기간·청산 경계만 기술)</td></tr>
+    <tr><td><strong>운영위험 (Operational Risk)</strong></td><td>시스템 장애, 입력 오류, 결제 실패, 내부 통제 미비</td><td>손실 사건 분포, KRI</td><td>범위 외 (전산 대사 통제는 포함)</td></tr>
+  </tbody>
+</table>
+<p>실무에서는 이 네 축 외에도 ① <strong>가격 위험(Mark-to-Market) vs 현금흐름 위험(Cash-Flow at Risk)</strong>, ② <strong>경제가치 평가손익 vs 회계장부 손익(Book P&amp;L)</strong>, ③ <strong>자금조달 제약(Funding) vs 시장 청산 가능성(Market Liquidity)</strong>을 섞지 않아야 한다. 동일한 채권이나 옵션이라도 보유 방향(Long/Short), 표시 통화, 계약 승수(Multiplier), 헤지 포지션, 평가모형 선택에 따라 포트폴리오 위험의 크기와 부호는 완전히 달라진다.</p>
+<h2><span class="sec-num">1.2</span>교육 참고자료 공통 포트폴리오의 구성과 업무적 의미</h2>
+<p>V04 전 11개 장에서는 서로 다른 위험 측정 모형(Delta-Normal, Historical Simulation, FHS, Monte Carlo, Expected Shortfall, Euler 배분, 백테스팅, 스트레스 테스트)을 동일한 잣대로 비교하기 위해 <strong><code>교육 참고자료 M11</code> 공통 3자산 포트폴리오</strong>를 일관된 교육용 기준 사례로 사용한다. 이 포트폴리오는 V01·V02의 기준 채권과 V03의 기준 주식·옵션을 그대로 결합해 시리즈 전체의 수치 연속성을 유지한다.</p>
+<table class="compact-table">
+  <thead><tr><th>포지션</th><th>계약 조건 (교육용 기준 사례)</th><th class="num">보유 수량</th><th class="num">기준 평가액 (원)</th><th class="num">평가 비중</th><th>핵심 위험 특성</th></tr></thead>
+  <tbody>
+    <tr class="highlight-row"><td><strong>5년 고정금리채</strong></td><td>액면 1억 원, 연 4% 쿠폰, YTM 5%</td><td class="num"><code>1</code> 단위</td><td class="num"><code>95,670,523.33</code></td><td class="num"><code>82.64%</code></td><td>금리 1차(DV01)·2차(볼록성) 노출</td></tr>
+    <tr><td><strong>기초 주식</strong></td><td>현물가 <code>S = 100</code>, 배당률 <code>q = 2%</code></td><td class="num"><code>200,000</code> 주</td><td class="num"><code>20,000,000.00</code></td><td class="num"><code>17.28%</code></td><td>순수 선형 주가 노출(Delta)</td></tr>
+    <tr><td><strong>유럽형 콜옵션</strong></td><td><code>S=K=100, T=1, r=5%, q=2%, σ=20%</code></td><td class="num"><code>10,000</code> 개</td><td class="num"><code>92,270.06</code></td><td class="num"><code>0.08%</code></td><td>비선형(Gamma)·변동성(Vega)·교차(Vanna)</td></tr>
+    <tr><td><strong>포트폴리오 합계</strong></td><td><strong>공통 3요인 <code>x = (YTM bp, 주식 %, Vol pt)</code></strong></td><td class="num">—</td><td class="num"><strong><code>115,762,793.38</code></strong></td><td class="num"><strong><code>100.00%</code></strong></td><td><strong>평가 비중과 위험 기여의 괴리 관찰</strong></td></tr>
+  </tbody>
+</table>
+<p class="table-note">※ 개별 행의 표시값 단순합은 <code>115,762,793.39원</code>으로 원시값 합계 표시값(<code>115,762,793.38원</code>)과 <code>0.01원</code> 차이가 난다. 내부 합산은 반드시 반올림 전 원시 정밀도를 유지한다.</p>
+<p>이 공통 사례가 실무 교육에서 갖는 핵심 의미는 두 가지다. 첫째, <strong>평가액 비중과 위험 기여도는 전혀 비례하지 않는다.</strong> 채권은 평가액의 <code>82.64%</code>를 차지하지만 1일 금리 변동성이 상대적으로 완만해 Delta-Normal VaR 기여도는 약 <code>51.16%</code>(<code>394,726.99원</code>)인 반면, 평가액 비중이 <code>17.28%</code>에 불과한 주식은 높은 변동성 때문에 전체 VaR의 거의 절반을 차지한다. 둘째, 평가액 비중이 <code>0.08%</code>(<code>92,270.06원</code>)에 지나지 않는 콜옵션은 평상시 선형 위험 기여도는 작지만, 대형 시장 충격(스트레스 시나리오)에서는 <strong>양의 볼록성(Long Gamma)</strong>과 <strong>주식–변동성 음의 상관(<code>ρ_23 = −0.55</code>)</strong>을 통해 하락 손실을 완충하는 비선형 특성을 뚜렷하게 드러낸다.</p>
+<div class="callout core"><span class="callout-title">교육용 합성 데이터와 실제 시장 데이터의 구분</span><p>본 권의 <code>TA-06</code> 공통 포트폴리오, 3요인 공분산 행렬, 1,000일 합성 시나리오(<code>synthetic_HS</code>, <code>synthetic_FHS</code>), 250일 초과열 백테스트 사례는 모두 <strong>수학적 원리와 전산 검증 절차를 투명하게 재현하기 위한 교육용 합성 데이터</strong>이다. 실제 금융기관의 시장 시계열, 규제 자본 산정, 실거래 한도 승인을 대체하지 않는다.</p></div>
+<h2><span class="sec-num">1.3</span>가상 손익(Hypothetical P&amp;L), 실제 손익 및 손실 부호 규약</h2>
+<p>리스크 관리 엔진과 손익(P&amp;L) 시스템 사이에서 가장 흔히 발생하는 대사 장애는 <strong>손익 정의와 부호 규약의 불일치</strong>이다. 본 권(V04)과 원천 연구(<code>TA-06</code>)는 전 장에 걸쳐 다음 두 규약을 고정한다.</p>
+<ul><li><strong>금액 단위 및 정밀도 분리</strong>: 원(KRW)을 기본으로 하며, 내부 계산은 <code>binary64</code> 또는 고정밀 <code>Decimal</code> 원시값을 유지하고 최종 표시 단계에서만 반올림한다.</li><li><strong>손실 양수 부호 규약</strong>: 위험측도(VaR, ES)의 직관적 해석과 꼬리 분위수 계산을 일관되게 유지하기 위해 <strong>손실 <code>L</code>을 양수(<code>+</code>) 방향</strong>으로 정의한다(<code>L = −PnL</code>). 이익은 <code>PnL &gt; 0</code>이자 <code>L &lt; 0</code>이다.</li></ul>
+<div class="eq-group"><div class="eq-block"><div class="eq-content"><math display="block"><mrow><mi>V</mi><mrow><mo stretchy="false">(</mo><mrow><mi>x</mi><mo>,</mo><mi>t</mi></mrow><mo stretchy="false">)</mo></mrow><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>M</mi></munderover><msub><mi>n</mi><mi>i</mi></msub><msub><mi>v</mi><mi>i</mi></msub><mrow><mo stretchy="false">(</mo><mrow><mi>x</mi><mo>,</mo><mi>t</mi></mrow><mo stretchy="false">)</mo></mrow><mo>,</mo><mspace width="1.8em"/><mi>L</mi><mo>=</mo><mo>−</mo><mrow><mo>[</mo><mrow><mi>V</mi><mrow><mo stretchy="false">(</mo><mrow><mi>x</mi><mo>′</mo><mo>,</mo><mi>t</mi><mo>′</mo></mrow><mo stretchy="false">)</mo></mrow><mo>−</mo><mi>V</mi><mrow><mo stretchy="false">(</mo><mrow><mi>x</mi><mo>,</mo><mi>t</mi></mrow><mo stretchy="false">)</mo></mrow><mo>+</mo><mi mathvariant="normal">CF</mi></mrow><mo>]</mo></mrow></mrow></math></div><div class="eq-num">(1.1)</div></div><div class="eq-notes">- <code>V(x, t)</code>: 위험요인 상태 <code>x</code>, 시점 <code>t</code>에서의 포트폴리오 총 가치 (단위: 원)<br>- <code>n_i</code>: 거래 <code>i</code>의 보유 수량 또는 계약 승수를 포함한 포지션 크기 (<code>+</code> 매수, <code>−</code> 매도)<br>- <code>v_i(x, t)</code>: 거래 <code>i</code>의 단위당 현재가치 (원/단위)<br>- <code>CF</code>: 보유기간 <code>(t, t&#x27;]</code> 동안 실제로 수취(<code>+</code>)하거나 지급(<code>−</code>)한 쿠폰·배당 등 확정 현금흐름 (원)<br>- <code>L</code>: 포트폴리오 손실 (원, <strong>손실 <code>+</code> / 이익 <code>−</code></strong>). 전산 시스템에서는 <code>PnL</code> 컬럼과 <code>Loss</code> 컬럼을 명시적 접미사(<code>_pnl</code>, <code>_loss</code>)로 분리해 부호 혼용을 원천 차단한다.</div></div>
+<h3>왜 쿠폰을 빼고 가격 변화만 보면 안 되는가? (가상 손익 vs 실제 손익)</h3>
+<p>금융기관 리스크 관리에서는 목적에 따라 두 가지 손익을 엄격히 구분해 산출한다.</p>
+<ul><li><strong>가상 손익(Hypothetical P&amp;L)</strong>: 평가 기준일 마감 시점의 보유 수량 <code>n_i</code>를 그대로 고정(freeze)한 채, 다음 영업일의 시장 위험요인 변화 <code>x → x&#x27;</code>와 확정 현금흐름(<code>CF</code>)의 영향만 재평가한 손익이다. VaR 모형의 예측력을 사후 검증하는 <strong>백테스팅(CH10)</strong>의 표준 기준이 된다.</li><li><strong>실제 손익(Actual P&amp;L)</strong>: 장중 신규 거래·청산에 따른 수량 변화, 체결 수수료·호가 스프레드, 경과시간(<code>theta</code>), 자금조달 비용, 확정 현금흐름(<code>CF</code>)을 모두 포함한 회계·손익 보고 기준의 실현 손익이다.</li></ul>
+<p>예를 들어 액면 1억 원, 연 4% 쿠폰 채권이 쿠폰 지급일(이표락)을 지나면 이론적으로 가격이 약 <code>400만 원</code> 내려가고 그만큼 현금 <code>400만 원</code>이 계좌에 입금된다. 만약 평가 시스템이 <code>V(x&#x27;, t&#x27;) − V(x, t)</code>만 계산하고 <code>+CF</code>를 누락하면, 시장금리가 전혀 변하지 않았는데도 <strong>가짜 손실 <code>400만 원</code></strong>이 찍혀 백테스팅에서 VaR 초과(Exception)로 오판된다. 반대로 장중 신규 매수·매도가 섞인 실제 손익을 모형 백테스팅에 그대로 쓰면 시장 예측 오차와 트레이더의 장중 매매 효과가 뒤섞여 모형의 정확성을 판정할 수 없다.</p>
+<div class="callout warn"><span class="callout-title"></span><p><strong>부호 반전 장애 경고</strong>: 트레이딩 데스크의 P&amp;L 보고서는 보통 이익을 양수(<code>+</code>)로 표시하지만, 리스크 엔진의 VaR·ES와 DV01은 손실을 양수(<code>+</code>)로 표시한다. 두 모듈이 인터페이스로 연결될 때 <code>L = −PnL</code> 부호 변환을 누락하면 손실 꼬리(상위 <code>97.5%</code>)가 아니라 이익 꼬리를 측정하는 치명적 오류가 발생한다.</p></div>
+<h2><span class="sec-num">1.4</span>표준 기호 및 단위 요약표</h2>
+<p>본 권 전체에서 공통으로 사용하는 핵심 기호와 <code>교육 참고자료 M11</code> 기준 포트폴리오의 규약은 아래와 같다.</p>
+<table>
+  <thead><tr><th>기호</th><th>영문 명칭</th><th>단위 / 부호</th><th>의미 및 비고</th></tr></thead>
+  <tbody>
+    <tr><td><code>x</code></td><td>Risk factor shock vector</td><td><code>(bp, log %, vol pt)</code></td><td>위험요인 1일 충격 벡터</td></tr>
+    <tr><td><code>V(x, t)</code></td><td>Portfolio value</td><td>원 (KRW)</td><td>기준일 평가액 <code>115,762,793.38원</code></td></tr>
+    <tr><td><code>PnL</code>, <code>L</code></td><td>Profit &amp; Loss / Loss</td><td>원 (<code>L = −PnL</code>)</td><td>이익 <code>+</code> (<code>PnL</code>), 손실 <code>+</code> (<code>L</code>)</td></tr>
+    <tr><td><code>w</code></td><td>Weight vector</td><td>무차원 (합 <code>= 1</code>)</td><td>자산수익률 가중치 (자본 0 파생 제외)</td></tr>
+    <tr><td><code>Σ</code> (<code>Sigma</code>)</td><td>Covariance matrix</td><td>좌표 단위 제곱</td><td>대칭·양의 준정부호(PSD) 행렬</td></tr>
+    <tr><td><code>ρ</code> (<code>rho</code>)</td><td>Correlation coefficient</td><td>무차원 <code>[−1, 1]</code></td><td>표준편차 <code>0</code>이면 미정의</td></tr>
+    <tr><td><code>g</code>, <code>H</code></td><td>Gradient / Hessian</td><td>원 / 좌표 단위(제곱)</td><td>손익 1차(<code>g_y = −DV01</code>)·2차 민감도</td></tr>
+    <tr><td><code>α</code>, <code>h</code></td><td>Confidence / Horizon</td><td>무차원, 거래일</td><td>기본값 <code>α = 97.5%</code>, <code>h = 1일</code></td></tr>
+  </tbody>
+</table>
+<h2><span class="sec-num">1.5</span>분산투자의 수학적 원리</h2>
+<p>선형 포트폴리오의 손익(또는 수익률) <code>Y</code>를 여러 확률변수 <code>X = (X_1, …, X_d)ᵀ</code>의 가중합 <code>Y = wᵀX = Σ_i w_i X_i</code>로 놓자. 기댓값의 선형성에 의해 <code>E[Y] = wᵀμ</code>이며, 평균 편차 <code>Y − E[Y] = Σ_i w_i(X_i − μ_i)</code>를 제곱해 전개한 뒤 기댓값을 취하면 분산은 공분산 행렬 <code>Σ</code>의 <strong>이차형식(Quadratic Form)</strong>으로 정리된다.</p>
+<div class="eq-group"><div class="eq-block"><div class="eq-content"><math display="block"><mrow><mi>E</mi><mo>[</mo><mi>Y</mi><mo>]</mo><mo>=</mo><msup><mi>w</mi><mo>⊤</mo></msup><mi>μ</mi><mo>,</mo><mspace width="1.8em"/><mi mathvariant="normal">Var</mi><mrow><mo stretchy="false">(</mo><mi>Y</mi><mo stretchy="false">)</mo></mrow><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>d</mi></munderover><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>d</mi></munderover><msub><mi>w</mi><mi>i</mi></msub><msub><mi>w</mi><mi>j</mi></msub><mi mathvariant="normal">Cov</mi><mrow><mo stretchy="false">(</mo><mrow><msub><mi>X</mi><mi>i</mi></msub><mo>,</mo><msub><mi>X</mi><mi>j</mi></msub></mrow><mo stretchy="false">)</mo></mrow><mo>=</mo><msup><mi>w</mi><mo>⊤</mo></msup><mo>Σ</mo><mi>w</mi></mrow></math></div><div class="eq-num">(1.2)</div></div><div class="eq-notes">- <code>w</code>: 투자 비중 벡터(수익률 기준) 또는 화폐 민감도 벡터(<code>g</code>, 위험요인 충격 기준). <strong>두 가중치의 차원과 단위는 다르다.</strong><br>- <code>μ</code>: 각 자산 기대수익률(또는 충격 평균) 벡터.<br>- <code>Σ</code>: <code>d × d</code> 공분산 행렬. 대각 원소 <code>Σ_ii = σ_i²</code>는 개별 분산, 비대각 원소 <code>Σ_ij = ρ_ij σ_i σ_j</code>는 공변동성이다.<br>- <strong>파생상품 적용 한계</strong>: 선도·스왑 등 체결 시점 현재가치(자본금)가 <code>0</code>인 파생상품 포트폴리오에서는 투자 비중 <code>w_i = V_i / V</code>의 분모가 <code>0</code>이 되어 발산하므로, 반드시 <strong>화폐 민감도 <code>g</code></strong> 좌표(CH03)를 사용해야 한다.</div></div>
+<p>이차형식 <code>wᵀΣw</code>를 전개하면 대각(<code>i = j</code>)에 해당하는 분산 항은 <code>d</code>개뿐이지만 비대각(<code>i ≠ j</code>) 공분산 항은 <code>d(d − 1)</code>개이다. 예를 들어 자산이 <code>50</code>개만 되어도 개별 분산 항은 <code>50</code>개인 반면 공분산 항은 <code>2,450</code>개에 달한다. 따라서 다자산 포트폴리오의 총 위험을 지배하는 것은 개별 자산의 변동성보다 <strong>자산 간 상관 구조</strong>이다.</p>
+<figure>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" width="680" height="300" role="img" aria-label="그림 1.1 상관계수별 포트폴리오 변동성">
+  <title>그림 1.1 상관계수별 포트폴리오 변동성</title>
+  <desc>그림 1.1 상관계수별 포트폴리오 변동성</desc>
+  <defs>
+    <pattern id="hatchTeal" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#0E6B6E" stroke-width="1.4" stroke-opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchAmber" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B56A1C" stroke-width="1.4" stroke-opacity="0.5"/>
+    </pattern>
+    <pattern id="hatchRed" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#A62626" stroke-width="1.5" stroke-opacity="0.45"/>
+    </pattern>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13.5px; font-weight:700; fill:#162A45; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:10px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:9.3px; font-weight:700; fill:#162A45; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:10px; font-weight:600; fill:#162A45; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.8px; font-weight:700; fill:#FFFFFF !important; }
+      .halo { paint-order:stroke fill; stroke:#FFFFFF; stroke-width:3px; stroke-linejoin:round; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="680" height="300" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  
+    <text x="64" y="22" class="t-title">그림 1.1 · 상관계수(ρ)에 따른 두 자산 포트폴리오 변동성</text>
+    <text x="64" y="37" class="t-sub">σ₁ = 10%, σ₂ = 20%, 비중 w = (0.5, 0.5) · 단순 가중평균 변동성 15.00%(점선) 대비 분산 효과</text>
+    <line x1="64" y1="250.0" x2="646" y2="250.0" stroke="#DCE4EC" stroke-width="1"/><text x="56" y="253.0" text-anchor="end" class="t-ax">0%</text><line x1="64" y1="193.9" x2="646" y2="193.9" stroke="#DCE4EC" stroke-width="1"/><text x="56" y="196.9" text-anchor="end" class="t-ax">5%</text><line x1="64" y1="137.8" x2="646" y2="137.8" stroke="#DCE4EC" stroke-width="1"/><text x="56" y="140.8" text-anchor="end" class="t-ax">10%</text><line x1="64" y1="81.7" x2="646" y2="81.7" stroke="#DCE4EC" stroke-width="1"/><text x="56" y="84.7" text-anchor="end" class="t-ax">15%</text><line x1="64.0" y1="48" x2="64.0" y2="250" stroke="#DCE4EC" stroke-width="0.9" stroke-dasharray="3,3"/><text x="64.0" y="266" text-anchor="middle" class="t-ax">-1.00</text><line x1="209.5" y1="48" x2="209.5" y2="250" stroke="#DCE4EC" stroke-width="0.9" stroke-dasharray="3,3"/><text x="209.5" y="266" text-anchor="middle" class="t-ax">-0.50</text><line x1="282.2" y1="48" x2="282.2" y2="250" stroke="#DCE4EC" stroke-width="0.9" stroke-dasharray="3,3"/><text x="282.2" y="266" text-anchor="middle" class="t-ax">-0.25</text><line x1="355.0" y1="48" x2="355.0" y2="250" stroke="#DCE4EC" stroke-width="0.9" stroke-dasharray="3,3"/><text x="355.0" y="266" text-anchor="middle" class="t-ax">+0.00</text><line x1="500.5" y1="48" x2="500.5" y2="250" stroke="#DCE4EC" stroke-width="0.9" stroke-dasharray="3,3"/><text x="500.5" y="266" text-anchor="middle" class="t-ax">+0.50</text><line x1="646.0" y1="48" x2="646.0" y2="250" stroke="#DCE4EC" stroke-width="0.9" stroke-dasharray="3,3"/><text x="646.0" y="266" text-anchor="middle" class="t-ax">+1.00</text>
+    <line x1="64" y1="81.7" x2="646" y2="81.7" stroke="#A62626" stroke-width="1.3" stroke-dasharray="6,4"/>
+    <text x="70" y="76.7" class="t-ax halo" fill="#A62626">가중평균 변동성 (15.00%, 분산 효과 0)</text>
+    <line x1="64" y1="48" x2="64" y2="250" stroke="#162A45" stroke-width="1.2"/>
+    <line x1="64" y1="250" x2="646" y2="250" stroke="#162A45" stroke-width="1.2"/>
+    <polyline points="64.0,193.9 69.8,191.7 75.6,189.6 81.5,187.5 87.3,185.5 93.1,183.6 98.9,181.7 104.7,179.9 110.6,178.1 116.4,176.4 122.2,174.7 128.0,173.1 133.8,171.4 139.7,169.9 145.5,168.3 151.3,166.8 157.1,165.3 162.9,163.8 168.8,162.4 174.6,160.9 180.4,159.5 186.2,158.1 192.0,156.8 197.9,155.4 203.7,154.1 209.5,152.8 215.3,151.5 221.1,150.3 227.0,149.0 232.8,147.8 238.6,146.5 244.4,145.3 250.2,144.1 256.1,142.9 261.9,141.8 267.7,140.6 273.5,139.5 279.3,138.3 285.2,137.2 291.0,136.1 296.8,135.0 302.6,133.9 308.4,132.8 314.3,131.8 320.1,130.7 325.9,129.7 331.7,128.6 337.5,127.6 343.4,126.6 349.2,125.5 355.0,124.5 360.8,123.5 366.6,122.5 372.5,121.6 378.3,120.6 384.1,119.6 389.9,118.6 395.7,117.7 401.6,116.7 407.4,115.8 413.2,114.9 419.0,113.9 424.8,113.0 430.7,112.1 436.5,111.2 442.3,110.3 448.1,109.4 453.9,108.5 459.8,107.6 465.6,106.7 471.4,105.8 477.2,105.0 483.0,104.1 488.9,103.3 494.7,102.4 500.5,101.5 506.3,100.7 512.1,99.9 518.0,99.0 523.8,98.2 529.6,97.4 535.4,96.5 541.2,95.7 547.1,94.9 552.9,94.1 558.7,93.3 564.5,92.5 570.3,91.7 576.2,90.9 582.0,90.1 587.8,89.3 593.6,88.5 599.4,87.8 605.3,87.0 611.1,86.2 616.9,85.4 622.7,84.7 628.5,83.9 634.4,83.2 640.2,82.4 646.0,81.7" fill="none" stroke="#0E6B6E" stroke-width="2.6"/>
+    <circle cx="64.0" cy="193.9" r="4.8" fill="#B56A1C" stroke="#fff" stroke-width="1.5"/><text x="54.0" y="211.9" text-anchor="start" class="t-val halo" fill="#B56A1C">ρ = −1.0 5.00%</text><circle cx="282.2" cy="137.8" r="4.8" fill="#0E6B6E" stroke="#fff" stroke-width="1.5"/><text x="282.2" y="126.8" text-anchor="middle" class="t-val halo" fill="#0E6B6E">ρ = −0.25 · 10.00%</text><circle cx="355.0" cy="124.5" r="4.8" fill="#162A45" stroke="#fff" stroke-width="1.5"/><text x="355.0" y="142.5" text-anchor="start" class="t-val halo" fill="#162A45">ρ = 0 · 11.18%</text><circle cx="646.0" cy="81.7" r="4.8" fill="#A62626" stroke="#fff" stroke-width="1.5"/><text x="638.0" y="70.7" text-anchor="end" class="t-val halo" fill="#A62626">ρ = +1.0 · 15.00%</text>
+    <text x="355.0" y="286" text-anchor="middle" class="t-lbl">상관계수 ρ (무차원)</text>
+    <text x="16" y="149.0" text-anchor="middle" transform="rotate(-90 16 149.0)" class="t-lbl">포트폴리오 표준편차 σ_p (%)</text>
+    
+</svg>
+<figcaption>두 자산 포트폴리오의 상관관계(ρ)에 따른 변동성 변화</figcaption>
+</figure>
+<div class="example-box"><div class="example-header"></div><div class="example-body"><p><strong>예제 1.1 — 두 자산 포트폴리오와 상관관계의 수치 효과</strong></p><p>- <strong>입력 조건</strong>: 자산 A 변동성 <code>σ_1 = 10%</code>, 자산 B 변동성 <code>σ_2 = 20%</code>, 투자 비중 <code>w = (0.5, 0.5)</code> (연율 기준, 교육용 가상 사례).</p><p>- <strong>산식</strong>: <code>σ_p(ρ) = √(0.5²·0.10² + 0.5²·0.20² + 2·0.5·0.5·0.10·0.20·ρ) = √(0.0125 + 0.01·ρ)</code></p><p>- <strong>단계별 계산</strong>:</p><p>  1. 완전 양의 상관(<code>ρ = +1</code>): <code>√(0.0125 + 0.0100) = √0.0225 = 0.150000</code> → <strong><code>15.00%</code></strong> (가중평균과 동일, 분산 효과 <code>0</code>)</p><p>  2. 무상관(<code>ρ = 0</code>): <code>√0.0125 = 0.111803</code> → <strong><code>11.18%</code></strong> (가중평균 대비 <strong><code>−3.82%p</code></strong> 감소)</p><p>  3. 기준 사례 수준 음의 상관(<code>ρ = −0.25</code>): <code>√(0.0125 − 0.0025) = √0.0100 = 0.100000</code> → <strong><code>10.00%</code></strong> (낮은 자산 <code>σ_1</code> 수준까지 하락)</p><p>  4. 완전 음의 상관(<code>ρ = −1</code>): <code>√(0.0125 − 0.0100) = √0.0025 = 0.050000</code> → <strong><code>5.00%</code></strong> (완전 상쇄 불가)</p><p>- <strong>독립 검산</strong>: <code>ρ = −1</code>일 때 <code>σ_p = |w_1 σ_1 − w_2 σ_2| = |0.05 − 0.10| = 0.05</code> (완전 일치).</p><p>- <strong>경제적 해석</strong>: 두 자산의 위험 크기(<code>w_1 σ_1 = 5%</code> vs <code>w_2 σ_2 = 10%</code>)가 다르기 때문에 <code>ρ = −1</code>에서도 선형 위험이 <code>0</code>이 되지 않는다. 선형 위험을 <code>0</code>으로 만들려면 <code>w_1 σ_1 = w_2 σ_2</code>를 만족하는 <code>w_1 = σ_2 / (σ_1 + σ_2) = 2/3</code>, <code>w_2 = 1/3</code>이어야 하며, 그때에도 비선형 위험과 상관 추정 불확실성은 남는다.</p></div></div>
+<figure>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 290" width="680" height="290" role="img" aria-label="그림 1.2 자산 비중별 변동성과 최소분산점">
+  <title>그림 1.2 자산 비중별 변동성과 최소분산점</title>
+  <desc>그림 1.2 자산 비중별 변동성과 최소분산점</desc>
+  <defs>
+    <pattern id="hatchTeal" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#0E6B6E" stroke-width="1.4" stroke-opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchAmber" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B56A1C" stroke-width="1.4" stroke-opacity="0.5"/>
+    </pattern>
+    <pattern id="hatchRed" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#A62626" stroke-width="1.5" stroke-opacity="0.45"/>
+    </pattern>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13.5px; font-weight:700; fill:#162A45; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:10px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:9.3px; font-weight:700; fill:#162A45; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:10px; font-weight:600; fill:#162A45; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.8px; font-weight:700; fill:#FFFFFF !important; }
+      .halo { paint-order:stroke fill; stroke:#FFFFFF; stroke-width:3px; stroke-linejoin:round; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="680" height="290" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  
+    <text x="64" y="22" class="t-title">그림 1.2 · 자산 비중(w₁)에 따른 포트폴리오 변동성과 최소분산 해</text>
+    <text x="64" y="37" class="t-sub">σ₁ = 10%, σ₂ = 20% · ρ = 0 최소분산(w₁*=80%, σ*=8.94%) · ρ = −1 완전 상쇄(w₁*=66.7%, σ*=0%)</text>
+    <line x1="64" y1="242.0" x2="530" y2="242.0" stroke="#DCE4EC" stroke-width="1"/><text x="56" y="245.0" text-anchor="end" class="t-ax">0%</text><line x1="64" y1="197.9" x2="530" y2="197.9" stroke="#DCE4EC" stroke-width="1"/><text x="56" y="200.9" text-anchor="end" class="t-ax">5%</text><line x1="64" y1="153.8" x2="530" y2="153.8" stroke="#DCE4EC" stroke-width="1"/><text x="56" y="156.8" text-anchor="end" class="t-ax">10%</text><line x1="64" y1="109.7" x2="530" y2="109.7" stroke="#DCE4EC" stroke-width="1"/><text x="56" y="112.7" text-anchor="end" class="t-ax">15%</text><line x1="64" y1="65.6" x2="530" y2="65.6" stroke="#DCE4EC" stroke-width="1"/><text x="56" y="68.6" text-anchor="end" class="t-ax">20%</text><text x="64.0" y="258" text-anchor="middle" class="t-ax">0%</text><text x="157.2" y="258" text-anchor="middle" class="t-ax">20%</text><text x="250.4" y="258" text-anchor="middle" class="t-ax">40%</text><text x="343.6" y="258" text-anchor="middle" class="t-ax">60%</text><text x="436.8" y="258" text-anchor="middle" class="t-ax">80%</text><text x="530.0" y="258" text-anchor="middle" class="t-ax">100%</text>
+    <line x1="64" y1="48" x2="64" y2="242" stroke="#162A45" stroke-width="1.2"/>
+    <line x1="64" y1="242" x2="530" y2="242" stroke="#162A45" stroke-width="1.2"/>
+    <polyline points="64.0,65.6 68.7,66.5 73.3,67.4 78.0,68.3 82.6,69.2 87.3,70.0 92.0,70.9 96.6,71.8 101.3,72.7 105.9,73.6 110.6,74.5 115.3,75.3 119.9,76.2 124.6,77.1 129.2,78.0 133.9,78.9 138.6,79.7 143.2,80.6 147.9,81.5 152.5,82.4 157.2,83.3 161.9,84.2 166.5,85.0 171.2,85.9 175.8,86.8 180.5,87.7 185.2,88.6 189.8,89.4 194.5,90.3 199.1,91.2 203.8,92.1 208.5,93.0 213.1,93.9 217.8,94.7 222.4,95.6 227.1,96.5 231.8,97.4 236.4,98.3 241.1,99.1 245.7,100.0 250.4,100.9 255.1,101.8 259.7,102.7 264.4,103.6 269.0,104.4 273.7,105.3 278.4,106.2 283.0,107.1 287.7,108.0 292.3,108.8 297.0,109.7 301.7,110.6 306.3,111.5 311.0,112.4 315.6,113.3 320.3,114.1 325.0,115.0 329.6,115.9 334.3,116.8 338.9,117.7 343.6,118.5 348.3,119.4 352.9,120.3 357.6,121.2 362.2,122.1 366.9,123.0 371.6,123.8 376.2,124.7 380.9,125.6 385.5,126.5 390.2,127.4 394.9,128.2 399.5,129.1 404.2,130.0 408.8,130.9 413.5,131.8 418.2,132.7 422.8,133.5 427.5,134.4 432.1,135.3 436.8,136.2 441.5,137.1 446.1,137.9 450.8,138.8 455.4,139.7 460.1,140.6 464.8,141.5 469.4,142.4 474.1,143.2 478.7,144.1 483.4,145.0 488.1,145.9 492.7,146.8 497.4,147.6 502.0,148.5 506.7,149.4 511.4,150.3 516.0,151.2 520.7,152.1 525.3,152.9 530.0,153.8" fill="none" stroke="#A62626" stroke-width="2.4" stroke-dasharray="6,4"/><polyline points="64.0,65.6 68.7,67.4 73.3,69.2 78.0,70.9 82.6,72.7 87.3,74.4 92.0,76.1 96.6,77.9 101.3,79.6 105.9,81.3 110.6,83.0 115.3,84.7 119.9,86.4 124.6,88.1 129.2,89.8 133.9,91.5 138.6,93.2 143.2,94.9 147.9,96.5 152.5,98.2 157.2,99.8 161.9,101.4 166.5,103.1 171.2,104.7 175.8,106.3 180.5,107.9 185.2,109.5 189.8,111.1 194.5,112.6 199.1,114.2 203.8,115.7 208.5,117.3 213.1,118.8 217.8,120.3 222.4,121.8 227.1,123.3 231.8,124.7 236.4,126.2 241.1,127.6 245.7,129.1 250.4,130.5 255.1,131.8 259.7,133.2 264.4,134.6 269.0,135.9 273.7,137.2 278.4,138.5 283.0,139.8 287.7,141.0 292.3,142.2 297.0,143.4 301.7,144.6 306.3,145.7 311.0,146.8 315.6,147.9 320.3,149.0 325.0,150.0 329.6,151.0 334.3,152.0 338.9,152.9 343.6,153.8 348.3,154.7 352.9,155.5 357.6,156.3 362.2,157.1 366.9,157.8 371.6,158.4 376.2,159.1 380.9,159.7 385.5,160.2 390.2,160.7 394.9,161.2 399.5,161.6 404.2,161.9 408.8,162.2 413.5,162.5 418.2,162.7 422.8,162.9 427.5,163.0 432.1,163.1 436.8,163.1 441.5,163.1 446.1,163.0 450.8,162.9 455.4,162.7 460.1,162.5 464.8,162.2 469.4,161.9 474.1,161.6 478.7,161.2 483.4,160.7 488.1,160.2 492.7,159.7 497.4,159.1 502.0,158.4 506.7,157.8 511.4,157.1 516.0,156.3 520.7,155.5 525.3,154.7 530.0,153.8" fill="none" stroke="#162A45" stroke-width="2.4" /><polyline points="64.0,65.6 68.7,68.3 73.3,70.9 78.0,73.6 82.6,76.2 87.3,78.9 92.0,81.5 96.6,84.2 101.3,86.8 105.9,89.4 110.6,92.1 115.3,94.7 119.9,97.4 124.6,100.0 129.2,102.7 133.9,105.3 138.6,108.0 143.2,110.6 147.9,113.3 152.5,115.9 157.2,118.5 161.9,121.2 166.5,123.8 171.2,126.5 175.8,129.1 180.5,131.8 185.2,134.4 189.8,137.1 194.5,139.7 199.1,142.4 203.8,145.0 208.5,147.6 213.1,150.3 217.8,152.9 222.4,155.6 227.1,158.2 231.8,160.9 236.4,163.5 241.1,166.2 245.7,168.8 250.4,171.5 255.1,174.1 259.7,176.7 264.4,179.4 269.0,182.0 273.7,184.7 278.4,187.3 283.0,190.0 287.7,192.6 292.3,195.3 297.0,197.9 301.7,200.6 306.3,203.2 311.0,205.8 315.6,208.5 320.3,211.1 325.0,213.8 329.6,216.4 334.3,219.1 338.9,221.7 343.6,224.4 348.3,227.0 352.9,229.7 357.6,232.3 362.2,234.9 366.9,237.6 371.6,240.2 376.2,241.1 380.9,238.5 385.5,235.8 390.2,233.2 394.9,230.5 399.5,227.9 404.2,225.2 408.8,222.6 413.5,220.0 418.2,217.3 422.8,214.7 427.5,212.0 432.1,209.4 436.8,206.7 441.5,204.1 446.1,201.4 450.8,198.8 455.4,196.1 460.1,193.5 464.8,190.9 469.4,188.2 474.1,185.6 478.7,182.9 483.4,180.3 488.1,177.6 492.7,175.0 497.4,172.3 502.0,169.7 506.7,167.0 511.4,164.4 516.0,161.8 520.7,159.1 525.3,156.5 530.0,153.8" fill="none" stroke="#0E6B6E" stroke-width="2.4" stroke-dasharray="2,2"/>
+    <circle cx="436.8" cy="163.1" r="4.8" fill="#162A45" stroke="#fff" stroke-width="1.5"/>
+    <text x="430.8" y="153.1" text-anchor="end" class="t-val halo">ρ=0 최소 (80%, 8.94%)</text>
+    <circle cx="374.7" cy="242.0" r="4.8" fill="#0E6B6E" stroke="#fff" stroke-width="1.5"/>
+    <text x="374.7" y="232.0" text-anchor="middle" class="t-val halo" fill="#0E6B6E">w₁*=66.7%, σ*=0%</text>
+    <rect x="544" y="58" width="124" height="82" rx="5" fill="#FAFBFD" stroke="#CBD5E1"/>
+    <line x1="554" y1="76" x2="580" y2="76" stroke="#A62626" stroke-width="2.4" stroke-dasharray="6,4"/><text x="586" y="79" class="t-lbl">ρ = +1.0</text>
+    <line x1="554" y1="98" x2="580" y2="98" stroke="#162A45" stroke-width="2.4"/><text x="586" y="101" class="t-lbl">ρ = 0.0</text>
+    <line x1="554" y1="120" x2="580" y2="120" stroke="#0E6B6E" stroke-width="2.4" stroke-dasharray="2,2"/><text x="586" y="123" class="t-lbl">ρ = −1.0</text>
+    <text x="297.0" y="276" text-anchor="middle" class="t-lbl">자산 1 비중 w₁ (자산 2 비중 w₂ = 1 − w₁)</text>
+    <text x="16" y="145.0" text-anchor="middle" transform="rotate(-90 16 145.0)" class="t-lbl">변동성 σ_p (%)</text>
+    
+</svg>
+<figcaption>최소분산 비중과 위험기여도 비교 및 분산투자 한계</figcaption>
+</figure>
+<h2><span class="sec-num">1.6</span>최소분산 최적화와 집중도 관리</h2>
+<p>모든 자산에 완전히 투자(<code>1ᵀw = 1</code>)하고 공매도를 허용하며 공분산 행렬 <code>Σ</code>가 엄격한 양의 정부호(Positive Definite, PD)라고 가정할 때, 포트폴리오 분산 <code>½ wᵀΣw</code>를 최소화하는 문제는 라그랑주 함수 <code>ℒ(w, λ) = ½ wᵀΣw − λ(1ᵀw − 1)</code>을 <code>w</code>에 대해 미분해 푼다.</p>
+<ol><li><strong>1차 최적 조건</strong>: <code>∇_w ℒ = Σw − λ1 = 0</code>에서 <code>Σ</code>가 가역(PD)이므로 <code>w = λ Σ⁻¹1</code>을 얻는다.</li><li><strong>제약 조건 대입</strong>: 양변 왼쪽에 <code>1ᵀ</code>를 곱하면 <code>1ᵀw = λ (1ᵀΣ⁻¹1) = 1</code>이므로 스칼라 라그랑주 승수는 <code>λ = 1 / (1ᵀΣ⁻¹1)</code>이다.</li><li><strong>최적 비중과 최소 분산</strong>: 이를 다시 <code>w</code>와 <code>wᵀΣw</code>에 대입하면 식 (1.3)의 닫힌 해를 얻는다.</li></ol>
+<div class="eq-group"><div class="eq-block"><div class="eq-content"><math display="block"><mrow><msub><mi>w</mi><mo>*</mo></msub><mo>=</mo><mfrac><mrow><msup><mo>Σ</mo><mrow><mo>−</mo><mn>1</mn></mrow></msup><mn mathvariant="bold">1</mn></mrow><mrow><msup><mn mathvariant="bold">1</mn><mo>⊤</mo></msup><msup><mo>Σ</mo><mrow><mo>−</mo><mn>1</mn></mrow></msup><mn mathvariant="bold">1</mn></mrow></mfrac><mo>,</mo><mspace width="1.8em"/><msubsup><mi>σ</mi><mo>*</mo><mn>2</mn></msubsup><mo>=</mo><mfrac><mn>1</mn><mrow><msup><mn mathvariant="bold">1</mn><mo>⊤</mo></msup><msup><mo>Σ</mo><mrow><mo>−</mo><mn>1</mn></mrow></msup><mn mathvariant="bold">1</mn></mrow></mfrac></mrow></math></div><div class="eq-num">(1.3)</div></div><div class="eq-notes">- <code>1</code>: 모든 원소가 <code>1</code>인 <code>d × 1</code> 벡터.<br>- <code>Σ⁻¹</code>: <code>Σ</code>의 역행렬. <strong>특이행렬(고유값 0 존재)이거나 조건수가 극단적으로 큰 경우 적용 불가.</strong><br>- <strong>전산 수치 구현 원칙</strong>: 실무 코드에서는 역행렬 <code>Σ⁻¹</code>을 명시적으로 계산하지 않고 선형방정식 <code>Σ z = 1</code>을 Cholesky 분해로 풀어 <code>w* = z / (1ᵀz)</code>로 정규화한다. 이는 수치 안정성과 연산 속도를 모두 개선한다.</div></div>
+<div class="callout pro"><span class="callout-title"></span><p><strong>추정 오차 민감도와 집중도 통제</strong>: 최소분산 해 <code>w*</code>는 <code>Σ</code>의 가장 작은 고유값 방향(자산 간 상관이 높은 차익쌍 방향)에 과도한 Long/Short 레버리지 포지션을 취하는 경향이 있다. 표본 공분산에 작은 추정 오차만 있어도 최적화 비중이 극단적으로 뒤집힐 수 있다. 또한 <strong>위험 최소화는 기대수익 최대화나 투자 목적 달성과 동치가 아니다.</strong> 실무 데스크는 공매도 제한, 레버리지 한도, 거래비용, 유동성 제약을 별도 제약조건으로 두고 다음 노출 지표를 함께 모니터링한다.</p><ul><li><strong>Gross Exposure</strong>: <code>Σ |V_i|</code> (총 위험 규모·레버리지 파악)</li><li><strong>Net Exposure</strong>: <code>Σ V_i</code> (방향성 노출 파악; Long +100억 / Short −100억이면 Net=0이나 Gross=200억)</li><li><strong>발행인·만기·통화 집중도</strong> 및 <strong>위험 기여도</strong>(CH09)</li></ul></div>
+<h2><span class="sec-num">1.7</span>위험 측정의 4계층 구조와 전산 집계 파이프라인</h2>
+<p>리스크 관리 지표는 서로 대체 관계가 아니라 <strong>서로 다른 업무 질문에 답하는 4계층</strong>으로 작동한다. 데스크 한도 관리, 경영진 보고, 위기 대응이 각각 요구하는 정보의 해상도가 다르기 때문이다.</p>
+<figure>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 235" width="680" height="235" role="img" aria-label="그림 1.3 포트폴리오 위험 측정 4계층">
+  <title>그림 1.3 포트폴리오 위험 측정 4계층</title>
+  <desc>그림 1.3 포트폴리오 위험 측정 4계층</desc>
+  <defs>
+    <pattern id="hatchTeal" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#0E6B6E" stroke-width="1.4" stroke-opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchAmber" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B56A1C" stroke-width="1.4" stroke-opacity="0.5"/>
+    </pattern>
+    <pattern id="hatchRed" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#A62626" stroke-width="1.5" stroke-opacity="0.45"/>
+    </pattern>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13.5px; font-weight:700; fill:#162A45; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:10px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:9.3px; font-weight:700; fill:#162A45; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:10px; font-weight:600; fill:#162A45; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.8px; font-weight:700; fill:#FFFFFF !important; }
+      .halo { paint-order:stroke fill; stroke:#FFFFFF; stroke-width:3px; stroke-linejoin:round; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="680" height="235" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="24" y="24" class="t-title">그림 1.3 · 포트폴리오 위험 측정 4계층 구조와 상호 역할</text>
+<text x="24" y="40" class="t-sub">각 계층은 서로 대체하지 않으며 서로 다른 질문에 답함 · 수치 예시: 교육 참고자료 M11 기준 포트폴리오 (97.5%, 1일)</text>
+<rect x="24" y="62" width="145" height="118" rx="6" fill="#FAFBFD" stroke="#162A45" stroke-width="1.6"/>
+<rect x="24" y="62" width="145" height="28" rx="5" fill="#162A45"/>
+<text x="96.5" y="80" text-anchor="middle" class="t-inv">1. 민감도 계층</text>
+<text x="96.5" y="114" text-anchor="middle" class="t-lbl">DV01 · Delta · Vega</text>
+<text x="96.5" y="134" text-anchor="middle" class="t-lbl">국소 1단위 충격 손익</text>
+<text x="96.5" y="154" text-anchor="middle" class="t-lbl">(상품별 합산 가능)</text>
+<line x1="172" y1="121.0" x2="184" y2="121.0" stroke="#475569" stroke-width="1.8"/>
+<polygon points="182,117.0 188,121.0 182,125.0" fill="#475569"/>
+<rect x="188" y="62" width="145" height="118" rx="6" fill="#FAFBFD" stroke="#0E6B6E" stroke-width="1.6"/>
+<rect x="188" y="62" width="145" height="28" rx="5" fill="#0E6B6E"/>
+<text x="260.5" y="80" text-anchor="middle" class="t-inv">2. VaR (분위수)</text>
+<text x="260.5" y="114" text-anchor="middle" class="t-lbl">inf{l : F(l) ≥ α}</text>
+<text x="260.5" y="134" text-anchor="middle" class="t-lbl">TA-06: 771,603원</text>
+<text x="260.5" y="154" text-anchor="middle" class="t-lbl">(단순 합산 금지)</text>
+<line x1="336" y1="121.0" x2="348" y2="121.0" stroke="#475569" stroke-width="1.8"/>
+<polygon points="346,117.0 352,121.0 346,125.0" fill="#475569"/>
+<rect x="352" y="62" width="145" height="118" rx="6" fill="#FAFBFD" stroke="#B56A1C" stroke-width="1.6"/>
+<rect x="352" y="62" width="145" height="28" rx="5" fill="#B56A1C"/>
+<text x="424.5" y="80" text-anchor="middle" class="t-inv">3. ES (꼬리 평균)</text>
+<text x="424.5" y="114" text-anchor="middle" class="t-lbl">초과 구간 조건부 평균</text>
+<text x="424.5" y="134" text-anchor="middle" class="t-lbl">TA-06: 920,352원</text>
+<text x="424.5" y="154" text-anchor="middle" class="t-lbl">(일관적 위험측도)</text>
+<line x1="500" y1="121.0" x2="512" y2="121.0" stroke="#475569" stroke-width="1.8"/>
+<polygon points="510,117.0 516,121.0 510,125.0" fill="#475569"/>
+<rect x="516" y="62" width="140" height="118" rx="6" fill="#FAFBFD" stroke="#A62626" stroke-width="1.6"/>
+<rect x="516" y="62" width="140" height="28" rx="5" fill="#A62626"/>
+<text x="586.0" y="80" text-anchor="middle" class="t-inv">4. 스트레스 테스트</text>
+<text x="586.0" y="114" text-anchor="middle" class="t-lbl">[+100, −10, +5]</text>
+<text x="586.0" y="134" text-anchor="middle" class="t-lbl">−6,027,960원</text>
+<text x="586.0" y="154" text-anchor="middle" class="t-lbl">(확률 미부여 충격)</text>
+<rect x="24" y="196" width="632" height="26" rx="4" fill="#E8EEF5" stroke="#CBD5E1"/>
+<text x="340" y="213" text-anchor="middle" class="t-val">공통 통제: 보유기간(1일) · 신뢰수준(97.5%) · 손실 양수 부호(L = −PnL) · 가상 P&amp;L(+CF 포함) 일치</text>
+</svg>
+<figcaption>리스크 측정 4계층 구조 및 가상/실제 P&amp;L 대사 파이프라인</figcaption>
+</figure>
+<table class="compact-table">
+  <thead><tr><th>계층</th><th>핵심 업무 질문</th><th>대표 지표 (<code>TA-06</code> 기준값)</th><th>포착하지 못하는 영역</th></tr></thead>
+  <tbody>
+    <tr><td><strong>1. 민감도 (Sensitivities)</strong></td><td>위험요인이 1단위 움직이면 손익이 얼마인가?</td><td><code>DV01 = 42,098원/bp</code>, <code>g₂ = 205,869원/%</code></td><td>극단적 점프, 다중 요인 상관</td></tr>
+    <tr><td><strong>2. 분위수 위험 (VaR)</strong></td><td>평상시 <code>α</code> 신뢰수준에서 넘지 않을 손실 경계는?</td><td><code>VaR_97.5% = 771,603.37원</code></td><td>꼬리 초과 손실의 크기</td></tr>
+    <tr><td><strong>3. 꼬리 평균 (ES)</strong></td><td>VaR를 넘어서는 최악의 <code>(1−α)</code> 구간 평균 손실은?</td><td><code>ES_97.5% = 920,351.87원</code></td><td>극단 사건 소표본 추정 오차</td></tr>
+    <tr><td><strong>4. 스트레스 테스트</strong></td><td>지정된 위기 시나리오가 오면 얼마나 잃는가?</td><td><code>[+100bp, −10%, +5pt]</code> (<code>−6,027,960원</code>)</td><td>발생 확률(확률 지표 아님)</td></tr>
+  </tbody>
+</table>
+<div class="callout core"><span class="callout-title"></span><p><strong>올바른 전사 집계 파이프라인</strong>: <code>① 입력 기간·단위·부호 고정 → ② 거래별 평가·현금흐름 검증 → ③ 공통 시나리오별 손익 합산(거래 합산 후 분포 생성) → ④ 포트폴리오 위험측도(VaR/ES) 산출 → ⑤ 위험 기여도(Euler) 분해 및 백테스팅 대사</code>. <strong>상품별 VaR를 단순 합산하는 방식은 분산 효과와 비선형 상쇄를 무시하므로 일반적으로 포트폴리오 VaR가 아니다.</strong></p></div>
+<h3>금융 IT 실전 장애 진단표</h3>
+<table class="compact-table">
+  <thead><tr><th>장애 유형</th><th>잘못된 구현 패턴</th><th>발생 영향 (기준 사례)</th><th>통제 기준</th></tr></thead>
+  <tbody>
+    <tr><td>쿠폰 누락</td><td>가격 하락분만 <code>PnL</code>로 계산</td><td>쿠폰일 <code>400만 원</code> 가짜 손실 발생</td><td><code>PnL = ΔV + CF</code> 강제 분리</td></tr>
+    <tr><td>부호 반전</td><td><code>PnL</code>과 <code>Loss</code> 혼합 전달</td><td>이익 꼬리를 VaR로 오보고</td><td>필드명 <code>_pnl</code>/<code>_loss</code>·단위 테스트</td></tr>
+    <tr><td>파생 비중 분모 0</td><td><code>w_i = V_i / V</code> 일괄 적용</td><td>체결 시점 선도·스왑 <code>Inf/NaN</code></td><td>화폐 민감도 <code>g</code> 좌표 사용</td></tr>
+    <tr><td>VaR 단순 합산</td><td><code>Σ VaR_i</code>를 전사 한도 사용</td><td>분산 효과 무시·자본 과다 산정</td><td>공통 시나리오 합산 후 분위수 계산</td></tr>
+    <tr><td>Gross/Net 혼동</td><td>Net <code>0</code>을 무위험으로 판단</td><td>베이시스·상관 급변 시 대형 손실</td><td>Gross·Net·민감도 동시 보고</td></tr>
+  </tbody>
+</table>
+<h2><span class="sec-num">1.8</span>연습문제 및 해설</h2>
+<p><strong>문제 1 (개념·규약)</strong> — 연 4% 쿠폰(400만 원) 지급일에 채권 이론가격이 9,900만 원에서 9,500만 원으로 하락하고 시장금리는 변동이 없었다. 가상 손익 <code>PnL</code>과 손실 <code>L</code>을 구하고, 현금흐름 <code>+CF</code>를 누락했을 때 백테스팅에 미치는 영향을 설명하라.</p>
+<ul><li><strong>해설</strong>: <code>PnL = (95,000,000 − 99,000,000) + 4,000,000 = 0원</code>, <code>L = −PnL = 0원</code>. <code>+CF</code>를 누락하면 시장 변화가 없는데도 <code>L = +4,000,000원</code>의 인위적 손실이 발생해 가짜 VaR 초과(Exception)가 발생한다.</li></ul>
+<p><strong>문제 2 (기본 계산)</strong> — 두 자산의 변동성이 각각 <code>10%</code>, <code>20%</code>이고 비중이 <code>(0.5, 0.5)</code>이다. 상관계수 <code>ρ = 0</code>과 <code>ρ = −1</code>일 때 포트폴리오 표준편차를 구하라. 또한 <code>ρ = −1</code>에서 선형 분산을 <code>0</code>으로 만드는 투자 비중을 구하라.</p>
+<ul><li><strong>해설</strong>: <code>ρ = 0</code> → <code>√(0.0025 + 0.01) = 11.1803%</code>. <code>ρ = −1</code> → <code>|0.5×0.10 − 0.5×0.20| = 5.0000%</code>. 분산 <code>0</code> 조건은 <code>w_1·0.10 = (1−w_1)·0.20</code>이므로 <code>w_1 = 2/3 ≈ 66.67%</code>, <code>w_2 = 1/3 ≈ 33.33%</code>이다.</li></ul>
+<p><strong>문제 3 (최적화·검산)</strong> — 예제 1.1의 두 자산(<code>σ_1=0.10, σ_2=0.20, ρ=0</code>)에 대해 공매도를 허용한 완전투자 최소분산 비중 <code>w*</code>와 최소 표준편차 <code>σ*</code>를 구하라.</p>
+<ul><li><strong>해설</strong>: <code>Σ = diag(0.01, 0.04)</code>, <code>Σ⁻¹ = diag(100, 25)</code>, <code>Σ⁻¹1 = (100, 25)ᵀ</code>, 합 <code>= 125</code>. 따라서 <code>w* = (100/125, 25/125) = (0.80, 0.20)</code>. 최소 분산은 <code>1/125 = 0.008</code>, 최소 표준편차는 <code>√0.008 = 8.9443%</code>이다. (검산: <code>0.8²×0.01 + 0.2²×0.04 = 0.0064 + 0.0016 = 0.008</code>, 일치.)</li></ul>
+<p><strong>문제 4 (실무·전산 오류)</strong> — 어떤 파생상품 트레이딩 데스크가 주가선물 Long 100억 원과 유사 종목 주식 Short 100억 원을 보유하며 “Net 노출이 0원이므로 시장위험이 0”이라고 보고했다. 어떤 오류가 있는가?</p>
+<ul><li><strong>해설</strong>: Net 노출은 <code>0</code>이지만 Gross 노출이 <code>200억 원</code>이며, 기초자산 간 베이시스 위험(불완전 상관), 배당·금리 차이, 위기 시 상관 붕괴 및 증거금 유동성 위험이 그대로 남아 있다.</li></ul>
+<div class="summary-box"><h3></h3><ul><li><strong>제1장 요약</strong>: 포트폴리오 위험은 개별 변동성의 단순 합이 아니라 <strong>공통 보유기간·손익 규약·상관 구조</strong>가 만들어 내는 집계 손실의 불확실성이다. <code>L = −PnL</code> 부호와 <code>PnL = ΔV + CF</code> 정의를 고정한 다음, 제2장에서는 위험요인 간 공분산 행렬 <code>Σ</code>의 추정과 양의 준정부호(PSD)·분해 통제를 학습한다.</li></ul></div>
+<h2><span class="sec-num">1.9</span>원천 및 검증 경계</h2>
+<ul><li><strong>주 원천</strong>: <code>교육 참고자료-deep/M01-portfolio-risk-fundamentals.md</code> (<code>v1.0-deep</code>, <code>제작 시 참조한 검토 자료</code>, SHA-256 <code>dedc9e5f...</code>).</li><li><strong>연계</strong>: <code>TA-04</code>(채권 DV01), <code>TA-05</code>(옵션 Greeks), <code>교육 참고자료 M03</code>(좌표 변환), <code>M09</code>(위험 배분), <code>M11</code>(통합 사례).</li><li><strong>한계</strong>: 본 장의 수치 사례는 모두 교육용 가상 데이터이며 실제 시장 데이터·실거래 승인·규제 자본 산정이 아니다. 객관적 학습 효과 및 WCAG 정식 감사는 미실시 상태이다.</li></ul>
+</body>
+</html>

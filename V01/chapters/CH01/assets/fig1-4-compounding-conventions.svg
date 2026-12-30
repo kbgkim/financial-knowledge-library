@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 305" width="760" height="305" role="img" aria-labelledby="t d">
+  <title id="t">복리 규약별 금리 및 유효 연율 비교</title>
+  <desc id="d">동일 명목 연율 5%의 유효 연율 상승과 동일 유효 연율 5%의 등가 환산 금리 비교</desc>
+  <defs>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#162A45"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0E6B6E"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#B56A1C"/>
+    </marker>
+    <pattern id="hatch-amber" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#F4DFC8"/>
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B56A1C" stroke-width="1.4"/>
+    </pattern>
+    <pattern id="hatch-slate" width="6" height="6" patternTransform="rotate(-45 0 0)" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#E3EBF2"/>
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#3A5A78" stroke-width="1.2"/>
+    </pattern>
+  </defs>
+  <style>
+    text { font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #162A45; }
+    .mono { font-family: 'DejaVu Sans Mono', Consolas, monospace; }
+    .title { font-size: 14.5px; font-weight: 700; fill: #162A45; }
+    .sub { font-size: 11.2px; fill: #5A6B7B; }
+    .axis { font-size: 10.8px; fill: #5A6B7B; }
+    .label { font-size: 11.4px; font-weight: 600; }
+    .small { font-size: 10.4px; fill: #5A6B7B; }
+    .inv { fill: #FFFFFF !important; }
+    .c-teal { fill: #0E6B6E !important; }
+    .c-amber { fill: #B56A1C !important; }
+    .c-crimson { fill: #9E2A2B !important; }
+    .c-slate { fill: #3A5A78 !important; }
+    .c-navy { fill: #162A45 !important; }
+    .halo { paint-order: stroke; stroke: #FAFBFD; stroke-width: 4.5px; stroke-linejoin: round; }
+  </style>
+  <rect x="0.5" y="0.5" width="759" height="304" rx="6" fill="#FAFBFD" stroke="#DCE4EC"/>
+  <text x="24" y="28" class="title">그림 1.4 복리 규약 비교: 동일 명목 연율 5% vs 동일 유효 연율 5% 환산</text>
+  <text x="24" y="45" class="sub">좌: 명목 연율 j = 5% 고정 시 복리 빈도에 따른 유효 연율(EAR) 상승 · 우: 유효 연율 5%와 경제적으로 동일한 규약별 표시 금리</text>
+  <text x="195" y="68" text-anchor="middle" class="label">(a) 동일 명목 연율 5% → 유효 연율(EAR)</text>
+  <text x="104" y="96" text-anchor="end" class="small" font-weight="600">연복리 (m=1)</text>
+  <rect x="112" y="82" width="50.0" height="20" rx="3" fill="#3A5A78"/>
+  <text x="168.0" y="96" class="small mono" font-weight="700">5.0000%</text>
+  <text x="104" y="134" text-anchor="end" class="small" font-weight="600">반기복리 (m=2)</text>
+  <rect x="112" y="120" width="112.5" height="20" rx="3" fill="#0E6B6E"/>
+  <text x="230.5" y="134" class="small mono" font-weight="700">5.0625%</text>
+  <text x="104" y="172" text-anchor="end" class="small" font-weight="600">분기복리 (m=4)</text>
+  <rect x="112" y="158" width="144.5" height="20" rx="3" fill="#0E6B6E"/>
+  <text x="262.5" y="172" class="small mono" font-weight="700">5.0945%</text>
+  <text x="104" y="210" text-anchor="end" class="small" font-weight="600">월복리 (m=12)</text>
+  <rect x="112" y="196" width="166.2" height="20" rx="3" fill="#162A45"/>
+  <text x="284.2" y="210" class="small mono" font-weight="700">5.1162%</text>
+  <text x="104" y="248" text-anchor="end" class="small" font-weight="600">연속복리 (m→∞)</text>
+  <rect x="112" y="234" width="177.1" height="20" rx="3" fill="#B56A1C"/>
+  <text x="295.1" y="248" class="small mono" font-weight="700">5.1271%</text>
+  <text x="24" y="282" class="small">※ 가로축 시작점 4.95% (차이 확대) · 5년 DF: 0.7835 → 0.7788</text>
+  <line x1="382" y1="60" x2="382" y2="290" stroke="#DCE4EC" stroke-dasharray="4 3"/>
+  <text x="572" y="68" text-anchor="middle" class="label">(b) 동일 유효 연율 5% 등가 환산 금리</text>
+  <text x="502" y="96" text-anchor="end" class="small" font-weight="600">유효 연율 (연복리)</text>
+  <rect x="510" y="82" width="124.0" height="20" rx="3" fill="#162A45" opacity="0.88"/>
+  <text x="640.0" y="96" class="small mono" font-weight="700">5.0000%</text>
+  <text x="502" y="132" text-anchor="end" class="small" font-weight="600">반기 명목 연율 (j₂)</text>
+  <rect x="510" y="118" width="86.2" height="20" rx="3" fill="#0E6B6E" opacity="0.88"/>
+  <text x="602.2" y="132" class="small mono" font-weight="700">4.9390%</text>
+  <text x="502" y="168" text-anchor="end" class="small" font-weight="600">분기 명목 연율 (j₄)</text>
+  <rect x="510" y="154" width="67.5" height="20" rx="3" fill="#0E6B6E" opacity="0.88"/>
+  <text x="583.5" y="168" class="small mono" font-weight="700">4.9089%</text>
+  <text x="502" y="204" text-anchor="end" class="small" font-weight="600">월 명목 연율 (j₁₂)</text>
+  <rect x="510" y="190" width="55.1" height="20" rx="3" fill="#3A5A78" opacity="0.88"/>
+  <text x="571.1" y="204" class="small mono" font-weight="700">4.8889%</text>
+  <text x="502" y="240" text-anchor="end" class="small" font-weight="600">연속복리 연율 (c)</text>
+  <rect x="510" y="226" width="49.0" height="20" rx="3" fill="#B56A1C" opacity="0.88"/>
+  <text x="565.0" y="240" class="small mono" font-weight="700">4.8790%</text>
+  <rect x="396" y="264" width="346" height="30" rx="4" fill="#E9F4F4" stroke="#0E6B6E"/>
+  <text x="569" y="277" text-anchor="middle" class="small mono c-teal" font-weight="700">5개 금리 모두 동일한 5년 DF = 0.78352617</text>
+  <text x="569" y="290" text-anchor="middle" class="small c-teal">(유효 5%의 등가 반기 기간율 q₂ = 2.4695%)</text>
+</svg>

@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none';">
+<title>Financial Knowledge Academy · V04-CH09 위험 기여도와 위험 배분 (v0.2.1)</title>
+<style>
+  :root { --navy:#162A45; --teal:#0E6B6E; --amber:#B56A1C; --bg:#F6F8FB; --card:#FFFFFF; --line:#CBD5E1; --text:#1E293B; --muted:#475569; --green:#15803D; --red:#B91C1C; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { font-family:"Noto Sans KR","Malgun Gothic",-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.62; max-width:100%; overflow-x:hidden; }
+  .skip-link { position:absolute; left:-9999px; top:0; background:#F59E0B; color:#111827; padding:8px 14px; font-weight:800; z-index:999; }
+  .skip-link:focus { left:8px; top:8px; }
+  header { background:linear-gradient(135deg,#162A45 0%,#1E4E5F 100%); color:#fff; padding:18px 20px 14px; }
+  .wrap { max-width:1080px; margin:0 auto; }
+  .badges { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:8px; }
+  .badge { font-size:11px; font-weight:700; padding:2px 9px; border-radius:999px; background:rgba(255,255,255,0.16); border:1px solid rgba(255,255,255,0.28); }
+  .portal-back { display:inline-block; text-decoration:none; font-size:11px; font-weight:700; color:#fff; background:rgba(255,255,255,0.22); border:1px solid rgba(255,255,255,0.45); padding:2px 10px; border-radius:999px; }
+  h1 { font-size:22px; line-height:1.28; margin-bottom:4px; }
+  .subtitle { font-size:13px; color:#E2E8F0; }
+  .prog-row { margin-top:10px; display:flex; align-items:center; gap:10px; font-size:11.5px; background:rgba(0,0,0,0.22); padding:6px 10px; border-radius:8px; flex-wrap:wrap; }
+  .prog-bar { flex:1; min-width:120px; height:8px; background:rgba(255,255,255,0.24); border-radius:999px; overflow:hidden; }
+  .prog-fill { height:100%; width:15%; background:#F59E0B; transition:width .25s ease; }
+  nav.tracks { background:#fff; border-bottom:1px solid var(--line); padding:9px 20px; position:sticky; top:0; z-index:20; }
+  .track-row { display:flex; flex-wrap:wrap; gap:7px; align-items:center; }
+  .track-btn, .ld-btn, .preset-btn, .reset-btn, .v01-quiz-jump, .nav-pill { cursor:pointer; border:1px solid var(--line); background:#fff; color:var(--navy); border-radius:8px; font-weight:700; font-size:12px; padding:6px 12px; text-decoration:none; display:inline-flex; align-items:center; gap:4px; }
+  .track-btn.active { background:var(--navy); color:#fff; border-color:var(--navy); }
+  .ld-btn.active, .preset-btn.active { background:var(--teal); color:#fff; border-color:var(--teal); }
+  .v01-quiz-jump { border:1.5px solid var(--teal); background:#E6F4F4; color:#0B4D50; }
+  .v01-quiz-jump:hover, .v01-quiz-jump:focus-visible { background:var(--teal); color:#fff; }
+  .nav-links { display:flex; gap:6px; margin-left:auto; flex-wrap:wrap; }
+  .nav-pill { background:#F8FAFC; font-size:11.5px; padding:5px 10px; }
+  button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline:3px solid #D97706; outline-offset:2px; }
+  main { padding:18px 20px 44px; }
+  .panel { display:none; }
+  .panel.active { display:block; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin-bottom:14px; }
+  .card h2 { font-size:16.5px; color:var(--navy); margin-bottom:8px; }
+  .card h3 { font-size:14px; color:var(--navy); margin:10px 0 6px; }
+  .card p { font-size:13.5px; margin-bottom:6px; }
+  .card ul, .card ol { padding-left:20px; font-size:13.5px; }
+  .card li { margin-bottom:4px; }
+  .callout { background:#F0F9F9; border-left:4px solid var(--teal); padding:10px 13px; border-radius:6px; font-size:13px; margin:9px 0; }
+  .callout.warn { background:#FFFBEB; border-left-color:var(--amber); }
+  .callout.err { background:#FEF2F2; border-left-color:var(--red); color:#7F1D1D; }
+  .ld-controls { display:flex; flex-wrap:wrap; gap:10px; margin:8px 0 12px; align-items:center; background:#F8FAFC; padding:10px; border-radius:8px; border:1px solid #E2E8F0; }
+  .ld-group { display:flex; gap:5px; flex-wrap:wrap; align-items:center; }
+  .ld-label { font-size:11.5px; font-weight:800; color:var(--muted); margin-right:2px; }
+  .ld-btn { padding:4px 9px; font-size:11.5px; border-radius:999px; }
+  .concept-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:10px; }
+  .concept-card { background:#FAFBFD; border:1px solid #CBD5E1; border-top:3.5px solid var(--teal); border-radius:9px; padding:12px 13px; font-size:12.8px; }
+  .concept-id { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:10.5px; font-weight:700; color:var(--teal); }
+  .concept-title { font-size:14px; font-weight:800; color:var(--navy); margin:2px 0 6px; }
+  .concept-depth { margin-top:7px; padding-top:7px; border-top:1px dashed #CBD5E1; color:#334155; font-size:12.3px; }
+  .formula-bar { background:#F4F7FA; border:1px solid #CBD5E1; border-left:4px solid var(--navy); padding:10px 14px; border-radius:7px; font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:12.5px; margin:10px 0; overflow-x:auto; white-space:pre-wrap; word-break:break-word; }
+  /* Lab controls */
+  .ctrl-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; margin:10px 0; }
+  .ctrl-box { background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:8px 10px; font-size:12.5px; }
+  .ctrl-box label { display:flex; justify-content:space-between; font-weight:700; color:var(--navy); margin-bottom:4px; gap:6px; }
+  .ctrl-box input[type="number"], .ctrl-box input[type="text"], .ctrl-box select { width:100%; padding:5px 7px; border:1px solid #94A3B8; border-radius:6px; font-size:12.5px; font-family:"DejaVu Sans Mono",Consolas,monospace; background:#fff; }
+  .ctrl-box input[type="range"] { width:100%; accent-color:var(--teal); }
+  .preset-row { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0; align-items:center; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:8px; margin:10px 0; }
+  .kpi { background:#F8FAFC; border:1px solid var(--line); border-radius:8px; padding:9px 11px; }
+  .k-lbl { font-size:11px; color:var(--muted); font-weight:700; }
+  .k-val { font-size:15px; font-weight:800; color:var(--navy); font-variant-numeric:tabular-nums; margin-top:2px; word-break:break-word; }
+  .k-val.pos { color:var(--green); } .k-val.neg { color:var(--red); } .k-val.warn { color:var(--amber); }
+  .k-sub { font-size:10.8px; color:#64748B; margin-top:1px; }
+  .err-banner { background:#FEF2F2; border:1.5px solid #B91C1C; color:#7F1D1D; padding:9px 12px; border-radius:8px; font-size:12.5px; font-weight:700; margin:8px 0; }
+  .err-banner[hidden] { display:none; }
+  .svg-box { margin-top:10px; background:#fff; border:1px solid #CBD5E1; border-radius:8px; padding:8px; overflow-x:auto; }
+  .svg-box svg { width:100%; max-width:760px; height:auto; display:block; margin:0 auto; }
+  .interp-box { margin-top:10px; background:#F0F9F9; border-left:4px solid var(--teal); padding:10px 13px; border-radius:6px; font-size:12.8px; }
+  .tbl-wrap { width:100%; overflow-x:auto; margin-top:8px; }
+  table { width:100%; border-collapse:collapse; font-size:12px; }
+  th, td { border-bottom:1px solid #E2E8F0; padding:6px 8px; text-align:right; font-variant-numeric:tabular-nums; }
+  th { background:var(--navy); color:#fff; font-weight:700; }
+  th:first-child, td:first-child { text-align:left; }
+  tr:nth-child(even) td { background:#F8FAFC; }
+  .mono { font-family:"DejaVu Sans Mono",Consolas,monospace; }
+  .tag-synth { display:inline-block; background:#FFFBEB; color:#92400E; border:1px solid #F59E0B; font-size:10.5px; font-weight:700; padding:1px 7px; border-radius:999px; }
+  /* V01-PARITY QUIZ */
+  .v01-quiz-head { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid #CBD5E1; }
+  .v01-quiz-head progress { width:190px; height:14px; accent-color:#0E6B6E; }
+  .v01-q-card { border:1px solid #CBD5E1; border-radius:10px; padding:13px 15px; margin:11px 0; background:#FAFBFD; }
+  .v01-q-card legend { font-weight:700; color:#162A45; padding:0 4px; font-size:0.93rem; }
+  .v01-q-opt { display:flex; align-items:flex-start; gap:8px; padding:7px 9px; margin:4px 0; border-radius:7px; cursor:pointer; font-size:0.88rem; border:1px solid transparent; }
+  .v01-q-opt:hover { background:#EDF3F8; }
+  .v01-q-opt:has(input:focus-visible) { outline:2px solid #0E6B6E; outline-offset:1px; background:#E0F2FE; }
+  .v01-q-opt input[type="radio"] { margin-top:3px; accent-color:#0E6B6E; width:16px; height:16px; flex-shrink:0; cursor:pointer; }
+  .v01-q-fb { margin-top:8px; padding:9px 12px; border-radius:8px; font-size:0.86rem; line-height:1.55; }
+  .v01-q-fb.ok { background:#E6F4F4; border-left:3.5px solid #0E6B6E; color:#0B4D50; }
+  .v01-q-fb.no { background:#FDECEC; border-left:3.5px solid #B91C1C; color:#7C1D1E; }
+  .v01-q-btn { font:inherit; font-size:12px; font-weight:700; cursor:pointer; padding:6px 12px; border-radius:8px; border:1.5px solid #162A45; background:#fff; color:#162A45; }
+  .v01-q-btn:hover, .v01-q-btn:focus-visible { background:#E6F4F4; border-color:#0E6B6E; color:#0E6B6E; }
+  .v01-q-btn.accent { border-color:#B56A1C; color:#B56A1C; background:#FFFBEB; }
+  /* Reference accordions */
+  details.ref-acc { border:1px solid #CBD5E1; border-radius:8px; margin-bottom:9px; background:#FAFBFD; }
+  details.ref-acc summary { padding:10px 13px; font-weight:700; font-size:13.5px; color:var(--navy); cursor:pointer; }
+  details.ref-acc .ref-body { padding:4px 14px 12px; font-size:12.8px; border-top:1px solid #E2E8F0; }
+  footer { text-align:center; font-size:11px; color:var(--muted); padding:14px 16px; border-top:1px solid var(--line); background:#fff; }
+  @media (max-width:600px) {
+    header { padding:14px 12px 12px; }
+    nav.tracks { padding:8px 10px; }
+    main { padding:12px 10px 36px; }
+    .card { padding:12px 12px; }
+    h1 { font-size:18px; }
+    .nav-links { margin-left:0; width:100%; }
+    .v01-quiz-head progress { width:100%; }
+    .ctrl-grid, .kpi-grid, .concept-grid { grid-template-columns:1fr; }
+    .track-btn, .v01-quiz-jump { font-size:11.5px; padding:5px 9px; }
+    pre, code { overflow-wrap:anywhere; word-break:break-word; }
+  }
+  
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
+<noscript><div style="background:#FEF2F2;color:#7F1D1D;padding:12px;font-weight:700;">이 학습 페이지는 오프라인 JavaScript 실행을 필요로 합니다.</div></noscript>
+<header>
+  <div class="wrap">
+    <div class="badges">
+      <a class="portal-back" href="../../academy/index.html">← C04 과정 홈</a>
+      <span class="badge">Financial Knowledge Academy · V04-CH09 (C04-L09 후보)</span>
+      <span class="badge">v0.2.1 · 교재 편집 기준</span>
+      <span class="badge">실습용 가상 데이터 · 오프라인 file://</span>
+    </div>
+    <h1>V04 제9장. 위험 기여도와 위험 배분</h1>
+    <p class="subtitle">교육 참고자료 3요인의 Marginal·Component·Stand-alone 기여도와 Euler 합산 일치, Vol 음의 기여(−2,577원), s=0 예외를 실험합니다.</p>
+    <div class="prog-row">
+      <strong>학습 진행률</strong>
+      <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+      <span id="progText">트랙 1/3 · 퀴즈 0/4</span>
+    </div>
+  </div>
+</header>
+<nav class="tracks" aria-label="학습 트랙 탐색">
+  <div class="wrap track-row" role="tablist">
+    <button type="button" class="track-btn active" role="tab" data-track="core" aria-selected="true" aria-controls="track-core">1. 핵심 학습 (Core)</button>
+    <button type="button" class="track-btn" role="tab" data-track="lab" aria-selected="false" aria-controls="track-lab">2. Financial Lab</button>
+    <button type="button" class="track-btn" role="tab" data-track="ref" aria-selected="false" aria-controls="track-ref">3. 전문 참고 (Reference)</button>
+    <button type="button" id="btnJumpQuiz" class="v01-quiz-jump">이해도 퀴즈 (4문항)</button>
+    <div class="nav-links"><a class="nav-pill" href="../CH08/learning.html">← 이전 장</a><a class="nav-pill" href="../CH10/learning.html">다음 장 →</a></div>
+  </div>
+</nav>
+<main id="main-content" class="wrap">
+  <section id="track-core" class="panel active" role="tabpanel">
+    <div class="card">
+      <h2>핵심 질문 &amp; 학습 목표 <span class="tag-synth">권장 8~12분</span></h2>
+      <div class="callout"><strong>핵심 질문</strong>: 왜 Stand-alone 위험의 합은 전체 VaR와 맞지 않으며, 변동성의 단독 위험이 양수인데도 기여도가 음수(−2,577원)인 이유는 무엇인가?</div>
+      <ul><li>Stand-alone·Marginal·Component·Incremental 위험을 구분한다.</li><li>양의 1차 동차 조건 하 Euler 합산 항등식(Σ CR_i = VaR/ES)과 s=0 경계 오류 방지를 확인한다.</li><li>주식−변동성 음의 상관으로 나타나는 변동성 음의 기여도(헤지 효과)를 해석한다.</li></ul>
+    </div>
+    <div class="card">
+      <h2>핵심 금융 개념 4선 (교재 편집 기준 L0~L3 × D1~D3 적응형)</h2>
+      <p style="font-size:12.5px;color:var(--muted);">학습 수준(L)과 설명 깊이(D)를 독립적으로 조합해 보세요. 수준을 바꿔도 4개 핵심 개념 식별자(ID)와 제목은 흔들리지 않습니다.</p>
+      <div class="ld-controls">
+        <div class="ld-group" role="group" aria-label="학습 수준 선택">
+          <span class="ld-label">수준(L)</span>
+          <button type="button" class="ld-btn" data-level="L0">L0 직관</button>
+          <button type="button" class="ld-btn active" data-level="L1">L1 개념</button>
+          <button type="button" class="ld-btn" data-level="L2">L2 실무·산식</button>
+          <button type="button" class="ld-btn" data-level="L3">L3 검증·심화</button>
+        </div>
+        <div class="ld-group" role="group" aria-label="설명 깊이 선택">
+          <span class="ld-label">깊이(D)</span>
+          <button type="button" class="ld-btn" data-depth="D1">D1 핵심</button>
+          <button type="button" class="ld-btn active" data-depth="D2">D2 원리+수치</button>
+          <button type="button" class="ld-btn" data-depth="D3">D3 경계+한계</button>
+        </div>
+      </div>
+      <div id="conceptGrid" class="concept-grid" aria-live="polite"></div>
+    </div>
+    <div class="card">
+      <h2>핵심 산식 및 부호·단위 규약</h2>
+      <div class="formula-bar">MR_i = k · (Σg)_i / s   |   CR_i = k · g_i (Σg)_i / s   |   Σ CR_i = k · s (잔차 = 0)
+시나리오 ES 배분: CR_a^ES = Σ w̃_j L_{a,j} / (1 − α)   (s = 0일 때 미분식 정의 불가)</div>
+    </div>
+    <div class="card" id="sec-quiz">
+      <h2>이해도 확인 퀴즈 (오개념 교정형)</h2>
+      <div class="v01-quiz-head">
+        <div>
+          <strong id="quiz-score" aria-live="polite">응답 0 / 4 · 정답 0 / 4</strong>
+          <div style="font-size:11.8px;color:#475569;">라디오 보기 클릭 또는 키보드(Tab + ↑/↓) 선택 시 정답 여부와 오개념 교정 해설이 즉시 표시됩니다.</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <progress id="quiz-progress" max="4" value="0" aria-label="퀴즈 응답 진행률"></progress>
+          <button type="button" class="v01-q-btn accent" id="quiz-retry">오답만 다시 풀기</button>
+          <button type="button" class="v01-q-btn" id="quiz-reset">전체 초기화</button>
+        </div>
+      </div>
+      <div id="quiz-container"></div>
+    </div>
+    <div class="card">
+      <h2>핵심 요약 및 다음 단계</h2>
+      <p>Euler 배분은 합산 일관성을 제공하지만 1차 동차성과 s>0 조건, 음의 헤지 기여 보존을 반드시 지켜야 합니다. 다음 장(CH10)에서는 백테스팅과 스트레스 테스트를 배웁니다.</p>
+      <div class="preset-row" style="margin-top:8px;">
+        <button type="button" class="preset-btn" id="btnGoLab">Financial Lab 열기 →</button>
+        <button type="button" class="preset-btn" id="btnGoRef">전문 참고 열기 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="track-lab" class="panel" role="tabpanel">
+    <div class="card">
+      <h2>Financial Lab · Euler 위험 기여도 배분 &amp; 합산 일관성 검증기 <span class="tag-synth">합성 데이터 · 교육용</span></h2>
+      <p style="font-size:12.8px;color:var(--muted);">3요인 민감도 배수, 주식–변동성 상관(ρ₂₃), 신뢰수준 α를 조작해 Σ CR_i = VaR/ES 합산 잔차와 변동성 기여도 부호 반전을 실시간 확인합니다.</p>
+      
+<div class="preset-row">
+  <strong style="font-size:12px;">시나리오:</strong>
+  <button type="button" class="preset-btn active" data-p="base">교육 참고자료 기준 (ρ₂₃=−0.55)</button>
+  <button type="button" class="preset-btn" data-p="shortv">옵션 매도 전환 (g₃=−3,790)</button>
+  <button type="button" class="preset-btn" data-p="poscorr">상관 부호 반전 (ρ₂₃=+0.55)</button>
+  <button type="button" class="preset-btn" data-p="zero">s=0 오류 경계 (민감도 전부 0)</button>
+  <button type="button" class="reset-btn" id="c9Reset">초기화</button>
+</div>
+<div class="ctrl-grid">
+  <div class="ctrl-box"><label for="eG1">g₁ (YTM, 원/bp)</label><input type="number" id="eG1" value="-42097.97" step="5000"></div>
+  <div class="ctrl-box"><label for="eG2">g₂ (주식, 원/log%)</label><input type="number" id="eG2" value="205868.51" step="20000"></div>
+  <div class="ctrl-box"><label for="eG3">g₃ (Vol, 원/vol pt)</label><input type="number" id="eG3" value="3790.12" step="1000"></div>
+  <div class="ctrl-box"><label for="eR23">ρ₂₃ (주식–Vol 상관) <span id="leR23">−0.55</span></label><input type="range" id="eR23" min="-0.95" max="0.95" step="0.05" value="-0.55"></div>
+  <div class="ctrl-box"><label for="eAlp">신뢰수준 α (%)</label><input type="number" id="eAlp" value="97.5" step="0.5" min="50" max="99.9"></div>
+</div>
+<div id="c9Err" class="err-banner" role="alert" hidden></div>
+<div id="c9Out">
+  <div class="kpi-grid">
+    <div class="kpi"><div class="k-lbl">총 VaR (정규)</div><div class="k-val" id="kTotV">—</div><div class="k-sub" id="kSumChk"></div></div>
+    <div class="kpi"><div class="k-lbl">총 ES (정규)</div><div class="k-val" id="kTotE">—</div><div class="k-sub" id="kSumChkE"></div></div>
+    <div class="kpi"><div class="k-lbl">Stand-alone VaR 합</div><div class="k-val" id="kSaSum">—</div><div class="k-sub" id="kDivBen"></div></div>
+    <div class="kpi"><div class="k-lbl">Vol 기여도 (Component VaR)</div><div class="k-val" id="kVolCr">—</div><div class="k-sub" id="kVolSign"></div></div>
+  </div>
+  <div class="tbl-wrap" id="c9Tbl"></div>
+  <div class="svg-box" id="c9Svg"></div>
+  <div class="interp-box" id="c9Interp"></div>
+</div>
+
+    </div>
+  </section>
+
+  <section id="track-ref" class="panel" role="tabpanel">
+    <div class="card">
+      <h2>전문 참고 · 산식 도출·규약·한계·출처</h2>
+      <details class="ref-acc" open><summary>1. 교육 참고자료 요인·상품 기여도 검산값</summary><div class="ref-body">요인 VaR: [394,726.99, 379,453.61, −2,577.23] (합 771,603.37). 요인 ES: [470,821.85, 452,604.09, −3,074.06] (합 920,351.87).</div></details>
+<details class="ref-acc" ><summary>2. V06(TA-08) 연계</summary><div class="ref-body">경제적 자본 배분 및 RAROC 산출은 V06에서 분리해 다룹니다.</div></details>
+<details class="ref-acc" ><summary>3. 원천</summary><div class="ref-body">교육 참고자료-deep M09 (v1.0-deep, 제작 시 참조한 검토 자료).</div></details>
+    </div>
+    <div class="card">
+      <h3>교재 편집 기준 적용 프로필 및 검증 경계</h3>
+      <div class="tbl-wrap"><table><tbody><tr><th>Knowledge Type</th><td>위험 배분 · Euler 정리 · 합산 일관성</td></tr><tr><th>Learning Level</th><td>L0–L3 독립 전환</td></tr><tr><th>Explanation Depth</th><td>D1–D3 독립 전환</td></tr><tr><th>Status</th><td>전문 편집본 (v0.2) · 교육용 공개판 · 학습 효과 미검증</td></tr></tbody></table></div>
+    </div>
+  </section>
+</main>
+<footer>
+  Financial Knowledge Library · V04 포트폴리오 리스크 관리 CH09 (C04-L09 후보) v0.2.1 · 오프라인 단독 실행 · 교육용 공개판 · 객관적 학습 효과 미검증
+</footer>
+<script>
+(function(){
+  const CONCEPTS = [{"id": "EUL-TYPES", "title": "4가지 위험 분해 개념", "levels": {"L0": "혼자 있을 때 위험(독립), 살짝 늘릴 때 변화(한계), 책임 배분액(구성), 통째로 빼면 주는 변화(증분)는 다릅니다.", "L1": "MR_i=∂_iR, CR_i=w_iMR_i, IR_i=R(w+Δw_i)−R(w)로 정의합니다.", "L2": "Stand-alone과 Incremental의 합은 일반적으로 전체 위험과 일치하지 않습니다.", "L3": "헤지 포지션의 Component risk는 음수가 될 수 있으며 이를 0으로 자르면 총합이 깨집니다."}, "depths": {"D1": "합산 일관성(ΣCR_i=R)은 Component risk의 고유 강점입니다.", "D2": "교육 참고자료 요인별 Stand-alone 합은 약 85.4만 원이지만 총 VaR는 771,603원입니다.", "D3": "Shapley 배분은 순서 평균으로 총합을 맞추지만 계산량이 2^M으로 증가합니다."}}, {"id": "EUL-THM", "title": "Euler 정리와 1차 동차성", "levels": {"L0": "모든 포지션을 2배로 키웠을 때 위험도 정확히 2배가 되는 자(척도)에서만 깔끔하게 쪼갤 수 있습니다.", "L1": "양의 1차 동차(R(cw)=cR(w))이고 미분 가능하면 R(w)=Σ w_i ∂_iR이 성립합니다.", "L2": "분산(wᵀΣw)은 2차 동차이므로 그대로 적용하면 합이 2×Variance가 됩니다.", "L3": "비동차 floor(max(R, 50만))나 비선형 유동성 비용이 섞이면 Euler 합산이 깨집니다."}, "depths": {"D1": "표준편차, 정규 VaR/ES는 1차 동차입니다.", "D2": "CR_i = k · g_i (Σg)_i / s, 합계 ΣCR_i = k · gᵀΣg / s = k·s.", "D3": "s=0이면 분모 0이므로 임의 floor를 넣지 않고 미정의로 분기해야 합니다."}}, {"id": "EUL-NEG", "title": "음의 기여도(헤지 효과) 해석", "levels": {"L0": "특정 요인이 다른 요인과 반대로 움직여 위기 때 충격을 막아주면 기여도가 마이너스가 됩니다.", "L1": "TA-06에서 변동성 단독 VaR는 양수이지만, Component VaR는 −2,577.23원입니다.", "L2": "주식–변동성 상관 −0.55 때문에 (Σg)_3 = −136,583.44 < 0이 되어 헤지 기여가 발생합니다.", "L3": "변동성 매도(short Vega)나 스트레스 상관 붕괴 시 기여도 부호가 양수로 반전됩니다."}, "depths": {"D1": "음의 기여도 ≠ 음의 단독 위험.", "D2": "YTM 394,727 + 주식 379,454 − Vol 2,577 = 771,603원.", "D3": "ES 배분도 동일 비율: 470,822 + 452,604 − 3,074 = 920,352원."}}, {"id": "EUL-ES", "title": "시나리오 기반 ES 배분", "levels": {"L0": "최악의 꼬리 시나리오에서 각 상품이 평균적으로 얼마씩 손실을 냈는지 더하면 전체 ES가 됩니다.", "L1": "CR_a^ES = Σ w̃_j L_{a,j} / (1−α)에서 동일 꼬리 가중치를 쓰면 합계가 보존됩니다.", "L2": "이산 표본은 VaR 경계 질량을 부분 포함해야 하며 동률 손실 배분은 유일하지 않을 수 있습니다.", "L3": "VaR 한계기여는 단일 경계점 조건부 기대값이라 표본에서 매우 불안정합니다."}, "depths": {"D1": "Σ_a L_{a,j} = L_portfolio,j 보존이 필수입니다.", "D2": "상품별 배분: 채권·주식·옵션 합 = 총 VaR/ES.", "D3": "규제 자본·RAROC 배분은 V06(TA-08)에서 별도 규칙으로 다룹니다."}}];
+  const QUIZ = [{"q": "교육 참고자료 기준 포트폴리오에서 변동성 Component VaR가 −2,577.23원인 올바른 이유는?", "opts": ["변동성 단독 위험이 음수이기 때문이다.", "주식–변동성 음의 상관(−0.55) 때문에 콜옵션 양의 Vega가 손실을 상쇄하기 때문이다.", "계산 부호 오류다.", "Euler 정리 합산이 실패했기 때문이다."], "ans": 1, "fb": ["단독 위험은 항상 0 이상(약 +5,943원)입니다.", "정확합니다. 음의 기여도는 포트폴리오 내 헤지 효과를 뜻합니다.", "정상적인 상쇄 효과이며 합산 검증을 통과했습니다.", "394,726.99 + 379,453.61 − 2,577.23 = 771,603.37원으로 정확히 일치합니다."]}, {"q": "Euler 정리를 적용해 ∑ w_i ∂_i R(w) = R(w)가 정확히 성립하기 위한 필수 성질은?", "opts": ["양의 2차 동차성", "양의 1차 동차성과 미분 가능성", "정규분포 가정만 있으면 충분함", "모든 공분산이 양수일 것"], "ans": 1, "fb": ["2차 동차(예: 분산)에서는 합이 2×R(w)가 됩니다.", "정확합니다. R(cw)=cR(w) 조건이 있어야 합니다.", "비동차 floor가 있으면 정규분포라도 깨집니다.", "공분산 부호와 무관합니다."]}, {"q": "Stand-alone VaR의 합과 Component VaR의 합을 비교할 때 일반적으로 성립하는 관계는?", "opts": ["Stand-alone 합 ≥ Component 합 (= 총 VaR)", "Stand-alone 합 < Component 합", "항상 정확히 같다", "두 값은 무관하다"], "ans": 0, "fb": ["정확합니다. 정규 선형 환경에서 삼각부등식으로 분산 효과만큼 Stand-alone 합이 더 큽니다.", "분산 효과가 반영되면 Component 합이 줄어듭니다.", "완전 양의 상관일 때만 같습니다.", "두 값의 차이가 곧 분산 효과입니다."]}, {"q": "완전 헤지로 포트폴리오 선형 위험 s=0일 때 Euler 미분 배분식 k·g_i(Σg)_i/s의 올바른 처리는?", "opts": ["s=1e-9로 대체해 나눈다.", "분모 0 정의 불가 상태로 분기하고 서브그래디언트나 유한충격 배분을 검토한다.", "모든 기여도를 1로 설정한다.", "기여도 합계를 VaR의 2배로 둔다."], "ans": 1, "fb": ["임의 floor는 수치 왜곡을 유발합니다.", "정확합니다.", "합산 일관성이 깨집니다.", "부적절합니다."]}];
+  let curLevel = 'L1', curDepth = 'D2', visitedTracks = new Set(['core']), answers = {};
+
+  const trackBtns = document.querySelectorAll('.track-btn');
+  const panels = {
+    core: document.getElementById('track-core'),
+    lab: document.getElementById('track-lab'),
+    ref: document.getElementById('track-ref')
+  };
+
+  function updateOverallProgress(){
+    const ansCnt = Object.keys(answers).length;
+    const pct = Math.min(100, Math.round((visitedTracks.size / 3) * 45 + (ansCnt / Math.max(1, QUIZ.length)) * 55));
+    document.getElementById('progFill').style.width = pct + '%';
+    document.getElementById('progText').textContent = `트랙 ${visitedTracks.size}/3 · 퀴즈 ${ansCnt}/${QUIZ.length} (${pct}%)`;
+  }
+
+  function activateTrack(t, updateHash){
+    if(!panels[t]) return;
+    visitedTracks.add(t);
+    trackBtns.forEach(b => {
+      const on = b.dataset.track === t;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    Object.entries(panels).forEach(([k, el]) => el.classList.toggle('active', k === t));
+    if(updateHash) history.replaceState(null, '', '#track-' + t);
+    updateOverallProgress();
+  }
+  trackBtns.forEach(b => b.addEventListener('click', () => activateTrack(b.dataset.track, true)));
+  document.getElementById('btnGoLab').addEventListener('click', () => { activateTrack('lab', true); window.scrollTo({top:0}); });
+  document.getElementById('btnGoRef').addEventListener('click', () => { activateTrack('ref', true); window.scrollTo({top:0}); });
+
+  function renderConcepts(){
+    const grid = document.getElementById('conceptGrid');
+    grid.innerHTML = CONCEPTS.map(c => `
+      <article class="concept-card" data-cid="${c.id}">
+        <div class="concept-id">${c.id} · ${curLevel} × ${curDepth}</div>
+        <div class="concept-title">${c.title}</div>
+        <div>${c.levels[curLevel]}</div>
+        <div class="concept-depth"><strong>[${curDepth}]</strong> ${c.depths[curDepth]}</div>
+      </article>
+    `).join('');
+  }
+  document.querySelectorAll('.ld-btn[data-level]').forEach(b => b.addEventListener('click', () => {
+    curLevel = b.dataset.level;
+    document.querySelectorAll('.ld-btn[data-level]').forEach(x => x.classList.toggle('active', x === b));
+    renderConcepts();
+  }));
+  document.querySelectorAll('.ld-btn[data-depth]').forEach(b => b.addEventListener('click', () => {
+    curDepth = b.dataset.depth;
+    document.querySelectorAll('.ld-btn[data-depth]').forEach(x => x.classList.toggle('active', x === b));
+    renderConcepts();
+  }));
+  renderConcepts();
+
+  function renderQuiz(){
+    const cont = document.getElementById('quiz-container');
+    cont.innerHTML = QUIZ.map((item, i) => `
+      <fieldset class="v01-q-card">
+        <legend>Q${i+1}. ${item.q}</legend>
+        ${item.opts.map((opt, j) => `
+          <label class="v01-q-opt">
+            <input type="radio" name="v01_q${i}" value="${j}" ${answers[i] === j ? 'checked' : ''}>
+            <span>${opt}</span>
+          </label>
+        `).join('')}
+        <div id="v01-qfb-${i}" class="v01-q-fb" aria-live="polite" hidden></div>
+      </fieldset>
+    `).join('');
+    cont.querySelectorAll('input[type="radio"]').forEach(r => r.addEventListener('change', e => {
+      const qi = Number(e.target.name.replace('v01_q', ''));
+      answers[qi] = Number(e.target.value);
+      updateQuiz();
+    }));
+    updateQuiz();
+  }
+  function updateQuiz(){
+    let ansCnt = 0, okCnt = 0;
+    QUIZ.forEach((item, i) => {
+      const box = document.getElementById('v01-qfb-' + i);
+      const ch = answers[i];
+      if(ch === undefined){ box.hidden = true; box.textContent = ''; return; }
+      ansCnt++;
+      const ok = ch === item.ans;
+      if(ok) okCnt++;
+      box.hidden = false;
+      box.className = 'v01-q-fb ' + (ok ? 'ok' : 'no');
+      box.textContent = (ok ? '✓ 정답입니다. ' : '✕ 다시 생각해 보세요. ') + (item.fb[ch] || '');
+    });
+    document.getElementById('quiz-progress').value = ansCnt;
+    document.getElementById('quiz-score').textContent = `응답 ${ansCnt} / ${QUIZ.length} · 정답 ${okCnt} / ${QUIZ.length}`;
+    updateOverallProgress();
+  }
+  document.getElementById('quiz-retry').addEventListener('click', () => {
+    QUIZ.forEach((q, i) => { if(answers[i] !== q.ans) delete answers[i]; });
+    renderQuiz();
+  });
+  document.getElementById('quiz-reset').addEventListener('click', () => {
+    answers = {};
+    renderQuiz();
+  });
+  renderQuiz();
+
+  function jumpToQuiz(){
+    activateTrack('core', false);
+    const sec = document.getElementById('sec-quiz');
+    if(sec) sec.scrollIntoView({behavior:'auto', block:'start'});
+  }
+  document.getElementById('btnJumpQuiz').addEventListener('click', jumpToQuiz);
+
+  function applyHash(){
+    const h = location.hash;
+    if(h === '#track-lab') activateTrack('lab', false);
+    else if(h === '#track-ref') activateTrack('ref', false);
+    else if(h === '#sec-quiz') jumpToQuiz();
+    else activateTrack('core', false);
+  }
+  window.addEventListener('hashchange', applyHash);
+  applyHash();
+})();
+</script>
+<script>
+// === CHAPTER-SPECIFIC FINANCIAL LAB ===
+
+(function(){
+  const $ = id => document.getElementById(id);
+  const SD=[6,1.2,0.8];
+  const pdf = x => Math.exp(-0.5*x*x)/Math.sqrt(2*Math.PI);
+  function erfinv(x){ const a=0.147,s=x<0?-1:1,ln=Math.log(1-x*x),t=2/(Math.PI*a)+ln/2; return s*Math.sqrt(Math.sqrt(t*t-ln/a)-t); }
+  function normCdf(x){
+    const a=Math.abs(x)/Math.SQRT2;
+    let e;
+    if(a < 3.5){
+      let sum=a, term=a, z2=a*a;
+      for(let n=1;n<60;n++){ term*=(-z2)/n; const add=term/(2*n+1); sum+=add; if(Math.abs(add)<1e-16) break; }
+      e = 1 - (2/Math.sqrt(Math.PI))*sum;
+    } else {
+      const f=1/(a+0.5/(a+1/(a+1.5/(a+2/(a+2.5/(a+3/(a+3.5/(a+4/(a+4.5/a)))))))));
+      e = (Math.exp(-a*a)/Math.sqrt(Math.PI))*f;
+    }
+    return x>=0 ? 1 - 0.5*e : 0.5*e;
+  }
+  function normPpf(p){ let x=Math.SQRT2*erfinv(2*p-1); for(let i=0;i<8;i++) x-=(normCdf(x)-p)/pdf(x); return x; }
+  const fmt = v => v.toLocaleString('ko-KR',{minimumFractionDigits:2,maximumFractionDigits:2});
+  function calc(){
+    const g=[Number($('eG1').value),Number($('eG2').value),Number($('eG3').value)];
+    const r23=Number($('eR23').value), aPct=Number($('eAlp').value);
+    if($('eG1').value===''||$('eG2').value===''||$('eG3').value===''||$('eAlp').value===''||g.some(v=>!Number.isFinite(v))||!Number.isFinite(aPct)||aPct<=0||aPct>=100){
+      $('c9Err').hidden=false; $('c9Err').textContent='입력 오류: 민감도와 신뢰수준(0~100%)을 정확히 입력하세요. (이전 결과 무효화)'; $('c9Out').style.display='none'; return;
+    }
+    const R=[[1,-0.25,0.15],[-0.25,1,r23],[0.15,r23,1]];
+    // Check determinant / PSD for 3x3 correlation
+    const det = 1 - 0.0625 - 0.0225 - r23*r23 + 2*(-0.25)*(0.15)*(r23);
+    if(det < -1e-9){
+      $('c9Err').hidden=false; $('c9Err').textContent=`상관행렬 비-PSD 오류: ρ₂₃=${r23.toFixed(2)}에서 det(R)=${det.toFixed(4)} < 0입니다.`; $('c9Out').style.display='none'; return;
+    }
+    const S=R.map((row,i)=>row.map((v,j)=>v*SD[i]*SD[j]));
+    const Sg=S.map(row=>row[0]*g[0]+row[1]*g[1]+row[2]*g[2]);
+    const varL=g[0]*Sg[0]+g[1]*Sg[1]+g[2]*Sg[2];
+    if(!Number.isFinite(varL) || Sg.some(v=>!Number.isFinite(v))){
+      $('c9Err').hidden=false; $('c9Err').textContent='수치 범위 초과: 중간 분산 계산이 비유한(Infinity/NaN)으로 오버플로했습니다. (이전 결과 무효화)'; $('c9Out').style.display='none'; $('c9Svg').innerHTML=''; return;
+    }
+    if(varL<=1e-12){
+      $('c9Err').hidden=false; $('c9Err').textContent='분모 0 경계(s = 0): 포트폴리오 선형 위험이 0이므로 1/s를 포함하는 Euler 미분 배분이 정의되지 않습니다.'; $('c9Out').style.display='none'; $('c9Svg').innerHTML=''; return;
+    }
+    const sig=Math.sqrt(varL), alpha=aPct/100, z=normPpf(alpha), ec=pdf(z)/(1-alpha);
+    const totV=z*sig, totE=ec*sig;
+    const crV=g.map((gi,i)=>z*gi*Sg[i]/sig);
+    const crE=g.map((gi,i)=>ec*gi*Sg[i]/sig);
+    const saV=g.map((gi,i)=>z*Math.abs(gi)*SD[i]);
+    const saSum=saV.reduce((a,b)=>a+b,0);
+    const errV=Math.abs(crV.reduce((a,b)=>a+b,0)-totV);
+    const errE=Math.abs(crE.reduce((a,b)=>a+b,0)-totE);
+    if(![sig,totV,totE,saSum,errV,errE,...crV,...crE,...saV].every(Number.isFinite)){
+      $('c9Err').hidden=false; $('c9Err').textContent='수치 범위 초과: 최종 Euler 배분 결과가 비유한(Infinity/NaN)입니다. (이전 결과 무효화)'; $('c9Out').style.display='none'; $('c9Svg').innerHTML=''; return;
+    }
+    $('c9Err').hidden=true; $('c9Out').style.display='block';
+    $('leR23').textContent=(r23>=0?'+':'')+r23.toFixed(2);
+
+    $('kTotV').textContent=fmt(totV)+'원';
+    $('kSumChk').textContent=`Euler 합산 잔차: ${errV.toExponential(1)}원`;
+    $('kTotE').textContent=fmt(totE)+'원';
+    $('kSumChkE').textContent=`Euler 합산 잔차: ${errE.toExponential(1)}원`;
+    $('kSaSum').textContent=fmt(saSum)+'원';
+    $('kDivBen').textContent=`분산 효과: −${fmt(saSum-totV)}원`;
+    $('kVolCr').textContent=fmt(crV[2])+'원';
+    $('kVolCr').className='k-val '+(crV[2]<0?'pos':'warn');
+    $('kVolSign').textContent=crV[2]<0?'헤지 기여 (위험 감소)':'위험 증폭 기여 (+)';
+
+    const names=['YTM (bp)','주식 (log %)','변동성 (vol pt)'];
+    $('c9Tbl').innerHTML=`<table><thead><tr><th>요인</th><th>Stand-alone VaR</th><th>Component VaR</th><th>VaR 비중</th><th>Component ES</th></tr></thead>
+      <tbody>${names.map((n,i)=>`<tr><td>${n}</td><td class="mono">${fmt(saV[i])}</td><td class="mono">${fmt(crV[i])}</td><td class="mono">${(crV[i]/totV*100).toFixed(2)}%</td><td class="mono">${fmt(crE[i])}</td></tr>`).join('')}
+      <tr style="font-weight:700;background:#EDF3F8;"><td>합계</td><td class="mono">${fmt(saSum)}</td><td class="mono">${fmt(crV.reduce((a,b)=>a+b,0))}</td><td class="mono">100.00%</td><td class="mono">${fmt(crE.reduce((a,b)=>a+b,0))}</td></tr></tbody></table>`;
+
+    const W=680,Ht=165,ml=140,mr=60,mt=24,mb=20;
+    const mx=Math.max(100000,...crV.map(Math.abs))*1.25;
+    const x0=ml+110, sc=(W-mr-x0)/mx;
+    let rows='';
+    names.forEach((n,i)=>{
+      const y=38+i*38, v=crV[i], bw=Math.max(3,Math.abs(v)*sc), bx=v>=0?x0:x0-bw, col=v>=0?'#0E6B6E':'#B56A1C';
+      rows+=`<text x="${ml-10}" y="${y+16}" text-anchor="end" font-size="11" fill="#162A45">${n}</text>
+             <rect x="${bx.toFixed(1)}" y="${y}" width="${bw.toFixed(1)}" height="22" rx="3" fill="${col}"/>
+             <text x="${(v>=0?bx+bw+6:bx-6).toFixed(1)}" y="${y+15}" text-anchor="${v>=0?'start':'end'}" font-size="10" font-weight="700" fill="${col}">${fmt(v)}원</text>`;
+    });
+    $('c9Svg').innerHTML=`<svg viewBox="0 0 ${W} ${Ht}" role="img" aria-label="요인별 Component VaR">
+      <text x="20" y="16" font-size="11.5" font-weight="700" fill="#162A45">요인별 Component VaR (음수 = 헤지 상쇄 · 총합 ${fmt(totV)}원)</text>
+      <line x1="${x0}" y1="30" x2="${x0}" y2="152" stroke="#162A45" stroke-width="1.2"/>${rows}</svg>`;
+
+    $('c9Interp').innerHTML=`<strong>동적 해석</strong>: 세 요인의 Component VaR 합계와 총 VaR의 오차는 <strong>${errV.toExponential(1)}원</strong>으로 Euler 항등식이 정확히 성립합니다. 현재 <code>ρ₂₃=${r23.toFixed(2)}</code>에서 변동성 기여도는 <strong>${fmt(crV[2])}원</strong>으로 ${crV[2]<0?'다른 요인 손실을 상쇄하는 헤지 역할을 합니다.':'포트폴리오 위험을 키우는 방향으로 작동합니다.'}`;
+  }
+  ['eG1','eG2','eG3','eR23','eAlp'].forEach(id=>$(id).addEventListener('input',calc));
+  const P={base:[-42097.97,205868.51,3790.12,-0.55,97.5], shortv:[-42097.97,205868.51,-3790.12,-0.55,97.5], poscorr:[-42097.97,205868.51,3790.12,0.55,97.5], zero:[0,0,0,-0.55,97.5]};
+  document.querySelectorAll('.preset-btn[data-p]').forEach(b=>b.addEventListener('click',()=>{
+    const a=P[b.dataset.p]; $('eG1').value=a[0]; $('eG2').value=a[1]; $('eG3').value=a[2]; $('eR23').value=a[3]; $('eAlp').value=a[4];
+    document.querySelectorAll('.preset-btn[data-p]').forEach(x=>x.classList.toggle('active',x===b)); calc();
+  }));
+  $('c9Reset').addEventListener('click',()=>document.querySelector('.preset-btn[data-p="base"]').click());
+  calc();
+})();
+
+</script>
+</body>
+</html>

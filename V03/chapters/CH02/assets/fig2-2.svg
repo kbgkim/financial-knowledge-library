@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 256" width="760" height="256" font-family="Noto Sans KR, Malgun Gothic, sans-serif">
+<rect width="760" height="256" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="380" y="28" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0F2B46">그림 2.2 · 대표 옵션 조합 전략의 만기 지급 구조 비교</text>
+<rect x="24" y="58" width="169" height="156" rx="8" fill="#EFF6FF" stroke="#0F2B46" stroke-width="1.6"/>
+<rect x="24" y="58" width="169" height="8" rx="4" fill="#0F2B46"/>
+<text x="108.5" y="90" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0F2B46">Protective Put</text>
+<text x="108.5" y="114" text-anchor="middle" font-size="9.8" font-weight="700" fill="#0F2B46">주식 + Put 매수</text>
+<text x="108.5" y="142" text-anchor="middle" font-size="9.2" fill="#475569">하방 K 방어 · 상방 개방</text>
+<polyline points="48,192 108,192 168,162" fill="none" stroke="#0F2B46" stroke-width="2.5"/>
+<rect x="205" y="58" width="169" height="156" rx="8" fill="#F0FDFA" stroke="#0D7377" stroke-width="1.6"/>
+<rect x="205" y="58" width="169" height="8" rx="4" fill="#0D7377"/>
+<text x="289.5" y="90" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0F2B46">Covered Call</text>
+<text x="289.5" y="114" text-anchor="middle" font-size="9.8" font-weight="700" fill="#0D7377">주식 + Call 매도</text>
+<text x="289.5" y="142" text-anchor="middle" font-size="9.2" fill="#475569">프리미엄 수취 · 상방 제한</text>
+<polyline points="229,204 289,174 349,174" fill="none" stroke="#0D7377" stroke-width="2.5"/>
+<rect x="386" y="58" width="169" height="156" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="1.6"/>
+<rect x="386" y="58" width="169" height="8" rx="4" fill="#B45309"/>
+<text x="470.5" y="90" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0F2B46">Long Straddle</text>
+<text x="470.5" y="114" text-anchor="middle" font-size="9.8" font-weight="700" fill="#B45309">동일 K Call + Put</text>
+<text x="470.5" y="142" text-anchor="middle" font-size="9.2" fill="#475569">변동성 확대 양방향 수익</text>
+<polyline points="410,164 470,192 530,164" fill="none" stroke="#B45309" stroke-width="2.5"/>
+<rect x="567" y="58" width="169" height="156" rx="8" fill="#F0FDF4" stroke="#15803D" stroke-width="1.6"/>
+<rect x="567" y="58" width="169" height="8" rx="4" fill="#15803D"/>
+<text x="651.5" y="90" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0F2B46">Butterfly</text>
+<text x="651.5" y="114" text-anchor="middle" font-size="9.8" font-weight="700" fill="#15803D">Call +1, −2, +1</text>
+<text x="651.5" y="142" text-anchor="middle" font-size="9.2" fill="#475569">중간 K₂ 수렴 시 최대 이익</text>
+<polyline points="591,192 621,192 651,164 681,192 711,192" fill="none" stroke="#15803D" stroke-width="2.5"/>
+<text x="380" y="240" text-anchor="middle" font-size="9.6" fill="#475569">옵션 조합은 구간별 선형(Piecewise-linear) 지급함수를 자유롭게 설계하는 빌딩 블록이다.</text>
+</svg>

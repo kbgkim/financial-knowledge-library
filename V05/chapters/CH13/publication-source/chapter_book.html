@@ -1,0 +1,872 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>CH13 FRTB 내부모형법 (IMA) (FRTB Internal Models Approach (IMA)) — 금융 전문 교재</title>
+  <style>
+/* Editorial Design System v0.2 — Financial Professional Textbook (Financial Knowledge Library) */
+@page {
+  size: A4;
+  margin: 21mm 19mm 21mm 19mm;
+  @top-left {
+    content: "V01 금융상품 평가의 기초";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8pt;
+    color: #5A6B7B;
+    border-bottom: 0.5pt solid #CBD6E2;
+    padding-bottom: 4pt;
+    margin-bottom: 8pt;
+    vertical-align: bottom;
+  }
+  @top-right {
+    content: "제1장 · 금융의 시간가치 (Time Value of Money)";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8pt;
+    color: #5A6B7B;
+    border-bottom: 0.5pt solid #CBD6E2;
+    padding-bottom: 4pt;
+    margin-bottom: 8pt;
+    vertical-align: bottom;
+  }
+  @bottom-left {
+    content: "V01 CH01 주 제작 기준선 v0.2 (내부 검토용)";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 7.8pt;
+    color: #708090;
+    border-top: 0.5pt solid #DCE4EC;
+    padding-top: 5pt;
+    vertical-align: top;
+  }
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8.6pt;
+    font-weight: 700;
+    color: #162A45;
+    border-top: 0.5pt solid #DCE4EC;
+    padding-top: 5pt;
+    vertical-align: top;
+  }
+}
+
+@page :first {
+  margin: 17mm 19mm 19mm 19mm;
+  @top-left { content: none; border: none; }
+  @top-right { content: none; border: none; }
+  @bottom-left {
+    content: "Financial Knowledge Library · 교재 시리즈 금융상품 평가 및 리스크 지식 체계";
+    font-size: 7.8pt; color: #708090; border-top: 0.5pt solid #DCE4EC; padding-top: 5pt;
+  }
+  @bottom-right {
+    content: "1 / " counter(pages);
+    font-size: 8.6pt; font-weight: 700; color: #162A45; border-top: 0.5pt solid #DCE4EC; padding-top: 5pt;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  color: #182532;
+  background: #FFFFFF;
+  font-family: "Noto Serif KR", "Batang", serif;
+  font-size: 10.3pt;
+  line-height: 1.72;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ==================== CHAPTER OPENER ==================== */
+.chapter-opener {
+  page-break-after: always;
+}
+
+.series-bar {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 8.2pt;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  color: #0E6B6E;
+  text-transform: uppercase;
+  border-bottom: 1.5pt solid #162A45;
+  padding-bottom: 4pt;
+  margin-bottom: 10pt;
+  display: flex;
+  justify-content: space-between;
+}
+
+.opener-hero {
+  background: linear-gradient(135deg, #162A45 0%, #23436B 100%);
+  color: #FFFFFF;
+  padding: 17pt 21pt 15pt 21pt;
+  border-radius: 6pt;
+  margin-bottom: 11pt;
+}
+
+.opener-num {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 10.5pt;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #9ED8D6;
+  margin-bottom: 4pt;
+}
+
+.opener-title {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 24pt;
+  font-weight: 800;
+  line-height: 1.18;
+  margin: 0 0 4pt 0;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+
+.opener-en {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 11.5pt;
+  font-weight: 400;
+  color: #D2E1EE;
+  margin: 0 0 10pt 0;
+}
+
+.opener-meta {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.2pt;
+  color: #C7D8E8;
+  border-top: 0.6pt solid rgba(255,255,255,0.25);
+  padding-top: 7pt;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5pt;
+}
+
+.key-question {
+  background: #F4F7FA;
+  border-left: 3.5pt solid #0E6B6E;
+  padding: 9pt 13pt;
+  margin-bottom: 9.5pt;
+  border-radius: 0 4pt 4pt 0;
+}
+
+.key-question .kq-label {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  letter-spacing: 0.06em;
+  margin-bottom: 2.5pt;
+}
+
+.key-question p {
+  margin: 0;
+  font-size: 9.8pt;
+  font-weight: 600;
+  color: #162A45;
+  line-height: 1.54;
+  text-align: left;
+}
+
+.reader-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9pt;
+  margin-bottom: 9.5pt;
+}
+
+.reader-card {
+  border: 0.7pt solid #D4DEE8;
+  border-radius: 4pt;
+  padding: 7.5pt 10pt;
+  background: #FAFBFD;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.3pt;
+  line-height: 1.48;
+}
+
+.reader-card h4 {
+  margin: 0 0 3pt 0;
+  font-size: 8.7pt;
+  color: #162A45;
+  font-weight: 700;
+}
+
+.objectives-box {
+  border: 0.8pt solid #C8D6E3;
+  border-top: 2.5pt solid #162A45;
+  border-radius: 0 0 4pt 4pt;
+  padding: 8.5pt 12pt 8pt 12pt;
+  margin-bottom: 9.5pt;
+}
+
+.objectives-box h3 {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.6pt;
+  font-weight: 700;
+  color: #162A45;
+  margin: 0 0 5.5pt 0;
+}
+
+.objectives-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5pt 12pt;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.1pt;
+  line-height: 1.42;
+}
+
+.objectives-grid li {
+  padding-left: 15pt;
+  position: relative;
+}
+
+.objectives-grid li .obj-n {
+  position: absolute;
+  left: 0;
+  top: 0.5pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 7.8pt;
+}
+
+.toc-strip {
+  background: #F8FAFC;
+  border: 0.6pt solid #DCE4EC;
+  border-radius: 4pt;
+  padding: 7.5pt 10pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 7.9pt;
+  color: #3A5A78;
+  break-inside: avoid;
+}
+
+.toc-strip strong {
+  color: #162A45;
+  display: block;
+  margin-bottom: 3.5pt;
+  font-size: 8.3pt;
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2pt 9pt;
+}
+
+/* ==================== HEADINGS & BODY ==================== */
+h2 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 14.5pt;
+  font-weight: 800;
+  color: #162A45;
+  margin: 18pt 0 8.5pt 0;
+  padding-bottom: 4pt;
+  border-bottom: 1.5pt solid #162A45;
+  break-after: avoid;
+  page-break-after: avoid;
+  letter-spacing: -0.015em;
+}
+
+h2 .sec-num {
+  color: #0E6B6E;
+  margin-right: 5pt;
+}
+
+h3 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 11.3pt;
+  font-weight: 700;
+  color: #1E3A5F;
+  margin: 12pt 0 5pt 0;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+h4 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 10.2pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  margin: 9pt 0 4pt 0;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+p {
+  margin: 0 0 7pt 0;
+  orphans: 3;
+  widows: 3;
+  text-align: justify;
+}
+
+ul, ol {
+  margin: 3.5pt 0 8pt 0;
+  padding-left: 16pt;
+}
+
+li {
+  margin-bottom: 3.5pt;
+  orphans: 2;
+  widows: 2;
+}
+
+code {
+  font-family: "DejaVu Sans Mono", Consolas, monospace;
+  font-size: 8.8pt;
+  background: #F0F4F8;
+  color: #162A45;
+  padding: 0.8pt 3.2pt;
+  border-radius: 2.5pt;
+}
+
+/* ==================== EQUATIONS ==================== */
+.eq-group {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.eq-block {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #F6F9FC;
+  border: 0.7pt solid #D4E0EA;
+  border-left: 3pt solid #162A45;
+  border-radius: 0 4pt 4pt 0;
+  padding: 8.5pt 14pt;
+  margin: 8pt 0 9pt 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.eq-content {
+  flex: 1;
+  text-align: center;
+  font-size: 11.6pt;
+  color: #112233;
+}
+
+.eq-content math {
+  font-size: 12pt;
+}
+
+.eq-num {
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 8.8pt;
+  color: #5A6B7B;
+  margin-left: 12pt;
+  white-space: nowrap;
+}
+
+.eq-notes {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.8pt;
+  color: #36495B;
+  margin: -4pt 0 9pt 0;
+  padding: 5.5pt 10pt;
+  background: #FAFBFD;
+  border-left: 2.2pt solid #CBD6E2;
+  line-height: 1.56;
+  break-inside: avoid;
+}
+
+/* ==================== CALLOUTS & EXAMPLES ==================== */
+.callout {
+  border-radius: 4pt;
+  padding: 9pt 12pt;
+  margin: 9.5pt 0;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.1pt;
+  line-height: 1.62;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.callout p { text-align: left; margin-bottom: 4.5pt; }
+.callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+.callout ul { margin: 4pt 0; padding-left: 15pt; }
+
+.callout-title {
+  font-weight: 700;
+  font-size: 9.4pt;
+  margin-bottom: 4pt;
+  display: block;
+}
+
+.callout.core {
+  background: #EDF6F6;
+  border: 0.7pt solid #B5D9D9;
+  border-left: 3.2pt solid #0E6B6E;
+}
+.callout.core .callout-title { color: #0B5558; }
+
+.callout.warn {
+  background: #FDF5EC;
+  border: 0.7pt solid #E7C7A3;
+  border-left: 3.2pt solid #B56A1C;
+}
+.callout.warn .callout-title { color: #8F4F0F; }
+
+.callout.pro {
+  background: #F3F5F9;
+  border: 0.7pt solid #C5D2E0;
+  border-left: 3.2pt solid #162A45;
+}
+.callout.pro .callout-title { color: #162A45; }
+
+.example-box {
+  border: 0.8pt solid #B8D4D5;
+  border-radius: 5pt;
+  margin: 10pt 0;
+  overflow: hidden;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.1pt;
+  line-height: 1.62;
+}
+
+.example-header {
+  background: #0E6B6E;
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 9.5pt;
+  padding: 6pt 12pt;
+}
+
+.example-body {
+  padding: 9pt 12pt;
+  background: #F9FCFC;
+}
+
+.example-body p {
+  text-align: left;
+  margin-bottom: 5pt;
+}
+.example-body p:last-child { margin-bottom: 0; }
+
+/* ==================== TABLES (Natural Flow, Larger Text) ==================== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8.5pt 0 10pt 0;
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 8.8pt;
+  line-height: 1.48;
+  font-variant-numeric: tabular-nums;
+}
+
+thead {
+  display: table-header-group;
+}
+
+tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+table.compact-table {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+th {
+  background: #162A45;
+  color: #FFFFFF;
+  font-weight: 600;
+  padding: 5.5pt 7pt;
+  text-align: left;
+  border: 0.5pt solid #162A45;
+}
+
+th code {
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+}
+
+th.num, td.num {
+  text-align: right;
+  font-family: "DejaVu Sans Mono", "Noto Sans KR", monospace;
+  font-size: 8.4pt;
+}
+
+td {
+  padding: 5pt 7pt;
+  border-bottom: 0.5pt solid #D4DEE8;
+  vertical-align: top;
+}
+
+tbody tr:nth-child(even) {
+  background: #F7F9FB;
+}
+
+tr.total-row td {
+  background: #EBF2F7;
+  font-weight: 700;
+  border-top: 1pt solid #162A45;
+  border-bottom: 1.2pt solid #162A45;
+}
+
+tr.highlight-row td {
+  background: #EDF6F6;
+  font-weight: 600;
+}
+
+.table-note {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.2pt;
+  color: #506273;
+  margin: -6pt 0 9.5pt 0;
+  line-height: 1.48;
+  text-align: left;
+}
+
+/* ==================== FIGURES ==================== */
+figure {
+  margin: 10pt 0 11pt 0;
+  padding: 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  text-align: center;
+}
+
+figure svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+figcaption {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.4pt;
+  color: #46596C;
+  margin-top: 5pt;
+  text-align: left;
+  line-height: 1.48;
+}
+
+figcaption strong {
+  color: #162A45;
+}
+
+/* ==================== EXERCISES & SUMMARY ==================== */
+.exercise-item {
+  border-left: 2.3pt solid #3A5A78;
+  padding: 3.5pt 0 3.5pt 10pt;
+  margin-bottom: 7pt;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  font-size: 9.7pt;
+  line-height: 1.62;
+}
+
+.ex-badge {
+  display: inline-block;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 7.8pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  background: #E9F4F4;
+  border: 0.5pt solid #B5D9D9;
+  border-radius: 3pt;
+  padding: 0.5pt 5pt;
+  margin-right: 5pt;
+}
+
+.solution-item {
+  background: #F8FAFC;
+  border: 0.6pt solid #DCE4EC;
+  border-radius: 4pt;
+  padding: 6.5pt 10pt;
+  margin-bottom: 6pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.9pt;
+  line-height: 1.56;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.solution-item strong { color: #162A45; }
+
+.summary-box {
+  background: #162A45;
+  color: #FFFFFF;
+  border-radius: 5pt;
+  padding: 13pt 15pt;
+  margin: 11pt 0;
+  break-inside: avoid;
+}
+
+.summary-box h3 {
+  color: #9ED8D6;
+  margin: 0 0 7pt 0;
+  font-size: 10.8pt;
+}
+
+.summary-box ul {
+  margin: 0;
+  padding-left: 15pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9pt;
+  line-height: 1.62;
+  color: #EEF4F9;
+}
+
+.summary-box li strong { color: #FFFFFF; }
+.summary-box code { background: rgba(255, 255, 255, 0.16); color: #FFFFFF; }
+
+
+@page {
+  @top-left { content: "V05 금융 규제와 위험액 산출"; }
+  @top-right { content: "제13장 · FRTB 내부모형법 (IMA) (FRTB Internal Models Approach (IMA))"; }
+  @bottom-left { content: "V05 CH13 전문 보강판 v0.2.1 (교재 편집 기준)"; }
+}
+@page :first {
+  @bottom-left { content: "Financial Knowledge Library · V05 금융 규제와 위험액 산출 · 교육용 공개판"; }
+}
+.eq-box math { font-size: 10.4pt; }
+mtable mtd { padding: 1.5pt 5pt; text-align: center; }
+th code, .summary-box code { color: #E2F1F1 !important; background: rgba(255,255,255,0.16) !important; }
+.svg-wrap svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+.eq-box { overflow-x: visible; }
+table { table-layout: auto; word-break: normal; }
+td { word-break: keep-all; }
+td.num { text-align: right; font-family: "DejaVu Sans Mono", Consolas, monospace; font-size: 8.3pt; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  </style>
+</head>
+<body>
+<!-- AUTO-GENERATED FROM chapter.md BY md_to_book.py — DO NOT EDIT MANUALLY -->
+<section class="chapter-opener">
+  <div class="series-bar">
+    <span>금융상품 평가와 리스크 관리 실무 시리즈 · VOLUME V05</span>
+    <span>V05 금융 규제와 위험액 산출</span>
+  </div>
+  <div class="opener-hero">
+    <div class="opener-num">CHAPTER 13</div>
+    <h1 class="opener-title">FRTB 내부모형법 (IMA)</h1>
+    <p class="opener-en">FRTB Internal Models Approach (IMA)</p>
+    <div class="opener-meta">
+      <span>도서: V05 금융 규제와 위험액 산출 — 국내 NCR에서 Basel III·FRTB 표준방법·내부모형법과 통합 전산 체계까지</span>
+      <span>연계 Academy: C05-L13 (V05 연계 후보) · 판본 v0.2.1 · 기준일 2026-12-29</span>
+    </div>
+  </div>
+  <div class="key-question">
+    <div class="kq-label">핵심 질문 · OPENING QUESTION</div>
+    <p>“V04의 내부 Expected Shortfall·백테스팅은 FRTB IMA의 유동성 기간(LH) 조정, 스트레스 보정(ES_RS·ES_FC/ES_RC), RFET, PLA 신호등 경계 및 최종 자본 산출과 어떻게 다른가?”</p>
+  </div>
+  <div class="reader-box">
+    <div class="reader-card">
+      <h4>주요 대상 독자</h4>
+      은행 시장리스크 모형 개발·검증·IT 담당자, FRTB IMA 학습자
+    </div>
+    <div class="reader-card">
+      <h4>선수 지식 및 범위</h4>
+      V04 CH08(ES 분위수 적분), V04 CH10(백테스팅), 제7장 FRTB 체계(SA vs IMA)를 전제한다.
+    </div>
+  </div>
+  <div class="objectives-box">
+    <h3>이 장의 학습 목표 (Learning Objectives)</h3>
+    <ol class="objectives-grid">
+      <li><span class="obj-n">01</span>이산 97.5% ES 분위수 적분(<code>(100+99+0.5×98)/2.5 = 99.2</code>)과 단순 꼬리 평균의 차이를 재현한다.</li>
+      <li><span class="obj-n">02</span>5단계 유동성 기간(<code>LH: 10/20/40/60/120일</code>) 증분 가중 조정(<code>ES_LH = √18,200 = 134.907376</code>)을 계산한다.</li>
+      <li><span class="obj-n">03</span>스트레스 보정(<code>IMCC(C) = 150</code>, <code>ES_RC = 0</code> 예외)과 5개 광역 클래스 50/50 분산 제한(<code>IMCC = 175</code>)을 적용한다.</li>
+      <li><span class="obj-n">04</span><code>RFET</code>(연 24+90일 4 vs 100회), 백테스트 승수(<code>1.50~2.00</code>, 데스크 <code>12/30</code>), <strong>반올림 전</strong> <code>PLA</code> 엄격 경계를 정확히 판정한다.</li>
+    </ol>
+  </div>
+  <div class="toc-strip">
+    <strong>이 장의 구성 (Contents)</strong>
+    <div class="toc-grid">
+      <span>13.1 규제 메타 명세 및 검증 한계</span>
+      <span>13.2 도입 목적 · 97.5% ES · 유동성 기간(`LH`) 조정</span>
+      <span>13.3 스트레스 보정(`IMCC`)과 5개 광역 클래스 분산 제한</span>
+      <span>13.4 RFET · NMRF · 백테스팅 · PLA 신호등 경계 (Eligibility Gate)</span>
+      <span>13.5 최종 시장위험 소요자본 결합 및 실무 통제</span>
+      <span>13.6 핵심 요약</span>
+      <span>13.7 연습문제 및 해설</span>
+    </div>
+  </div>
+</section>
+<h2><span class="sec-num">13.1</span>규제 메타 명세 및 검증 한계</h2>
+<div class="callout warn"><span class="callout-title">규제 원천 · 기준일 · 검증 한계 고지</span><ul><li><strong>관할 / 적용 기관</strong>: BCBS 국제 기준(관할별 승인된 은행 거래 데스크; 국내 시행 여부·감독 승인 미판정)</li><li><strong>공식 원천 참조</strong>: BIS <code>MAR30</code>(게시 <code>2024-07-05</code>), <code>MAR31.12~26</code>(게시 <code>2020-06-05</code>), <code>MAR32.4~45</code>(게시 <code>2020-03-27</code>), <code>MAR33.1~46</code>(게시 <code>2020-06-05</code>) — 모두 inforce 표시 <code>2023-01-01</code></li><li><strong>확인 기준일</strong>: 연구 기준 <code>2026-12-28</code> / 제작 기준 <code>2026-12-29</code></li><li><strong>검증 한계</strong>: <code>SES</code> 상세 집계, 내부모형 <code>DRC</code>(1년 99.9% VaR) 모형 구현, 60일 평균·감독 승수·PLA 추가액 실산정, 실제 운영 시계열 검증은 <strong>미완료(<code>NOT_VERIFIED</code>)</strong>이다.</li></ul></div>
+<h2><span class="sec-num">13.2</span>도입 목적 · 97.5% ES · 유동성 기간(<code>LH</code>) 조정</h2>
+<p>기존 Basel 2.5 내부모형은 <code>10일 99% VaR</code>를 사용해 꼬리 끝단의 극단 손실을 놓쳤고(V04 CH08 참조), 모든 자산이 10일 안에 청산 가능하다고 가정해 유동성 경색 위험을 과소평가했다. FRTB <strong>내부모형법(IMA)</strong>은 이를 개혁해 <strong>97.5% Expected Shortfall(ES)</strong>로 척도를 전환하고, <strong>실제 10일 위험요인 변화</strong>(1일 ES에 <code>√10</code> 단순 곱 금지)에 <strong>5단계 유동성 기간(<code>LH</code>: 10/20/40/60/120일)</strong>을 반영한다.</p>
+<p>V04 CH08과 동일한 분위수 적분 규약으로 <code>1~100</code> 동일 확률 손실(<code>n = 100, α = 0.975</code>)을 계산하면 최상위 <code>2.5</code>개 질량 적분은 <strong><code>(100 + 99 + 0.5 × 98) / 2.5 = 99.2</code></strong>이다(단순 초과 평균 <code>99.5</code>와 다름).</p>
+<div class="eq-group"><div class="eq-block"><div class="eq-content"><math display="block"><mrow><msub><mi mathvariant="normal">ES</mi><mtext>LH</mtext></msub><mo>=</mo><msqrt><mrow><msub><mi mathvariant="normal">ES</mi><mi>T</mi></msub><msup><mrow><mo stretchy="false">(</mo><mi>P</mi><mo stretchy="false">)</mo></mrow><mn>2</mn></msup><mo>+</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>2</mn></mrow><mn>5</mn></munderover><msub><mi mathvariant="normal">ES</mi><mi>T</mi></msub><msup><mrow><mo stretchy="false">(</mo><mrow><mi>P</mi><mo>,</mo><mi>j</mi></mrow><mo stretchy="false">)</mo></mrow><mn>2</mn></msup><mfrac><mrow><msub><mi mathvariant="normal">LH</mi><mi>j</mi></msub><mo>−</mo><msub><mi mathvariant="normal">LH</mi><mrow><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><mi>T</mi></mfrac></mrow></msqrt><mspace width="1.8em"/><mrow><mo stretchy="false">(</mo><mrow><mi>T</mi><mo>=</mo><mn>10</mn></mrow><mo stretchy="false">)</mo></mrow></mrow></math></div><div class="eq-num">(13.1)</div></div><div class="eq-notes">- <code>ES_T(P, j)</code>: 유동성 기간이 <code>LH_j</code> 이상인 위험요인 부분집합만 충격했을 때의 10일 97.5% ES (<code>T = 10</code>).<br>- <strong>비단조성 주의</strong>: <code>LH</code>는 상품 잔존만기가 아니며, 유동성 높은 헤지 수단이 먼저 제거되면 부분집합 ES가 반드시 단조 감소하지 않을 수 있다. 단조가 아니라는 이유로 임의 수정하지 않는다.</div></div>
+<figure>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 278" width="720" height="278" role="img" aria-label="IMA LH 제곱 기여">
+  <title>IMA LH 제곱 기여</title>
+  <desc>IMA LH 제곱 기여</desc>
+  <defs>
+    <pattern id="hatchTeal" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#0E6B6E" stroke-width="1.4" stroke-opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchAmber" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B56A1C" stroke-width="1.4" stroke-opacity="0.5"/>
+    </pattern>
+    <pattern id="hatchRed" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#A62626" stroke-width="1.5" stroke-opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchNavy" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#162A45" stroke-width="1.3" stroke-opacity="0.35"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#162A45"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0E6B6E"/>
+    </marker>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13.5px; font-weight:700; fill:#162A45; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.8px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.3px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:9.1px; font-weight:700; fill:#162A45; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.8px; font-weight:600; fill:#162A45; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.6px; font-weight:700; fill:#FFFFFF !important; }
+      .halo { paint-order:stroke fill; stroke:#FFFFFF; stroke-width:3px; stroke-linejoin:round; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="720" height="278" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="22" y="26" class="t-title">그림 13.1 · FRTB IMA 유동성 기간(LH) 5단계 제곱 기여</text><text x="22" y="42" class="t-sub">ES_LH = √(10,000 + 3,600 + 3,200 + 800 + 600) = √18,200 = 134.907376</text><line x1="20" y1="50" x2="700" y2="50" stroke="#DCE4EC" stroke-width="1"/><line x1="64" y1="206.0" x2="504" y2="206.0" stroke="#DCE4EC" stroke-width="0.9"/><text x="56" y="209.0" text-anchor="end" class="t-val">0</text><line x1="64" y1="175.54545454545456" x2="504" y2="175.54545454545456" stroke="#DCE4EC" stroke-width="0.9"/><text x="56" y="178.54545454545456" text-anchor="end" class="t-val">2,500</text><line x1="64" y1="145.0909090909091" x2="504" y2="145.0909090909091" stroke="#DCE4EC" stroke-width="0.9"/><text x="56" y="148.0909090909091" text-anchor="end" class="t-val">5,000</text><line x1="64" y1="114.63636363636364" x2="504" y2="114.63636363636364" stroke="#DCE4EC" stroke-width="0.9"/><text x="56" y="117.63636363636364" text-anchor="end" class="t-val">7,500</text><line x1="64" y1="84.18181818181819" x2="504" y2="84.18181818181819" stroke="#DCE4EC" stroke-width="0.9"/><text x="56" y="87.18181818181819" text-anchor="end" class="t-val">10,000</text><rect x="80" y="84.18181818181819" width="54" height="121.81818181818181" rx="3" fill="#162A45"/><text x="107" y="79.18181818181819" text-anchor="middle" class="t-val halo">10,000</text><text x="107" y="221" text-anchor="middle" class="t-ax">LH 10일</text><text x="107" y="235" text-anchor="middle" class="t-ax">(×1)</text><rect x="164" y="162.14545454545456" width="54" height="43.854545454545445" rx="3" fill="#0E6B6E"/><text x="191" y="157.14545454545456" text-anchor="middle" class="t-val halo">3,600</text><text x="191" y="221" text-anchor="middle" class="t-ax">LH 20일</text><text x="191" y="235" text-anchor="middle" class="t-ax">(×1)</text><rect x="248" y="167.01818181818183" width="54" height="38.98181818181817" rx="3" fill="#0E6B6E"/><text x="275" y="162.01818181818183" text-anchor="middle" class="t-val halo">3,200</text><text x="275" y="221" text-anchor="middle" class="t-ax">LH 40일</text><text x="275" y="235" text-anchor="middle" class="t-ax">(×2)</text><rect x="332" y="196.25454545454545" width="54" height="9.74545454545455" rx="3" fill="#0E6B6E"/><text x="359" y="191.25454545454545" text-anchor="middle" class="t-val halo">800</text><text x="359" y="221" text-anchor="middle" class="t-ax">LH 60일</text><text x="359" y="235" text-anchor="middle" class="t-ax">(×2)</text><rect x="416" y="198.6909090909091" width="54" height="7.309090909090912" rx="3" fill="#0E6B6E"/><text x="443" y="193.6909090909091" text-anchor="middle" class="t-val halo">600</text><text x="443" y="221" text-anchor="middle" class="t-ax">LH 120일</text><text x="443" y="235" text-anchor="middle" class="t-ax">(×6)</text><rect x="526" y="84" width="170" height="118" rx="6" fill="#EBF6F6" stroke="#0E6B6E" stroke-width="1.8"/><text x="611.0" y="138.0" text-anchor="middle" class="t-lbl">ES_LH = 134.91</text><text x="611.0" y="154.0" text-anchor="middle" class="t-ax">10일 ES 단순 √10 금지</text><text x="22" y="267" class="t-ax">주의: LH는 상품 만기가 아니며 헤지 제거 시 부분집합 ES가 비단조일 수 있음</text>
+</svg>
+<figcaption>FRTB IMA 유동성 기간(LH) 5단계 제곱 기여 및 ES_LH 계산</figcaption>
+</figure>
+<table class="compact-table">
+  <thead><tr><th class="num"><code>LH</code> 단계 (일)</th><th class="num">부분집합 10일 ES (<code>E_j</code>)</th><th class="num">기간 증분 / 10</th><th class="num">제곱 기여</th></tr></thead>
+  <tbody>
+    <tr><td class="num"><code>10</code></td><td class="num"><code>100</code></td><td class="num"><code>1</code></td><td class="num"><code>10,000</code></td></tr>
+    <tr><td class="num"><code>20</code></td><td class="num"><code>60</code></td><td class="num"><code>1</code></td><td class="num"><code>3,600</code></td></tr>
+    <tr><td class="num"><code>40</code></td><td class="num"><code>40</code></td><td class="num"><code>2</code></td><td class="num"><code>3,200</code></td></tr>
+    <tr><td class="num"><code>60</code></td><td class="num"><code>20</code></td><td class="num"><code>2</code></td><td class="num"><code>800</code></td></tr>
+    <tr><td class="num"><code>120</code></td><td class="num"><code>10</code></td><td class="num"><code>6</code></td><td class="num"><code>600</code></td></tr>
+    <tr class="total-row"><td class="num"><strong>합계</strong></td><td class="num">—</td><td class="num">—</td><td class="num"><strong><code>18,200 → ES_LH = 134.907376</code></strong></td></tr>
+  </tbody>
+</table>
+<h2><span class="sec-num">13.3</span>스트레스 보정(<code>IMCC</code>)과 5개 광역 클래스 분산 제한</h2>
+<div class="eq-block"><div class="eq-content"><math display="block"><mrow><mtext>IMCC</mtext><mrow><mo stretchy="false">(</mo><mi>C</mi><mo stretchy="false">)</mo></mrow><mo>=</mo><msub><mi mathvariant="normal">ES</mi><mrow><mi>R</mi><mo>,</mo><mi>S</mi></mrow></msub><mi mathvariant="normal">max</mi><mspace width="-0.12em"/><mrow><mo>(</mo><mrow><mn>1</mn><mo>,</mo><mspace width="0.25em"/><mfrac><msub><mi mathvariant="normal">ES</mi><mrow><mi>F</mi><mo>,</mo><mi>C</mi></mrow></msub><msub><mi mathvariant="normal">ES</mi><mrow><mi>R</mi><mo>,</mo><mi>C</mi></mrow></msub></mfrac></mrow><mo>)</mo></mrow><mo>,</mo><mspace width="1.8em"/><mtext>IMCC</mtext><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mtext>IMCC</mtext><mrow><mo stretchy="false">(</mo><mi>C</mi><mo stretchy="false">)</mo></mrow><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mn>5</mn></munderover><mtext>IMCC</mtext><mrow><mo stretchy="false">(</mo><msub><mi>C</mi><mi>i</mi></msub><mo stretchy="false">)</mo></mrow></mrow></math></div><div class="eq-num">(13.2)</div></div>
+<div class="example-box"><div class="example-header">스트레스 보정 및 50/50 분산 제한 단계별 검산 (교육용 합성)</div><div class="example-body"><p>1. <strong>스트레스 보정(<code>IMCC(C)</code>)</strong>: 현재 전체 집합 <code>ES_FC = 100</code>, 현재 축소 집합 <code>ES_RC = 80</code>, 스트레스 축소 집합 <code>ES_RS = 120</code>이면 <code>ES_FC / ES_RC = 1.25 &gt; 1</code> → <code>IMCC(C) = 120 × 1.25 = 150</code>. <em>(만약 <code>ES_FC = 70</code>이면 하한 <code>1</code>에 구속되어 <code>120 × 1 = 120</code>.)</em></p><p>2. <strong>5개 광역 클래스 합산</strong>: 금리·주식·FX·상품·신용스프레드(SA의 7개 클래스와 다름!) 가상값 <code>[80, 50, 20, 10, 40]</code>의 합은 <code>200</code>.</p><p>3. <strong>50/50 분산 제한</strong>: <code>IMCC = 0.5 × 150 + 0.5 × 200 = 75 + 100 = 175</code>. (위험 클래스 간 분산효과를 최대 50%까지만 인정한다.)</p></div></div>
+<h2><span class="sec-num">13.4</span>RFET · NMRF · 백테스팅 · PLA 신호등 경계 (Eligibility Gate)</h2>
+<figure>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 276" width="720" height="276" role="img" aria-label="PLA 신호등 경계">
+  <title>PLA 신호등 경계</title>
+  <desc>PLA 신호등 경계</desc>
+  <defs>
+    <pattern id="hatchTeal" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#0E6B6E" stroke-width="1.4" stroke-opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchAmber" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B56A1C" stroke-width="1.4" stroke-opacity="0.5"/>
+    </pattern>
+    <pattern id="hatchRed" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#A62626" stroke-width="1.5" stroke-opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchNavy" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#162A45" stroke-width="1.3" stroke-opacity="0.35"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#162A45"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0E6B6E"/>
+    </marker>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13.5px; font-weight:700; fill:#162A45; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.8px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.3px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:9.1px; font-weight:700; fill:#162A45; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.8px; font-weight:600; fill:#162A45; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.6px; font-weight:700; fill:#FFFFFF !important; }
+      .halo { paint-order:stroke fill; stroke:#FFFFFF; stroke-width:3px; stroke-linejoin:round; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="720" height="276" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="22" y="26" class="t-title">그림 13.2 · PLA 2차원 신호등 경계 (MAR32.42, 반올림 전 엄격 판정)</text><text x="22" y="42" class="t-sub">Green: r_s &gt; 0.80 AND KS &lt; 0.09 | Red: r_s &lt; 0.70 OR KS &gt; 0.12 | 나머지 Amber</text><line x1="20" y1="50" x2="700" y2="50" stroke="#DCE4EC" stroke-width="1"/><rect x="84" y="68.0" width="420" height="148" fill="#FEF3C7" stroke="#162A45" stroke-width="1"/><rect x="84" y="68.0" width="119.99999999999997" height="148" fill="#FEE2E2"/><rect x="84" y="68.0" width="420" height="37.0" fill="#FEE2E2"/><rect x="324.0000000000001" y="132.75" width="179.9999999999999" height="83.25" fill="#DCFCE7" stroke="#15803D" stroke-width="1.3" stroke-dasharray="4,2"/><text x="84.0" y="231" text-anchor="middle" class="t-val">0.60</text><text x="203.99999999999997" y="231" text-anchor="middle" class="t-val">0.70</text><text x="324.0000000000001" y="231" text-anchor="middle" class="t-val">0.80</text><text x="444.00000000000006" y="231" text-anchor="middle" class="t-val">0.90</text><text x="76" y="219.0" text-anchor="end" class="t-val">0.00</text><text x="76" y="163.5" text-anchor="end" class="t-val">0.06</text><text x="76" y="135.75" text-anchor="end" class="t-val">0.09</text><text x="76" y="108.0" text-anchor="end" class="t-val">0.12</text><text x="76" y="71.0" text-anchor="end" class="t-val">0.16</text><text x="294.0" y="247" text-anchor="middle" class="t-lbl">Spearman r_s</text><circle cx="384.0" cy="142.0" r="5" fill="#15803D" stroke="#FFFFFF" stroke-width="1.5"/><text x="391.0" y="133.0" text-anchor="start" class="t-val halo">(0.85, 0.08) Green</text><circle cx="324.0000000000001" cy="142.0" r="5" fill="#B56A1C" stroke="#FFFFFF" stroke-width="1.5"/><text x="317.0000000000001" y="157.0" text-anchor="end" class="t-val halo">(0.80, 0.08) Amber</text><circle cx="191.99999999999997" cy="142.0" r="5" fill="#A62626" stroke="#FFFFFF" stroke-width="1.5"/><text x="184.99999999999997" y="133.0" text-anchor="end" class="t-val halo">(0.69, 0.08) Red</text><circle cx="384.0" cy="105.0" r="5" fill="#B56A1C" stroke="#FFFFFF" stroke-width="1.5"/><text x="377.0" y="96.0" text-anchor="end" class="t-val halo">(0.85, 0.12) Amber</text><rect x="526" y="78" width="170" height="128" rx="6" fill="#E8EEF5" stroke="#162A45" stroke-width="1.4"/><text x="611.0" y="137.0" text-anchor="middle" class="t-lbl">RFET 수량 (MAR31)</text><text x="611.0" y="153.0" text-anchor="middle" class="t-ax">A: 연24+90일4 / B: 100회</text><text x="22" y="265" class="t-ax">정확 경계값(0.80, 0.09, 0.70, 0.12)은 모두 반올림 전 정확 유리수로 판정</text>
+</svg>
+<figcaption>FRTB IMA RFET 수량 기준(24/4 vs 100) 및 PLA 2차원 신호등 경계</figcaption>
+</figure>
+<h3>① RFET (<code>MAR31.13</code>) — 하루 1관측 중복 제거 후 판정</h3>
+<ul><li><strong>방법 A</strong>: 현재 ES 보정기간 연간 <strong><code>24회 이상</code></strong> AND 직전 12개월 모든 <code>90일</code> 구간에 <strong><code>4회 이상</code></strong>(월별 모니터링).</li><li><strong>방법 B</strong>: 직전 12개월 <strong><code>100회 이상</code></strong>.</li><li><strong>실패 시</strong>: ES에서 삭제하는 것이 아니라 <strong><code>NMRF</code> → <code>SES</code></strong> 경로로 별도 스트레스 자본 산출(최소 <code>LH = max(배정 LH, 20일)</code>). 또한 수량 통과 자체가 대표성 승인(modellability)과 동일하지 않다.</li></ul>
+<h3>② 백테스팅 (<code>MAR32.4~19</code>) — 250관측 <code>APL</code>/<code>HPL</code> 중 큰 초과 횟수</h3>
+<ul><li><strong>은행 전체 (99% VaR)</strong>: <code>0~4회 Green (1.50)</code>, <code>5회 (1.70)</code>, <code>6회 (1.76)</code>, <code>7회 (1.83)</code>, <code>8회 (1.88)</code>, <code>9회 (1.92)</code>, <code>10회 이상 Red (2.00)</code> (감독 추가분 별도).</li><li><strong>거래 데스크 (12개월, <code>MAR32.19</code>)</strong>: <code>99% VaR &gt; 12회</code>(원문상 명시적 초과) 또는 <code>97.5% VaR</code> 30회 기준 위반 시 SA 전환 대상. (<strong>정확히 <code>99% 12회</code>는 초과가 아니나, <code>97.5% 정확히 30회</code>의 엄격 초과 vs 이상 적용 해석은 관할 근거를 통해 고정해야 하며 현재 <code>NOT_VERIFIED</code>이다.</strong>)</li></ul>
+<h3>③ PLA (<code>MAR32.20~45</code>) — <code>HPL</code> vs <code>RTPL</code> <strong>반올림 전 정확 경계</strong></h3>
+<pre class="code-block"><code>Red:   r_s &lt; 0.70  OR   KS &gt; 0.12
+Green: r_s &gt; 0.80  AND  KS &lt; 0.09
+Amber: 그 외 모든 경우 (정확 경계 0.80, 0.09, 0.70, 0.12 포함)</code></pre>
+<table class="compact-table">
+  <thead><tr><th class="num">Spearman <code>r<sub>s</sub></code></th><th class="num">KS <code>D</code></th><th>판정</th><th>핵심 확인 포인트</th></tr></thead>
+  <tbody>
+    <tr><td class="num"><code>0.85</code></td><td class="num"><code>0.08</code></td><td><strong>Green</strong></td><td>두 조건 모두 엄격 충족</td></tr>
+    <tr><td class="num"><code>0.80</code></td><td class="num"><code>0.08</code></td><td><strong>Amber</strong></td><td><code>r<sub>s</sub> = 0.80</code>은 엄격 <code>&gt;</code> 미충족!</td></tr>
+    <tr><td class="num"><code>0.69</code></td><td class="num"><code>0.08</code></td><td><strong>Red</strong></td><td><code>r<sub>s</sub> &lt; 0.70</code> → SA 전환 대상</td></tr>
+    <tr><td class="num"><code>0.85</code></td><td class="num"><code>0.12</code></td><td><strong>Amber</strong></td><td><code>KS = 0.12</code>는 <code>&gt; 0.12</code> 아님(Red 아님)</td></tr>
+  </tbody>
+</table>
+<div class="callout core"><span class="callout-title">V04 내부 백테스팅과 FRTB IMA 적격성 게이트의 결정적 차이</span><p>V04 CH10의 Kupiec·Christoffersen 검정은 내부 모형 품질을 진단하는 통계 검정이다. 반면 FRTB IMA에서는 <strong>백테스팅(데스크 99% 12회 / 97.5% 30회 기준)</strong>과 <strong>PLA(<code>HPL</code> vs <code>RTPL</code> 분포 일치성, <code>MAR32.42–44</code>)</strong>가 거래 데스크의 IMA 자격 자체를 결정하는 <strong>규제 Eligibility Gate</strong>로 작동한다. <code>PLA Red</code> 판정 데스크는 SA 자격 전환 대상이 되며, 실제 전환 시점과 분류는 <strong><code>MAR33.44</code>의 분기별 분류 및 적시 반영 절차</strong>에 따라 관리한다.</p></div>
+<h2><span class="sec-num">13.5</span>최종 시장위험 소요자본 결합 및 실무 통제</h2>
+<figure>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 225" width="720" height="225" role="img" aria-label="IMA 최종 소요자본 예시">
+  <title>IMA 최종 소요자본 예시</title>
+  <desc>IMA 최종 소요자본 예시</desc>
+  <defs>
+    <pattern id="hatchTeal" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#0E6B6E" stroke-width="1.4" stroke-opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchAmber" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B56A1C" stroke-width="1.4" stroke-opacity="0.5"/>
+    </pattern>
+    <pattern id="hatchRed" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#A62626" stroke-width="1.5" stroke-opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchNavy" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#162A45" stroke-width="1.3" stroke-opacity="0.35"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#162A45"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0E6B6E"/>
+    </marker>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13.5px; font-weight:700; fill:#162A45; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.8px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.3px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:9.1px; font-weight:700; fill:#162A45; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.8px; font-weight:600; fill:#162A45; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.6px; font-weight:700; fill:#FFFFFF !important; }
+      .halo { paint-order:stroke fill; stroke:#FFFFFF; stroke-width:3px; stroke-linejoin:round; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="720" height="225" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="22" y="26" class="t-title">그림 13.3 · FRTB IMA 최종 시장위험 소요자본 결합 예시</text><text x="22" y="42" class="t-sub">비DRC(200) + 내부모형 DRC(25) + SA fallback(40) + PLA surcharge(5) = 270 → RWA 3,375</text><line x1="20" y1="50" x2="700" y2="50" stroke="#DCE4EC" stroke-width="1"/><rect x="50" y="92" width="310.0" height="44" fill="#162A45" stroke="#FFFFFF" stroke-width="1"/><text x="205.0" y="118" text-anchor="middle" class="t-inv">비DRC: 200</text><rect x="360.0" y="92" width="38.75" height="44" fill="#0E6B6E" stroke="#FFFFFF" stroke-width="1"/><text x="379.375" y="154" text-anchor="middle" class="t-val halo">DRC: 25</text><rect x="398.75" y="92" width="62.0" height="44" fill="#B56A1C" stroke="#FFFFFF" stroke-width="1"/><text x="429.75" y="118" text-anchor="middle" class="t-inv">SA: 40</text><rect x="460.75" y="92" width="14" height="44" fill="#A62626" stroke="#FFFFFF" stroke-width="1"/><text x="467.75" y="154" text-anchor="middle" class="t-val halo">추가: 5</text><line x1="482.75" y1="114" x2="524.75" y2="114" stroke="#162A45" stroke-width="1.8" marker-end="url(#arr)"/><rect x="528.75" y="82" width="168" height="64" rx="6" fill="#E8EEF5" stroke="#162A45" stroke-width="1.8"/><text x="612.75" y="109.0" text-anchor="middle" class="t-lbl">RWA = 3,375.0</text><text x="612.75" y="125.0" text-anchor="middle" class="t-ax">270 × 12.5 (단 1회)</text><text x="22" y="214" class="t-ax">실제 60일 평균·감독 승수(1.50~2.00)·SES 집계는 MAR33.41~45 별도 구현 필요</text>
+</svg>
+<figcaption>FRTB IMA 최종 소요자본 및 RWA 환산 예시</figcaption>
+</figure>
+<p>확정된 가상 구성요소: 비DRC(<code>C_A = 200</code>), 내부모형 <code>DRC = 25</code>, 비적격 데스크 <code>SA(C_U = 40)</code>, <code>PLA surcharge = 5</code> → <code>K_market = 270</code>, <strong><code>RWA_market = 12.5 × 270 = 3,375</code></strong>. <em>(※ 실제 60일 평균·감독 승수 비교·SES 집계는 <code>MAR33.41~45</code> 원문 별도 구현 필요.)</em></p>
+<div class="callout pro"><span class="callout-title">교재 편집 기준 수치·예외 통제: <code>ES_RC = 0</code>과 반올림 전 PLA 비교</span><p>1. <strong><code>ES_RC = 0</code> 예외</strong>: 분모 <code>ES_RC = 0</code>에 <code>1e-12</code> 같은 임의 epsilon을 더해 나눗셈하면 거대한 가짜 스트레스 배수가 발생한다. 반드시 <code>UNDEFINED</code> 상태로 차단해야 한다.</p><p>2. <strong>PLA 정확 경계</strong>: <code>r<sub>s</sub> = 0.8000</code>이나 <code>KS = 0.1200</code>을 소수 2자리 표시값으로 반올림한 뒤 비교하면 <code>0.7999 → 0.80</code> 또는 <code>0.1201 → 0.12</code>에서 신호등이 뒤집힌다. 반드시 반올림 전 원시값(정확 유리수)으로 판정한다.</p></div>
+<h2><span class="sec-num">13.6</span>핵심 요약</h2>
+<div class="summary-box"><h3>제13장 핵심 정리</h3><ul><li>1. <strong>10일 ES + LH 조정</strong>: <code>√10</code> 단순 스케일링 금지. 5단계 증분 제곱합(<code>√18,200 = 134.91</code>)으로 산출한다.</li><li>2. <strong>예외 차단</strong>: <code>ES_RC = 0</code>에 임의 epsilon 사용 금지(<code>UNDEFINED</code>). RFET 실패 위험요인은 삭제하지 않고 <code>NMRF/SES</code>로 보낸다.</li><li>3. <strong>엄격 경계</strong>: PLA <code>r<sub>s</sub> = 0.80</code>·<code>KS = 0.12</code>는 반올림 전 정확 유리수로 판정해 모두 <code>Amber</code>로 분류한다.</li></ul></div>
+<h2><span class="sec-num">13.7</span>연습문제 및 해설</h2>
+<h3>Q1. [계산] <code>ES_FC = 70, ES_RC = 80, ES_RS = 120</code>일 때 <code>IMCC(C)</code>는?</h3>
+<ul><li><strong>해설</strong>: <code>max(1, 70/80) = 1</code> (하한 구속) → <code>IMCC(C) = 120 × 1 = 120</code>.</li></ul>
+<h3>Q2. [PLA 경계] <code>r<sub>s</sub> = 0.8000</code>, <code>KS = 0.0899</code>일 때와 <code>r<sub>s</sub> = 0.8500</code>, <code>KS = 0.1200</code>일 때의 판정은?</h3>
+<ul><li><strong>해설</strong>: 둘 다 <strong><code>Amber</code></strong>. 첫 번째는 <code>r<sub>s</sub> &gt; 0.80</code> 엄격 부등호 미충족, 두 번째는 <code>KS &lt; 0.09</code> 미충족이자 <code>KS &gt; 0.12</code>도 아니다.</li></ul>
+<h3>Q3. [RFET] 직전 12개월 실제 관측이 <code>30회</code>이고 최소 90일 구간이 <code>3회</code>(하루 2건 중복 제거 완료)일 때 판정은?</h3>
+<ul><li><strong>해설</strong>: 방법 A(<code>90일 구간 ≥ 4회</code>)와 방법 B(<code>≥ 100회</code>) 모두 미충족 → <code>NMRF(SES)</code> 대상으로 분류한다.</li></ul>
+<h3>Q4. [데스크 백테스트 경계] 어떤 거래 데스크의 최근 12개월 99% VaR 초과가 정확히 <code>12회</code>, 97.5% VaR 초과가 정확히 <code>30회</code>이다. 두 경계를 동일하게 판정할 수 있는가?</h3>
+<ul><li><strong>해설</strong>: <strong>단정할 수 없다.</strong> <code>MAR32.19</code> 원문에서 99% VaR의 <code>12회</code>는 명시적으로 초과(<code>&gt; 12</code>) 기준이므로 정확히 <code>12회</code>는 실패가 아니지만, 97.5% VaR 정확히 <code>30회</code>의 적용 해석은 관할별 법제화 근거를 통해 확정해야 한다(<code>NOT_VERIFIED</code>).</li></ul>
+<h3>Q5. [이산 ES] <code>1~100</code> 동일 확률 손실(<code>n = 100, α = 0.975</code>)의 분위수 적분 ES가 <code>99.5</code>가 아니라 <code>99.2</code>인 이유는?</h3>
+<ul><li><strong>해설</strong>: 꼬리 확률질량 <code>1 − α = 2.5%</code>(2.5개 표본)는 상위 2개(<code>100, 99</code>)와 3번째 경계 표본(<code>98</code>)의 절반(<code>0.5</code>)으로 구성되므로 <code>(100 + 99 + 0.5 × 98) / 2.5 = 248 / 2.5 = 99.2</code>가 정확하다.</li></ul>
+</body>
+</html>

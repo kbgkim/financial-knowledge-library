@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 235" width="680" height="235" role="img" aria-label="그림 9.3 상품별 위험 기여도">
+  <title>그림 9.3 상품별 위험 기여도</title>
+  <desc>그림 9.3 상품별 위험 기여도</desc>
+  <defs>
+    <pattern id="hatchTeal" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#0E6B6E" stroke-width="1.4" stroke-opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchAmber" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B56A1C" stroke-width="1.4" stroke-opacity="0.5"/>
+    </pattern>
+    <pattern id="hatchRed" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#A62626" stroke-width="1.5" stroke-opacity="0.45"/>
+    </pattern>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13.5px; font-weight:700; fill:#162A45; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:10px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:9.3px; font-weight:700; fill:#162A45; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:10px; font-weight:600; fill:#162A45; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.8px; font-weight:700; fill:#FFFFFF !important; }
+      .halo { paint-order:stroke fill; stroke:#FFFFFF; stroke-width:3px; stroke-linejoin:round; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="680" height="235" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="24" y="24" class="t-title">그림 9.3 · 상품별 Component VaR 및 Component ES 분해 (Euler 합산)</text>
+<text x="24" y="40" class="t-sub">상품 합계: VaR = 771,603.37원 · ES = 920,351.87원 (요인별 합계와 완벽 일치)</text>
+<text x="170" y="84" text-anchor="end" class="t-lbl">고정금리채 (1단위)</text>
+<rect x="184" y="66" width="303.6" height="14" rx="2" fill="#0E6B6E"/>
+<text x="493.6" y="77" class="t-val halo">394,726.99원</text>
+<rect x="184" y="83" width="362.2" height="14" rx="2" fill="#162A45"/>
+<text x="552.2" y="94" class="t-val halo">470,821.85원</text>
+<text x="170" y="128" text-anchor="end" class="t-lbl">주식 (20만 주)</text>
+<rect x="184" y="110" width="283.6" height="14" rx="2" fill="#0E6B6E"/>
+<text x="473.6" y="121" class="t-val halo">368,636.86원</text>
+<rect x="184" y="127" width="338.2" height="14" rx="2" fill="#162A45"/>
+<text x="528.2" y="138" class="t-val halo">439,702.10원</text>
+<text x="170" y="172" text-anchor="end" class="t-lbl">콜옵션 (1만 개)</text>
+<rect x="184" y="154" width="6.3" height="14" rx="2" fill="#0E6B6E"/>
+<text x="196.3" y="165" class="t-val halo">8,239.52원</text>
+<rect x="184" y="171" width="7.6" height="14" rx="2" fill="#162A45"/>
+<text x="197.6" y="182" class="t-val halo">9,827.92원</text>
+<rect x="24" y="206" width="11" height="11" rx="2" fill="#0E6B6E"/><text x="40" y="215" class="t-ax">Component VaR (97.5%)</text>
+<rect x="184" y="206" width="11" height="11" rx="2" fill="#162A45"/><text x="200" y="215" class="t-ax">Component ES (97.5%)</text>
+</svg>

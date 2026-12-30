@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 256" width="760" height="256" font-family="Noto Sans KR, Malgun Gothic, sans-serif">
+<rect width="760" height="256" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="380" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#0F2B46">그림 4.3 · Long/Short 포지션 위험 집계: 부호 있는 Net vs Gross 총 절대 규모</text>
+<line x1="296" y1="62" x2="296" y2="210" stroke="#0F2B46" stroke-width="1.5"/>
+<text x="136" y="88" text-anchor="end" font-size="11" font-weight="600" fill="#0F2B46">Long +2.5억</text>
+<rect x="296" y="72" width="278" height="24" rx="4" fill="#0D7377"/>
+<text x="582" y="88" font-size="11" font-weight="700" fill="#0D7377">+105,244.92원/bp</text>
+<text x="136" y="124" text-anchor="end" font-size="11" font-weight="600" fill="#0F2B46">Short −0.5억</text>
+<rect x="240" y="108" width="56" height="24" rx="4" fill="#B91C1C"/>
+<text x="232" y="124" text-anchor="end" font-size="10.2" font-weight="700" fill="#B91C1C">−21,048.98</text>
+<text x="136" y="160" text-anchor="end" font-size="11" font-weight="700" fill="#15803D">올바른 Net DV01</text>
+<rect x="296" y="144" width="222" height="24" rx="4" fill="#15803D"/>
+<text x="526" y="160" font-size="11" font-weight="700" fill="#15803D">+84,195.93원/bp</text>
+<text x="136" y="196" text-anchor="end" font-size="11" font-weight="700" fill="#B45309">Gross 총 절대 규모</text>
+<rect x="296" y="180" width="334" height="24" rx="4" fill="#B45309" opacity="0.85"/>
+<text x="638" y="196" font-size="11" font-weight="700" fill="#B45309">126,293.90</text>
+<text x="380" y="238" text-anchor="middle" font-size="10.2" fill="#475569">절대값을 먼저 합산하면 방향 상쇄 정보가 사라진다. Net과 Gross(총 절대 규모)를 분리해 보고한다.</text>
+</svg>

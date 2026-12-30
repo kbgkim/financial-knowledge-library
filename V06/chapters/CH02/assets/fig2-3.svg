@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" width="760" height="290" role="img" aria-label="경제적 자본 집계 및 분산효과">
+  <title>경제적 자본 집계 및 분산효과</title>
+  <desc>경제적 자본 집계 및 분산효과</desc>
+  <defs>
+    <pattern id="hatchTeal" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#0F766E" stroke-width="1.4" stroke-opacity="0.42"/>
+    </pattern>
+    <pattern id="hatchAmber" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B45309" stroke-width="1.4" stroke-opacity="0.48"/>
+    </pattern>
+    <pattern id="hatchRed" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B91C1C" stroke-width="1.5" stroke-opacity="0.42"/>
+    </pattern>
+    <pattern id="hatchNavy" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#13294B" stroke-width="1.3" stroke-opacity="0.34"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#13294B"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+    </marker>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13.2px; font-weight:700; fill:#13294B; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.6px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.1px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:8.9px; font-weight:700; fill:#13294B; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.6px; font-weight:600; fill:#13294B; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.3px; font-weight:700; fill:#FFFFFF !important; }
+      .halo { paint-order:stroke fill; stroke:#FFFFFF; stroke-width:3px; stroke-linejoin:round; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="760" height="290" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="22" y="25" class="t-title">그림 2.3 · 경제적 자본(EC) 집계와 분산효과 (시장 30 · 신용 40 · 운영 20억)</text><text x="22" y="41" class="t-sub">단순합 90.00억 vs 기준 상관행렬(det=0.8975) EC 62.77억 vs 무상관 53.85억</text><line x1="20" y1="49" x2="740" y2="49" stroke="#DCE4EC" stroke-width="1"/><text x="145" y="96" text-anchor="end" class="t-lbl">완전상관 (ρ=1)</text><rect x="155" y="78" width="414.0" height="28" fill="#94A3B8" rx="4" stroke="#13294B" stroke-width="0.8"/><text x="577.0" y="96" class="t-val">90.00억 (분산효과 0)</text><text x="145" y="140" text-anchor="end" class="t-lbl">기준 상관 EC</text><rect x="155" y="122" width="288.7" height="28" fill="#0F766E" rx="4" stroke="#13294B" stroke-width="0.8"/><text x="451.7" y="140" class="t-val">62.77억 (분산효과 27.23억 (30.3%))</text><text x="145" y="184" text-anchor="end" class="t-lbl">독립 가정 (ρ=0)</text><rect x="155" y="166" width="247.7" height="28" fill="#3730A3" rx="4" stroke="#13294B" stroke-width="0.8"/><text x="410.7" y="184" class="t-val">53.85억 (분산효과 36.15억)</text><rect x="24" y="214" width="712" height="44" rx="5" fill="#F8FAFC" stroke="#13294B" stroke-width="1"/><text x="380" y="232" text-anchor="middle" class="t-lbl">단일 정규손실 L~N(μ=3억, σ=10억) · 99.9% 비교</text><text x="380" y="248" text-anchor="middle" class="t-val">EL=3.0  |  VaR=33.90 (EC_VaR=30.90)  |  ES=36.67 (EC_ES=33.67억)</text><text x="22" y="280" class="t-ax">출처: v06_data.py (교육 참고자료 M02) · 분산효과는 지급 가능한 현금 자본이 아니며 규제 위험액 집계에 임의 적용 금지</text>
+</svg>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:;">
+<title>Financial Knowledge Academy · C03 파생상품 평가와 위험관리 (V03 v0.2.5)</title>
+<style>
+  :root { --navy:#0F2B46; --teal:#0D7377; --bg:#F8FAFC; --card:#FFFFFF; --line:#CBD5E1; --text:#1E293B; --muted:#475569; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+  header { background:linear-gradient(135deg,#0F2B46 0%,#164E63 100%); color:#fff; padding:26px 24px 22px; }
+  .wrap { max-width:1080px; margin:0 auto; }
+  .badges { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
+  .badge { font-size:11px; font-weight:700; padding:3px 10px; border-radius:999px; background:rgba(255,255,255,0.16); border:1px solid rgba(255,255,255,0.28); }
+  main { padding:22px 24px 48px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:14px; }
+  .lesson { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; display:flex; flex-direction:column; justify-content:space-between; gap:10px; }
+  .l-top { display:flex; justify-content:space-between; align-items:center; }
+  .l-id { font-size:11px; font-weight:800; color:var(--teal); background:#E0F2FE; padding:2px 8px; border-radius:999px; }
+  .l-ver { font-size:11px; color:var(--muted); font-weight:700; }
+  .l-actions { display:flex; gap:8px; flex-wrap:wrap; }
+  a.btn { text-decoration:none; font-size:12px; font-weight:700; padding:7px 12px; border-radius:7px; border:1px solid var(--line); color:var(--navy); background:#fff; }
+  a.btn.primary { background:var(--navy); color:#fff; border-color:var(--navy); }
+  a.btn.teal { background:var(--teal); color:#fff; border-color:var(--teal); }
+  footer { text-align:center; font-size:11.5px; color:var(--muted); padding:16px; border-top:1px solid var(--line); background:#fff; }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="badges"><span class="badge">Financial Knowledge Academy · Course C03 후보</span><span class="badge">V03 v0.2.5 · 교재 편집 기준</span><span class="badge">오프라인 file:// 독립 실행</span></div>
+  <h1>C03 · 파생상품 평가와 위험관리</h1>
+  <p style="font-size:14px;color:#E2E8F0;margin-top:6px;">선도·선물·스왑에서 옵션 구조, 무차익 복제, CRR 트리, BSM, 변동성·표면, 1차·고차 Greeks, 다중 헤지 및 손익 귀속까지 10개 Lesson 통합 포털입니다.</p>
+</div></header>
+<main class="wrap"><div class="grid" id="lessonGrid"></div></main>
+<footer>Financial Knowledge Library · V03 파생상품 평가와 위험관리 Academy 통합 포털 v0.2.5 (내부 검토용)</footer>
+<script>
+const LESSONS = [{ id: 'C03-L01', ch: 'CH01', ver: 'v0.3.2', title: '파생상품의 기초 및 금융 업무', labs: 3, q: 6, desc: '선도 복제(F=103.05, V=+2.90), 선물 VM, 3년 IRS 단일/다중커브, 전산 8단계 파이프라인', href: '../chapters/CH01/learning.html' },{ id: 'C03-L02', ch: 'CH02', ver: 'v0.2.4', title: '옵션 계약의 구조와 손익', labs: 1, q: 4, desc: 'Option Contract Structure, Payoffs, and Bounds', href: '../chapters/CH02/learning.html' },{ id: 'C03-L03', ch: 'CH03', ver: 'v0.2.2', title: '무차익거래와 복제 포트폴리오', labs: 1, q: 4, desc: 'No-Arbitrage, Replication, and Risk-Neutral Valuation', href: '../chapters/CH03/learning.html' },{ id: 'C03-L04', ch: 'CH04', ver: 'v0.2.3', title: '이항모형과 위험중립 평가', labs: 1, q: 4, desc: 'Binomial Model, CRR Tree, and Early Exercise', href: '../chapters/CH04/learning.html' },{ id: 'C03-L05', ch: 'CH05', ver: 'v0.2.2', title: 'Black–Scholes–Merton 모형', labs: 1, q: 4, desc: 'Black–Scholes–Merton Model and Continuous-Time Pricing', href: '../chapters/CH05/learning.html' },{ id: 'C03-L06', ch: 'CH06', ver: 'v0.2.5', title: '변동성 측정, 예측 및 내재변동성 역산', labs: 1, q: 4, desc: 'Volatility Measurement, Forecasting, and Implied Volatility', href: '../chapters/CH06/learning.html' },{ id: 'C03-L07', ch: 'CH07', ver: 'v0.2.2', title: '변동성 표면, 정적 무차익 및 모형 보정', labs: 1, q: 4, desc: 'Volatility Surface, Static No-Arbitrage, and Calibration', href: '../chapters/CH07/learning.html' },{ id: 'C03-L08', ch: 'CH08', ver: 'v0.2.2', title: '1차 Greeks와 위험요인 좌표', labs: 1, q: 4, desc: 'First-Order Greeks and Risk-Factor Coordinates', href: '../chapters/CH08/learning.html' },{ id: 'C03-L09', ch: 'CH09', ver: 'v0.2.2', title: '고차 및 교차 Greeks와 2차 Taylor 근사', labs: 1, q: 4, desc: 'Higher-Order Greeks, Hessian, and Cross Sensitivities', href: '../chapters/CH09/learning.html' },{ id: 'C03-L10', ch: 'CH10', ver: 'v0.2.3', title: '통합 옵션 위험관리, 동적 헤지 및 손익 귀속', labs: 1, q: 4, desc: 'Integrated Option Risk, Dynamic Hedging, and P&L Attribution', href: '../chapters/CH10/learning.html' }];
+const grid = document.getElementById('lessonGrid');
+LESSONS.forEach((l, i) => {
+  const prev = i>0 ? LESSONS[i-1].href : null, next = i<LESSONS.length-1 ? LESSONS[i+1].href : null;
+  const el = document.createElement('article'); el.className = 'lesson';
+  el.innerHTML = `<div><div class="l-top"><span class="l-id">${l.id} · ${l.ch}</span><span class="l-ver">${l.ver}</span></div><h2 style="font-size:16px;color:#0F2B46;margin-top:8px;">${l.title}</h2><p style="font-size:12.5px;color:#475569;margin-top:4px;">${l.desc}</p></div><div class="l-actions"><a class="btn primary" href="${l.href}">학습 시작 →</a><a class="btn teal" href="${l.href}#track-lab">Lab 보기</a>${prev?`<a class="btn" href="${prev}">← 이전</a>`:''}${next?`<a class="btn" href="${next}">다음 →</a>`:''}</div>`;
+  grid.appendChild(el);
+});
+</script>
+</body></html>

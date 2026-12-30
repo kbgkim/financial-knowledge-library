@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 325" width="760" height="325">
+
+<style>
+  text { font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #0F172A; }
+  .title { font-size: 13.5px; font-weight: 700; fill: #13294B; }
+  .sub { font-size: 10.5px; fill: #64748B; }
+  .lbl { font-size: 10.5px; font-weight: 600; fill: #13294B; }
+  .sm { font-size: 9.5px; fill: #334E68; }
+  .xs { font-size: 8.8px; fill: #64748B; }
+  .mono { font-family: 'DejaVu Sans Mono', Consolas, monospace; font-size: 9.5px; fill: #13294B; }
+  .inv { fill: #FFFFFF !important; }
+  .halo { paint-order: stroke; stroke: #FFFFFF; stroke-width: 3.5px; stroke-linejoin: round; }
+</style>
+
+<rect x="0" y="0" width="760" height="325" fill="#FFFFFF" rx="4"/>
+
+    <text x="20" y="24" class="title">보간 방식별(Log-DF · Spot · DF 선형) 0.5년 내재 선도금리 및 반기채 가격 비교</text>
+    <text x="20" y="40" class="sub">정수 만기(1~5년) 노드와 0.5년 Spot(3%)은 공통 · 비정수 만기(1.5/2.5/3.5/4.5년) 보간 규약 차이만 분리</text>
+
+    <rect x="20" y="48" width="462" height="220" fill="#F8FAFC" stroke="#CBD5E1" rx="4"/>
+    <line x1="62" y1="225.3" x2="468" y2="225.3" stroke="#E2E8F0" stroke-width="1"/><text x="55" y="228.8" text-anchor="end" class="xs">3%</text><line x1="62" y1="191.8" x2="468" y2="191.8" stroke="#E2E8F0" stroke-width="1"/><text x="55" y="195.3" text-anchor="end" class="xs">4%</text><line x1="62" y1="158.4" x2="468" y2="158.4" stroke="#E2E8F0" stroke-width="1"/><text x="55" y="161.9" text-anchor="end" class="xs">5%</text><line x1="62" y1="124.9" x2="468" y2="124.9" stroke="#E2E8F0" stroke-width="1"/><text x="55" y="128.4" text-anchor="end" class="xs">6%</text><line x1="62" y1="91.5" x2="468" y2="91.5" stroke="#E2E8F0" stroke-width="1"/><text x="55" y="95.0" text-anchor="end" class="xs">7%</text><line x1="62" y1="58.0" x2="468" y2="58.0" stroke="#E2E8F0" stroke-width="1"/><text x="55" y="61.5" text-anchor="end" class="xs">8%</text><line x1="107.1" y1="58" x2="107.1" y2="242" stroke="#E2E8F0" stroke-dasharray="3,3"/><text x="107.1" y="257" text-anchor="middle" class="xs">1년</text><line x1="197.3" y1="58" x2="197.3" y2="242" stroke="#E2E8F0" stroke-dasharray="3,3"/><text x="197.3" y="257" text-anchor="middle" class="xs">2년</text><line x1="287.6" y1="58" x2="287.6" y2="242" stroke="#E2E8F0" stroke-dasharray="3,3"/><text x="287.6" y="257" text-anchor="middle" class="xs">3년</text><line x1="377.8" y1="58" x2="377.8" y2="242" stroke="#E2E8F0" stroke-dasharray="3,3"/><text x="377.8" y="257" text-anchor="middle" class="xs">4년</text><line x1="468.0" y1="58" x2="468.0" y2="242" stroke="#E2E8F0" stroke-dasharray="3,3"/><text x="468.0" y="257" text-anchor="middle" class="xs">5년</text>
+    <line x1="62" y1="58" x2="62" y2="242" stroke="#334E68" stroke-width="1.2"/>
+    <line x1="62" y1="242" x2="468" y2="242" stroke="#334E68" stroke-width="1.2"/>
+    <polyline points="62.0,225.3 107.1,225.3 107.1,191.7 152.2,191.7 152.2,191.7 197.3,191.7 197.3,158.1 242.4,158.1 242.4,158.1 287.6,158.1 287.6,124.4 332.7,124.4 332.7,124.4 377.8,124.4 377.8,90.7 422.9,90.7 422.9,90.7 468.0,90.7" fill="none" stroke="#13294B" stroke-width="2.4"/><polyline points="62.0,225.3 107.1,225.3 107.1,200.1 152.2,200.1 152.2,183.3 197.3,183.3 197.3,166.5 242.4,166.5 242.4,149.7 287.6,149.7 287.6,132.8 332.7,132.8 332.7,116.0 377.8,116.0 377.8,99.1 422.9,99.1 422.9,82.2 468.0,82.2" fill="none" stroke="#B91C1C" stroke-width="1.8" stroke-dasharray="5,3"/><polyline points="62.0,225.3 107.1,225.3 107.1,193.1 152.2,193.1 152.2,190.4 197.3,190.4 197.3,160.2 242.4,160.2 242.4,156.0 287.6,156.0 287.6,127.4 332.7,127.4 332.7,121.4 377.8,121.4 377.8,94.8 422.9,94.8 422.9,86.5 468.0,86.5" fill="none" stroke="#0E7490" stroke-width="1.8" stroke-dasharray="2,2"/>
+    <line x1="74" y1="68" x2="96" y2="68" stroke="#13294B" stroke-width="2.4"/>
+    <text x="102" y="71.5" class="xs">Log-DF 선형 (구간 내 평탄 Forward)</text>
+    <line x1="74" y1="84" x2="96" y2="84" stroke="#B91C1C" stroke-width="1.8" stroke-dasharray="5,3"/>
+    <text x="102" y="87.5" class="xs">Spot 선형 (구간 내 계단 톱니 발생)</text>
+    <line x1="74" y1="100" x2="96" y2="100" stroke="#0E7490" stroke-width="1.8" stroke-dasharray="2,2"/>
+    <text x="102" y="103.5" class="xs">DF 선형 (노드 사이 선도금리 완만 이동)</text>
+
+    <rect x="492" y="48" width="248" height="220" fill="#F8FAFC" stroke="#CBD5E1" rx="4"/>
+    <text x="616" y="68" text-anchor="middle" class="lbl">반기채(200만원×10회) 평가금액</text>
+    <text x="504" y="87" class="sm" style="font-weight:700;fill:#B91C1C;">Spot 선형</text><text x="732" y="87" text-anchor="end" class="xs">+8,450.63원</text><rect x="504" y="92" width="188.5" height="20" fill="#B91C1C" rx="3"/><text x="510" y="105.5" class="xs inv" style="font-weight:700;">96,236,618.77원</text><text x="504" y="135" class="sm" style="font-weight:700;fill:#0E7490;">DF 선형</text><text x="732" y="135" text-anchor="end" class="xs">+2,580.54원</text><rect x="504" y="140" width="137.3" height="20" fill="#0E7490" rx="3"/><text x="510" y="153.5" class="xs inv" style="font-weight:700;">96,230,748.67원</text><text x="504" y="183" class="sm" style="font-weight:700;fill:#13294B;">Log-DF 선형</text><text x="732" y="183" text-anchor="end" class="xs">기준 (0원)</text><rect x="504" y="188" width="114.8" height="20" fill="#13294B" rx="3"/><text x="510" y="201.5" class="xs inv" style="font-weight:700;">96,228,168.14원</text>
+    <text x="616" y="256" text-anchor="middle" class="xs">최대 가격 차이: 8,450.63원 (약 0.88bp 수준)</text>
+
+    <rect x="20" y="278" width="720" height="32" fill="#13294B" rx="4"/>
+    <text x="380" y="298" text-anchor="middle" class="sm inv">결론: 정수 노드는 100% 일치해도 보간 대상에 따라 중간 DF와 내재 Forward 형태가 달라지며, Log-DF 선형은 구간 내 일정 Forward를 보장한다.</text>
+    
+</svg>

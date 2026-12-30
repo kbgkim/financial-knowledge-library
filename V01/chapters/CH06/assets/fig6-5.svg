@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 305" width="760" height="305">
+
+<style>
+  text { font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #0F172A; }
+  .title { font-size: 13.5px; font-weight: 700; fill: #13294B; }
+  .sub { font-size: 10.5px; fill: #64748B; }
+  .lbl { font-size: 10.5px; font-weight: 600; fill: #13294B; }
+  .sm { font-size: 9.5px; fill: #334E68; }
+  .xs { font-size: 8.8px; fill: #64748B; }
+  .mono { font-family: 'DejaVu Sans Mono', Consolas, monospace; font-size: 9.5px; fill: #13294B; }
+  .inv { fill: #FFFFFF !important; }
+  .halo { paint-order: stroke; stroke: #FFFFFF; stroke-width: 3.5px; stroke-linejoin: round; }
+</style>
+
+<rect x="0" y="0" width="760" height="305" fill="#FFFFFF" rx="4"/>
+
+    <text x="20" y="24" class="title">관측 구간(1~5년) 밖 외삽(Extrapolation) 규약에 따른 7년 Spot 및 할인계수 발산</text>
+    <text x="20" y="40" class="sub">시장 관측 마지막 노드(5년) 이후에는 데이터가 없으므로 외삽 가정이 장기 현금흐름 평가금액을 직접 좌우한다.</text>
+
+    <rect x="20" y="48" width="450" height="205" fill="#F8FAFC" stroke="#CBD5E1" rx="4"/>
+    <!-- Shaded extrapolation region -->
+    <rect x="322.0" y="58" width="130.0" height="166" fill="#FEF2F2" opacity="0.65"/>
+    <line x1="322.0" y1="58" x2="322.0" y2="224" stroke="#B91C1C" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <text x="387.0" y="72" text-anchor="middle" class="xs" style="fill:#B91C1C;font-weight:700;">외삽 구간 (시장 호가 없음)</text>
+    <text x="192.0" y="72" text-anchor="middle" class="xs" style="fill:#13294B;font-weight:700;">관측·보간 구간 (1~5년)</text>
+    <line x1="62" y1="206.3" x2="452" y2="206.3" stroke="#E2E8F0" stroke-width="1"/><text x="55" y="209.8" text-anchor="end" class="xs">3%</text><line x1="62" y1="171.0" x2="452" y2="171.0" stroke="#E2E8F0" stroke-width="1"/><text x="55" y="174.5" text-anchor="end" class="xs">4%</text><line x1="62" y1="135.7" x2="452" y2="135.7" stroke="#E2E8F0" stroke-width="1"/><text x="55" y="139.2" text-anchor="end" class="xs">5%</text><line x1="62" y1="100.4" x2="452" y2="100.4" stroke="#E2E8F0" stroke-width="1"/><text x="55" y="103.9" text-anchor="end" class="xs">6%</text><text x="62.0" y="239" text-anchor="middle" class="xs">1년</text><text x="127.0" y="239" text-anchor="middle" class="xs">2년</text><text x="192.0" y="239" text-anchor="middle" class="xs">3년</text><text x="257.0" y="239" text-anchor="middle" class="xs">4년</text><text x="322.0" y="239" text-anchor="middle" class="xs">5년</text><text x="387.0" y="239" text-anchor="middle" class="xs">6년</text><text x="452.0" y="239" text-anchor="middle" class="xs">7년</text>
+    <line x1="62" y1="58" x2="62" y2="224" stroke="#334E68" stroke-width="1.2"/>
+    <line x1="62" y1="224" x2="452" y2="224" stroke="#334E68" stroke-width="1.2"/>
+    <polyline points="62.0,206.3 127.0,188.7 192.0,171.0 257.0,153.4 322.0,135.7" fill="none" stroke="#13294B" stroke-width="2.6"/>
+    <circle cx="62.0" cy="206.3" r="3.6" fill="#13294B"/><circle cx="127.0" cy="188.7" r="3.6" fill="#13294B"/><circle cx="192.0" cy="171.0" r="3.6" fill="#13294B"/><circle cx="257.0" cy="153.4" r="3.6" fill="#13294B"/><circle cx="322.0" cy="135.7" r="3.6" fill="#13294B"/>
+    <!-- Extrapolation branches -->
+    <line x1="322.0" y1="135.7" x2="452.0" y2="100.4" stroke="#B91C1C" stroke-width="2.0" stroke-dasharray="5,3"/>
+    <line x1="322.0" y1="135.7" x2="452.0" y2="115.4" stroke="#B45309" stroke-width="2.0" stroke-dasharray="5,3"/>
+    <line x1="322.0" y1="135.7" x2="452.0" y2="135.7" stroke="#0E7490" stroke-width="2.0" stroke-dasharray="5,3"/>
+    <circle cx="452.0" cy="100.4" r="3.5" fill="#B91C1C"/>
+    <circle cx="452.0" cy="115.4" r="3.5" fill="#B45309"/>
+    <circle cx="452.0" cy="135.7" r="3.5" fill="#0E7490"/>
+    <text x="448.0" y="93.4" text-anchor="end" class="xs halo" style="fill:#B91C1C;font-weight:700;">선형 외삽 6.00%</text>
+    <text x="448.0" y="108.4" text-anchor="end" class="xs halo" style="fill:#B45309;font-weight:700;">평탄 Fwd 5.57%</text>
+    <text x="448.0" y="148.7" text-anchor="end" class="xs halo" style="fill:#0E7490;font-weight:700;">평탄 Spot 5.00%</text>
+
+    <!-- Right table card -->
+    <rect x="482" y="48" width="258" height="205" fill="#F8FAFC" stroke="#CBD5E1" rx="4"/>
+    <text x="611" y="68" text-anchor="middle" class="lbl">7년 만기 외삽 결과 (액면 1억 무이표채)</text>
+    <line x1="494" y1="76" x2="728" y2="76" stroke="#CBD5E1"/>
+    <text x="496" y="96" class="sm" style="fill:#0E7490;font-weight:700;">① 평탄 Spot 유지 (5.00%)</text>
+    <text x="496" y="112" class="mono">DF(7) = 0.710681  →  7,106.8만원</text>
+    <text x="496" y="136" class="sm" style="fill:#B45309;font-weight:700;">② 평탄 Forward 유지 (7.024%)</text>
+    <text x="496" y="152" class="mono">DF(7) = 0.684055  →  6,840.5만원</text>
+    <text x="496" y="176" class="sm" style="fill:#B91C1C;font-weight:700;">③ 선형 Spot 연장 (6.00%)</text>
+    <text x="496" y="192" class="mono">DF(7) = 0.665057  →  6,650.6만원</text>
+    <rect x="494" y="206" width="234" height="36" fill="#FEF2F2" stroke="#FECACA" rx="3"/>
+    <text x="611" y="221" text-anchor="middle" class="xs" style="fill:#B91C1C;font-weight:700;">동일 커브에서 7년 PV 최대 456.2만원(6.4%) 차이!</text>
+    <text x="611" y="234" text-anchor="middle" class="xs">전산 시스템은 외삽 발생 시 경고 플래그를 반드시 기록</text>
+
+    <rect x="20" y="264" width="720" height="28" fill="#13294B" rx="4"/>
+    <text x="380" y="282" text-anchor="middle" class="sm inv">모형 위험 통제: 보간(Interpolation)과 외삽(Extrapolation)을 별도 규약으로 관리하고, 장기 선형 외삽의 발산 위험을 차단한다.</text>
+    
+</svg>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none';">
+<title>Financial Knowledge Academy · C05 금융 규제와 위험액 산출 (V05 v0.2.5)</title>
+<style>
+  :root { --navy:#162A45; --teal:#0E6B6E; --amber:#B56A1C; --bg:#F6F8FB; --card:#FFFFFF; --line:#CBD5E1; --text:#1E293B; --muted:#475569; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; background:var(--bg); color:var(--text); line-height:1.6; max-width:100%; overflow-x:hidden; }
+  header { background:linear-gradient(135deg,#162A45 0%,#0E6B6E 100%); color:#fff; padding:26px 20px 22px; }
+  .wrap { max-width:1080px; margin:0 auto; }
+  .badges { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
+  .badge { font-size:11px; font-weight:700; padding:3px 10px; border-radius:999px; background:rgba(255,255,255,0.16); border:1px solid rgba(255,255,255,0.28); }
+  main { padding:22px 20px 44px; }
+  .note { background:#FFFBEB; border-left:4px solid var(--amber); padding:10px 14px; border-radius:6px; font-size:12.5px; margin-bottom:16px; color:#78350F; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:14px; }
+  .lesson { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; display:flex; flex-direction:column; justify-content:space-between; gap:10px; }
+  .l-top { display:flex; justify-content:space-between; align-items:center; }
+  .l-id { font-size:11px; font-weight:800; color:var(--teal); background:#E6F4F4; padding:2px 8px; border-radius:999px; }
+  .l-ver { font-size:11px; color:var(--muted); font-weight:700; }
+  .l-actions { display:flex; gap:7px; flex-wrap:wrap; }
+  a.btn { text-decoration:none; font-size:12px; font-weight:700; padding:7px 11px; border-radius:7px; border:1px solid var(--line); color:var(--navy); background:#fff; }
+  a.btn.primary { background:var(--navy); color:#fff; border-color:var(--navy); }
+  a.btn.teal { background:var(--teal); color:#fff; border-color:var(--teal); }
+  footer { text-align:center; font-size:11.5px; color:var(--muted); padding:16px; border-top:1px solid var(--line); background:#fff; }
+  @media (max-width:600px) { .grid { grid-template-columns:1fr; } h1 { font-size:20px; } }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="badges">
+    <span class="badge">Financial Knowledge Academy · Course C05 후보</span>
+    <span class="badge">V05 v0.2.5 · 교재 편집 기준</span>
+    <span class="badge">오프라인 file:// 독립 실행 · 14개 고유 Financial Lab</span>
+  </div>
+  <h1>C05 · 금융 규제와 위험액 산출</h1>
+  <p style="font-size:13.5px;color:#E2F1F1;margin-top:6px;">국내 NCR(체계·자본·시장·신용·운영), 은행 Basel III(자본·RWA), FRTB 표준방법(SBM·DRC·RRAO), 내부모형법(IMA·LH·RFET·PLA) 및 통합 전산 체계까지 전 14개 Lesson 포털입니다.</p>
+</div></header>
+<main class="wrap">
+  <div class="note"><strong>안내</strong>: 본 과정은 2차 표적 보완판(v0.2.5, 내부 검토용)이며 실습 수치는 교육용 합성 사례입니다. 국내 NCR 별표 전수·S04 운영 해석·FRTB 전체 위험값·객관적 학습 효과·정식 WCAG 감사 미검증 상태입니다.</div>
+  <div class="grid" id="lessonGrid"></div>
+</main>
+<footer>Financial Knowledge Library · V05 금융 규제와 위험액 산출 Academy 통합 포털 v0.2.5 (교재 편집 기준)</footer>
+<script>
+const LESSONS = [
+  { id:'C05-L01', ch:'CH01', ver:'v0.2.5', title:'금융 건전성 규제 체계', desc:'관할·법인·기준일·규칙버전 라우팅 & 자격/산술 분리 판정기', href:'../chapters/CH01/learning.html' },
+  { id:'C05-L02', ch:'CH02', ver:'v0.2.5', title:'국내 NCR 산정 구조', desc:'BigInt 정확 유리수 NCR·ONCR · 100% 경계 · 분모0 · 음의 순자본', href:'../chapters/CH02/learning.html' },
+  { id:'C05-L03', ch:'CH03', ver:'v0.2.5', title:'NCR 시장위험액', desc:'시장별 주식 개별위험(조건부 4~12%) & 동일종목 상계 자격 판정기', href:'../chapters/CH03/learning.html' },
+  { id:'C05-L04', ch:'CH04', ver:'v0.2.5', title:'NCR 신용위험액', desc:'신용환산액·담보 경감 자격·NC 20% 집중기준 초과 판정기', href:'../chapters/CH04/learning.html' },
+  { id:'C05-L05', ch:'CH05', ver:'v0.2.5', title:'NCR 운영위험액', desc:'3년 평균 영업기준 vs C_min 10% MAX & 이력 결측 예외 실험실', href:'../chapters/CH05/learning.html' },
+  { id:'C05-L06', ch:'CH06', ver:'v0.2.5', title:'Basel 자본 규제와 RWA', desc:'자본 계층·12.5 환산·이중환산 오류 진단·기본 최소비율 판정기', href:'../chapters/CH06/learning.html' },
+  { id:'C05-L07', ch:'CH07', ver:'v0.2.5', title:'FRTB 시장위험 규제 체계', desc:'Trading/Banking 경계·SA/IMA 라우팅 & 복수 클래스 매핑기', href:'../chapters/CH07/learning.html' },
+  { id:'C05-L08', ch:'CH08', ver:'v0.2.5', title:'SBM Delta 위험', desc:'절대(1bp) vs 상대(1%) · 상계 순서 · Bucket K_b 곡선 실험실', href:'../chapters/CH08/learning.html' },
+  { id:'C05-L09', ch:'CH09', ver:'v0.2.5', title:'SBM Vega 위험', desc:'Vega 4단계 단위변환 · min(0.55√(LH/10),1) · 100배 누락 진단', href:'../chapters/CH09/learning.html' },
+  { id:'C05-L10', ch:'CH10', ver:'v0.2.5', title:'SBM Curvature 위험', desc:'BSM 양방향 재평가 · CVR±(F01 정오표) · ψ(a,b) 차단 실험실', href:'../chapters/CH10/learning.html' },
+  { id:'C05-L11', ch:'CH11', ver:'v0.2.5', title:'SBM 위험액 집계와 상관관계', desc:'L/M/H 시나리오 총합 후 최대 vs 혼합 · 음수 Q 대체식 실험실', href:'../chapters/CH11/learning.html' },
+  { id:'C05-L12', ch:'CH12', ver:'v0.2.5', title:'DRC와 RRAO', desc:'JTD·HBR 무가중 분모(0.70→3.57) & RRAO 예외 판정기', href:'../chapters/CH12/learning.html' },
+  { id:'C05-L13', ch:'CH13', ver:'v0.2.5', title:'FRTB 내부모형법 (IMA)', desc:'LH 5단계 · 스트레스 보정(ES_RC=0) · RFET · PLA 엄격 경계', href:'../chapters/CH13/learning.html' },
+  { id:'C05-L14', ch:'CH14', ver:'v0.2.5', title:'NCR·Basel·FRTB 통합 전산 체계', desc:'공통 평가층→규제 분기 대사 · 단위 100/10,000배 진단기', href:'../chapters/CH14/learning.html' },
+];
+const grid = document.getElementById('lessonGrid');
+LESSONS.forEach((l, i) => {
+  const prev = i>0 ? LESSONS[i-1].href : null, next = i<LESSONS.length-1 ? LESSONS[i+1].href : null;
+  const el = document.createElement('article'); el.className = 'lesson';
+  el.innerHTML = `<div><div class="l-top"><span class="l-id">${l.id} · ${l.ch}</span><span class="l-ver">${l.ver}</span></div><h2 style="font-size:15.5px;color:#162A45;margin-top:8px;">${l.title}</h2><p style="font-size:12.3px;color:#475569;margin-top:4px;">${l.desc}</p></div><div class="l-actions"><a class="btn primary" href="${l.href}">학습 시작 →</a><a class="btn teal" href="${l.href}#track-lab">Lab 열기</a>${prev?`<a class="btn" href="${prev}">← 이전</a>`:''}${next?`<a class="btn" href="${next}">다음 →</a>`:''}</div>`;
+  grid.appendChild(el);
+});
+</script>
+</body></html>

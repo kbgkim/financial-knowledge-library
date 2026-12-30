@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 262" width="760" height="262" font-family="Noto Sans KR, Malgun Gothic, sans-serif">
+<rect width="760" height="262" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="380" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#0F2B46">그림 7.4 · 금융 위험 측정 5대 방법 비교 및 선택 기준</text>
+<rect x="36" y="78" width="128" height="108" rx="9" fill="#0F2B46"/>
+<text x="100.0" y="114" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF">해석적 미분</text>
+<text x="100.0" y="140" text-anchor="middle" font-size="9.5" fill="#E2E8F0">가장 정밀·명시식</text>
+<text x="100.0" y="160" text-anchor="middle" font-size="9.2" font-weight="600" fill="#FDE68A">무옵션 확정 CF</text>
+<rect x="178" y="78" width="128" height="108" rx="9" fill="#0D7377"/>
+<text x="242.0" y="114" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF">유한 차분</text>
+<text x="242.0" y="140" text-anchor="middle" font-size="9.5" fill="#E2E8F0">블랙박스 엔진 가능</text>
+<text x="242.0" y="160" text-anchor="middle" font-size="9.2" font-weight="600" fill="#FDE68A">O(h²)·상쇄 주의</text>
+<rect x="320" y="78" width="128" height="108" rx="9" fill="#0284C7"/>
+<text x="384.0" y="114" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF">Complex-Step</text>
+<text x="384.0" y="140" text-anchor="middle" font-size="9.5" fill="#E2E8F0">상쇄오차 회피(1차)</text>
+<text x="384.0" y="160" text-anchor="middle" font-size="9.2" font-weight="600" fill="#FDE68A">해석적 확장 필요</text>
+<rect x="462" y="78" width="128" height="108" rx="9" fill="#B45309"/>
+<text x="526.0" y="114" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF">AD / AAD</text>
+<text x="526.0" y="140" text-anchor="middle" font-size="9.5" fill="#E2E8F0">연쇄법칙 자동 전파</text>
+<text x="526.0" y="160" text-anchor="middle" font-size="9.2" font-weight="600" fill="#FDE68A">다수 입력·메모리</text>
+<rect x="604" y="78" width="120" height="108" rx="9" fill="#15803D"/>
+<text x="664.0" y="114" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF">완전 재평가</text>
+<text x="664.0" y="140" text-anchor="middle" font-size="9.5" fill="#E2E8F0">비선형·스트레스</text>
+<text x="664.0" y="160" text-anchor="middle" font-size="9.2" font-weight="600" fill="#FDE68A">오차 없음·비용↑</text>
+<text x="380" y="220" text-anchor="middle" font-size="10.4" fill="#0F2B46">위험요인의 금융적 정의와 수치 미분 알고리즘은 독립적으로 검증한다.</text>
+<text x="380" y="238" text-anchor="middle" font-size="9.8" fill="#475569">실측하지 않은 성능 배수나 속도 우위를 단정하지 않고 입력·출력 차원 및 구현 조건을 구분한다.</text>
+</svg>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 255" width="760" height="255" role="img" aria-label="멀티자산 통합 수치 흐름">
+  <title>멀티자산 통합 수치 흐름</title>
+  <desc>멀티자산 통합 수치 흐름</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111D2E"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4E89"/>
+    </marker>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13px; font-weight:700; fill:#111D2E; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:8.8px; font-weight:700; fill:#111D2E; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; font-weight:600; fill:#111D2E; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.1px; font-weight:700; fill:#FFFFFF !important; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="760" height="255" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="22" y="25" class="t-title">그림 9.2 · 멀티자산 통합 사례 수치 흐름 및 대사 브리지 (2027-04-15)</text><text x="22" y="40" class="t-sub">5개 포지션 원시 합계 97,292,924.53원 (표시행 합계 대비 0.01원 정상 반올림 잔차)</text><line x1="20" y1="48" x2="740" y2="48" stroke="#DCE4EC" stroke-width="1"/><rect x="24" y="68" width="228" height="138" rx="6" fill="#EFF6FF" stroke="#1D4E89" stroke-width="1.4"/><rect x="24" y="68" width="228" height="27" rx="5" fill="#1D4E89"/><text x="138.0" y="86" text-anchor="middle" class="t-inv">① 평가 원장 (CVA 조정 전)</text><text x="36" y="114" class="t-ax">기준채 Dirty: 96,844,614.42</text><text x="36" y="132" class="t-ax">반기 IRS    :     −7,500.00</text><text x="36" y="150" class="t-ax">콜옵션 10k  :     92,270.06</text><text x="36" y="168" class="t-ax">FX 선도     :    358,680.06</text><text x="36" y="186" class="t-ax">주식 90주   :      4,860.00</text><rect x="268" y="68" width="224" height="138" rx="6" fill="#E6F4F4" stroke="#0D7377" stroke-width="1.4"/><rect x="268" y="68" width="224" height="27" rx="5" fill="#0D7377"/><text x="380.0" y="86" text-anchor="middle" class="t-inv">② 평가 민감도·손익 예</text><text x="280" y="114" class="t-ax">당일 채권 DV01: 40,308.78원/bp</text><text x="280" y="132" class="t-ax">스왑 +1bp: +9,650.00원</text><text x="280" y="150" class="t-ax">옵션 CVR−: −4.040774</text><text x="280" y="168" class="t-ax">채권 Carry·금리: −814,746.84원</text><text x="280" y="186" class="t-ax">90주 원장 손익: +500원</text><rect x="508" y="68" width="228" height="138" rx="6" fill="#FFFBEB" stroke="#B45309" stroke-width="1.4"/><rect x="508" y="68" width="228" height="27" rx="5" fill="#B45309"/><text x="622.0" y="86" text-anchor="middle" class="t-inv">③ 별도 금융 측정 사례</text><text x="520" y="114" class="t-ax">TA06 1일 97.5% VaR·ES (3종)</text><text x="520" y="132" class="t-ax">CH05 상계·CVA: 103,680원(CVA)</text><text x="520" y="150" class="t-ax">CH06 USD 환산: +3,320,000원</text><text x="520" y="168" class="t-ax">V06 전사 연간 EC·RAROC</text><text x="520" y="186" class="t-ax">CH08 법인 2시점 NCR</text><text x="22" y="245" class="t-ax">업무 단계는 공통 적용 · 금융 측정의 날짜·포지션·법인·입력 범위는 각 사례의 본문 참조</text>
+</svg>

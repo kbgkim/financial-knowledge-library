@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>CH09 고차 및 교차 Greeks와 2차 Taylor 근사 (Higher-Order Greeks, Hessian, and Cross Sensitivities) — 금융 전문 교재</title>
+  <style>
+/* Editorial Design System v0.2 — Financial Professional Textbook (Financial Knowledge Library) */
+@page {
+  size: A4;
+  margin: 21mm 19mm 21mm 19mm;
+  @top-left {
+    content: "V01 금융상품 평가의 기초";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8pt;
+    color: #5A6B7B;
+    border-bottom: 0.5pt solid #CBD6E2;
+    padding-bottom: 4pt;
+    margin-bottom: 8pt;
+    vertical-align: bottom;
+  }
+  @top-right {
+    content: "제1장 · 금융의 시간가치 (Time Value of Money)";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8pt;
+    color: #5A6B7B;
+    border-bottom: 0.5pt solid #CBD6E2;
+    padding-bottom: 4pt;
+    margin-bottom: 8pt;
+    vertical-align: bottom;
+  }
+  @bottom-left {
+    content: "V01 CH01 주 제작 기준선 v0.2 (내부 검토용)";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 7.8pt;
+    color: #708090;
+    border-top: 0.5pt solid #DCE4EC;
+    padding-top: 5pt;
+    vertical-align: top;
+  }
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8.6pt;
+    font-weight: 700;
+    color: #162A45;
+    border-top: 0.5pt solid #DCE4EC;
+    padding-top: 5pt;
+    vertical-align: top;
+  }
+}
+
+@page :first {
+  margin: 17mm 19mm 19mm 19mm;
+  @top-left { content: none; border: none; }
+  @top-right { content: none; border: none; }
+  @bottom-left {
+    content: "Financial Knowledge Library · 교재 시리즈 금융상품 평가 및 리스크 지식 체계";
+    font-size: 7.8pt; color: #708090; border-top: 0.5pt solid #DCE4EC; padding-top: 5pt;
+  }
+  @bottom-right {
+    content: "1 / " counter(pages);
+    font-size: 8.6pt; font-weight: 700; color: #162A45; border-top: 0.5pt solid #DCE4EC; padding-top: 5pt;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  color: #182532;
+  background: #FFFFFF;
+  font-family: "Noto Serif KR", "Batang", serif;
+  font-size: 10.3pt;
+  line-height: 1.72;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ==================== CHAPTER OPENER ==================== */
+.chapter-opener {
+  page-break-after: always;
+}
+
+.series-bar {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 8.2pt;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  color: #0E6B6E;
+  text-transform: uppercase;
+  border-bottom: 1.5pt solid #162A45;
+  padding-bottom: 4pt;
+  margin-bottom: 10pt;
+  display: flex;
+  justify-content: space-between;
+}
+
+.opener-hero {
+  background: linear-gradient(135deg, #162A45 0%, #23436B 100%);
+  color: #FFFFFF;
+  padding: 17pt 21pt 15pt 21pt;
+  border-radius: 6pt;
+  margin-bottom: 11pt;
+}
+
+.opener-num {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 10.5pt;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #9ED8D6;
+  margin-bottom: 4pt;
+}
+
+.opener-title {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 24pt;
+  font-weight: 800;
+  line-height: 1.18;
+  margin: 0 0 4pt 0;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+
+.opener-en {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 11.5pt;
+  font-weight: 400;
+  color: #D2E1EE;
+  margin: 0 0 10pt 0;
+}
+
+.opener-meta {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.2pt;
+  color: #C7D8E8;
+  border-top: 0.6pt solid rgba(255,255,255,0.25);
+  padding-top: 7pt;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5pt;
+}
+
+.key-question {
+  background: #F4F7FA;
+  border-left: 3.5pt solid #0E6B6E;
+  padding: 9pt 13pt;
+  margin-bottom: 9.5pt;
+  border-radius: 0 4pt 4pt 0;
+}
+
+.key-question .kq-label {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  letter-spacing: 0.06em;
+  margin-bottom: 2.5pt;
+}
+
+.key-question p {
+  margin: 0;
+  font-size: 9.8pt;
+  font-weight: 600;
+  color: #162A45;
+  line-height: 1.54;
+  text-align: left;
+}
+
+.reader-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9pt;
+  margin-bottom: 9.5pt;
+}
+
+.reader-card {
+  border: 0.7pt solid #D4DEE8;
+  border-radius: 4pt;
+  padding: 7.5pt 10pt;
+  background: #FAFBFD;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.3pt;
+  line-height: 1.48;
+}
+
+.reader-card h4 {
+  margin: 0 0 3pt 0;
+  font-size: 8.7pt;
+  color: #162A45;
+  font-weight: 700;
+}
+
+.objectives-box {
+  border: 0.8pt solid #C8D6E3;
+  border-top: 2.5pt solid #162A45;
+  border-radius: 0 0 4pt 4pt;
+  padding: 8.5pt 12pt 8pt 12pt;
+  margin-bottom: 9.5pt;
+}
+
+.objectives-box h3 {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.6pt;
+  font-weight: 700;
+  color: #162A45;
+  margin: 0 0 5.5pt 0;
+}
+
+.objectives-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5pt 12pt;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.1pt;
+  line-height: 1.42;
+}
+
+.objectives-grid li {
+  padding-left: 15pt;
+  position: relative;
+}
+
+.objectives-grid li .obj-n {
+  position: absolute;
+  left: 0;
+  top: 0.5pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 7.8pt;
+}
+
+.toc-strip {
+  background: #F8FAFC;
+  border: 0.6pt solid #DCE4EC;
+  border-radius: 4pt;
+  padding: 7.5pt 10pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 7.9pt;
+  color: #3A5A78;
+  break-inside: avoid;
+}
+
+.toc-strip strong {
+  color: #162A45;
+  display: block;
+  margin-bottom: 3.5pt;
+  font-size: 8.3pt;
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2pt 9pt;
+}
+
+/* ==================== HEADINGS & BODY ==================== */
+h2 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 14.5pt;
+  font-weight: 800;
+  color: #162A45;
+  margin: 18pt 0 8.5pt 0;
+  padding-bottom: 4pt;
+  border-bottom: 1.5pt solid #162A45;
+  break-after: avoid;
+  page-break-after: avoid;
+  letter-spacing: -0.015em;
+}
+
+h2 .sec-num {
+  color: #0E6B6E;
+  margin-right: 5pt;
+}
+
+h3 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 11.3pt;
+  font-weight: 700;
+  color: #1E3A5F;
+  margin: 12pt 0 5pt 0;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+h4 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 10.2pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  margin: 9pt 0 4pt 0;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+p {
+  margin: 0 0 7pt 0;
+  orphans: 3;
+  widows: 3;
+  text-align: justify;
+}
+
+ul, ol {
+  margin: 3.5pt 0 8pt 0;
+  padding-left: 16pt;
+}
+
+li {
+  margin-bottom: 3.5pt;
+  orphans: 2;
+  widows: 2;
+}
+
+code {
+  font-family: "DejaVu Sans Mono", Consolas, monospace;
+  font-size: 8.8pt;
+  background: #F0F4F8;
+  color: #162A45;
+  padding: 0.8pt 3.2pt;
+  border-radius: 2.5pt;
+}
+
+/* ==================== EQUATIONS ==================== */
+.eq-group {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.eq-block {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #F6F9FC;
+  border: 0.7pt solid #D4E0EA;
+  border-left: 3pt solid #162A45;
+  border-radius: 0 4pt 4pt 0;
+  padding: 8.5pt 14pt;
+  margin: 8pt 0 9pt 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.eq-content {
+  flex: 1;
+  text-align: center;
+  font-size: 11.6pt;
+  color: #112233;
+}
+
+.eq-content math {
+  font-size: 12pt;
+}
+
+.eq-num {
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 8.8pt;
+  color: #5A6B7B;
+  margin-left: 12pt;
+  white-space: nowrap;
+}
+
+.eq-notes {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.8pt;
+  color: #36495B;
+  margin: -4pt 0 9pt 0;
+  padding: 5.5pt 10pt;
+  background: #FAFBFD;
+  border-left: 2.2pt solid #CBD6E2;
+  line-height: 1.56;
+  break-inside: avoid;
+}
+
+/* ==================== CALLOUTS & EXAMPLES ==================== */
+.callout {
+  border-radius: 4pt;
+  padding: 9pt 12pt;
+  margin: 9.5pt 0;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.1pt;
+  line-height: 1.62;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.callout p { text-align: left; margin-bottom: 4.5pt; }
+.callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+.callout ul { margin: 4pt 0; padding-left: 15pt; }
+
+.callout-title {
+  font-weight: 700;
+  font-size: 9.4pt;
+  margin-bottom: 4pt;
+  display: block;
+}
+
+.callout.core {
+  background: #EDF6F6;
+  border: 0.7pt solid #B5D9D9;
+  border-left: 3.2pt solid #0E6B6E;
+}
+.callout.core .callout-title { color: #0B5558; }
+
+.callout.warn {
+  background: #FDF5EC;
+  border: 0.7pt solid #E7C7A3;
+  border-left: 3.2pt solid #B56A1C;
+}
+.callout.warn .callout-title { color: #8F4F0F; }
+
+.callout.pro {
+  background: #F3F5F9;
+  border: 0.7pt solid #C5D2E0;
+  border-left: 3.2pt solid #162A45;
+}
+.callout.pro .callout-title { color: #162A45; }
+
+.example-box {
+  border: 0.8pt solid #B8D4D5;
+  border-radius: 5pt;
+  margin: 10pt 0;
+  overflow: hidden;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.1pt;
+  line-height: 1.62;
+}
+
+.example-header {
+  background: #0E6B6E;
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 9.5pt;
+  padding: 6pt 12pt;
+}
+
+.example-body {
+  padding: 9pt 12pt;
+  background: #F9FCFC;
+}
+
+.example-body p {
+  text-align: left;
+  margin-bottom: 5pt;
+}
+.example-body p:last-child { margin-bottom: 0; }
+
+/* ==================== TABLES (Natural Flow, Larger Text) ==================== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8.5pt 0 10pt 0;
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 8.8pt;
+  line-height: 1.48;
+  font-variant-numeric: tabular-nums;
+}
+
+thead {
+  display: table-header-group;
+}
+
+tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+table.compact-table {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+th {
+  background: #162A45;
+  color: #FFFFFF;
+  font-weight: 600;
+  padding: 5.5pt 7pt;
+  text-align: left;
+  border: 0.5pt solid #162A45;
+}
+
+th code {
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+}
+
+th.num, td.num {
+  text-align: right;
+  font-family: "DejaVu Sans Mono", "Noto Sans KR", monospace;
+  font-size: 8.4pt;
+}
+
+td {
+  padding: 5pt 7pt;
+  border-bottom: 0.5pt solid #D4DEE8;
+  vertical-align: top;
+}
+
+tbody tr:nth-child(even) {
+  background: #F7F9FB;
+}
+
+tr.total-row td {
+  background: #EBF2F7;
+  font-weight: 700;
+  border-top: 1pt solid #162A45;
+  border-bottom: 1.2pt solid #162A45;
+}
+
+tr.highlight-row td {
+  background: #EDF6F6;
+  font-weight: 600;
+}
+
+.table-note {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.2pt;
+  color: #506273;
+  margin: -6pt 0 9.5pt 0;
+  line-height: 1.48;
+  text-align: left;
+}
+
+/* ==================== FIGURES ==================== */
+figure {
+  margin: 10pt 0 11pt 0;
+  padding: 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  text-align: center;
+}
+
+figure svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+figcaption {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.4pt;
+  color: #46596C;
+  margin-top: 5pt;
+  text-align: left;
+  line-height: 1.48;
+}
+
+figcaption strong {
+  color: #162A45;
+}
+
+/* ==================== EXERCISES & SUMMARY ==================== */
+.exercise-item {
+  border-left: 2.3pt solid #3A5A78;
+  padding: 3.5pt 0 3.5pt 10pt;
+  margin-bottom: 7pt;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  font-size: 9.7pt;
+  line-height: 1.62;
+}
+
+.ex-badge {
+  display: inline-block;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 7.8pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  background: #E9F4F4;
+  border: 0.5pt solid #B5D9D9;
+  border-radius: 3pt;
+  padding: 0.5pt 5pt;
+  margin-right: 5pt;
+}
+
+.solution-item {
+  background: #F8FAFC;
+  border: 0.6pt solid #DCE4EC;
+  border-radius: 4pt;
+  padding: 6.5pt 10pt;
+  margin-bottom: 6pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.9pt;
+  line-height: 1.56;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.solution-item strong { color: #162A45; }
+
+.summary-box {
+  background: #162A45;
+  color: #FFFFFF;
+  border-radius: 5pt;
+  padding: 13pt 15pt;
+  margin: 11pt 0;
+  break-inside: avoid;
+}
+
+.summary-box h3 {
+  color: #9ED8D6;
+  margin: 0 0 7pt 0;
+  font-size: 10.8pt;
+}
+
+.summary-box ul {
+  margin: 0;
+  padding-left: 15pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9pt;
+  line-height: 1.62;
+  color: #EEF4F9;
+}
+
+.summary-box li strong { color: #FFFFFF; }
+.summary-box code { background: rgba(255, 255, 255, 0.16); color: #FFFFFF; }
+
+
+@page {
+  @top-left { content: "V03 파생상품 평가와 위험관리"; }
+  @top-right { content: "제9장 · 고차 및 교차 Greeks와 2차 Taylor 근사"; }
+  @bottom-left { content: "V03 CH09 제작본 v0.2.1 (내부 검토용)"; }
+}
+@page :first {
+  @bottom-left { content: "Financial Knowledge Library · V03 파생상품 평가와 위험관리"; }
+}
+
+  </style>
+</head>
+<body>
+<!-- AUTO-GENERATED FROM chapter.md BY md_to_book.py — DO NOT EDIT MANUALLY -->
+<section class="chapter-opener">
+  <div class="series-bar">
+    <span>금융상품 평가와 리스크 관리 실무 시리즈 · VOLUME V03</span>
+    <span>V03 파생상품 평가와 위험관리</span>
+  </div>
+  <div class="opener-hero">
+    <div class="opener-num">CHAPTER 09</div>
+    <h1 class="opener-title">고차 및 교차 Greeks와 2차 Taylor 근사</h1>
+    <p class="opener-en">Higher-Order Greeks, Hessian, and Cross Sensitivities</p>
+    <div class="opener-meta">
+      <span>도서: V03 파생상품 평가와 위험관리 — 선도·스왑에서 옵션 평가·변동성·Greeks까지</span>
+      <span>연계 Academy: C03-L09 (V03 연계 후보) · 판본 v0.2.1 · 기준일 2026-12-28</span>
+    </div>
+  </div>
+  <div class="key-question">
+    <div class="kq-label">핵심 질문 · OPENING QUESTION</div>
+    <p>“주가와 변동성이 동시에 변하는 스트레스 국면에서 왜 Delta·Vega만으로는 손익이 맞지 않으며, Gamma·Vanna·Volga·Charm·Speed는 어떤 비선형·교차 위험을 포착하는가?”</p>
+  </div>
+  <div class="reader-box">
+    <div class="reader-card">
+      <h4>주요 대상 독자</h4>
+      증권회사 및 금융기관 IT 개발·운영 담당자, 파생상품 평가·퀀트·리스크 실무자, V03 CH08을 마친 학습자
+    </div>
+    <div class="reader-card">
+      <h4>선수 지식 및 범위</h4>
+      V03 CH08(1차 Greeks) 및 V02 CH05/CH07(Convexity·Hessian·수치 미분)을 전제한다.
+    </div>
+  </div>
+  <div class="objectives-box">
+    <h3>이 장의 학습 목표 (Learning Objectives)</h3>
+    <ol class="objectives-grid">
+      <li><span class="obj-n">01</span>Gamma, Vanna, Volga, Charm, Speed의 경제적 의미와 BSM 해석적 도출 과정을 설명한다.</li>
+      <li><span class="obj-n">02</span>다변량 2차 Taylor 전개에서 대각항(1/2 계수)과 비대각 교차항(Vanna, 계수 1)의 차이를 증명한다.</li>
+      <li><span class="obj-n">03</span>복합 시장 충격(ΔS = −10, Δσ = +5%p)의 항별 손익 분해(1차 vs 2차 vs 완전 재평가)를 직접 검산한다.</li>
+      <li><span class="obj-n">04</span>로그 주가 좌표 변환의 2차 연쇄법칙(V_zz = S²Γ + SΔ)과 Volga 음수 영역·Charm 콜/풋 불일치를 설명한다.</li>
+      <li><span class="obj-n">05</span>float64 중앙차분 충격 폭(h)별 Delta·Gamma 오차 U곡선(최적 h ≈ 0.01 vs 상쇄오차 폭증)을 검증한다.</li>
+      <li><span class="obj-n">06</span>모델 Greeks와 FRTB 규제 Curvature 위험액의 차이 및 금융 IT 구현 오류 통제 기준을 숙지한다.</li>
+    </ol>
+  </div>
+  <div class="toc-strip">
+    <strong>이 장의 구성 (Contents)</strong>
+    <div class="toc-grid">
+      <span>9.1 왜 1차 Greeks만으로는 위기 시 손익을 설명할 수 없는가</span>
+      <span>9.2 5대 고차·교차 Greeks의 해석적 도출과 콜·풋 관계</span>
+      <span>9.3 다변량 2차 Taylor 전개와 복합 시장 충격 분해 검산</span>
+      <span>9.4 부동소수점 수치 미분 오차 U곡선과 금융 IT 통제</span>
+      <span>9.5 연습문제와 상세 해설</span>
+    </div>
+  </div>
+</section>
+<h2><span class="sec-num">9.1</span>왜 1차 Greeks만으로는 위기 시 손익을 설명할 수 없는가</h2>
+<h3>실무 시나리오에서 출발하기: 주가 급락과 변동성 급등이 동시에 덮친 날</h3>
+<p>금융시장에 충격이 발생하면 주가와 변동성은 결코 따로 움직이지 않는다. 주가가 하루 만에 <code>−10%</code> 급락하는 날에는 시장 공포가 번지며 내재변동성(IV)이 동시에 <code>+5%p</code> 이상 치솟는다. 제8장에서 계산한 1차 Greeks(<code>Delta</code>, <code>Vega</code>)로 교육 참고자료 기준 콜옵션(<code>9.2270</code>)의 복합 충격(<code>ΔS = −10, Δσ = +5%p</code>) 손익을 예측하면 <code>−5.8685 + 1.8951 = −3.9735</code>가 나온다. 그런데 평가 엔진으로 완전 재평가를 돌려 보면 실제 손익은 <strong><code>−3.1517</code></strong>로, 1차 근사보다 <strong><code>+0.8218</code></strong>이나 덜 잃는다!</p>
+<p>이 거대한 설명 오차는 어디에서 왔는가? 옵션 가격 표면이 직선이 아니라 휘어진 곡면(Curved Surface)이기 때문에, 주가나 변동성이 움직이는 순간 <strong><code>Delta</code>와 <code>Vega</code> 값 자체가 실시간으로 변하기 때문</strong>이다. 바로 이 1차 민감도의 변화율(2차·3차 도함수와 혼합 편미분)을 체계화한 지표가 <strong>고차 및 교차 Greeks(Hessian 성분)</strong>이다.</p>
+<h2><span class="sec-num">9.2</span>5대 고차·교차 Greeks의 해석적 도출과 콜·풋 관계</h2>
+<p>제8장의 1차 Greeks(<code>Δ_C = e<sup>−qT</sup>N(d₁)</code>, <code>ν = A·φ(d₁)√T</code>)를 한 번 더 미분하면 다섯 가지 핵심 고차 Greeks가 도출된다(식 9.1a~9.1b). 여기서 <code>φ&#x27;(x) = −x·φ(x)</code>와 <code>∂d₁/∂S = 1/(Sσ√T)</code>, <code>∂d₁/∂σ = −d₂/σ</code>, <code>∂d₂/∂σ = −d₁/σ</code> 관계가 핵심 열쇠이다.</p>
+<ol><li><strong>Gamma (<code>Γ = ∂²V/∂S² = ∂Δ/∂S</code>)</strong>: <code>e<sup>−qT</sup>φ(d₁)·(∂d₁/∂S) =</code> <strong><code>e<sup>−qT</sup>φ(d₁) / (Sσ√T)</code></strong>. 주가 변동에 따른 Delta의 변화율(곡률)이며, Long 바닐라 옵션에서는 항상 양수이고 만기 임박 ATM에서 <code>1/√T</code>로 급증한다.</li><li><strong>Vanna (<code>∂²V/∂S∂σ = ∂Δ/∂σ = ∂ν/∂S</code>)</strong>: <code>Δ_C</code>를 <code>σ</code>로 미분하면 <code>e<sup>−qT</sup>φ(d₁)·(−d₂/σ) =</code> <strong><code>−e<sup>−qT</sup>φ(d₁)d₂/σ</code></strong>. 주가 하락 시 Vega가 얼마나 변하는지(동시에 변동성 급등 시 Delta가 얼마나 변하는지) 측정하는 핵심 교차 민감도이다.</li><li><strong>Volga / Vomma (<code>∂²V/∂σ² = ∂ν/∂σ</code>)</strong>: <code>ν = A·φ(d₁)√T</code>를 <code>σ</code>로 미분하면 <code>A√T·(−d₁φ(d₁))·(−d₂/σ) =</code> <strong><code>ν·d₁d₂/σ</code></strong>. 변동성의 변동성(스마일 곡률)에 대한 민감도이다.</li><li><strong>Speed (<code>∂³V/∂S³ = ∂Γ/∂S</code>)</strong>: 주가 이동에 따른 Gamma 자체의 변화율이다.</li><li><strong>Charm / Delta Decay (<code>−∂Δ/∂T</code>)</strong>: 시간이 하루 흐를 때 Delta가 저절로 얼마나 변하는지 보여 주며, 주말·휴일을 앞둔 데스크의 델타 재조정 예측에 필수적이다.</li></ol>
+<div class="eq-block"><div class="eq-content"><math display="block"><mrow><mo>Γ</mo><mo>=</mo><mfrac><mrow><msup><mi>e</mi><mrow><mo>−</mo><mi mathvariant="normal">qT</mi></mrow></msup><mo>φ</mo><mrow><mo stretchy="false">(</mo><msub><mi>d</mi><mn>1</mn></msub><mo stretchy="false">)</mo></mrow></mrow><mrow><mi>S</mi><mi>σ</mi><msqrt><mi>T</mi></msqrt></mrow></mfrac><mo>,</mo><mspace width="1.8em"/><mtext>Vanna</mtext><mo>=</mo><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mi mathvariant="normal">qT</mi></mrow></msup><mo>φ</mo><mrow><mo stretchy="false">(</mo><msub><mi>d</mi><mn>1</mn></msub><mo stretchy="false">)</mo></mrow><mfrac><msub><mi>d</mi><mn>2</mn></msub><mi>σ</mi></mfrac><mo>,</mo><mspace width="1.8em"/><mtext>Volga</mtext><mo>=</mo><mo>ν</mo><mfrac><mrow><msub><mi>d</mi><mn>1</mn></msub><msub><mi>d</mi><mn>2</mn></msub></mrow><mi>σ</mi></mfrac></mrow></math></div><div class="eq-num">(9.1a)</div></div>
+<div class="eq-group"><div class="eq-block"><div class="eq-content"><math display="block"><mrow><mtext>Speed</mtext><mo>=</mo><mo>−</mo><mfrac><mo>Γ</mo><mi>S</mi></mfrac><mtext></mtext><mo>!</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><mfrac><msub><mi>d</mi><mn>1</mn></msub><mrow><mi>σ</mi><msqrt><mi>T</mi></msqrt></mrow></mfrac></mrow><mo>)</mo></mrow><mo>,</mo><mspace width="1.8em"/><mtext>Charm</mtext><mo>=</mo><mi>q</mi><mi>Δ</mi><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mi mathvariant="normal">qT</mi></mrow></msup><mo>φ</mo><mrow><mo stretchy="false">(</mo><msub><mi>d</mi><mn>1</mn></msub><mo stretchy="false">)</mo></mrow><mfrac><mrow><mi mathvariant="normal">aT</mi><mo>−</mo><mi>L</mi></mrow><mrow><mn>2</mn><mi>σ</mi><msup><mi>T</mi><mrow><mn>3</mn><mo>/</mo><mn>2</mn></mrow></msup></mrow></mfrac></mrow></math></div><div class="eq-num">(9.1b)</div></div><div class="eq-notes"><strong>콜·풋 일치 여부와 Volga 음수 영역 주의</strong>:<br>- <strong>Gamma, Vanna, Volga, Speed는 콜과 풋이 정확히 같다</strong>: Put–Call Parity의 우변 <code>S·e<sup>−qT</sup> − K·e<sup>−rT</sup></code>는 <code>S</code>에 대해 선형(2차 미분 <code>0</code>)이고 <code>σ</code>에 독립이므로, <code>S</code>·<code>σ</code> 관련 2차 이상 도함수가 콜과 풋에서 동일하다.<br>- <strong>Charm만 콜과 풋이 다르다</strong>: <code>Δ_C − Δ_P = e<sup>−qT</sup></code>를 시간 <code>T</code>로 미분하면 배당 항 <code>−q·e<sup>−qT</sup></code>가 남기 때문이다(<code>q = 0</code>이면 일치).<br>- <strong>Long 옵션에서도 Volga &lt; 0 가능</strong>: <code>Volga = ν·d₁d₂/σ</code>이므로 <code>d₁ &gt; 0</code>이고 <code>d₂ &lt; 0</code>인 좁은 ATM 구간(<code>−½σ²T &lt; ln(F/K) &lt; +½σ²T</code>)에서는 Long 옵션이라도 <strong>Volga가 음수</strong>가 된다.</div></div>
+<h3>교육 참고자료 공통 기준 고차 Greeks 수치표 (<code>S = K = 100, T = 1년, r = 5%, q = 2%, σ = 20%</code>)</h3>
+<table class="compact-table">
+  <thead><tr><th>고차 Greek</th><th class="num">콜</th><th class="num">풋</th><th>실무 단위 및 해석</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Gamma (<code>Γ</code>)</strong></td><td class="num"><strong><code>+0.0189505788</code></strong></td><td class="num"><strong><code>+0.0189505788</code></strong></td><td><code>S</code> <code>1</code> 변화당 <code>Δ</code> 변화 (<code>1%</code> 2차 손익 <code>+0.00948</code>)</td></tr>
+    <tr><td><strong>Vanna</strong></td><td class="num"><strong><code>−0.0947528938</code></strong></td><td class="num"><strong><code>−0.0947528938</code></strong></td><td><code>σ</code> <code>+1 vol pt</code>당 <code>Δ</code>가 <code>−0.000948</code> 변화</td></tr>
+    <tr><td><strong>Volga</strong></td><td class="num"><strong><code>+2.3688223444</code></strong></td><td class="num"><strong><code>+2.3688223444</code></strong></td><td><code>(1 vol pt)²</code> 2차 손익 <code>+0.000118</code></td></tr>
+    <tr><td><strong>Charm</strong></td><td class="num"><strong><code>−0.0356394240</code></strong></td><td class="num"><strong><code>−0.0552433974</code></strong></td><td><code>1년</code> 경과당 <code>Δ</code> 변화 (콜 ≠ 풋, 차이 <code>+q·e<sup>−qT</sup> = +0.019604</code>)</td></tr>
+    <tr><td><strong>Speed</strong></td><td class="num"><strong><code>−0.0004263880</code></strong></td><td class="num"><strong><code>−0.0004263880</code></strong></td><td>주가 <code>1</code> 상승당 <code>Γ</code> 변화 (3차 민감도)</td></tr>
+  </tbody>
+</table>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 256" width="760" height="256" font-family="Noto Sans KR, Malgun Gothic, sans-serif">
+<rect width="760" height="256" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="380" y="26" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0F2B46">그림 9.1 · 주가(S)별 Gamma(ATM 정점) 및 Vanna 부호 반전 구조</text><line x1="84" y1="136" x2="664" y2="136" stroke="#64748B" stroke-width="1.1"/><polyline points="84.0,183.8 120.2,167.6 156.5,144.6 192.8,118.2 229.0,93.8 265.2,76.3 301.5,68.4 337.8,70.4 374.0,80.5 410.2,95.8 446.5,113.4 482.8,130.8 519.0,146.5 555.2,159.8 591.5,170.5 627.8,178.6 664.0,184.6" fill="none" stroke="#0D7377" stroke-width="2.6"/><polyline points="84.0,118.1 120.2,101.1 156.5,81.6 192.8,66.3 229.0,61.5 265.2,69.8 301.5,89.3 337.8,115.0 374.0,140.9 410.2,162.5 446.5,177.1 482.8,184.5 519.0,185.8 555.2,182.6 591.5,176.9 627.8,170.1 664.0,163.2" fill="none" stroke="#B91C1C" stroke-width="2.3" stroke-dasharray="5 3"/><text x="84.0" y="220" text-anchor="middle" font-size="9.2" fill="#0F2B46">60</text><text x="229.0" y="220" text-anchor="middle" font-size="9.2" fill="#0F2B46">80</text><text x="374.0" y="220" text-anchor="middle" font-size="9.2" fill="#0F2B46">100</text><text x="519.0" y="220" text-anchor="middle" font-size="9.2" fill="#0F2B46">120</text><text x="664.0" y="220" text-anchor="middle" font-size="9.2" fill="#0F2B46">140</text><text x="108" y="56" font-size="9.5" fill="#0D7377" font-weight="700">━ Gamma (기준 0.01895)</text><text x="274" y="56" font-size="9.5" fill="#B91C1C" font-weight="700">╌ Vanna (기준 −0.09475, 부호 반전)</text><text x="380" y="242" text-anchor="middle" font-size="9.5" fill="#475569">Gamma는 Long에서 항상 양수이나 Vanna·Volga는 Moneyness에 따라 부호가 바뀐다.</text>
+</svg>
+<figcaption><strong>그림 9.1</strong> 주가(S)별 Gamma(ATM 정점) 및 Vanna·Volga의 부호 반전 구조. Vanna와 Volga는 행사가 부근에서 부호가 바뀌어 복합 충격 손익의 방향을 결정한다.</figcaption>
+</figure>
+<h2><span class="sec-num">9.3</span>다변량 2차 Taylor 전개와 복합 시장 충격 분해 검산</h2>
+<p>주가 충격 <code>ΔS</code>와 변동성 충격 <code>Δσ</code>가 동시에 발생할 때, 2차 다변량 Taylor 전개는 벡터·행렬 형태 <code>ΔV ≈ gᵀh + ½ hᵀ H h</code>로 표현된다. 여기서 대칭 Hessian 행렬 <code>H</code>의 비대각 원소 <code>H_{12} = H_{21} = Vanna</code>는 전개 과정에서 두 번 나타나므로 <strong><code>½ × 2 = 1</code></strong>로 상쇄되고, 대각 원소(<code>Gamma</code>, <code>Volga</code>)에만 <strong><code>½</code></strong> 계수가 남는다(식 9.2).</p>
+<div class="eq-block"><div class="eq-content"><math display="block"><mrow><mi>Δ</mi><mi>V</mi><mo>≈</mo><mi>Δ</mi><mspace width="0.18em"/><mi>Δ</mi><mi>S</mi><mo>+</mo><mo>ν</mo><mspace width="0.18em"/><mi>Δ</mi><mi>σ</mi><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>Γ</mo><msup><mrow><mo stretchy="false">(</mo><mrow><mi>Δ</mi><mi>S</mi></mrow><mo stretchy="false">)</mo></mrow><mn>2</mn></msup><mo>+</mo><mtext>Vanna</mtext><mspace width="0.18em"/><mi>Δ</mi><mi>S</mi><mspace width="0.18em"/><mi>Δ</mi><mi>σ</mi><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mtext>Volga</mtext><msup><mrow><mo stretchy="false">(</mo><mrow><mi>Δ</mi><mi>σ</mi></mrow><mo stretchy="false">)</mo></mrow><mn>2</mn></msup></mrow></math></div><div class="eq-num">(9.2)</div></div>
+<div class="example-box"><div class="example-header">예제 9.1 · 복합 충격(<code>ΔS = −10, Δσ = +5%p</code>) 항별 2차 Taylor 손익 분해 완전 검산</div><div class="example-body"><p>제9.1절 시나리오의 교육 참고자료 기준 콜옵션(<code>9.227006</code>)에 주가 <code>−10</code>, 변동성 <code>+0.05</code>가 동시 발생했을 때의 항별 기여도를 직접 계산해 보자.</p></div></div>
+<table>
+  <thead><tr><th>손익 구성 항</th><th>산식</th><th class="num">기여 금액</th><th>비고</th></tr></thead>
+  <tbody>
+    <tr><td>① 1차 Delta 항</td><td><code>+0.586851 × (−10)</code></td><td class="num"><code>−5.868511</code></td><td>주가 하락 1차 손실</td></tr>
+    <tr><td>② 1차 Vega 항</td><td><code>+37.901158 × (+0.05)</code></td><td class="num"><code>+1.895058</code></td><td>변동성 상승 1차 이익</td></tr>
+    <tr><td><strong>1차 Taylor 소계</strong></td><td>① + ②</td><td class="num"><strong><code>−3.973454</code></strong></td><td>실제 대비 오차 <code>−0.821788</code></td></tr>
+    <tr><td>③ 2차 Gamma 항</td><td><code>0.5 × 0.018951 × (−10)²</code></td><td class="num"><code>+0.947529</code></td><td>볼록성 방어 효과 (최대 보정항!)</td></tr>
+    <tr><td>④ 2차 Vanna 교차항</td><td><code>−0.094753 × (−10) × (+0.05)</code></td><td class="num"><code>+0.047376</code></td><td>하락+변동성 급등 교차 이익 (<code>½</code> 없음)</td></tr>
+    <tr><td>⑤ 2차 Volga 항</td><td><code>0.5 × 2.368822 × (+0.05)²</code></td><td class="num"><code>+0.002961</code></td><td>변동성 곡률 이익</td></tr>
+    <tr><td><strong>2차 Taylor 합계</strong></td><td>① + ② + ③ + ④ + ⑤</td><td class="num"><strong><code>−2.975587</code></strong></td><td>실제 대비 잔차 <code>−0.176078</code> (오차 4.7배 축소!)</td></tr>
+    <tr><td><strong>완전 재평가 실제 손익</strong></td><td><code>C(90, 25%) − C(100, 20%)</code></td><td class="num"><strong><code>−3.151666</code></strong></td><td>3차 이상(Speed 등) 고차 잔차 반영</td></tr>
+  </tbody>
+</table>
+<ul><li><strong>로그 좌표 2차 연쇄법칙 주의</strong>: 수익률 좌표 <code>z = ln S</code> (<code>S = e<sup>z</sup></code>)로 2차 미분을 변환할 때는 <code>V_z = S·Δ</code>, <strong><code>V_{zz} = S²·Γ + S·Δ</code></strong>가 되어 1차항 <code>S·Δ</code>가 반드시 추가된다. 단순 <code>S²·Γ</code>로 오기하는 것은 대표적인 좌표 변환 오류다.</li></ul>
+<h2><span class="sec-num">9.4</span>부동소수점 수치 미분 오차 U곡선과 금융 IT 통제</h2>
+<p>이색 옵션처럼 해석적 공식이 없는 상품은 중앙차분으로 1차·2차 Greeks를 계산한다. V02 CH07에서 확인한 것처럼 2차 중앙차분 <code>Γ_h = [V(S+h) − 2V(S) + V(S−h)] / h²</code>는 분모가 <code>h²</code>이므로 <code>h</code>를 너무 줄이면 <code>float64</code> 부동소수점 상쇄오차가 제곱으로 폭증한다.</p>
+<table class="compact-table">
+  <thead><tr><th class="num">주가 충격 폭 <code>h</code></th><th class="num">중앙차분 <code>Delta</code></th><th class="num">중앙차분 <code>Gamma</code></th><th class="num"><code>Delta</code> 절대오차</th><th class="num"><code>Gamma</code> 절대오차</th><th>진단</th></tr></thead>
+  <tbody>
+    <tr><td class="num"><code>0.1</code></td><td class="num"><code>0.5868504355</code></td><td class="num"><code>0.0189505508</code></td><td class="num"><code>7.11 × 10⁻⁷</code></td><td class="num"><code>2.79 × 10⁻⁸</code></td><td>절단오차 지배</td></tr>
+    <tr><td class="num"><strong><code>0.01</code></strong></td><td class="num"><code>0.5868511390</code></td><td class="num"><strong><code>0.0189505786</code></strong></td><td class="num"><code>7.11 × 10⁻⁹</code></td><td class="num"><strong><code>1.91 × 10⁻¹⁰</code></strong></td><td><strong>최적 구간 (<code>h ≈ S·ε<sup>1/4</sup></code>)</strong></td></tr>
+    <tr><td class="num"><code>0.001</code></td><td class="num"><code>0.5868511461</code></td><td class="num"><code>0.0189506011</code></td><td class="num"><code>6.72 × 10⁻¹¹</code></td><td class="num"><code>2.23 × 10⁻⁸</code></td><td>상쇄오차 시작</td></tr>
+    <tr><td class="num"><code>0.0001</code></td><td class="num"><code>0.5868511462</code></td><td class="num"><code>0.0189515959</code></td><td class="num"><code>3.23 × 10⁻¹¹</code></td><td class="num"><code>1.02 × 10⁻⁶</code></td><td>상쇄오차 확대</td></tr>
+    <tr><td class="num"><strong><code>0.00001</code></strong></td><td class="num"><code>0.5868511462</code></td><td class="num"><code>0.0189714910</code></td><td class="num"><code>3.23 × 10⁻¹¹</code></td><td class="num"><strong><code>2.09 × 10⁻⁵</code></strong></td><td><strong>상쇄오차 10만 배 폭증!</strong></td></tr>
+  </tbody>
+</table>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 256" width="760" height="256" font-family="Noto Sans KR, Malgun Gothic, sans-serif">
+<rect width="760" height="256" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="380" y="26" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0F2B46">그림 9.2 · float64 중앙차분 충격 폭(h)별 Gamma 절대 오차 U곡선 (로그 스케일)</text><polyline points="110.0,142.4 245.0,187.7 380.0,144.4 515.0,109.7 650.0,82.2" fill="none" stroke="#B91C1C" stroke-width="2.8"/><circle cx="110.0" cy="142.4" r="4.8" fill="#B91C1C"/><text x="110.0" y="133.4" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0F2B46">2.8e-08</text><text x="110.0" y="220" text-anchor="middle" font-size="9.5" fill="#0F2B46">h=0.1</text><circle cx="245.0" cy="187.7" r="4.8" fill="#15803D"/><text x="245.0" y="178.7" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0F2B46">1.9e-10</text><text x="245.0" y="220" text-anchor="middle" font-size="9.5" fill="#0F2B46">h=0.01</text><circle cx="380.0" cy="144.4" r="4.8" fill="#B91C1C"/><text x="380.0" y="135.4" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0F2B46">2.2e-08</text><text x="380.0" y="220" text-anchor="middle" font-size="9.5" fill="#0F2B46">h=0.001</text><circle cx="515.0" cy="109.7" r="4.8" fill="#B91C1C"/><text x="515.0" y="100.7" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0F2B46">1.0e-06</text><text x="515.0" y="220" text-anchor="middle" font-size="9.5" fill="#0F2B46">h=0.0001</text><circle cx="650.0" cy="82.2" r="4.8" fill="#B91C1C"/><text x="650.0" y="73.2" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0F2B46">2.1e-05</text><text x="650.0" y="220" text-anchor="middle" font-size="9.5" fill="#0F2B46">h=1e-5</text><text x="380" y="242" text-anchor="middle" font-size="9.5" fill="#475569">최적 h=0.01(1.91e−10)보다 더 줄이면 2차 차분 상쇄오차(u·V/h²)가 급증한다.</text>
+</svg>
+<figcaption><strong>그림 9.2</strong> float64 중앙차분 충격 폭(h)별 Gamma 오차 U곡선(최적 h ≈ 0.01 vs 극소 h 상쇄오차 급증).</figcaption>
+</figure>
+<h3>금융 전산 고차 Greeks 구현 4대 실무 오류 진단표</h3>
+<table class="compact-table">
+  <thead><tr><th>오류 유형</th><th>잘못된 구현 패턴</th><th>실제 수치·시스템 장애 영향</th><th>전산 통제 기준</th></tr></thead>
+  <tbody>
+    <tr><td><strong>① Vanna 항에 <code>1/2</code> 오적용</strong></td><td><code>0.5 * Vanna * dS * dSigma</code> 구현</td><td>복합 충격 교차 손익을 정확히 <strong>50% 과소 계산</strong></td><td>대각항(<code>Γ, Volga</code>)만 <code>1/2</code>, 비대각(<code>Vanna</code>)은 계수 <code>1</code></td></tr>
+    <tr><td><strong>② 극소 <code>h</code>로 2차 차분 실행</strong></td><td><code>h = 1e−5</code>로 Gamma 수치 미분 실행</td><td>최적 <code>h=0.01</code> 대비 오차 <strong>10만 배 폭증</strong></td><td>2차 차분은 <code>h ~ S·ε<sup>1/4</sup></code> (또는 해석식/AAD) 사용</td></tr>
+    <tr><td><strong>③ <code>V_{zz} = S²·Γ</code> 오기</strong></td><td>로그 좌표 2차 변환 시 <code>S·Δ</code> 항 누락</td><td>수익률 기반 테일러 근사 시 체계적 편향 발생</td><td><code>V_{zz} = S²·Γ + S·Δ</code> 2차 연쇄법칙 정확 적용</td></tr>
+    <tr><td><strong>④ 모델 Gamma = FRTB Curvature 오인</strong></td><td>내부 모델 <code>Gamma/Volga</code>를 규제 Curvature로 직대체</td><td>바젤 FRTB 규정 충격·집계 규칙 위반</td><td>내부 국소 Greeks와 규제 Curvature 계산 엔진 엄격 분리</td></tr>
+  </tbody>
+</table>
+<h2><span class="sec-num">9.5</span>연습문제와 상세 해설</h2>
+<h3>연습문제</h3>
+<div class="exercise-item"><span class="ex-badge">콜·풋 일치 및 Charm 차이</span>교육 참고자료 기준 콜과 풋에서 <code>Gamma, Vanna, Volga</code>는 정확히 같은데 <code>Charm</code>만 다른(<code>−0.035639</code> vs <code>−0.055243</code>) 이유를 Put–Call Parity 미분으로 증명하고, 두 값의 차이가 <code>+0.019604</code>인 근거를 확인하라.</div>
+<div class="exercise-item"><span class="ex-badge">1/2 계수 규칙</span>식 (9.2)에서 <code>Gamma</code>와 <code>Volga</code> 앞에는 <code>1/2</code>이 붙지만 <code>Vanna</code> 앞에는 <code>1/2</code>이 붙지 않는 이유를 행렬식 <code>½ hᵀ H h</code>로 설명하라.</div>
+<div class="exercise-item"><span class="ex-badge">Volga 부호</span>Long 바닐라 옵션의 <code>Vega</code>는 항상 양수인데 <code>Volga</code>가 음수가 될 수 있는 수학적 조건을 제시하라.</div>
+<div class="exercise-item"><span class="ex-badge">복합 충격 분해</span>예제 9.1(<code>ΔS = −10, Δσ = +5%p</code>)에서 1차 근사(<code>−3.9735</code>)와 2차 근사(<code>−2.9756</code>)의 차이 <code>+0.9979</code> 중 가장 큰 비중을 차지한 단일 고차항은 무엇인가?</div>
+<div class="exercise-item"><span class="ex-badge">수치 미분 U곡선</span><code>float64</code>에서 <code>Gamma</code> 중앙차분 충격 폭 <code>h</code>를 <code>0.01</code>에서 <code>0.00001</code>로 줄이면 오차가 약 <code>10만 배</code> 커지는 이유를 설명하라.</div>
+<h3>상세 해설</h3>
+<div class="solution-item"><strong>1.</strong> <strong>해설 (1)</strong>: <code>C − P = S·e<sup>−qT</sup> − K·e<sup>−rT</sup></code>를 <code>S</code>로 미분하면 <code>Δ_C − Δ_P = e<sup>−qT</sup></code>이다. <code>S</code>나 <code>σ</code>로 한 번 더 미분하면 우변이 <code>0</code>이므로 <code>Gamma, Vanna, Volga</code>는 콜=풋이지만, 시간 <code>t</code>로 미분(<code>Charm = −∂Δ/∂T</code>)하면 <code>Charm_C − Charm_P = +q·e<sup>−qT</sup> = 0.02 × 0.980199 =</code> <strong><code>+0.019604</code></strong>가 남는다.</div>
+<div class="solution-item"><strong>2.</strong> <strong>해설 (2)</strong>: <code>½ [ΔS, Δσ] [[Γ, Vanna], [Vanna, Volga]] [ΔS, Δσ]ᵀ = ½ Γ(ΔS)² + ½(Vanna + Vanna)ΔSΔσ + ½ Volga(Δσ)²</code>이므로 비대각 교차항의 <code>½</code>이 <code>2</code>와 약분되어 계수 <code>1</code>이 된다.</div>
+<div class="solution-item"><strong>3.</strong> <strong>해설 (3)</strong>: <code>Volga = ν·d₁d₂/σ</code>이므로 <code>d₁</code>과 <code>d₂</code>의 부호가 반대(<code>d₁ &gt; 0, d₂ &lt; 0</code>)인 ATM 인근 구간에서 <code>Volga &lt; 0</code>이 된다.</div>
+<div class="solution-item"><strong>4.</strong> <strong>해설 (4)</strong>: <strong>2차 Gamma 항 (<code>+0.947529</code>)</strong>이 전체 2차 보정(<code>+0.997866</code>)의 약 <code>95%</code>를 차지하며, 이어서 Vanna(<code>+0.047376</code>), Volga(<code>+0.002961</code>) 순이다.</div>
+<div class="solution-item"><strong>5.</strong> <strong>해설 (5)</strong>: 2차 차분 분모가 <code>h²</code>이므로 반올림 상쇄오차(<code>~ ε·V / h²</code>)가 <code>h</code>가 <code>1/1000</code>로 줄 때 이론상 최대 <code>10⁶</code>배 수준으로 급증하기 때문이다.</div>
+<div class="summary-box"><h3>제9장 핵심 요약 및 다음 학습 연결</h3><ul><li><strong>핵심 결과</strong>: 교육 참고자료 기준 <code>Γ = 0.018951</code>, <code>Vanna = −0.094753</code>, <code>Volga = +2.368822</code>, <code>Charm(콜/풋) = −0.035639 / −0.055243</code>, <code>Speed = −0.000426</code>. 복합 충격(<code>−10, +5%p</code>)에서 2차 Taylor 전개로 근사 오차를 <code>0.8218</code>에서 <code>0.1761</code>로 <code>4.7배</code> 축소했다.</li><li><strong>다음 학습 연결</strong>: <strong>CH10(통합 옵션 위험관리, 동적 헤지 및 손익 귀속)</strong>에서 평가·Greeks·다중 만기 헤지·시장 충격·손익 설명·대사를 하나의 완결형 금융기관 업무 사례로 통합한다.</li></ul></div>
+</body>
+</html>

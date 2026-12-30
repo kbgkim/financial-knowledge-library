@@ -1,0 +1,858 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>CH05 NCR 운영위험액 (NCR Operational Risk Capital Charge) — 금융 전문 교재</title>
+  <style>
+/* Editorial Design System v0.2 — Financial Professional Textbook (Financial Knowledge Library) */
+@page {
+  size: A4;
+  margin: 21mm 19mm 21mm 19mm;
+  @top-left {
+    content: "V01 금융상품 평가의 기초";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8pt;
+    color: #5A6B7B;
+    border-bottom: 0.5pt solid #CBD6E2;
+    padding-bottom: 4pt;
+    margin-bottom: 8pt;
+    vertical-align: bottom;
+  }
+  @top-right {
+    content: "제1장 · 금융의 시간가치 (Time Value of Money)";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8pt;
+    color: #5A6B7B;
+    border-bottom: 0.5pt solid #CBD6E2;
+    padding-bottom: 4pt;
+    margin-bottom: 8pt;
+    vertical-align: bottom;
+  }
+  @bottom-left {
+    content: "V01 CH01 주 제작 기준선 v0.2 (내부 검토용)";
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 7.8pt;
+    color: #708090;
+    border-top: 0.5pt solid #DCE4EC;
+    padding-top: 5pt;
+    vertical-align: top;
+  }
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 8.6pt;
+    font-weight: 700;
+    color: #162A45;
+    border-top: 0.5pt solid #DCE4EC;
+    padding-top: 5pt;
+    vertical-align: top;
+  }
+}
+
+@page :first {
+  margin: 17mm 19mm 19mm 19mm;
+  @top-left { content: none; border: none; }
+  @top-right { content: none; border: none; }
+  @bottom-left {
+    content: "Financial Knowledge Library · 교재 시리즈 금융상품 평가 및 리스크 지식 체계";
+    font-size: 7.8pt; color: #708090; border-top: 0.5pt solid #DCE4EC; padding-top: 5pt;
+  }
+  @bottom-right {
+    content: "1 / " counter(pages);
+    font-size: 8.6pt; font-weight: 700; color: #162A45; border-top: 0.5pt solid #DCE4EC; padding-top: 5pt;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  color: #182532;
+  background: #FFFFFF;
+  font-family: "Noto Serif KR", "Batang", serif;
+  font-size: 10.3pt;
+  line-height: 1.72;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ==================== CHAPTER OPENER ==================== */
+.chapter-opener {
+  page-break-after: always;
+}
+
+.series-bar {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 8.2pt;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  color: #0E6B6E;
+  text-transform: uppercase;
+  border-bottom: 1.5pt solid #162A45;
+  padding-bottom: 4pt;
+  margin-bottom: 10pt;
+  display: flex;
+  justify-content: space-between;
+}
+
+.opener-hero {
+  background: linear-gradient(135deg, #162A45 0%, #23436B 100%);
+  color: #FFFFFF;
+  padding: 17pt 21pt 15pt 21pt;
+  border-radius: 6pt;
+  margin-bottom: 11pt;
+}
+
+.opener-num {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 10.5pt;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #9ED8D6;
+  margin-bottom: 4pt;
+}
+
+.opener-title {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 24pt;
+  font-weight: 800;
+  line-height: 1.18;
+  margin: 0 0 4pt 0;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+
+.opener-en {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 11.5pt;
+  font-weight: 400;
+  color: #D2E1EE;
+  margin: 0 0 10pt 0;
+}
+
+.opener-meta {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.2pt;
+  color: #C7D8E8;
+  border-top: 0.6pt solid rgba(255,255,255,0.25);
+  padding-top: 7pt;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5pt;
+}
+
+.key-question {
+  background: #F4F7FA;
+  border-left: 3.5pt solid #0E6B6E;
+  padding: 9pt 13pt;
+  margin-bottom: 9.5pt;
+  border-radius: 0 4pt 4pt 0;
+}
+
+.key-question .kq-label {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  letter-spacing: 0.06em;
+  margin-bottom: 2.5pt;
+}
+
+.key-question p {
+  margin: 0;
+  font-size: 9.8pt;
+  font-weight: 600;
+  color: #162A45;
+  line-height: 1.54;
+  text-align: left;
+}
+
+.reader-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9pt;
+  margin-bottom: 9.5pt;
+}
+
+.reader-card {
+  border: 0.7pt solid #D4DEE8;
+  border-radius: 4pt;
+  padding: 7.5pt 10pt;
+  background: #FAFBFD;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.3pt;
+  line-height: 1.48;
+}
+
+.reader-card h4 {
+  margin: 0 0 3pt 0;
+  font-size: 8.7pt;
+  color: #162A45;
+  font-weight: 700;
+}
+
+.objectives-box {
+  border: 0.8pt solid #C8D6E3;
+  border-top: 2.5pt solid #162A45;
+  border-radius: 0 0 4pt 4pt;
+  padding: 8.5pt 12pt 8pt 12pt;
+  margin-bottom: 9.5pt;
+}
+
+.objectives-box h3 {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.6pt;
+  font-weight: 700;
+  color: #162A45;
+  margin: 0 0 5.5pt 0;
+}
+
+.objectives-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5pt 12pt;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.1pt;
+  line-height: 1.42;
+}
+
+.objectives-grid li {
+  padding-left: 15pt;
+  position: relative;
+}
+
+.objectives-grid li .obj-n {
+  position: absolute;
+  left: 0;
+  top: 0.5pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 7.8pt;
+}
+
+.toc-strip {
+  background: #F8FAFC;
+  border: 0.6pt solid #DCE4EC;
+  border-radius: 4pt;
+  padding: 7.5pt 10pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 7.9pt;
+  color: #3A5A78;
+  break-inside: avoid;
+}
+
+.toc-strip strong {
+  color: #162A45;
+  display: block;
+  margin-bottom: 3.5pt;
+  font-size: 8.3pt;
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2pt 9pt;
+}
+
+/* ==================== HEADINGS & BODY ==================== */
+h2 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 14.5pt;
+  font-weight: 800;
+  color: #162A45;
+  margin: 18pt 0 8.5pt 0;
+  padding-bottom: 4pt;
+  border-bottom: 1.5pt solid #162A45;
+  break-after: avoid;
+  page-break-after: avoid;
+  letter-spacing: -0.015em;
+}
+
+h2 .sec-num {
+  color: #0E6B6E;
+  margin-right: 5pt;
+}
+
+h3 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 11.3pt;
+  font-weight: 700;
+  color: #1E3A5F;
+  margin: 12pt 0 5pt 0;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+h4 {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 10.2pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  margin: 9pt 0 4pt 0;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+p {
+  margin: 0 0 7pt 0;
+  orphans: 3;
+  widows: 3;
+  text-align: justify;
+}
+
+ul, ol {
+  margin: 3.5pt 0 8pt 0;
+  padding-left: 16pt;
+}
+
+li {
+  margin-bottom: 3.5pt;
+  orphans: 2;
+  widows: 2;
+}
+
+code {
+  font-family: "DejaVu Sans Mono", Consolas, monospace;
+  font-size: 8.8pt;
+  background: #F0F4F8;
+  color: #162A45;
+  padding: 0.8pt 3.2pt;
+  border-radius: 2.5pt;
+}
+
+/* ==================== EQUATIONS ==================== */
+.eq-group {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.eq-block {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #F6F9FC;
+  border: 0.7pt solid #D4E0EA;
+  border-left: 3pt solid #162A45;
+  border-radius: 0 4pt 4pt 0;
+  padding: 8.5pt 14pt;
+  margin: 8pt 0 9pt 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.eq-content {
+  flex: 1;
+  text-align: center;
+  font-size: 11.6pt;
+  color: #112233;
+}
+
+.eq-content math {
+  font-size: 12pt;
+}
+
+.eq-num {
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 8.8pt;
+  color: #5A6B7B;
+  margin-left: 12pt;
+  white-space: nowrap;
+}
+
+.eq-notes {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.8pt;
+  color: #36495B;
+  margin: -4pt 0 9pt 0;
+  padding: 5.5pt 10pt;
+  background: #FAFBFD;
+  border-left: 2.2pt solid #CBD6E2;
+  line-height: 1.56;
+  break-inside: avoid;
+}
+
+/* ==================== CALLOUTS & EXAMPLES ==================== */
+.callout {
+  border-radius: 4pt;
+  padding: 9pt 12pt;
+  margin: 9.5pt 0;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.1pt;
+  line-height: 1.62;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.callout p { text-align: left; margin-bottom: 4.5pt; }
+.callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+.callout ul { margin: 4pt 0; padding-left: 15pt; }
+
+.callout-title {
+  font-weight: 700;
+  font-size: 9.4pt;
+  margin-bottom: 4pt;
+  display: block;
+}
+
+.callout.core {
+  background: #EDF6F6;
+  border: 0.7pt solid #B5D9D9;
+  border-left: 3.2pt solid #0E6B6E;
+}
+.callout.core .callout-title { color: #0B5558; }
+
+.callout.warn {
+  background: #FDF5EC;
+  border: 0.7pt solid #E7C7A3;
+  border-left: 3.2pt solid #B56A1C;
+}
+.callout.warn .callout-title { color: #8F4F0F; }
+
+.callout.pro {
+  background: #F3F5F9;
+  border: 0.7pt solid #C5D2E0;
+  border-left: 3.2pt solid #162A45;
+}
+.callout.pro .callout-title { color: #162A45; }
+
+.example-box {
+  border: 0.8pt solid #B8D4D5;
+  border-radius: 5pt;
+  margin: 10pt 0;
+  overflow: hidden;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9.1pt;
+  line-height: 1.62;
+}
+
+.example-header {
+  background: #0E6B6E;
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 9.5pt;
+  padding: 6pt 12pt;
+}
+
+.example-body {
+  padding: 9pt 12pt;
+  background: #F9FCFC;
+}
+
+.example-body p {
+  text-align: left;
+  margin-bottom: 5pt;
+}
+.example-body p:last-child { margin-bottom: 0; }
+
+/* ==================== TABLES (Natural Flow, Larger Text) ==================== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8.5pt 0 10pt 0;
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 8.8pt;
+  line-height: 1.48;
+  font-variant-numeric: tabular-nums;
+}
+
+thead {
+  display: table-header-group;
+}
+
+tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+table.compact-table {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+th {
+  background: #162A45;
+  color: #FFFFFF;
+  font-weight: 600;
+  padding: 5.5pt 7pt;
+  text-align: left;
+  border: 0.5pt solid #162A45;
+}
+
+th code {
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+}
+
+th.num, td.num {
+  text-align: right;
+  font-family: "DejaVu Sans Mono", "Noto Sans KR", monospace;
+  font-size: 8.4pt;
+}
+
+td {
+  padding: 5pt 7pt;
+  border-bottom: 0.5pt solid #D4DEE8;
+  vertical-align: top;
+}
+
+tbody tr:nth-child(even) {
+  background: #F7F9FB;
+}
+
+tr.total-row td {
+  background: #EBF2F7;
+  font-weight: 700;
+  border-top: 1pt solid #162A45;
+  border-bottom: 1.2pt solid #162A45;
+}
+
+tr.highlight-row td {
+  background: #EDF6F6;
+  font-weight: 600;
+}
+
+.table-note {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.2pt;
+  color: #506273;
+  margin: -6pt 0 9.5pt 0;
+  line-height: 1.48;
+  text-align: left;
+}
+
+/* ==================== FIGURES ==================== */
+figure {
+  margin: 10pt 0 11pt 0;
+  padding: 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  text-align: center;
+}
+
+figure svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+figcaption {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.4pt;
+  color: #46596C;
+  margin-top: 5pt;
+  text-align: left;
+  line-height: 1.48;
+}
+
+figcaption strong {
+  color: #162A45;
+}
+
+/* ==================== EXERCISES & SUMMARY ==================== */
+.exercise-item {
+  border-left: 2.3pt solid #3A5A78;
+  padding: 3.5pt 0 3.5pt 10pt;
+  margin-bottom: 7pt;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  font-size: 9.7pt;
+  line-height: 1.62;
+}
+
+.ex-badge {
+  display: inline-block;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 7.8pt;
+  font-weight: 700;
+  color: #0E6B6E;
+  background: #E9F4F4;
+  border: 0.5pt solid #B5D9D9;
+  border-radius: 3pt;
+  padding: 0.5pt 5pt;
+  margin-right: 5pt;
+}
+
+.solution-item {
+  background: #F8FAFC;
+  border: 0.6pt solid #DCE4EC;
+  border-radius: 4pt;
+  padding: 6.5pt 10pt;
+  margin-bottom: 6pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 8.9pt;
+  line-height: 1.56;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.solution-item strong { color: #162A45; }
+
+.summary-box {
+  background: #162A45;
+  color: #FFFFFF;
+  border-radius: 5pt;
+  padding: 13pt 15pt;
+  margin: 11pt 0;
+  break-inside: avoid;
+}
+
+.summary-box h3 {
+  color: #9ED8D6;
+  margin: 0 0 7pt 0;
+  font-size: 10.8pt;
+}
+
+.summary-box ul {
+  margin: 0;
+  padding-left: 15pt;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 9pt;
+  line-height: 1.62;
+  color: #EEF4F9;
+}
+
+.summary-box li strong { color: #FFFFFF; }
+.summary-box code { background: rgba(255, 255, 255, 0.16); color: #FFFFFF; }
+
+
+@page {
+  @top-left { content: "V05 금융 규제와 위험액 산출"; }
+  @top-right { content: "제5장 · NCR 운영위험액 (NCR Operational Risk Capital Charge)"; }
+  @bottom-left { content: "V05 CH05 전문 보강판 v0.2.1 (교재 편집 기준)"; }
+}
+@page :first {
+  @bottom-left { content: "Financial Knowledge Library · V05 금융 규제와 위험액 산출 · 교육용 공개판"; }
+}
+.eq-box math { font-size: 10.4pt; }
+mtable mtd { padding: 1.5pt 5pt; text-align: center; }
+th code, .summary-box code { color: #E2F1F1 !important; background: rgba(255,255,255,0.16) !important; }
+.svg-wrap svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+.eq-box { overflow-x: visible; }
+table { table-layout: auto; word-break: normal; }
+td { word-break: keep-all; }
+td.num { text-align: right; font-family: "DejaVu Sans Mono", Consolas, monospace; font-size: 8.3pt; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  </style>
+</head>
+<body>
+<!-- AUTO-GENERATED FROM chapter.md BY md_to_book.py — DO NOT EDIT MANUALLY -->
+<section class="chapter-opener">
+  <div class="series-bar">
+    <span>금융상품 평가와 리스크 관리 실무 시리즈 · VOLUME V05</span>
+    <span>V05 금융 규제와 위험액 산출</span>
+  </div>
+  <div class="opener-hero">
+    <div class="opener-num">CHAPTER 05</div>
+    <h1 class="opener-title">NCR 운영위험액</h1>
+    <p class="opener-en">NCR Operational Risk Capital Charge</p>
+    <div class="opener-meta">
+      <span>도서: V05 금융 규제와 위험액 산출 — 국내 NCR에서 Basel III·FRTB 표준방법·내부모형법과 통합 전산 체계까지</span>
+      <span>연계 Academy: C05-L05 (V05 연계 후보) · 판본 v0.2.1 · 기준일 2026-12-29</span>
+    </div>
+  </div>
+  <div class="key-question">
+    <div class="kq-label">핵심 질문 · OPENING QUESTION</div>
+    <p>“국내 NCR 운영위험액은 최근 3년 평균 영업 기준과 법정최소자기자본 10% 중 큰 값으로 어떻게 산출되며, 신설사 이력 단절·음수 손익·결산 정정은 전산에서 어떻게 처리해야 하는가?”</p>
+  </div>
+  <div class="reader-box">
+    <div class="reader-card">
+      <h4>주요 대상 독자</h4>
+      금융투자회사 운영리스크·재무결산·IT 실무자
+    </div>
+    <div class="reader-card">
+      <h4>선수 지식 및 범위</h4>
+      제2장 NCR 구조(특히 필요유지자기자본 <code>C_req</code>와 법정최소자기자본 <code>C_min</code>의 구분)를 전제한다.
+    </div>
+  </div>
+  <div class="objectives-box">
+    <h3>이 장의 학습 목표 (Learning Objectives)</h3>
+    <ol class="objectives-grid">
+      <li><span class="obj-n">01</span>국내 NCR 운영위험액과 일별 장애 손실 합계 및 Basel 운영위험 SMA(<code>BIC×ILM</code>)의 차이를 설명한다.</li>
+      <li><span class="obj-n">02</span><code>R<sub>O</sub> = max(Σ I_bar_i w_i, 0.1 C_min)</code> 구조와 영업기준 우세/최저한도 우세/동률 경계를 재현한다.</li>
+      <li><span class="obj-n">03</span>법정최소자기자본(<code>C_min</code>)과 필요유지자기자본(<code>C_req</code>)의 데이터 분리 원칙을 적용한다.</li>
+      <li><span class="obj-n">04</span>3년 미만 이력 결측(<code>IMMATURE_HISTORY_EXCEPTION</code>)과 결산 정정의 전체 3년 평균 파급을 통제한다.</li>
+    </ol>
+  </div>
+  <div class="toc-strip">
+    <strong>이 장의 구성 (Contents)</strong>
+    <div class="toc-grid">
+      <span>5.1 규제 메타 명세 및 검증 한계</span>
+      <span>5.2 도입 목적과 산정 구조 (`max` 하한)</span>
+      <span>5.3 단계별 계산 사례: 최저한도 우세 · 영업기준 우세 · 동률</span>
+      <span>5.4 결산 자료 처리와 예외 상태 관리</span>
+      <span>5.5 핵심 요약</span>
+      <span>5.6 연습문제 및 해설</span>
+    </div>
+  </div>
+</section>
+<h2><span class="sec-num">5.1</span>규제 메타 명세 및 검증 한계</h2>
+<div class="callout warn"><span class="callout-title">규제 원천 · 기준일 · 검증 한계 고지</span><ul><li><strong>관할 / 적용 기관</strong>: 대한민국 금융위원회·금융감독원 / 국내 금융투자업자</li><li><strong>공식 원천 참조</strong>: 금융투자업규정 제3-23조 및 별표 9 (<code>admRulSeq=2100000285020</code> 등)</li><li><strong>확인 기준일</strong>: 연구 기준 <code>2026-12-28</code> / 제작 기준 <code>2026-12-29</code></li><li><strong>검증 한계</strong>: 본 장의 영업별 가중치(<code>10%</code>, <code>15%</code>)는 <strong>검산용 가상 입력</strong>이며 별표 9의 실제 위험값·음수 처리·3년 미경과 특례·위험관리수준 평가 조정 규칙은 전수 미검증(<code>NOT_VERIFIED</code>)이다. 실제 신고 산정에 사용하지 않는다.</li></ul></div>
+<h2><span class="sec-num">5.2</span>도입 목적과 산정 구조 (<code>max</code> 하한)</h2>
+<p>시장위험과 신용위험이 금융상품 가격과 거래상대방에서 발생하는 반면, <strong>운영위험(Operational Risk)</strong>은 전산 장애, 주문·결제 오류, 내부 통제 실패, 사기·법적 분쟁 등 영업 프로세스 자체에서 발생한다. 운영 손실은 평소에는 작다가 한 번의 대형 사고로 치명적 손실을 일으키는 두꺼운 꼬리(Fat-Tail) 특성을 지닌다. 따라서 국내 NCR 운영위험액(<code>R<sub>O</sub></code>)은 <strong>일별 실제 장애 손실액을 단순 합산</strong>하는 방식이 아니며, 국제 은행 기준인 <strong>Basel 운영위험 SMA(<code>BIC × ILM</code>)</strong>와도 별도 체계이다.</p>
+<p>금융투자업규정 제3-23조의 기본 골격은 <strong>영업 규모에 비례하는 최근 3년 평균 기준금액×위험값 합계(<code>A</code>)</strong>와 <strong>영업 규모가 일시적으로 축소되어도 최소한의 방어력을 유지하게 하는 법정최소자기자본의 <code>10%</code>(<code>B</code>)</strong> 중 큰 값을 취하는 구조이다.</p>
+<div class="eq-group"><div class="eq-block"><div class="eq-content"><math display="block"><mrow><msub><mi>R</mi><mi>O</mi></msub><mo>=</mo><mi mathvariant="normal">max</mi><mrow><mo>(</mo><mrow><munder><mo>∑</mo><mi>i</mi></munder><msub><mover accent="true"><mi>I</mi><mo>¯</mo></mover><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub><mo>,</mo><mspace width="0.28em"/><mn>0.1</mn><mspace width="0.18em"/><msub><mi>C</mi><mi mathvariant="normal">min</mi></msub></mrow><mo>)</mo></mrow></mrow></math></div><div class="eq-num">(5.1)</div></div><div class="eq-notes">- <code>\bar{I}_i</code>: 영업 구분 <code>i</code>의 최근 3년 평균 조정 기준금액. <strong>금융투자업규정 제3-23조</strong>에 따라 음수 영업이익은 <code>0</code>으로 처리되므로, 전 기간이 음수인 영업 부문(예: 영업 A 3년 모두 <code>−300억</code>)은 기여액이 음수(<code>−30억</code>)가 아니라 <strong><code>0</code></strong>이 되어 타 영업 부문(예: 영업 B <code>7.50억</code>)의 위험액을 상계 축소할 수 없다.<br>- <code>w_i</code>: <strong>별표 9</strong>의 업자·영업별 위험값(<code>w_i ≥ 0</code>). 별표 9는 영업별 위험값의 원천이며, 3년 미경과 영업기간의 3년 환산 근거는 본문 <strong>제3-23조 제1항 제3호</strong>이다.<br>- <code>C_min</code>: <strong>법정최소자기자본</strong> (<code>NCR</code> 분모인 필요유지자기자본 <code>C_req</code>와 <strong>절대 같은 필드로 관리하지 않는다!</strong>)</div></div>
+<div class="callout core"><span class="callout-title">왜 <code>max(A, 0.1 C_min)</code> 하한이 존재하는가?</span><p>영업이 일시적으로 부진해 최근 3년 평균 영업이익이 급감했다고 해서 전산·결제·내부통제 위험이 <code>0</code>으로 사라지지는 않는다. <code>0.1 × C_min</code> 최저한도는 영업 수익이 바닥일 때도 금융투자업자 인가 유지에 상응하는 최소 운영위험 완충 자본을 강제하는 안전장치다.</p></div>
+<h2><span class="sec-num">5.3</span>단계별 계산 사례: 최저한도 우세 · 영업기준 우세 · 동률</h2>
+<p>가상 조정 완료 영업별 연평균 기준금액(억 원)과 검산용 가상 위험값을 적용해 보자.</p>
+<table class="compact-table">
+  <thead><tr><th>영업 구분</th><th class="num">1년차</th><th class="num">2년차</th><th class="num">3년차</th><th class="num">3년 평균 <code>\bar{I}_i</code></th><th class="num">가상 위험값 <code>w_i</code></th><th class="num">산정값</th></tr></thead>
+  <tbody>
+    <tr><td>영업 A</td><td class="num"><code>80</code></td><td class="num"><code>100</code></td><td class="num"><code>120</code></td><td class="num"><code>100.0</code></td><td class="num"><code>10%</code></td><td class="num"><code>10.0</code></td></tr>
+    <tr><td>영업 B</td><td class="num"><code>40</code></td><td class="num"><code>50</code></td><td class="num"><code>60</code></td><td class="num"><code>50.0</code></td><td class="num"><code>15%</code></td><td class="num"><code>7.5</code></td></tr>
+    <tr><td><strong>합계 (<code>A</code>)</strong></td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num"><strong><code>17.5억 원</code></strong></td></tr>
+  </tbody>
+</table>
+<figure>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" width="720" height="260" role="img" aria-label="NCR 운영위험 MAX 구조">
+  <title>NCR 운영위험 MAX 구조</title>
+  <desc>NCR 운영위험 MAX 구조</desc>
+  <defs>
+    <pattern id="hatchTeal" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#0E6B6E" stroke-width="1.4" stroke-opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchAmber" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B56A1C" stroke-width="1.4" stroke-opacity="0.5"/>
+    </pattern>
+    <pattern id="hatchRed" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#A62626" stroke-width="1.5" stroke-opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchNavy" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#162A45" stroke-width="1.3" stroke-opacity="0.35"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#162A45"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0E6B6E"/>
+    </marker>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13.5px; font-weight:700; fill:#162A45; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.8px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.3px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:9.1px; font-weight:700; fill:#162A45; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.8px; font-weight:600; fill:#162A45; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.6px; font-weight:700; fill:#FFFFFF !important; }
+      .halo { paint-order:stroke fill; stroke:#FFFFFF; stroke-width:3px; stroke-linejoin:round; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="720" height="260" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="22" y="26" class="t-title">그림 5.1 · NCR 운영위험액 MAX(A, 0.1·C_min) 구조 비교</text><text x="22" y="42" class="t-sub">가상 영업기준 A = 17.5억 vs 법정최소자기자본 C_min = 200 / 100 / 175억</text><line x1="20" y1="50" x2="700" y2="50" stroke="#DCE4EC" stroke-width="1"/><line x1="64" y1="210.0" x2="684" y2="210.0" stroke="#DCE4EC" stroke-width="0.9"/><text x="56" y="213.0" text-anchor="end" class="t-val">0억</text><line x1="64" y1="181.25" x2="684" y2="181.25" stroke="#DCE4EC" stroke-width="0.9"/><text x="56" y="184.25" text-anchor="end" class="t-val">5억</text><line x1="64" y1="152.5" x2="684" y2="152.5" stroke="#DCE4EC" stroke-width="0.9"/><text x="56" y="155.5" text-anchor="end" class="t-val">10억</text><line x1="64" y1="123.75" x2="684" y2="123.75" stroke="#DCE4EC" stroke-width="0.9"/><text x="56" y="126.75" text-anchor="end" class="t-val">15억</text><line x1="64" y1="95.0" x2="684" y2="95.0" stroke="#DCE4EC" stroke-width="0.9"/><text x="56" y="98.0" text-anchor="end" class="t-val">20억</text><line x1="64" y1="109.375" x2="684" y2="109.375" stroke="#0E6B6E" stroke-width="1.6" stroke-dasharray="6,3"/><text x="680" y="104.375" text-anchor="end" class="t-ax" style="fill:#0E6B6E;font-weight:700;">영업기준 A = 17.5억</text><rect x="130" y="95.0" width="40" height="115.0" rx="3" fill="#B56A1C"/><text x="150" y="90.0" text-anchor="middle" class="t-val halo">20.0</text><text x="150" y="223" text-anchor="middle" class="t-ax">B=0.1C</text><rect x="178" y="95.0" width="40" height="115.0" rx="3" fill="#162A45"/><text x="198" y="90.0" text-anchor="middle" class="t-val halo">20.0</text><text x="198" y="223" text-anchor="middle" class="t-ax">R_O</text><text x="174" y="238" text-anchor="middle" class="t-lbl">C_min=200 (하한 우세)</text><rect x="334" y="152.5" width="40" height="57.5" rx="3" fill="#475569"/><text x="354" y="147.5" text-anchor="middle" class="t-val halo">10.0</text><text x="354" y="223" text-anchor="middle" class="t-ax">B=0.1C</text><rect x="382" y="109.375" width="40" height="100.625" rx="3" fill="#162A45"/><text x="402" y="104.375" text-anchor="middle" class="t-val halo">17.5</text><text x="402" y="223" text-anchor="middle" class="t-ax">R_O</text><text x="378" y="238" text-anchor="middle" class="t-lbl">C_min=100 (영업 우세)</text><rect x="538" y="109.375" width="40" height="100.625" rx="3" fill="#162A45"/><text x="558" y="104.375" text-anchor="middle" class="t-val halo">17.5</text><text x="558" y="223" text-anchor="middle" class="t-ax">B=0.1C</text><rect x="586" y="109.375" width="40" height="100.625" rx="3" fill="#162A45"/><text x="606" y="104.375" text-anchor="middle" class="t-val halo">17.5</text><text x="606" y="223" text-anchor="middle" class="t-ax">R_O</text><text x="582" y="238" text-anchor="middle" class="t-lbl">C_min=175 (동률 경계)</text><text x="22" y="249" class="t-ax">주의: C_min(법정최소자기자본) ≠ C_req(필요유지자기자본). 별표 9 위험값 전수 검증 미완료.</text>
+</svg>
+<figcaption>NCR 운영위험액 영업기준(A) vs 법정최소자기자본 10%(B) MAX 구조</figcaption>
+</figure>
+<table class="compact-table">
+  <thead><tr><th>시나리오</th><th class="num">법정최소자기자본 <code>C_min</code></th><th class="num">최저한도 <code>B = 0.1 C_min</code></th><th class="num">영업기준 <code>A</code></th><th class="num"><code>R<sub>O</sub> = max(A, B)</code></th><th>지배 항목</th></tr></thead>
+  <tbody>
+    <tr><td>최저한도 우세</td><td class="num"><code>200억</code></td><td class="num"><code>20.0억</code></td><td class="num"><code>17.5억</code></td><td class="num"><strong><code>20.0억</code></strong></td><td><code>B</code> (하한 구속)</td></tr>
+    <tr><td>영업기준 우세</td><td class="num"><code>100억</code></td><td class="num"><code>10.0억</code></td><td class="num"><code>17.5억</code></td><td class="num"><strong><code>17.5억</code></strong></td><td><code>A</code> (영업 규모 비례)</td></tr>
+    <tr><td>정확 동률 경계</td><td class="num"><code>175억</code></td><td class="num"><code>17.5억</code></td><td class="num"><code>17.5억</code></td><td class="num"><strong><code>17.5억</code></strong></td><td><code>A = B</code> (동률)</td></tr>
+  </tbody>
+</table>
+<div class="example-box"><div class="example-header">단계별 결산 정정 파급 검산 (<code>1년차 영업 A: 80억 → 95억</code>)</div><div class="example-body"><p>1. <strong>영업 A 3년 평균 재계산</strong>: <code>(95 + 100 + 120) / 3 = 315 / 3 = 105.0억 원</code> (<code>+5.0억</code>).</p><p>2. <strong>영업기준 합계 재계산</strong>: <code>A&#x27; = 105.0 × 10% + 50.0 × 15% = 10.5 + 7.5 = 18.0억 원</code> (<code>+0.5억</code>).</p><p>3. <strong>지배 항목 변화 확인</strong>: 만약 <code>C_min = 175억</code>(<code>B = 17.5억</code>)이었다면 기존 동률(<code>17.5억</code>)에서 <strong>영업기준 우세(<code>18.0억</code>)</strong>로 전환된다. 반면 <code>C_min = 200억</code>(<code>B = 20.0억</code>)이라면 여전히 최저한도가 지배해 <code>R<sub>O</sub> = 20.0억</code>으로 변동이 없다.</p><p><em>※ 실제 최종 운영위험액은 해당 시 위험관리수준 평가 조정 등 후속 감독 규칙까지 반영해야 한다.</em></p></div></div>
+<h2><span class="sec-num">5.4</span>결산 자료 처리와 예외 상태 관리</h2>
+<figure>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 220" width="720" height="220" role="img" aria-label="결산 정정 파급 흐름">
+  <title>결산 정정 파급 흐름</title>
+  <desc>결산 정정 파급 흐름</desc>
+  <defs>
+    <pattern id="hatchTeal" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#0E6B6E" stroke-width="1.4" stroke-opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchAmber" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B56A1C" stroke-width="1.4" stroke-opacity="0.5"/>
+    </pattern>
+    <pattern id="hatchRed" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#A62626" stroke-width="1.5" stroke-opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchNavy" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#162A45" stroke-width="1.3" stroke-opacity="0.35"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#162A45"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0E6B6E"/>
+    </marker>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13.5px; font-weight:700; fill:#162A45; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.8px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.3px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:9.1px; font-weight:700; fill:#162A45; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.8px; font-weight:600; fill:#162A45; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.6px; font-weight:700; fill:#FFFFFF !important; }
+      .halo { paint-order:stroke fill; stroke:#FFFFFF; stroke-width:3px; stroke-linejoin:round; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="720" height="220" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="22" y="26" class="t-title">그림 5.2 · 과거 연도 결산 정정이 3년 평균 및 MAX 판정에 미치는 파급</text><text x="22" y="42" class="t-sub">1년차 정정 → 3년 평균 변경 → 영업기준 A 변경 → 하한(B) 구속 여부 재판정</text><line x1="20" y1="50" x2="700" y2="50" stroke="#DCE4EC" stroke-width="1"/><rect x="24" y="78" width="152" height="76" rx="6" fill="#FFFFFF" stroke="#0E6B6E" stroke-width="1.6"/><text x="100.0" y="111.0" text-anchor="middle" class="t-lbl">1년차 정정</text><text x="100.0" y="127.0" text-anchor="middle" class="t-ax">80 → 95억</text><line x1="178" y1="116" x2="196" y2="116" stroke="#162A45" stroke-width="1.6" marker-end="url(#arr)"/><rect x="198" y="78" width="152" height="76" rx="6" fill="#FFFFFF" stroke="#0E6B6E" stroke-width="1.6"/><text x="274.0" y="111.0" text-anchor="middle" class="t-lbl">3년 평균 재계산</text><text x="274.0" y="127.0" text-anchor="middle" class="t-ax">100 → 105억</text><line x1="352" y1="116" x2="370" y2="116" stroke="#162A45" stroke-width="1.6" marker-end="url(#arr)"/><rect x="372" y="78" width="152" height="76" rx="6" fill="#FFFFFF" stroke="#0E6B6E" stroke-width="1.6"/><text x="448.0" y="111.0" text-anchor="middle" class="t-lbl">영업기준 A 갱신</text><text x="448.0" y="127.0" text-anchor="middle" class="t-ax">17.5 → 18.0억</text><line x1="526" y1="116" x2="544" y2="116" stroke="#162A45" stroke-width="1.6" marker-end="url(#arr)"/><rect x="546" y="78" width="152" height="76" rx="6" fill="#FFFFFF" stroke="#B56A1C" stroke-width="1.6"/><text x="622.0" y="111.0" text-anchor="middle" class="t-lbl">MAX(A, B) 재판정</text><text x="622.0" y="127.0" text-anchor="middle" class="t-ax">지배 항목 확인</text><text x="22" y="209" class="t-ax">원래 보고 결과와 정정 후 결과를 버전·사유와 함께 각각 보존</text>
+</svg>
+<figcaption>운영위험액 결산 정정 파급 및 3년 이력 결측 예외 처리</figcaption>
+</figure>
+<ol><li><strong>과거 연도 결산 정정의 파급</strong>: 직전 3개 사업연도 중 어느 한 해라도 감사보고서 정정이나 회계 기준 변경으로 조정 기준금액이 바뀌면, 해당 연도만 수정하는 것이 아니라 <strong>3년 평균 전체, <code>A</code>, 그리고 <code>max(A, B)</code> 지배 여부</strong>를 연쇄 재산정하고 제2장의 <code>R</code>과 <code>NCR</code>에 반영해야 한다.</li><li><strong>3년 미경과 환산 vs 데이터 결측 분리(<code>IMMATURE_HISTORY_EXCEPTION</code>)</strong>: 신설사·합병 등으로 실제 영업기간이 3년 미만인 경우에는 <strong>금융투자업규정 제3-23조 제1항 제3호</strong>에 따른 <strong>3년 환산 특례</strong>를 적용하며, 전산 누락으로 인한 <strong>데이터 결측(<code>NULL</code>)</strong>과 엄격히 구분한다. 어느 경우에도 누락 연도를 임의로 <code>0</code>으로 채워 <code>÷ 3</code> 평균을 내서는 절대 안 된다.</li><li><strong>음수 영업이익 <code>0</code> 처리 단위</strong>: 제3-23조의 음수 영업이익 <code>0</code> 처리 적용 단위에 따라 전 기간이 음수인 영업 부문(예: <code>−300, −300, −300</code>)은 어떤 순서에서도 기여가 <code>0</code>이 되어 영업기준 <code>A = 0 + 7.50 = 7.50억</code>이 된다. 다만 연도별 부호가 혼재하는 경우(예: <code>−30, +60, +90</code>)에는 연도별 <code>max(0, I_t)</code> 후 평균(<code>50억</code>)과 평균 후 <code>max(0, avg)</code>(<code>40억</code>)의 결과가 다르므로 조문상 적용 단위를 확정해 구현한다.</li></ol>
+<figure>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 220" width="720" height="220" role="img" aria-label="3년 이력 결측 예외 처리">
+  <title>3년 이력 결측 예외 처리</title>
+  <desc>3년 이력 결측 예외 처리</desc>
+  <defs>
+    <pattern id="hatchTeal" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#0E6B6E" stroke-width="1.4" stroke-opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchAmber" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B56A1C" stroke-width="1.4" stroke-opacity="0.5"/>
+    </pattern>
+    <pattern id="hatchRed" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#A62626" stroke-width="1.5" stroke-opacity="0.45"/>
+    </pattern>
+    <pattern id="hatchNavy" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#162A45" stroke-width="1.3" stroke-opacity="0.35"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#162A45"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0E6B6E"/>
+    </marker>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13.5px; font-weight:700; fill:#162A45; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.8px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.3px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:9.1px; font-weight:700; fill:#162A45; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.8px; font-weight:600; fill:#162A45; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.6px; font-weight:700; fill:#FFFFFF !important; }
+      .halo { paint-order:stroke fill; stroke:#FFFFFF; stroke-width:3px; stroke-linejoin:round; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="720" height="220" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="22" y="26" class="t-title">그림 5.3 · 신설사 3년 이력 결측 시 0 채움 오류 vs 예외 분리</text><text x="22" y="42" class="t-sub">누락 연도를 0으로 채워 ÷3 평균을 내면 운영위험이 과소 산정됨</text><line x1="20" y1="50" x2="700" y2="50" stroke="#DCE4EC" stroke-width="1"/><rect x="28" y="76" width="310" height="92" rx="6" fill="#FEF2F2" stroke="#A62626" stroke-width="1.8"/><text x="183.0" y="117.0" text-anchor="middle" class="t-lbl">금지: 누락 연도 0 채움</text><text x="183.0" y="133.0" text-anchor="middle" class="t-ax">(0 + 0 + 120) / 3 = 40 → 과소 산정!</text><rect x="382" y="76" width="310" height="92" rx="6" fill="#EBF6F6" stroke="#0E6B6E" stroke-width="1.8"/><text x="537.0" y="117.0" text-anchor="middle" class="t-lbl">표준: 예외 상태 분기</text><text x="537.0" y="133.0" text-anchor="middle" class="t-ax">IMMATURE_HISTORY_EXCEPTION → 별표 9 특례 확인</text><text x="360" y="128" text-anchor="middle" class="t-title">VS</text><text x="22" y="209" class="t-ax">연도별 음수 처리 순서(max 후 평균 vs 평균 후 max)도 별표 9 조문 확인 전 임의 선택 금지</text>
+</svg>
+<figcaption>3년 이력 결측 시 0 채움 오류 vs 특례 분리 비교</figcaption>
+</figure>
+<div class="callout pro"><span class="callout-title">실무 데이터 스키마 분리: <code>C_min</code> vs <code>C_req</code> 및 결산 스냅샷</span><ul><li><strong>필드 분리</strong>: <code>legal_min_equity (C_min)</code>과 <code>required_maint_equity (C_req)</code>는 인가 업무 조합에 따라 값과 근거 조문이 다르므로 반드시 별도 컬럼으로 관리한다.</li><li><strong>연도 결측 표현</strong>: 미존재 사업연도는 숫자 <code>0</code>이 아니라 명시적 <code>NULL</code> + <code>history_years_count &lt; 3</code> 플래그로 저장해 Eligibility Gate가 즉시 <code>IMMATURE_HISTORY_EXCEPTION</code>을 반환하도록 구현한다.</li></ul></div>
+<h2><span class="sec-num">5.5</span>핵심 요약</h2>
+<div class="summary-box"><h3>제5장 핵심 정리</h3><ul><li>1. <strong><code>max</code> 구조</strong>: <code>R<sub>O</sub> = max(A, 0.1 C_min)</code>이며, <code>C_min</code>(법정최소자기자본)과 <code>C_req</code>(필요유지자기자본)는 별도 필드다.</li><li>2. <strong>체계 분리</strong>: Basel 운영위험 SMA(<code>BIC×ILM</code>)나 실제 장애 손실 합계를 국내 NCR 운영위험액으로 가져오지 않는다.</li><li>3. <strong>결측·정정 통제</strong>: 신설사의 누락 연도를 <code>0</code>으로 채우지 말고 <code>IMMATURE_HISTORY_EXCEPTION</code>으로 분기하며, 과거 결산 정정 시 전체 평균과 <code>max</code> 지배 여부를 재산정한다.</li></ul></div>
+<h2><span class="sec-num">5.6</span>연습문제 및 해설</h2>
+<h3>Q1. [계산] 영업기준 합계 <code>A = 17.5억</code>, 법정최소자기자본 <code>C_min = 175억</code>일 때 <code>R<sub>O</sub></code>는 얼마이며, <code>C_min</code>이 <code>180억</code>으로 오르면?</h3>
+<ul><li><strong>해설</strong>: <code>175 × 0.1 = 17.5억</code>이므로 동률로 <code>R<sub>O</sub> = 17.5억</code>. <code>C_min = 180억</code>이면 <code>B = 18.0억 &gt; 17.5억</code>이므로 최저한도가 지배해 <code>R<sub>O</sub> = 18.0억</code>이다.</li></ul>
+<h3>Q2. [전산 오류] 신설 증권사의 1·2년차 실적이 없어 <code>0</code>으로 채우고 <code>(0 + 0 + 120) / 3 = 40</code>으로 계산했다. 무엇이 잘못되었는가?</h3>
+<ul><li><strong>해설</strong>: 영업 이력 부재(<code>NULL</code>)를 <code>0</code>으로 치환해 평균을 과소 산정했다. <code>IMMATURE_HISTORY_EXCEPTION</code> 상태로 분류해 규정상 신설·이력 단절 특례를 적용해야 한다.</li></ul>
+<h3>Q3. [개념] 필요유지자기자본(<code>C_req = 120억</code>)을 운영위험 하한 식 <code>0.1 × C_req = 12억</code>에 대입해도 되는가?</h3>
+<ul><li><strong>해설</strong>: <strong>안 된다.</strong> 제3-23조의 하한 기준은 <strong>법정최소자기자본(<code>C_min</code>)</strong>이며 <code>C_req</code>와 정의·값이 서로 다르다.</li></ul>
+<h3>Q4. [음수 처리·하한] 영업 A의 최근 3년 실적이 모두 <code>−300억</code>, 영업 B의 가상 기여가 <code>7.50억</code>, <code>C_min = 0</code>일 때 영업기준 <code>A</code>와 기본 <code>R<sub>O</sub></code>는 얼마인가? 또한 연도별 부호가 혼재한 <code>(−30, 60, 90)</code>에서는 무엇을 확인해야 하는가?</h3>
+<ul><li><strong>해설</strong>: 전 기간이 음수인 영업 A는 제3-23조 음수 <code>0</code> 처리에 따라 어떤 순서에서도 기여가 <code>0</code>이므로 <code>A = 0 + 7.50 = 7.50억</code>, <code>R<sub>O</sub> = max(7.50, 0) = 7.50억</code>이다(<code>−22.50</code>이나 <code>0</code>이 아님!). 연도별 부호가 혼재한 <code>(−30, 60, 90)</code>은 연도별 <code>0</code> 하한 평균(<code>50억</code>)과 부호 유지 평균(<code>40억</code>)이 <code>10억</code> 다르므로 조문상 적용 단위를 확정해야 한다.</li></ul>
+<h3>Q5. [결산 정정] 기준 사례(<code>C_min = 175억</code>, <code>A = 17.5억</code>)에서 1년차 영업 A가 <code>80억 → 95억</code>으로 정정되면 최종 <code>R<sub>O</sub></code>는 어떻게 변하는가?</h3>
+<ul><li><strong>해설</strong>: 영업 A 3년 평균이 <code>100 → 105억</code>이 되어 <code>A = 10.5 + 7.5 = 18.0억 &gt; B(17.5억)</code>이 되므로 <code>R<sub>O</sub> = 18.0억 원</code>으로 <code>+0.5억 원</code> 증가한다.</li></ul>
+</body>
+</html>

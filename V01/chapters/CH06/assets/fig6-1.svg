@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330">
+
+<style>
+  text { font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #0F172A; }
+  .title { font-size: 13.5px; font-weight: 700; fill: #13294B; }
+  .sub { font-size: 10.5px; fill: #64748B; }
+  .lbl { font-size: 10.5px; font-weight: 600; fill: #13294B; }
+  .sm { font-size: 9.5px; fill: #334E68; }
+  .xs { font-size: 8.8px; fill: #64748B; }
+  .mono { font-family: 'DejaVu Sans Mono', Consolas, monospace; font-size: 9.5px; fill: #13294B; }
+  .inv { fill: #FFFFFF !important; }
+  .halo { paint-order: stroke; stroke: #FFFFFF; stroke-width: 3.5px; stroke-linejoin: round; }
+</style>
+
+<rect x="0" y="0" width="760" height="330" fill="#FFFFFF" rx="4"/>
+
+    <text x="20" y="24" class="title">교육 참고자료 기준 정상 금리 커브: Forward &gt; Spot &gt; Par 관계와 할인계수(DF) 구조</text>
+    <text x="20" y="40" class="sub">좌: 만기별 연 유효금리(Spot 3.0%~5.0%, 1년 Forward, Par Yield) · 우: 대응 할인계수 DF(t) 및 4대 표현의 등가 변환</text>
+
+    <!-- Left panel -->
+    <rect x="20" y="48" width="400" height="225" fill="#F8FAFC" stroke="#CBD5E1" rx="4"/>
+    <line x1="62" y1="242.0" x2="402" y2="242.0" stroke="#E2E8F0" stroke-width="1"/><text x="55" y="245.5" text-anchor="end" class="xs">2%</text><line x1="62" y1="211.3" x2="402" y2="211.3" stroke="#E2E8F0" stroke-width="1"/><text x="55" y="214.8" text-anchor="end" class="xs">3%</text><line x1="62" y1="180.7" x2="402" y2="180.7" stroke="#E2E8F0" stroke-width="1"/><text x="55" y="184.2" text-anchor="end" class="xs">4%</text><line x1="62" y1="150.0" x2="402" y2="150.0" stroke="#E2E8F0" stroke-width="1"/><text x="55" y="153.5" text-anchor="end" class="xs">5%</text><line x1="62" y1="119.3" x2="402" y2="119.3" stroke="#E2E8F0" stroke-width="1"/><text x="55" y="122.8" text-anchor="end" class="xs">6%</text><line x1="62" y1="88.7" x2="402" y2="88.7" stroke="#E2E8F0" stroke-width="1"/><text x="55" y="92.2" text-anchor="end" class="xs">7%</text><line x1="62" y1="58.0" x2="402" y2="58.0" stroke="#E2E8F0" stroke-width="1"/><text x="55" y="61.5" text-anchor="end" class="xs">8%</text><line x1="62.0" y1="58" x2="62.0" y2="242" stroke="#F1F5F9" stroke-width="1"/><text x="62.0" y="257" text-anchor="middle" class="xs">1년</text><line x1="147.0" y1="58" x2="147.0" y2="242" stroke="#F1F5F9" stroke-width="1"/><text x="147.0" y="257" text-anchor="middle" class="xs">2년</text><line x1="232.0" y1="58" x2="232.0" y2="242" stroke="#F1F5F9" stroke-width="1"/><text x="232.0" y="257" text-anchor="middle" class="xs">3년</text><line x1="317.0" y1="58" x2="317.0" y2="242" stroke="#F1F5F9" stroke-width="1"/><text x="317.0" y="257" text-anchor="middle" class="xs">4년</text><line x1="402.0" y1="58" x2="402.0" y2="242" stroke="#F1F5F9" stroke-width="1"/><text x="402.0" y="257" text-anchor="middle" class="xs">5년</text>
+    <line x1="62" y1="58" x2="62" y2="242" stroke="#334E68" stroke-width="1.2"/>
+    <line x1="62" y1="242" x2="402" y2="242" stroke="#334E68" stroke-width="1.2"/>
+    <polyline points="62.0,211.3 147.0,180.6 232.0,149.8 317.0,118.9 402.0,87.9" fill="none" stroke="#B91C1C" stroke-width="2.2" stroke-dasharray="6,3"/>
+    <polyline points="62.0,211.3 147.0,196.0 232.0,180.7 317.0,165.3 402.0,150.0" fill="none" stroke="#13294B" stroke-width="2.4"/>
+    <polyline points="62.0,211.3 147.0,196.3 232.0,181.5 317.0,167.0 402.0,153.0" fill="none" stroke="#0E7490" stroke-width="2.0" stroke-dasharray="2,2"/>
+    <circle cx="62.0" cy="211.3" r="3.8" fill="#B91C1C"/><circle cx="62.0" cy="211.3" r="3.8" fill="#13294B"/><rect x="58.7" y="208.0" width="6.6" height="6.6" fill="#0E7490"/><circle cx="147.0" cy="180.6" r="3.8" fill="#B91C1C"/><circle cx="147.0" cy="196.0" r="3.8" fill="#13294B"/><rect x="143.7" y="193.0" width="6.6" height="6.6" fill="#0E7490"/><circle cx="232.0" cy="149.8" r="3.8" fill="#B91C1C"/><circle cx="232.0" cy="180.7" r="3.8" fill="#13294B"/><rect x="228.7" y="178.2" width="6.6" height="6.6" fill="#0E7490"/><circle cx="317.0" cy="118.9" r="3.8" fill="#B91C1C"/><circle cx="317.0" cy="165.3" r="3.8" fill="#13294B"/><rect x="313.7" y="163.7" width="6.6" height="6.6" fill="#0E7490"/><circle cx="402.0" cy="87.9" r="3.8" fill="#B91C1C"/><circle cx="402.0" cy="150.0" r="3.8" fill="#13294B"/><rect x="398.7" y="149.7" width="6.6" height="6.6" fill="#0E7490"/>
+    <text x="398.0" y="79.9" text-anchor="end" class="xs halo" style="fill:#B91C1C;font-weight:700;">1년 Fwd 7.02%</text>
+    <text x="398.0" y="140.0" text-anchor="end" class="xs halo" style="fill:#13294B;font-weight:700;">Spot 5.00%</text>
+    <text x="398.0" y="167.0" text-anchor="end" class="xs halo" style="fill:#0E7490;font-weight:700;">Par 4.90%</text>
+    <!-- Legend left -->
+    <line x1="72" y1="68" x2="94" y2="68" stroke="#B91C1C" stroke-width="2.2" stroke-dasharray="6,3"/>
+    <text x="99" y="71.5" class="xs">1년 Forward f(t-1,t)</text>
+    <line x1="72" y1="84" x2="94" y2="84" stroke="#13294B" stroke-width="2.4"/>
+    <text x="99" y="87.5" class="xs">Spot Rate s(t)</text>
+    <line x1="72" y1="100" x2="94" y2="100" stroke="#0E7490" stroke-width="2.0" stroke-dasharray="2,2"/>
+    <text x="99" y="103.5" class="xs">Par Yield c(t)</text>
+
+    <!-- Right top: DF -->
+    <rect x="432" y="48" width="308" height="154" fill="#F8FAFC" stroke="#CBD5E1" rx="4"/>
+    <line x1="472" y1="178.0" x2="732" y2="178.0" stroke="#E2E8F0" stroke-width="1"/><text x="466" y="181.0" text-anchor="end" class="xs">0.75</text><line x1="472" y1="154.0" x2="732" y2="154.0" stroke="#E2E8F0" stroke-width="1"/><text x="466" y="157.0" text-anchor="end" class="xs">0.80</text><line x1="472" y1="130.0" x2="732" y2="130.0" stroke="#E2E8F0" stroke-width="1"/><text x="466" y="133.0" text-anchor="end" class="xs">0.85</text><line x1="472" y1="106.0" x2="732" y2="106.0" stroke="#E2E8F0" stroke-width="1"/><text x="466" y="109.0" text-anchor="end" class="xs">0.90</text><line x1="472" y1="82.0" x2="732" y2="82.0" stroke="#E2E8F0" stroke-width="1"/><text x="466" y="85.0" text-anchor="end" class="xs">0.95</text><line x1="472" y1="58.0" x2="732" y2="58.0" stroke="#E2E8F0" stroke-width="1"/><text x="466" y="61.0" text-anchor="end" class="xs">1.00</text><text x="472.0" y="192" text-anchor="middle" class="xs">0년</text><text x="524.0" y="192" text-anchor="middle" class="xs">1년</text><text x="576.0" y="192" text-anchor="middle" class="xs">2년</text><text x="628.0" y="192" text-anchor="middle" class="xs">3년</text><text x="680.0" y="192" text-anchor="middle" class="xs">4년</text><text x="732.0" y="192" text-anchor="middle" class="xs">5년</text>
+    <line x1="472" y1="58" x2="472" y2="178" stroke="#334E68" stroke-width="1.2"/>
+    <line x1="472" y1="178" x2="732" y2="178" stroke="#334E68" stroke-width="1.2"/>
+    <polyline points="472.0,58.0 524.0,72.0 576.0,89.9 628.0,111.3 680.0,135.5 732.0,161.9" fill="none" stroke="#15803D" stroke-width="2.4"/>
+    <circle cx="472.0" cy="58.0" r="3.5" fill="#15803D"/><circle cx="524.0" cy="72.0" r="3.5" fill="#15803D"/><circle cx="576.0" cy="89.9" r="3.5" fill="#15803D"/><circle cx="628.0" cy="111.3" r="3.5" fill="#15803D"/><circle cx="680.0" cy="135.5" r="3.5" fill="#15803D"/><circle cx="732.0" cy="161.9" r="3.5" fill="#15803D"/><text x="730.0" y="153.9" text-anchor="end" class="xs halo" style="fill:#15803D;font-weight:700;">0.7835</text><text x="529.0" y="65.0" class="xs halo" style="fill:#15803D;">0.9709</text>
+    <text x="602" y="72" text-anchor="middle" class="sm" style="fill:#15803D;font-weight:700;">Discount Factor D(t)</text>
+
+    <!-- Right bottom: Conversion Hub -->
+    <rect x="432" y="210" width="308" height="63" fill="#F0F9FF" stroke="#0E7490" rx="4"/>
+    <text x="586" y="226" text-anchor="middle" class="lbl" style="fill:#0E7490;">동일 커브의 4가지 동치 표현 (기준: D(t))</text>
+    <text x="586" y="244" text-anchor="middle" class="xs">Spot s(t) = D(t)^(-1/t) - 1   ·   1년 Fwd = D(t-1)/D(t) - 1</text>
+    <text x="586" y="260" text-anchor="middle" class="xs">Par c(n) = [1 - D(n)] / SUM D(i)   (상승 커브: Fwd &gt; Spot &gt; Par)</text>
+
+    <!-- Bottom summary strip -->
+    <rect x="20" y="284" width="720" height="32" fill="#13294B" rx="4"/>
+    <text x="380" y="304" text-anchor="middle" class="sm inv">핵심 원리: 우상향 정상 커브에서 Par Yield는 앞선 저금리 쿠폰의 가중평균이므로 Spot보다 낮고, Forward는 한계 구간 금리이므로 Spot보다 높다.</text>
+    
+</svg>

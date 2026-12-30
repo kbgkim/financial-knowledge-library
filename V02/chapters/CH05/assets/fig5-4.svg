@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 262" width="760" height="262" font-family="Noto Sans KR, Malgun Gothic, sans-serif">
+<rect width="760" height="262" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="380" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#0F2B46">그림 5.4 · 매끄러운 상한 함수 반례: 음의 Convexity (C_y = −486.33)</text>
+<line x1="86" y1="204" x2="676" y2="204" stroke="#94A3B8" stroke-width="1.2"/>
+<line x1="86" y1="74" x2="86" y2="204" stroke="#94A3B8" stroke-width="1.2"/>
+<line x1="86" y1="114.0" x2="676" y2="114.0" stroke="#475569" stroke-dasharray="4 4"/>
+<text x="78" y="118.0" text-anchor="end" font-size="9.8" fill="#475569">100M</text>
+<polyline points="86.0,78.0 115.5,78.0 145.0,78.0 174.5,78.0 204.0,78.0 233.5,78.0 263.0,81.2 292.5,89.5 322.0,97.8 351.5,105.9 381.0,114.0 410.5,122.0 440.0,129.8 469.5,137.6 499.0,145.3 528.5,153.0 558.0,160.5 587.5,168.0 617.0,175.3 646.5,182.6 676.0,189.8" fill="none" stroke="#94A3B8" stroke-width="2" stroke-dasharray="6 4"/>
+<polyline points="86.0,114.0 115.5,114.0 145.0,114.0 174.5,114.0 204.0,114.0 233.5,114.1 263.0,114.2 292.5,114.6 322.0,115.4 351.5,117.1 381.0,120.2 410.5,125.1 440.0,131.3 469.5,138.3 499.0,145.6 528.5,153.1 558.0,160.6 587.5,168.0 617.0,175.3 646.5,182.6 676.0,189.8" fill="none" stroke="#B91C1C" stroke-width="3"/>
+<circle cx="381.0" cy="120.2" r="5.5" fill="#B45309" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="393.0" y="136.2" font-size="10.2" font-weight="700" fill="#B91C1C">y=4%: V=99.31M, C_y=−486.33</text>
+<text x="380" y="246" text-anchor="middle" font-size="10.2" fill="#475569">금리 하락 시 상한에 눌려 위로 볼록(오목)해지며 음의 Convexity가 나타난다 (실제 콜러블 모형 아님).</text>
+<text x="86.0" y="220" text-anchor="middle" font-size="10" fill="#0F2B46">2%</text>
+<text x="233.5" y="220" text-anchor="middle" font-size="10" fill="#0F2B46">3%</text>
+<text x="381.0" y="220" text-anchor="middle" font-size="10" fill="#0F2B46">4%</text>
+<text x="528.5" y="220" text-anchor="middle" font-size="10" fill="#0F2B46">5%</text>
+<text x="676.0" y="220" text-anchor="middle" font-size="10" fill="#0F2B46">6%</text>
+</svg>

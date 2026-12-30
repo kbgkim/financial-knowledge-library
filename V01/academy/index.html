@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:;">
+<title>Financial Knowledge Academy · C01 금융상품 평가의 기초 (V01 통합 포털)</title>
+<style>
+:root {
+  --navy: #13294B; --navy-2: #1E3A5F; --teal: #0E7490; --teal-bg: #F0F9FF;
+  --amber: #B45309; --amber-bg: #FFFBEB; --green: #15803D; --green-bg: #F0FDF4;
+  --ink: #0F172A; --slate: #334155; --muted: #64748B; --line: #CBD5E1; --bg: #F8FAFC; --card: #FFFFFF;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Noto Sans KR', 'Malgun Gothic', -apple-system, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.6; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible, button:focus-visible { outline: 3px solid #38BDF8; outline-offset: 2px; }
+header { background: linear-gradient(135deg, #0F223D 0%, var(--navy-2) 100%); color: #fff; padding: 30px 24px 24px; border-bottom: 4px solid var(--teal); }
+.wrap { max-width: 1160px; margin: 0 auto; }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; font-size: 12px; }
+.badge { background: rgba(255,255,255,0.14); padding: 3px 10px; border-radius: 999px; font-weight: 600; }
+h1 { margin: 0 0 6px; font-size: 28px; letter-spacing: -0.3px; }
+.sub { margin: 0 0 14px; color: #CBD5E1; font-size: 14.5px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.btn { display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 8px; font-weight: 700; font-size: 13.5px; cursor: pointer; border: none; }
+.btn-primary { background: #0E7490; color: #fff; }
+.btn-amber { background: #D97706; color: #fff; }
+.btn-ghost { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.3); }
+nav.portal-nav { background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; }
+.pnav-inner { max-width: 1160px; margin: 0 auto; padding: 10px 24px; display: flex; flex-wrap: wrap; gap: 8px; }
+.tab-btn { border: 1px solid var(--line); background: #fff; color: var(--slate); padding: 7px 14px; border-radius: 8px; font-weight: 700; font-size: 13.5px; cursor: pointer; }
+.tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+main { max-width: 1160px; margin: 22px auto 60px; padding: 0 24px; }
+.pane { display: none; }
+.pane.active { display: block; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 20px 22px; margin-bottom: 18px; }
+.card h2 { margin: 0 0 10px; font-size: 19px; color: var(--navy); border-bottom: 2px solid #E2E8F0; padding-bottom: 6px; }
+.notice { background: var(--amber-bg); border-left: 4px solid var(--amber); padding: 10px 14px; border-radius: 6px; font-size: 13px; color: var(--slate); margin: 10px 0; }
+.lesson-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; }
+.l-card { border: 1px solid var(--line); border-radius: 10px; padding: 16px; background: #fff; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+.l-card:hover { border-color: var(--teal); box-shadow: 0 3px 10px rgba(15,23,42,0.06); }
+.l-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.l-id { font-family: 'DejaVu Sans Mono', Consolas, monospace; font-size: 12px; font-weight: 800; color: #fff; background: var(--navy); padding: 2px 8px; border-radius: 4px; }
+.l-ch { font-size: 12px; font-weight: 700; color: var(--teal); background: var(--teal-bg); padding: 2px 8px; border-radius: 999px; }
+.l-title { font-size: 16px; font-weight: 800; color: var(--navy); margin: 4px 0; }
+.l-desc { font-size: 13px; color: var(--slate); margin: 0; }
+.l-actions { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 8px; border-top: 1px dashed #E2E8F0; }
+.l-link { font-size: 12.5px; font-weight: 700; padding: 6px 11px; border-radius: 6px; background: var(--navy); color: #fff; }
+.l-link.lab { background: var(--teal); }
+.l-link.direct { background: #F1F5F9; color: var(--slate); border: 1px solid var(--line); }
+table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+th { background: var(--navy); color: #fff; text-align: left; padding: 8px 10px; }
+td { border-bottom: 1px solid #E2E8F0; padding: 8px 10px; }
+tr:nth-child(even) td { background: #F8FAFC; }
+.mono { font-family: 'DejaVu Sans Mono', Consolas, monospace; }
+footer { text-align: center; font-size: 12px; color: var(--muted); padding: 18px; border-top: 1px solid var(--line); background: #fff; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="badges">
+      <span class="badge">Financial Knowledge Academy · Course C01</span>
+      <span class="badge">V01 통합 제작본 v0.2.1 · 교육 참고자료 공식 9개 레슨 매핑</span>
+      <span class="badge">오프라인 독립 실행 · 외부 서버 불필요</span>
+    </div>
+    <h1>C01. 금융상품 평가의 기초</h1>
+    <p class="sub">현재가치와 시간가치에서 채권 현금흐름, 할인계수, 채권 가격·수익률, 금리 커브, 일별 평가 배치 실무까지 9개 레슨과 Financial Lab으로 연결합니다.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="lesson.html?lesson=L01" id="ctaStart">▶ L01 첫 레슨 시작하기</a>
+      <a class="btn btn-amber" href="lesson.html?lesson=L09&mode=lab" id="ctaReview">★ L09 종합 복습 · 통합 Financial Lab 바로가기</a>
+      <a class="btn btn-ghost" href="../volume/V01-book.html">📖 V01 통합 교재 HTML 열기</a>
+    </div>
+  </div>
+</header>
+
+<nav class="portal-nav" aria-label="포털 섹션 선택">
+  <div class="pnav-inner">
+    <button class="tab-btn active" data-pane="lessons" id="tabLessons">1. 전체 학습 과정 (9개 레슨)</button>
+    <button class="tab-btn" data-pane="labs" id="tabLabs">2. Financial Lab 모아보기</button>
+    <button class="tab-btn" data-pane="mapping" id="tabMapping">3. 교재 Chapter ↔ Academy 매핑표</button>
+  </div>
+</nav>
+
+<main>
+  <section id="pane-lessons" class="pane active">
+    <div class="card">
+      <h2>과정 소개 및 학습 목표</h2>
+      <p>이 과정은 금융 IT 개발자, 채권·리스크 실무자, 금융 입문자가 <strong>교육 참고자료 공통 기준채(액면 1억 원, 연 4%, 5년, 30E/360)</strong>를 중심으로 금융상품 평가의 전 과정을 실습·검증하도록 설계되었습니다. 각 레슨은 <strong>Core Track(핵심) · Financial Lab(실험실) · Reference Track(전문 참고)</strong> 및 <strong>교재 편집 기준 L0~L3 × D1~D3</strong> 구조를 유지합니다.</p>
+      <div class="notice" id="storageNotice">
+        <strong>오프라인(<code>file://</code>) 실행 안내:</strong> 외부 서버나 별도 LMS 없이 브라우저에서 바로 실행됩니다. <code>file://</code> 환경에서는 브라우저 보안 정책에 따라 페이지 간 <code>localStorage</code> 공유가 제한될 수 있으므로, 과정 전체 공통 진행률 자동 저장은 보장하지 않으며 각 레슨 내부의 세션 진행률·퀴즈 기능을 독립적으로 제공합니다.
+      </div>
+    </div>
+
+    <div class="lesson-grid" id="lessonGrid"></div>
+  </section>
+
+  <section id="pane-labs" class="pane">
+    <div class="card">
+      <h2>Financial Lab 통합 탐색 (7개 장 핵심 금융 실험실)</h2>
+      <p>각 장의 Financial Lab으로 바로 이동해 금리·날짜·Day Count·커브·오류 주입을 실시간으로 실험할 수 있습니다.</p>
+      <table>
+        <thead><tr><th>레슨 / 장</th><th>Financial Lab 주요 실험 내용</th><th>실행</th></tr></thead>
+        <tbody id="labTableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="pane-mapping" class="pane">
+    <div class="card">
+      <h2>교육 참고자료 공식 매핑표 · 교재 V01 Chapter ↔ Academy C01 Lesson</h2>
+      <p>교육 참고자료 출판 종합 기획의 공식 순서에 따라 <strong>C01-L02 → CH03(할인계수)</strong>, <strong>C01-L03 → CH02(채권 현금흐름)</strong>로 매핑되며, CH06(L06·L07)과 CH07(L08·L09)은 단일 HTML 내 해당 학습 영역으로 직접 연결됩니다.</p>
+      <table>
+        <thead><tr><th>Academy Lesson</th><th>레슨 제목</th><th>연계 교재 Chapter</th><th>판본</th><th>진입 대상 영역</th></tr></thead>
+        <tbody id="mapTableBody"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Financial Knowledge Library · V01 Academy 통합 포털 v0.1 (내부 검토용 · 공식 Academy 등록부 및 교육용 공개판)
+</footer>
+
+<script>
+(function() {
+  const LESSONS = [
+    { id:'L01', code:'C01-L01', title:'금융의 시간가치', ch:'CH01', ver:'v0.2', file:'../chapters/CH01/learning.html', hashCore:'', hashLab:'',
+      desc:'시간선호·기회비용·단리/복리 이자 분해·FV/PV·복리 규약 환산·DEF-001 정밀도 진단.', labs:'시간가치 실험실, 단리·복리 이자 분해, 복리 환산, DEF-001 진단' },
+    { id:'L02', code:'C01-L02', title:'현재가치와 할인계수', ch:'CH03', ver:'v0.2', file:'../chapters/CH03/learning.html', hashCore:'', hashLab:'',
+      desc:'할인계수 D(t) 체계, 단리·복리·연속복리 할인, 음의 금리 DF>1, 조건부(선도) 할인계수와 Spot↔DF 변환.', labs:'할인계수 곡선, 복리 규약 비교, 실제 날짜 할인, Spot vs 단일 YTM 비교' },
+    { id:'L03', code:'C01-L03', title:'채권의 구조와 현금흐름', ch:'CH02', ver:'v0.2', file:'../chapters/CH02/learning.html', hashCore:'', hashLab:'',
+      desc:'이표채·무이표채·분할상환채·변동금리채 계약 구조, 지급 일정, Day Count(30E/360·ACT 계열), Short/Long Stub.', labs:'채권 현금흐름 생성기, Day Count 경계 실험, 일시상환 vs 분할상환, 일정 오류 진단' },
+    { id:'L04', code:'C01-L04', title:'채권 평가', ch:'CH04', ver:'v0.3', file:'../chapters/CH04/learning.html', hashCore:'', hashLab:'',
+      desc:'단일 YTM 및 Spot 커브 평가, 액면·할인·할증 관계, 실제 결제일 기반 경과이자(AI)와 Clean/Dirty Price.', labs:'YTM·Spot 채권 평가, 쿠폰·만기 비교, 실제 달력 결제일·경과이자·음의 YTM 실험' },
+    { id:'L05', code:'C01-L05', title:'채권 가격과 수익률', ch:'CH05', ver:'v0.3.1', file:'../chapters/CH05/learning.html', hashCore:'', hashLab:'',
+      desc:'5대 수익률 지표 구분, YTM 내부수익률, 이분법 vs Newton-Raphson 수렴, 재투자 가정과 Pull-to-Par.', labs:'가격–수익률 곡선, 이분법 vs Newton-Raphson 수렴 시각화, Clean/Dirty 역산, 재투자율 실현수익률' },
+    { id:'L06', code:'C01-L06', title:'금리 기간구조', ch:'CH06', ver:'v0.2', file:'../chapters/CH06/learning.html', hashCore:'#track=core', hashLab:'#track=lab&tab=lab1',
+      desc:'Spot·Forward·Par·DF 4대 동치 변환, 정상·평탄·역전·굴곡 커브, 양의 Spot에서 음의 Forward 및 음의 금리 해석.', labs:'Lab 1: Spot·Forward·Par·DF 변환 및 6가지 커브 형태 탐색기' },
+    { id:'L07', code:'C01-L07', title:'금리 커브 구축', ch:'CH06', ver:'v0.2', file:'../chapters/CH06/learning.html', hashCore:'#track=lab&tab=lab2', hashLab:'#track=lab&tab=lab3',
+      desc:'Par Bond 순차 부트스트래핑, Input Repricing vs Curve Recovery(+108.30원), 3대 보간·7년 외삽 발산 및 커브 오류 진단.', labs:'Lab 2: 순차 부트스트래핑 · Lab 3: 3대 보간 & 7년 외삽 · Lab 4: 커브 오류 5종' },
+    { id:'L08', code:'C01-L08', title:'금융상품 평가 종합 실무', ch:'CH07', ver:'v0.3', file:'../chapters/CH07/learning.html', hashCore:'#track=core', hashLab:'#track=lab',
+      desc:'Instrument Master/Market Snapshot 분리, 교육 참고자료 기준채 10단계 E2E 평가, Case A/B/C/D 비교, EOD 배치·대사.', labs:'통합 Financial Lab: 계약→일정→CF→YTM/Spot→Dirty/Clean→역산 추적표' },
+    { id:'L09', code:'C01-L09', title:'종합 복습 및 실습', ch:'CH07', ver:'v0.3', file:'../chapters/CH07/learning.html', hashCore:'#track=lab&preset=caseCShock', hashLab:'#track=lab&inject=E2_CONV',
+      desc:'시간 경과(Carry) vs 금리 충격(+50bp) 손익 분해(순서 의존성), 4대 전산 오류(데이터·규약·모형·수치) 의도적 주입 및 종합 퀴즈.', labs:'통합 Financial Lab: Carry vs Rate 워터폴, 4대 오류 의도적 주입 및 대사 FAIL 진단' }
+  ];
+
+  document.getElementById('lessonGrid').innerHTML = LESSONS.map(l => `
+    <article class="l-card">
+      <div>
+        <div class="l-top"><span class="l-id">${l.code}</span><span class="l-ch">교재 ${l.ch} (${l.ver})</span></div>
+        <div class="l-title">${l.title}</div>
+        <p class="l-desc">${l.desc}</p>
+      </div>
+      <div class="l-actions">
+        <a class="l-link" href="lesson.html?lesson=${l.id}">학습 시작</a>
+        <a class="l-link lab" href="lesson.html?lesson=${l.id}&mode=lab">Financial Lab</a>
+        <a class="l-link direct" href="${l.file}${l.hashCore}">단독 파일 열기</a>
+      </div>
+    </article>`).join('');
+
+  document.getElementById('labTableBody').innerHTML = LESSONS.map(l => `
+    <tr>
+      <td><strong class="mono">${l.code}</strong> · ${l.ch} (${l.title})</td>
+      <td>${l.labs}</td>
+      <td><a class="l-link lab" href="lesson.html?lesson=${l.id}&mode=lab">Lab 열기</a></td>
+    </tr>`).join('');
+
+  document.getElementById('mapTableBody').innerHTML = LESSONS.map(l => `
+    <tr>
+      <td class="mono"><strong>${l.code}</strong></td>
+      <td>${l.title}</td>
+      <td class="mono">${l.ch}</td>
+      <td class="mono">${l.ver}</td>
+      <td>${l.hashCore ? '<code>' + l.hashCore + '</code> (영역 직행)' : '단일 레슨 전체'}</td>
+    </tr>`).join('');
+
+  document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => {
+    const id = btn.dataset.pane;
+    document.querySelectorAll('.tab-btn').forEach(x => x.classList.toggle('active', x === btn));
+    document.querySelectorAll('.pane').forEach(p => p.classList.toggle('active', p.id === 'pane-' + id));
+  }));
+})();
+</script>
+</body>
+</html>

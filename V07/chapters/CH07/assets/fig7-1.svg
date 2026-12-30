@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" width="760" height="260" role="img" aria-label="6종 정밀도 분리 체계">
+  <title>6종 정밀도 분리 체계</title>
+  <desc>6종 정밀도 분리 체계</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111D2E"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4E89"/>
+    </marker>
+    <style>
+      .t-title { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:13px; font-weight:700; fill:#111D2E; }
+      .t-sub { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; fill:#475569; }
+      .t-ax { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9px; fill:#475569; }
+      .t-val { font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:8.8px; font-weight:700; fill:#111D2E; }
+      .t-lbl { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.5px; font-weight:600; fill:#111D2E; }
+      .t-inv { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; font-size:9.1px; font-weight:700; fill:#FFFFFF !important; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="760" height="260" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="22" y="25" class="t-title">그림 7.1 · 금융 수치 계산 6종 정밀도 분리 체계 (입력 → 표시)</text><text x="22" y="40" class="t-sub">서로 다른 정밀도 계층을 혼용하면 불연속 경계·반올림·수렴 오차가 발생</text><line x1="20" y1="48" x2="740" y2="48" stroke="#DCE4EC" stroke-width="1"/><rect x="22" y="72" width="110" height="102" rx="6" fill="#F8FAFC" stroke="#111D2E" stroke-width="1.4"/><rect x="22" y="72" width="110" height="27" rx="5" fill="#111D2E"/><text x="77.0" y="90" text-anchor="middle" class="t-inv">1. 입력</text><text x="77" y="132" text-anchor="middle" class="t-ax">원본 문자열</text><line x1="132" y1="123" x2="143" y2="123" stroke="#111D2E" stroke-width="1.2" marker-end="url(#arr)"/><rect x="143" y="72" width="110" height="102" rx="6" fill="#F8FAFC" stroke="#1D4E89" stroke-width="1.4"/><rect x="143" y="72" width="110" height="27" rx="5" fill="#1D4E89"/><text x="198.0" y="90" text-anchor="middle" class="t-inv">2. 계산</text><text x="198" y="132" text-anchor="middle" class="t-ax">내부 정밀도</text><line x1="253" y1="123" x2="264" y2="123" stroke="#111D2E" stroke-width="1.2" marker-end="url(#arr)"/><rect x="264" y="72" width="110" height="102" rx="6" fill="#F8FAFC" stroke="#B91C1C" stroke-width="1.4"/><rect x="264" y="72" width="110" height="27" rx="5" fill="#B91C1C"/><text x="319.0" y="90" text-anchor="middle" class="t-inv">3. 경계판정</text><text x="319" y="132" text-anchor="middle" class="t-ax">고정 허용차 금지</text><line x1="374" y1="123" x2="385" y2="123" stroke="#111D2E" stroke-width="1.2" marker-end="url(#arr)"/><rect x="385" y="72" width="110" height="102" rx="6" fill="#F8FAFC" stroke="#3730A3" stroke-width="1.4"/><rect x="385" y="72" width="110" height="27" rx="5" fill="#3730A3"/><text x="440.0" y="90" text-anchor="middle" class="t-inv">4. 수렴</text><text x="440" y="132" text-anchor="middle" class="t-ax">잔차+구간 이중</text><line x1="495" y1="123" x2="506" y2="123" stroke="#111D2E" stroke-width="1.2" marker-end="url(#arr)"/><rect x="506" y="72" width="110" height="102" rx="6" fill="#F8FAFC" stroke="#0D7377" stroke-width="1.4"/><rect x="506" y="72" width="110" height="27" rx="5" fill="#0D7377"/><text x="561.0" y="90" text-anchor="middle" class="t-inv">5. 검증</text><text x="561" y="132" text-anchor="middle" class="t-ax">금액·분기 영향</text><line x1="616" y1="123" x2="627" y2="123" stroke="#111D2E" stroke-width="1.2" marker-end="url(#arr)"/><rect x="627" y="72" width="110" height="102" rx="6" fill="#F8FAFC" stroke="#B45309" stroke-width="1.4"/><rect x="627" y="72" width="110" height="27" rx="5" fill="#B45309"/><text x="682.0" y="90" text-anchor="middle" class="t-inv">6. 표시</text><text x="682" y="132" text-anchor="middle" class="t-ax">최종 반올림</text><rect x="22" y="192" width="716" height="36" rx="6" fill="#FFFBEB" stroke="#B45309" stroke-width="1.1"/><text x="380.0" y="214.0" text-anchor="middle" class="t-lbl">DEF-001 회귀: 50 × 1.15 → binary64(57.49999999999999→57) vs 정확 유리수 BigInt(57.5→58원)</text><text x="22" y="250" class="t-ax">표시 반올림값의 후속 계산 재사용 금지 · 원시 정밀도 유지 후 최종 단계 반올림</text>
+</svg>
